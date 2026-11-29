@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-28",
+  "date": "2026-11-29",
   "target": 100,
   "mode": "daily",
   "added": 100,
@@ -238,814 +238,814 @@
   ],
   "selected": [
     {
-      "itemId": "22693206550",
-      "name": "Soro Fisiologico Sorimax 0,9% 500ml",
-      "sales": 4333,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23998316312",
-      "name": "155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas",
-      "sales": 4259,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58211578706",
-      "name": "Kit 10 Pcs Pentes e Ferramentas para Penteados, Escovas + Clipe Bico de Pato + Ferramenta de Trança",
-      "sales": 3918,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22098082869",
-      "name": "Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande",
-      "sales": 3869,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23594648168",
-      "name": "Kit Conjunto Porcelanato Riscador Cortador Manual Para Cortar Vidro Cerâmica Porcelanato Telha",
-      "sales": 3689,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58221004721",
-      "name": "Kit Hama Beads 2,6mm 11000/18000 Peças 24/48 Cores Miçangas De Fusão Pixel Arte DIY Ferramentas Pinças Brinquedos",
-      "sales": 3562,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22097296846",
-      "name": "Protetor Solar Facial PS-01 FPS 60 Principia",
-      "sales": 3507,
-      "ratingStar": 4.9,
-      "commissionRate": 0.26,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "21998266150",
-      "name": "Kit 5 Bits Ponteiras Phillips PH2 Magnéticas de Impacto Aço Reforçado 50 a 150mm",
-      "sales": 3502,
-      "ratingStar": 4.8,
-      "commissionRate": 0.06,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23194215980",
-      "name": "Kit de Pincel Rolo de Pintura Easy Glide de 6 Polegadas para Pintura de Paredes + 72 cm cabo",
-      "sales": 3491,
-      "ratingStar": 4.7,
-      "commissionRate": 0.09,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22294375033",
-      "name": "Kit Peças Fita Dupla Face Extra Forte Transparente NanoGel Silicone Mágica Adesiva Cola na Parede Móvel Porta",
-      "sales": 3465,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "17262537890",
-      "name": "Kit Alongamento Poligel Polygel + Molde F1 + Lixa + Mini Cabine De Unha",
-      "sales": 3393,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23397982095",
-      "name": "Expositor de Perfumes Cosméticos 3 Andares Multiuso Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza",
-      "sales": 3369,
-      "ratingStar": 5.0,
-      "commissionRate": 0.08,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23297979513",
-      "name": "Kit 3/5 Pincéis 7/9/11/15/25mm De Arte De Unhas UV Para Pintura Em Gel Pincel Manicure",
-      "sales": 3236,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58257222814",
-      "name": "Carregador Turbo 120w Fonte Usb Carregador + cabo Ultra Rápido 120w Usb C Turbo",
-      "sales": 3190,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22393646180",
-      "name": "Kit Jogo 46 Peças Chaves Soquetes Catraca Bits 1/4 Ferramenta Profissional Multiuso Com Maleta",
-      "sales": 3118,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58216757516",
-      "name": "Jogo Chaves De Fenda Precisão Com 115 peças 1 Kit Ferramentas P/ Manutenção Celular Notebook Tablet Reparação",
-      "sales": 3098,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23299140143",
-      "name": "Kit Polygel + Lixadeira Caneta + Cabine Sun Mini + Polygel + Molde F1",
-      "sales": 3062,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "21032420237",
-      "name": "Bateria Portátil Power Bank 10.000mah e 5000mah Universal",
-      "sales": 3057,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23497989247",
-      "name": "Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros , Cadeiras De Escritório , Vinil",
-      "sales": 3055,
-      "ratingStar": 4.8,
-      "commissionRate": 0.05,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23694318183",
-      "name": "Kit Unha Gel Construtor Unhas Profissional – Molde F1 + Lixa + Mini Cabine UV/LED – Nail Completo",
-      "sales": 3018,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23997690526",
-      "name": "Kit Completo Jogo de Cozinha Luxo 19 Peças Com Tábua em Silicone Espátula Faca Tesoura Utensílios",
-      "sales": 3008,
+      "itemId": "22398481789",
+      "name": "1/2/3 Caixa De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas 110L/140L/180L",
+      "sales": 4215,
       "ratingStar": 4.7,
       "commissionRate": 0.03,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "22997182283",
-      "name": "Carregador para iPhone 20W PD Turbo com Opções: Fonte, Cabo USB-C Lightning ou Fonte + Cabo",
-      "sales": 2993,
-      "ratingStar": 4.8,
-      "commissionRate": 0.09,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "50506030654",
-      "name": "Kit Jogo 50 Brocas Aço Rapido 1mm, 1,5mm, 2mm, 2,5mm E 3mm",
-      "sales": 2974,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23098428261",
-      "name": "Kit 1/3/5/8 Discos Diamantado 100mm p/ Cerâmica/Vidro/Porcelanato Areia 15mm c/ Anel 20mm",
-      "sales": 2968,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "20997515173",
-      "name": "Conjunto Capa Chuva  PVC Moto Impermeável Com Gola Completo Motoqueiro Adulto",
-      "sales": 2946,
+      "itemId": "18297829933",
+      "name": "Perfume Grace Midnight Feminino Frasco Antigo Hinode 100ml",
+      "sales": 2699,
       "ratingStar": 4.9,
-      "commissionRate": 0.15,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58201958222",
-      "name": "Kit 2/4/8/12 Removedor de Pelos Mágico Reutilizável de Máquina de Lavar Bolas Lavanderia Ferramentas Limpeza",
-      "sales": 2897,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22194554063",
-      "name": "1/2/3 Cola Transparente Para Reparo De Sapatos – Adesivo À Prova D'água Fixação De Solas , Saltos E Bolsas (60ml)",
-      "sales": 2865,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23198100568",
-      "name": "Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico",
-      "sales": 2817,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22603758374",
-      "name": "Kit 04 Brocas Cerâmica Acabamento Unha Nail Gel Manicure Barato Aleatório Lucky",
-      "sales": 2801,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22894857888",
-      "name": "Fita Dupla Face 3M Original Adesiva Fixação Forte Para Quadro Painel Artesanato Parede Objetos",
-      "sales": 2761,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "49969743245",
-      "name": "Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha",
-      "sales": 2744,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "11622193353",
-      "name": "Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira",
-      "sales": 2709,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58267413548",
-      "name": "CARREGADOR RÁPIDO DE 120 W COM 6A USB C 1M",
-      "sales": 2457,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "57106975868",
-      "name": "kit de Alicate Aplicador Para Botao De Metal De Pressao Roupa Bebe C/ 150 botões de roupas",
-      "sales": 2379,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22693562781",
-      "name": "Suporte Para Celular GPS Bike Bicicleta E Moto Em Aluminio",
-      "sales": 2372,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "23297548294",
-      "name": "Carregador Original Para iPhone 11 12 13 14 15 16 Fonte + Cabo 20w PD Turbo Rapido Tipo C Lightning",
-      "sales": 2317,
-      "ratingStar": 4.9,
-      "commissionRate": 0.05,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22394551143",
-      "name": "5000mah /10000mah /5000MAH Carregador Portátil Bateria Power Bank",
-      "sales": 2219,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "42806396653",
-      "name": "Carregador 2em1 Portátil: Bateria 10000mAh + Base Sem Fio para iPhone e Android Tipo-C",
-      "sales": 2145,
-      "ratingStar": 4.6,
-      "commissionRate": 0.1,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23493401178",
-      "name": "Kit 3 em1 Bico Esguicho De Alta Pressão Para Torneira Mangueira Lavagem De Carros Moto Rega Jardim",
-      "sales": 2067,
-      "ratingStar": 4.7,
-      "commissionRate": 0.12,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23197416358",
-      "name": "Parafusadeira Furadeira de Impacto Sem Fio 21V Bivolt 110/220V Kit Maleta com 2 Baterias 28 Peças",
-      "sales": 2037,
-      "ratingStar": 4.8,
-      "commissionRate": 0.11,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23498724368",
-      "name": "Extensor Tensão Forte Faixa Elástica 2 Elásticos Exercícios Treino Academia Ginástica",
-      "sales": 2008,
-      "ratingStar": 4.8,
-      "commissionRate": 0.09,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22098563874",
-      "name": "Kit 15 Pincéis + 10 Boleadores Em 5 Pincéis Manicure Desenho",
-      "sales": 1996,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23394846845",
-      "name": "Mangueira de Jardim Siliconada 50 Metros Laranja Kit Completo Reforçada Resistente Anti Torção",
-      "sales": 1948,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "23194179318",
-      "name": "Carregador Portátil Mini 10000mAh com Recarga Sem Fio 2-em-1 para iPhone e Tipo-C",
-      "sales": 1895,
-      "ratingStar": 4.6,
-      "commissionRate": 0.09,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "19499303395",
-      "name": "Lixadeira Lixa Motor De Unha Elétrica Profissional Mercedes 2000-envio imediato",
-      "sales": 1750,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22294690788",
-      "name": "Mini Aspirador de Pó Portátil Sem Fio Sucção 3 em 1 USB Recarregável Bivolt 120w",
-      "sales": 1712,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "20597603526",
-      "name": "Mega Cartela de Adesivos Bike Carro Capacete Moto 200 Un Coelho 244 Grau Osascorte",
-      "sales": 1707,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "14013316143",
-      "name": "Corda De Pular Profissional Ajustavel Crossfit Malhar Saúde",
-      "sales": 1681,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58255730048",
-      "name": "Snow Foam Pressão Manual 2l Profissional Pulverizador Preto Lavagem Lavar Carro Horta",
-      "sales": 1647,
-      "ratingStar": 4.8,
-      "commissionRate": 0.14,
-      "category": "Agro"
-    },
-    {
-      "itemId": "23694402336",
-      "name": "Carregador Portátil grande 50000mah/30000mah/2000mah/10000mah Turbo 22,5W PD carregamento ultrarrápido",
-      "sales": 1642,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22994866417",
-      "name": "Mangueira Retrátil Ajustável 15m / 30m – Compacta e Fácil de Guardar",
-      "sales": 1628,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "19597686178",
-      "name": "Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros",
-      "sales": 1627,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Agro"
-    },
-    {
-      "itemId": "21799856205",
-      "name": "Carregador Completo Turbo Power Para Xiaomi Cabo USB + Cabo Tipo C 33W Original",
-      "sales": 1571,
-      "ratingStar": 4.8,
-      "commissionRate": 0.06,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23398223779",
-      "name": "Câmera de segurança YOOSEE IP66 Wi-Fi com lente dupla e sensor de movimento 360° ANJGG",
-      "sales": 1559,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "16306884420",
-      "name": "Espelho Auxiliar Convexo Moto Carro Elimina Ponto Cego",
-      "sales": 1554,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58201114683",
-      "name": "Mangueira de Jardim 50/30/20/15/10/5 Metros Reforçada Lisa Flexivel Mangueiras Para Quintal Borracha",
-      "sales": 1509,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58269866554",
-      "name": "Kit 5 Faixas Elásticas de Resistência para Treino Pernas Glúteos Pilates Yoga Academia Musculação Funcional",
-      "sales": 1466,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "16720227042",
-      "name": "Corda Pular Aço Crossfit 3M Rolamento Speed Profissional Corda Crossfit Entrega Rápida",
-      "sales": 1433,
-      "ratingStar": 4.9,
-      "commissionRate": 0.15,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "21397996993",
-      "name": "Pulverizador Agrícola Lateral Manual 5 Litros Borrifador Com Compressão Prévia Profissional Branco",
-      "sales": 1398,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22293882305",
-      "name": "Colchonete de Academia 90x40x3,00 a 2,90 cm Compacto Espuma Macia D23 Impermeável Azul Preto Pilates",
-      "sales": 1350,
-      "ratingStar": 4.8,
-      "commissionRate": 0.12,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "21199206425",
-      "name": "Pulverizador Manual 5 Litros Bomba Mangueira Aspersor Jardinagem Hortas Gramas",
-      "sales": 1316,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58216466145",
-      "name": "Kit 4 Ferramentas de Jardinagem Para Vasos Horta Jardim Plantas Flores Aço Carbono Cabo Madeira kit 4",
-      "sales": 1259,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22398226733",
-      "name": "Afiador Profissional de Facas Aço Tungstênio Pedra Diamantada Lâminas Tesoura Jardinagem Cabo Antiderrapante",
-      "sales": 1255,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22598814936",
-      "name": "Kit Pulverizador gatilho Borrifador pra Garrafa Pet Reforçado",
-      "sales": 1181,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "27017371894",
-      "name": "Serra Dobrável Profissional , Para Jardinagem , Camping , Poda De Galhos",
-      "sales": 1169,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "category": "Agro"
-    },
-    {
-      "itemId": "19899558340",
-      "name": "Pulverizador Agrícola Lateral Manual 5 Litros De Compressão Prévia Borrifador Jato Regulável Stuart",
-      "sales": 1165,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58205538623",
-      "name": "Mangueira Jardim Trançada Laranja 05 a 50 Metros  Mangueira Com Pronta para uso.",
-      "sales": 1161,
-      "ratingStar": 4.6,
-      "commissionRate": 0.04,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58205272511",
-      "name": "Mangueira de Jardim 50 Metros Azul Reforçada Lisa Flexível Conector Engate Bico",
-      "sales": 1124,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58267615697",
-      "name": "V720 Câmara de segurança 1080P Wi-Fi, com visão noturna por infravermelhos e função de rastreamento",
-      "sales": 1124,
-      "ratingStar": 4.6,
-      "commissionRate": 0.06,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23194931193",
-      "name": "Câmera De Segurança WIFI Lâmpada Sem Fio full HD IP 360°Com Microfone 8177",
-      "sales": 1109,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22294717914",
-      "name": "Mangueira Mágica 15 e 30 Metros Retrátil Flexível",
-      "sales": 1099,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "23197474031",
-      "name": "Kit Mini Ferramentas P/jardinagem Vasos 21cm Madeira 169101",
-      "sales": 1062,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "category": "Agro"
-    },
-    {
-      "itemId": "23698527944",
-      "name": "2025 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D'água T800 Ultra2 MAXHomens Mulheres Relógio",
-      "sales": 1039,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22494451872",
-      "name": "Smartphone Motorola Moto g06 - 128GB 4GB RAM + 8GB Ram Boost, e Camera 50MP com AI Bateria de 5200 mAh Tela 6.9\"",
-      "sales": 1034,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "12488907890",
-      "name": "Caminha para Cachorros Cama Pet Colchonete Gatos",
-      "sales": 1012,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23497845423",
-      "name": "Mangueira de Jardim 50 Metros Lisa Reforçada 5 a 50m 15 20 30 Metros Kit Engate Conector Esguicho",
-      "sales": 946,
-      "ratingStar": 4.7,
-      "commissionRate": 0.11,
-      "category": "Agro"
-    },
-    {
-      "itemId": "42524620494",
-      "name": "smartwatch GPS BETTDOW Com Aplicativos AI Integrados , Resistência À Água De 3 ATM E display AMOLED",
-      "sales": 898,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "40336326149",
-      "name": "Kit 7 Body Splash Feminino Shakan 60ml Perfume Feminino Fragrâncias Doces Florais Kit Presente Beleza Perfumaria",
-      "sales": 883,
-      "ratingStar": 4.6,
-      "commissionRate": 0.14,
+      "commissionRate": 0.24,
       "category": "Perfumes"
     },
     {
-      "itemId": "22593514865",
-      "name": "Mangueira Magica 30M Flexivel Irrigação E 7 Tipos De Jato",
-      "sales": 879,
+      "itemId": "58268896831",
+      "name": "Power Bank Solar 20000mAh 4 Cabos Embutidos Display Digital Lanterna Emergência",
+      "sales": 2217,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "category": "Agro"
+      "category": "Tecnologia"
     },
     {
-      "itemId": "23094411022",
-      "name": "Tesoura De Poda 17,5cm Cabo De Plástico Ponta De Metal Para Jardinagem Plantas 15694",
-      "sales": 876,
+      "itemId": "22792920145",
+      "name": "Carregador Portátil Pineng Power Bank 10.000mah&5000mah com adaptador iPhone,V8.     10000mah&5000mah",
+      "sales": 1875,
+      "ratingStar": 4.6,
+      "commissionRate": 0.09,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "48309779813",
+      "name": "Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante",
+      "sales": 1704,
+      "ratingStar": 4.9,
+      "commissionRate": 0.16,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "21898316895",
+      "name": "Kit Protetor de Carregador para Fonte Tipo C  e Proteção de Cabo",
+      "sales": 1330,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23794139089",
+      "name": "Câmera Wifi 360° IP Sem Fio Prova D'água Full Hd Visão Noturna Segurança App V720",
+      "sales": 1017,
+      "ratingStar": 4.6,
+      "commissionRate": 0.08,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "26070464312",
+      "name": "[NEW] JBSARA RETINOL REVIVE EYE CREAM 30 ml",
+      "sales": 830,
+      "ratingStar": 5.0,
+      "commissionRate": 0.3,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "18199092866",
+      "name": "Pulverizador de Pressão Manual Agrícola 2 Litros e 1,5L Multiuso Limpeza Domestica e Automotiva",
+      "sales": 813,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Agro"
     },
     {
-      "itemId": "13239354529",
-      "name": "Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime",
-      "sales": 870,
+      "itemId": "23130472144",
+      "name": "Multiprocessador Philco Multifunções 9 em 1 1400W PMP1600V",
+      "sales": 783,
       "ratingStar": 4.9,
-      "commissionRate": 0.21,
-      "category": "Agro"
+      "commissionRate": 0.03,
+      "category": "Casa & Cozinha"
     },
     {
-      "itemId": "22998825429",
-      "name": "Luva Fitness Feminina e Masculina Musculação  Antiderrapante | Meia Luva Academia Anticalos  Levantamento cros meia luva",
-      "sales": 843,
-      "ratingStar": 4.8,
+      "itemId": "41531475852",
+      "name": "Fritadeira Air Fryer Facilita Fry 3,5 Litros Preta Elgin - Frita e Assa",
+      "sales": 777,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23492885232",
+      "name": "Dli E99pro Drone 4k hd Câmera Dupla Quadcopter Fotografia Aérea Rc Profissional Wifi Fpv Mini Drone",
+      "sales": 774,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22193727607",
+      "name": "Corda Pular Segmentada Crossover Rope Freestyle Ajustável",
+      "sales": 769,
+      "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Academia & Fitness"
     },
     {
-      "itemId": "58268851263",
-      "name": "Afiador de Facas Profissional Aço Tungstênio para Tesoura Canivete Ferramentas de Jardinagem",
-      "sales": 842,
-      "ratingStar": 4.5,
+      "itemId": "22697305810",
+      "name": "Cordão cordinha de pescoço transversal anti furto e queda para celular universal",
+      "sales": 766,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22797631655",
+      "name": "Espremedor Extrator  Industrial em Inox Laranja Sucos Frutas Bivolt Cozinhas Bares e Restaurantes",
+      "sales": 755,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23598916372",
+      "name": "Mangueira Mágica 10M/20M Extensível Elástica Flexível 7 funções Jato Jardim Lavagem de Carro",
+      "sales": 754,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58261334601",
+      "name": "Tapete de Yoga Pilates Ginástica Placa De EVA 3mm x 0,5m x 1m Preto Vermelho Laranja Verde Azul",
+      "sales": 754,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23598855204",
+      "name": "Perfume Touti VIP - Masculino e Feminino - Eua Parfum - 50ml",
+      "sales": 753,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "53465088216",
+      "name": "Body Splash Feminino Morango 180ml Perfume Corporal Cheiroso Fixação Longa Fragrância Doce Gourmand Blow Girl",
+      "sales": 752,
+      "ratingStar": 4.8,
+      "commissionRate": 0.19,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "58261114179",
+      "name": "KIT FITNESS COMPLETO COLCHONETE ROSA + PAR 1KG HALTER BOLA + PAR 1KG CANELEIRA ROSA | TREINO EM CASA OU ACADEMIA TL",
+      "sales": 750,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23697375498",
+      "name": "Kit 2 Câmera De Segurança wi-fi IP externa À Prova D'água Aplicativo yoosee ou icsee - Bivolt",
+      "sales": 745,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23098776971",
+      "name": "colchonete academia 90x40x3- 90x45x2,5  90X40X2 exercícios físicos, ginastica/acampamento, FITNESS..",
+      "sales": 744,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "19397806714",
+      "name": "Regador Plástico Com Bico Chuveiro Removível Jardim Plantas Jardinagem Quintal Cores",
+      "sales": 743,
+      "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Agro"
     },
     {
-      "itemId": "25195366917",
-      "name": "Bico Pulverizador De Pesticidas De Alta Pressão Portátil , Irrigação Ajustável , Suprimentos Para Jardim Agrícola",
-      "sales": 841,
-      "ratingStar": 4.8,
+      "itemId": "22698962192",
+      "name": "Perfume De Cabelo Feminino Fragrância Luxuosa Xo Frizz Protetor Térmico",
+      "sales": 739,
+      "ratingStar": 4.7,
       "commissionRate": 0.08,
-      "category": "Agro"
+      "category": "Perfumes"
     },
     {
-      "itemId": "46212693380",
-      "name": "Suporte Gamer GTA VI para Controle PS5 e Xbox | Organizador 3D",
-      "sales": 840,
-      "ratingStar": 5.0,
+      "itemId": "22293104065",
+      "name": "Mouse Gamer Jogos Laser 3600dpi Usb Com Fio Led 7 Botões Iluminado",
+      "sales": 736,
+      "ratingStar": 4.8,
       "commissionRate": 0.03,
       "category": "Games"
     },
     {
-      "itemId": "18198087196",
-      "name": "Colchonete p/ Academia90x40x2 cm Espuma Macia D23 Impermeável Compacto Fit Mat Yoga Pilates 1-2-3/UN",
-      "sales": 831,
+      "itemId": "58267850233",
+      "name": "Câmera Segurança P15 Ptz Wifi Full Hd Externa Lente Lens Icsee Tripla 9mp",
+      "sales": 734,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58215850309",
+      "name": "Mini Liquidificador Portátil 6 Lâminas Recarregável para Suco Smoothie Shake",
+      "sales": 733,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22693698685",
+      "name": "MANGUEIRA JARDIM REFORÇADA PT AGUA 300 PSI 1/2 - 10 / 15 / 20 / 25 / 30 METROS ANTI TORÇÃO",
+      "sales": 732,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "category": "Agro"
+    },
+    {
+      "itemId": "20198037741",
+      "name": "Corda de Pular Profissional Crossfit Treino",
+      "sales": 727,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22793663352",
+      "name": "Smartwatch 49mm 10 Ultra Plus Bluetooth Chamadas Tela HD Esportivo Compatível com Android e iPhone",
+      "sales": 722,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "12321894219",
+      "name": "Colchonete Eva linha premium 100x50x1cm Academia Pilates Abdominal Tapete Yoga exercícios treino Crossfit",
+      "sales": 720,
       "ratingStar": 4.8,
       "commissionRate": 0.08,
       "category": "Academia & Fitness"
     },
     {
-      "itemId": "58269829865",
-      "name": "Body Splash Feminino 200ml – Colônia Perfumada Refrescante VLOWER",
-      "sales": 819,
-      "ratingStar": 4.6,
-      "commissionRate": 0.21,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23393946244",
-      "name": "Relógios Esporte Led digital à prova d'agua unissex",
-      "sales": 811,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22792005725",
-      "name": "T900 Ultra Smartwatch 9 Ultra Relógio Inteligente Estoque em São Paulo disponível para pronta entrega",
-      "sales": 810,
+      "itemId": "58200309888",
+      "name": "Smartwatch série original T800 Ultra 2.4 Hd 45mm grande tela Inteligente Digital Masculino Feminino",
+      "sales": 717,
       "ratingStar": 4.7,
-      "commissionRate": 0.03,
+      "commissionRate": 0.08,
       "category": "Tecnologia"
     },
     {
-      "itemId": "21997634046",
-      "name": "Pulverizador Borrifador Manual  Pressão Acumulada Inseticida Pesticida 2 litros",
-      "sales": 806,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
+      "itemId": "20398035884",
+      "name": "Mangueira de jardim reforçada anti torção dupla camada pronta pra uso completa com esguicho e conector",
+      "sales": 716,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
       "category": "Agro"
     },
     {
-      "itemId": "19160152685",
-      "name": "Cama Para Cachorro e Gatos Cama Pet Colchonete Pet Grande Menor Preço!",
-      "sales": 805,
-      "ratingStar": 4.6,
-      "commissionRate": 0.14,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58251855904",
-      "name": "Controle Sem Fio Joystick Gamer para Switch E PC  Oled Lite Com Cabo Carregável",
-      "sales": 803,
+      "itemId": "23101530006",
+      "name": "Mouse gamer para jogo computador 3200dpi com LED laser X7 USB Botões Profissional",
+      "sales": 715,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Games"
     },
     {
-      "itemId": "58267606349",
-      "name": "Novo Smartwatch S9 Ultra Max Novo Inteligente Watch 9 Ultra  Série 9 Homens Disponível para: Sistemas Android e iOS",
-      "sales": 803,
+      "itemId": "23394225206",
+      "name": "Relógio Esporte Led digital à prova d'agua unissex esportivo da moda original watch corrida (U9)",
+      "sales": 712,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "20998666875",
+      "name": "Mouse Gamer Iluminado Led RGB 7 Botões Para Jogos 3200 Dpi",
+      "sales": 704,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "category": "Games"
+    },
+    {
+      "itemId": "21498310169",
+      "name": "Liquidificador Mondial Turbo 1200w 3L Inox L-1200 Preto 110V",
+      "sales": 702,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22899355117",
+      "name": "Kit Gamer Para Celular Mobilador Teclado RGB Mouse Gamer Mouse Pad Hub USB Tipo C Tripé PUBG Android",
+      "sales": 702,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Games"
+    },
+    {
+      "itemId": "19399264804",
+      "name": "Rebeca Abravanel Colônia Feminina 25ml - Jequiti",
+      "sales": 701,
+      "ratingStar": 4.9,
+      "commissionRate": 0.19,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22098030175",
+      "name": "Tapete EVA 200x100x10mm Brinquedoteca Crossfit Academia Anti-impacto",
+      "sales": 701,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22093767320",
+      "name": "Cordas de Pular Profissional Ajustável de PVC 280cm (10) MT128",
+      "sales": 698,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "14773957175",
+      "name": "Kit Completo de Mangueira de Jardim Trançada Cristal com Suporte, Esguicho, União e Fixação",
+      "sales": 698,
       "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23494997093",
+      "name": "1 Par Luva de Academia Musculação Treino Max Grip Protetor de Pegada Antiderrapante Halteres Barras",
+      "sales": 696,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58217307948",
+      "name": "Kit 2 Halter 2Kg (Par) Emborrachado Musculação Academia Treino Peso Anilha Halter Fitness Exercícios Ferduor Físicos",
+      "sales": 695,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58265799819",
+      "name": "Luvas esportiva unissex de meio dedo academia Exercicios Com Munhequeira Fit Musculação ajuste",
+      "sales": 694,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22098500509",
+      "name": "Kit Mouse Gamer + Mouse Pad Led Kit Gamer LED Iluminado RGB Para Jogos 1200DPI",
+      "sales": 693,
+      "ratingStar": 4.9,
+      "commissionRate": 0.12,
+      "category": "Games"
+    },
+    {
+      "itemId": "58200715158",
+      "name": "Vassoura Metálica para Grama e Jardim (22 Dentes)",
+      "sales": 688,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22893586618",
+      "name": "Controle Bluetooth Sem Fio Gamer, Compatível com Console P4,PC e Android Vibração + Touchpad",
+      "sales": 684,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Games"
+    },
+    {
+      "itemId": "8355916795",
+      "name": "Relógio Feminino Digital Eletrônico Led Quadrado masculino à Prova D'água 2022 h",
+      "sales": 684,
+      "ratingStar": 4.6,
       "commissionRate": 0.13,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58268209024",
+      "name": "Kit 4 Faixas Elásticas Super Band 4 Níveis de Resistência para Crossfit Academia e Treino Funcional",
+      "sales": 683,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "48803781710",
+      "name": "Sapo Apertos De Mão Louco Raposa CrossFit Magnésio Treinamento De Força Livre Ginásio Fitness Luvas De Levantamento De P",
+      "sales": 680,
+      "ratingStar": 5.0,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58259568049",
+      "name": "Tapete de Yoga NBR Espesso 10mm 60x180cm Antiderrapante Isolante Acústico Para Pilates Treino Exercício em Casa",
+      "sales": 680,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "18799602470",
+      "name": "Mangueira de Jardim Siliconada 50 Metros Anti Torção 20 e 30 Metros Laranja Borracha Kit Esguicho",
+      "sales": 678,
+      "ratingStar": 4.5,
+      "commissionRate": 0.105,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58203449911",
+      "name": "Luva de Academia Para levantamento de Peso Grip Mãos Protetor de Pegada Treino Cross Fit Musculação",
+      "sales": 677,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58204611165",
+      "name": "Corda de Pular Profissional Ajustável 3M para Exercícios",
+      "sales": 675,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "18198044739",
+      "name": "Corda de Pular Crossfit Profissional 3M - NL",
+      "sales": 673,
+      "ratingStar": 4.9,
+      "commissionRate": 0.17,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22194351604",
+      "name": "2026 GT5 Pro GPS NFC Relógio Inteligente Masculino HD Tela AMOLED Freqüência Cardíaca",
+      "sales": 673,
+      "ratingStar": 4.6,
+      "commissionRate": 0.13,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23893066429",
+      "name": "Borrifador Pulverizador Frasco 500ml Esplendorosa Multiuso Jardinagem Cabelo",
+      "sales": 671,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58251980457",
+      "name": "Tapete Yoga Mat 1,70mx55cmx5mm Pilates Ioga Academia Exercícios em Casa Ginástica Fitness",
+      "sales": 657,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58252543364",
+      "name": "Luva de Academia Para Levantamento De Peso Profissional Grip Musculação e Crossfit Protege as Mãos Zero Calos",
+      "sales": 653,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22194225941",
+      "name": "60*80cm Tapete Colchonete Cama Pet Almofada Para Cães e Gatos Colchonete Cama Pet  Confortável PET-06-MD",
+      "sales": 649,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22194762060",
+      "name": "Suporte De Celular Liga De Alumínio Para Motocicleta/Bicicleta De 4-7 Polegadas/GPS De Smartphone 20-30mm Moto Suporte",
+      "sales": 649,
+      "ratingStar": 4.7,
+      "commissionRate": 0.06,
       "category": "Tecnologia"
     },
     {
-      "itemId": "58203736970",
-      "name": "Colchonete * CAMINHA * Vai com Sistema de Remoção Para retirada do travesseiro da Caminha 100x80cm 80x60cm",
-      "sales": 802,
+      "itemId": "58218711124",
+      "name": "Temporizador de Irrigação Digital Programável Jardim Automático Controlador Válvula De Inteligência Timer - Oferta",
+      "sales": 645,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23298207037",
+      "name": "Cama Colchonete Para Cachorro ou Gato Almofada Macio Confortável Caminha Pet Lavável 2 Lados",
+      "sales": 643,
       "ratingStar": 4.9,
       "commissionRate": 0.14,
       "category": "Academia & Fitness"
     },
     {
-      "itemId": "58261016170",
-      "name": "2026 Chamada De Frequência Cardíaca Bluetooth À Prova D'água Iwo s10 Sport Smart Watch",
-      "sales": 800,
-      "ratingStar": 4.8,
-      "commissionRate": 0.14,
-      "category": "Tecnologia"
+      "itemId": "58206629933",
+      "name": "Kit 3 Faixas Elásticas de Resistência 3 Intensidades para Exercícios Treino e Fisioterapia Hip Bands",
+      "sales": 641,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "category": "Academia & Fitness"
     },
     {
-      "itemId": "20898258730",
-      "name": "Mangueira Tubo Polietileno Irrigação 1/2 Polegada Rolo Com 50m E 100m Metros Preta",
-      "sales": 792,
+      "itemId": "23198172056",
+      "name": "Chafariz Fonte Flutuante Energia Solar Jardim Marca Lorben",
+      "sales": 636,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
       "category": "Agro"
     },
     {
-      "itemId": "58211213701",
-      "name": "Faixas Elásticas de Resistência 3 Níveis Ideal para Yoga, Pilates e Treinos Funcionais em Casa e Academia",
-      "sales": 781,
+      "itemId": "22397344432",
+      "name": "Kit 2 Prs Luva De Latex Amarela Multiuso Forrada Antiderrapante Impermeável Para Limpeza Louça Faxina Jardinagem Volk",
+      "sales": 629,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "category": "Agro"
+    },
+    {
+      "itemId": "49018633752",
+      "name": "Presente inspiração Lilli – Perfume + Hidratante + Body Splash | Toque Fino e Feminino",
+      "sales": 628,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "10270103790",
+      "name": "Colchonete 1.20 X 60 X 4 Cm Academia/escola/ginastica",
+      "sales": 627,
+      "ratingStar": 4.9,
+      "commissionRate": 0.14,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22698683189",
+      "name": "Halter 2kg o Par total 4kg Emborrachados Ferro Fundido Treino Em Casa Peso de Academia Promoção",
+      "sales": 626,
+      "ratingStar": 5.0,
+      "commissionRate": 0.09,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23394685521",
+      "name": "Colchonete de Carrinho + Protetor de cinto DUPLA FACE MODELO UNIVERSAL",
+      "sales": 621,
+      "ratingStar": 5.0,
+      "commissionRate": 0.15,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58270166814",
+      "name": "Suporte de Cabeça Universal para Smartphone iPhone Samsung Xiaomi Gravação POV Mãos Livres Ajustável",
+      "sales": 618,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23897649440",
+      "name": "Serrote Podador De Galhos Altos 2em1 Poda E Serra",
+      "sales": 618,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22294375524",
+      "name": "Mangueira Trançada Resistente e Flexível para Jardim - Verde 10m/15m/20m/30m/50 Metros",
+      "sales": 615,
+      "ratingStar": 4.6,
+      "commissionRate": 0.05,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23793272502",
+      "name": "Protetor Palmar Hidrolight Mini Palma Luva Academia Neoprene Musculação Contra Calos Halteres Par",
+      "sales": 612,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23399185118",
+      "name": "Kit 2 Pulverizador Borrifador Manual Adaptador Para Garrafa PET Spray de Jardim Irrigação Plantas",
+      "sales": 610,
       "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23698525815",
+      "name": "2 Pares Luvas palmar para academia caleira crossfit proteção no treino pesado unissex",
+      "sales": 610,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58261277448",
+      "name": "01 Ou 02 Perfumes Femininos Liillly Luxo Elegância Feminina Atração e Poder Pronta Entrega",
+      "sales": 607,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23998684746",
+      "name": "Kit de Halteres Treino 20 Kg Bonafit 3 em 1 Musculação Ajustável Segurança e Durabilidade + Ebook",
+      "sales": 602,
+      "ratingStar": 4.9,
+      "commissionRate": 0.21,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22997611303",
+      "name": "Teclado Mecanico Gamer TGT Sherman Compacto, Rainbow, ABNT2, Switch Azul, Preto, TGT-SHTKL-RBW01",
+      "sales": 602,
+      "ratingStar": 4.9,
+      "commissionRate": 0.04,
+      "category": "Games"
+    },
+    {
+      "itemId": "58268760805",
+      "name": "Aspersor de Irrigação 360° Giratório Automático De Água Jardim Gramado - Oferta",
+      "sales": 599,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58258815395",
+      "name": "Controle Sem Fio para Smart Tv Pc Gamer e Ps4 Com Cabo Carregável Premium Quality",
+      "sales": 596,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Games"
+    },
+    {
+      "itemId": "9413802166",
+      "name": "Luva Para Academia Treino Crossfit Bike Bicicleta Fitness Masculino e Feminino",
+      "sales": 595,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23599135351",
+      "name": "Corda De Pular Com Contador Exercícios Fitness Treinamento",
+      "sales": 594,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58218749328",
+      "name": "Aspersor de Irrigação 360° 12 Jatos de Plantas Jardim Grama Mangueira - Oferta",
+      "sales": 592,
+      "ratingStar": 5.0,
+      "commissionRate": 0.07,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22997149912",
+      "name": "Smartwatch W29 Pro Serie 9 Ilha Dinamica e S11 Serie 11 Chat GPT Responde msg modelo novo lançamento",
+      "sales": 592,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "40123420806",
+      "name": "Colchonete EVA 100x50 Multiuso Academia Yoga Pilates Tatame Exercício Fitness Premium Crossfit",
+      "sales": 589,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22197344519",
+      "name": "Brinquedo Celular Infantil Musical Sons Com imagem 3D Smartphone Para Criança Infantil Interativo Touch 3D",
+      "sales": 576,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "45205938921",
+      "name": "HEROI Kit Academia em Casa 15kg/20kg Halteres Ajustáveis,Inclui Barra Longa e Presilhas de Segurança",
+      "sales": 575,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23994530459",
+      "name": "Copo Liquidificador Compatível Com Mondial Turbo L-850w L-900w Sangel Vermelho Micromax",
+      "sales": 569,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "42434453178",
+      "name": "Mouse Pad Gamer Trabalho Antiderrapante Alta Precisão Grande Desk Pad Base Emborrachada para Teclado e Mouse Estudo",
+      "sales": 567,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "category": "Games"
+    },
+    {
+      "itemId": "20098106757",
+      "name": "COLCHONETE DE ACADEMIA IMPERMEÁVEL 90X40X3 - YOGA , GINASTICA EXERCICIOS",
+      "sales": 567,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "20497523093",
+      "name": "Kit 2/5/10 Elástico Treino Mini Band Faixa Elástica Thera Band Elástico Extensor Fisioterapia",
+      "sales": 566,
+      "ratingStar": 4.9,
+      "commissionRate": 0.15,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58252569153",
+      "name": "Cama Caminha Colchonete Oxford para Cachorros e GatosR$11,60 ~ R$26,80",
+      "sales": 566,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22499437358",
+      "name": "Protetor Palmar Grip Academia Silicone Luva Treino Musculacao Antiderrapante Protege Contra Calos Par + Estojo Case",
+      "sales": 555,
+      "ratingStar": 5.0,
+      "commissionRate": 0.03,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58252717058",
+      "name": "kit 3 Mini Band Everlast Faixa Elástica Treino Glúteos Pernas Academia Pilates Musculação Fitness Fisio Resistência",
+      "sales": 551,
+      "ratingStar": 4.9,
       "commissionRate": 0.07,
       "category": "Academia & Fitness"
     },
     {
-      "itemId": "22798340971",
-      "name": "Geladeira Multidoor 4 Portas HQ 426 L Frost Free Inverter Classe A HQ-426MDFF",
-      "sales": 779,
+      "itemId": "51016486272",
+      "name": "Kit Body Splash Similar Feminino Virgínia VF Golden Liberté Obsessed Água de Colônia pós banho",
+      "sales": 547,
+      "ratingStar": 4.6,
+      "commissionRate": 0.13,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "58268550998",
+      "name": "Suporte Controle PS5 Xbox Gamer Porta Controle Organizador de Mesa para Setup e Decoração Gamer",
+      "sales": 543,
       "ratingStar": 4.9,
-      "commissionRate": 0.04,
-      "category": "Casa & Cozinha"
+      "commissionRate": 0.03,
+      "category": "Games"
     },
     {
-      "itemId": "23397127285",
-      "name": "Mangueira de Jardim Trançada Grafite 7/16 (Kit Completo) - 10m à 50m Reforçada Trançada Resistente",
-      "sales": 776,
+      "itemId": "40680860232",
+      "name": "Kit Mobilador Gamer Completo Teclado Uma Mao Mouse Gamer Mousepad 30x90cm Hub Tipo C Tripé Full",
+      "sales": 539,
       "ratingStar": 4.8,
-      "commissionRate": 0.18,
-      "category": "Agro"
+      "commissionRate": 0.03,
+      "category": "Games"
     },
     {
-      "itemId": "58262663696",
-      "name": "Barra Fixa de Porta Ajustável 64-100cm para Exercícios, Calistenia, Crossfit, Musculação e Fitness",
-      "sales": 775,
+      "itemId": "8730927585",
+      "name": "Luva P/ Treino. Preço Promocional. O Par. P, M e G",
+      "sales": 537,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 929,
-    "not_enough_sales": 192,
+    "duplicate": 1041,
+    "not_enough_sales": 194,
     "rating_below_4_5_or_missing": 36
   },
-  "duplicateCandidatesRemoved": 6,
+  "duplicateCandidatesRemoved": 3,
   "searchErrors": 0,
-  "candidatePool": 474,
+  "candidatePool": 364,
   "minimums": {
     "sales": 100,
     "rating": 4.5,
@@ -1053,5 +1053,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-11-28T02:00:21.712034-03:00"
+  "updatedAt": "2026-11-29T00:58:36.560032-03:00"
 }
