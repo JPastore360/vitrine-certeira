@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "target": 100,
   "mode": "daily",
-  "added": 49,
+  "added": 5,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -21,8 +21,9 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "carregador usb c",
@@ -237,406 +238,54 @@
   ],
   "selected": [
     {
-      "itemId": "58268151002",
-      "name": "Limpador De Vidros Espátula Transpasse Para limpeza de Box Janelas Frestas e Fendas + Refil de Microfibra Reutilizável",
-      "sales": 8735,
+      "itemId": "23898061037",
+      "name": "30 unidades cabide adulto resistente redondo",
+      "sales": 4680,
       "ratingStar": 4.8,
-      "commissionRate": 0.13,
+      "commissionRate": 0.03,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "58257048718",
-      "name": "Jardim Weeder Ancinho Ferramentas Manual Erva Daninha Grama Enraizamento Pá Metal Afrouxamento Escavação Do Solo Ferrame",
-      "sales": 2223,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "category": "Agro"
-    },
-    {
-      "itemId": "23592385474",
-      "name": "Câmera Tomada Wi-Fi Yoosee Full HD Visão Noturna Áudio Bidirecional Detecção de Movimento Ambiente Interno",
-      "sales": 1871,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22598794461",
-      "name": "Capa Para Banco de Moto Confortável Respirável Proteção Solar Antiderrapante  Biz Titan Fan Pop",
-      "sales": 1750,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "52905088183",
-      "name": "Pulverizador Costal Manual Vonder 20L com Alças",
-      "sales": 1148,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58220195587",
-      "name": "Kit 6 Aspersor de Impacto Giratório 360° Irrigação Rosca 1/2 Macho, Alcance 16-24m, para Jardim Horta Gramado",
-      "sales": 289,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58208880142",
-      "name": "Cadeira Gamer Reclinável RGB LED com Controle, Ergonômica, Giratória, Suporta 150kg, Estofado PU  Reclinável Estofado",
-      "sales": 179,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Games"
-    },
-    {
-      "itemId": "58267464372",
-      "name": "Conjunto de Musculação 20kg 6 em 1 com Halteres, Barras e Anilhas",
-      "sales": 177,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58263340905",
-      "name": "Kit 10 Chaveiros Controle Ps4 Gamer Borracha Lembrancinha Preto",
-      "sales": 176,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Games"
-    },
-    {
-      "itemId": "58211181692",
-      "name": "Smartphone Celular Hotwav A17 ou A18 Pro Max Versão Global 256GB/12GB Ram Dual SIM Tela LCD 6.75\"",
-      "sales": 174,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22694421844",
-      "name": "Smartphone Xiaomi Poco C85 256GB / 128GB Versão Global NFC Envio Imediato (COM PELÍCULA DE CORTESIA)",
-      "sales": 166,
+      "itemId": "23993410084",
+      "name": "Estante Prateleira Modular Multiuso Organizadora Plástico Com 3 Prateleiras Reforçado - COM PEZINHOS",
+      "sales": 2533,
       "ratingStar": 4.9,
       "commissionRate": 0.04,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58264071800",
-      "name": "Suporte Controle GTA Headset Ps5 Xbox Gamer Mesa Fone De Ouvido",
-      "sales": 165,
-      "ratingStar": 5.0,
-      "commissionRate": 0.05,
-      "category": "Games"
-    },
-    {
-      "itemId": "18999869169",
-      "name": "Smartphone Xiaomi Redmi 15c 256gb / 128gb Global Original (COM CAPINHA E PELÍCULA DE CORTESIA)",
-      "sales": 165,
-      "ratingStar": 4.9,
-      "commissionRate": 0.04,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58262752896",
-      "name": "Barra Fixa de Porta Regulável 60-100cm Aço Resistente para Pull Up Flexão e Treino de Musculação - [Dami]",
-      "sales": 165,
-      "ratingStar": 4.8,
-      "commissionRate": 0.11,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22794214882",
-      "name": "Par de Halteres Bola Emborrachados 1kg – Peso para Ginástica, Exercício e Fisioterapia",
-      "sales": 164,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58216872024",
-      "name": "BML S26 Ultra 512 GB+12GB De RAM (+ 8 Dinâmicas) Dual SIM Celular 5G LTE Wi-Fi,Câmera 108MP -Bateria De 8000 mAh",
-      "sales": 163,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "21999897032",
-      "name": "Kit Teclado Mecânico Gamer Switch Blue RGB + Mouse 3200DPI Anti-Ghosting PC - ESCOLHA POR MODELO",
-      "sales": 155,
-      "ratingStar": 4.9,
-      "commissionRate": 0.105,
-      "category": "Games"
-    },
-    {
-      "itemId": "23894091776",
-      "name": "Teclado Gamer Mecânico 60% Switch Azul Profissional Cabo Removível USB Portugues ABNT2 Branco",
-      "sales": 154,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Games"
-    },
-    {
-      "itemId": "23399367806",
-      "name": "Banco de Supino Regulável JOYFOX - Estação de Musculação Multifuncional para Treino em Casa",
-      "sales": 154,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22198468630",
-      "name": "Ebuy Sports Halter Dumbell Emborrachado Sextavado Cromado De 10/15/20/25/30/35/40 LBS Um único haltere",
-      "sales": 152,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "44425460391",
-      "name": "BETTDOW Teclado Mecânico Gamer 68 Teclas em Português RGB, Switch Vermelho, USB-C, Anti-Ghosting para PC e Notebook",
-      "sales": 150,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "category": "Games"
-    },
-    {
-      "itemId": "45605939014",
-      "name": "HEROI Conjunto ajustável de halteres e barras antiderrapantes para uso doméstico,15kg/20kg",
-      "sales": 150,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23994429212",
-      "name": "UNIDADE Halter Sextavado Emborrachado 1kg ao 5kg-Academia Musculação Treino Casa Peso Fisioterapia",
-      "sales": 149,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58213338372",
-      "name": "Kit 10 Chaveiros Gamer Controle Videogame Emborrachado Azul",
-      "sales": 149,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Games"
-    },
-    {
-      "itemId": "22698641056",
-      "name": "1 Desentupidor Pia Sanfonado Reforçado Utilidades Domésticas Borracha Com Cabo Cozinha Banheiro",
-      "sales": 147,
-      "ratingStar": 4.9,
-      "commissionRate": 0.23,
       "category": "Utilidades"
     },
     {
-      "itemId": "22099456041",
-      "name": "Kit 11 Peça Elástico de Resistência Musculação Crossfit Academia em Casa Treino Completo Pilates Yoga",
-      "sales": 146,
+      "itemId": "20297921812",
+      "name": "{ORIGINAL} KIT Carregador Cabo E Fonte Tipo C Lightning XR,11,12,13,14 LACRADO lehmox",
+      "sales": 1114,
       "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
+      "commissionRate": 0.29,
+      "category": "Tecnologia"
     },
     {
-      "itemId": "23599368665",
-      "name": "Camisetão T-shirt Basic Unissex 100% Algodão Feminina Gym Treino Academia Fitness Musculação halter",
-      "sales": 145,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58217279672",
-      "name": "Kit Fitness Aparelho Abdominal Corda de Pular Treino em Casa Cardio Funcional",
-      "sales": 144,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58267392589",
-      "name": "Halter 1Kg B. Emborrachado Musculação Academia Treino Peso Fitness Exercícios Físicos Esporte Fisioterapia Recuperação",
-      "sales": 139,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "21599333103",
-      "name": "Coqueteleira Shakeira Shaker Academia Whey 500ml Garrafa Copo Porta Suplemento Cápsulas 3 Compartimentos Mola Inox",
-      "sales": 139,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "44012543043",
-      "name": "Garrafa De Água Com Mosca ELITE | Ciclismo Ultraleve , Cabe Em Shaker De Proteína E Copo De Bota De Silicone Tampa De Fr",
-      "sales": 139,
-      "ratingStar": 4.5,
-      "commissionRate": 0.13,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23198707316",
-      "name": "Kit Halteres Musculação Ajustável com Barra até 30kg Bonafit – Segurança Para Treino em Casa, Peso Variado 10kg a 30kg",
-      "sales": 131,
-      "ratingStar": 4.8,
-      "commissionRate": 0.11,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22294375853",
-      "name": "Kit Treino Funcional 10/15/20kg Halteres Barra Supino Kettlebell Preto",
-      "sales": 128,
-      "ratingStar": 4.9,
-      "commissionRate": 0.18,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "15284801638",
-      "name": "Coqueteleira Shaker 600ml Fumê C/ Vermelho - Espartanos",
-      "sales": 128,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "18455465588",
-      "name": "HALTERES HIDROGINASTICA DE 1A2KG EVA",
-      "sales": 127,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23194938809",
-      "name": "QRD Spark N5 Controle com Efeito Hall Joystick Anti-Drift para PS4 PS3 Android iOS PC Universal Gamer",
-      "sales": 124,
+      "itemId": "20299578147",
+      "name": "Copo De Liquidificador Britania Diamante 800 (900W) Blq970 Turbo",
+      "sales": 717,
       "ratingStar": 4.9,
       "commissionRate": 0.06,
-      "category": "Games"
+      "category": "Casa & Cozinha"
     },
     {
-      "itemId": "20797619105",
-      "name": "Coqueteleira  Shaker Go- Academia- 600ML Com Mola",
-      "sales": 123,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58215555251",
-      "name": "BML Celular Smartphone 12+512GB De RAM (+ 8 Dinâmicas) AI Global 5G Dual SIM Android 15, 7.3'' Tela,Câmera 108MP",
-      "sales": 122,
-      "ratingStar": 4.5,
-      "commissionRate": 0.07,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58213465877",
-      "name": "Garrafa de Água Shaker 1,8L Livre de BPA Galão com Alça Reforçada Antivazamento Reutilizável Varias Cores",
-      "sales": 121,
-      "ratingStar": 4.8,
-      "commissionRate": 0.23,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23199259364",
-      "name": "Controle Gamepad Bluetooth Gamer Celular Android iOS PC S/ Fio",
-      "sales": 120,
-      "ratingStar": 4.9,
-      "commissionRate": 0.14,
-      "category": "Games"
-    },
-    {
-      "itemId": "58206038257",
-      "name": "Barra oca 40 cm KIT 2 UN Halter musculação exercícios Anilha preta com presilhas Boby Pump",
-      "sales": 115,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58208172513",
-      "name": "Dosador de Creatina 3g 4g 5g 6g Kit Colher Medidora Scoop Dosadora Suplemento em Pó Academia",
-      "sales": 113,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "45367073630",
-      "name": "Barra Fixa Porta Exercício Calistenia Treino Musculação Crossfit Profissional Com Nível Ajustável",
-      "sales": 112,
-      "ratingStar": 4.9,
-      "commissionRate": 0.11,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58268996353",
-      "name": "PAR DE HALTER BOLA 2KG EMBORRACHADO-TREINO EM CASA ACADEMIA FISIOTERAPIA CROSSFIT FUNCONAL KIT COM 2",
-      "sales": 109,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "58269962348",
-      "name": "RESISTÊNCIA PARA CHUVEIRO ADVANCED 220V 7500W COMPATÍVEL LORENZETTI BANHEIRO UTILIDADE DOMÉSTICA",
-      "sales": 108,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23498326950",
-      "name": "Controle Xbox 360 Ou Play e PC Com Fio USB – Joystick Gamer Compatível Windows / Plug & Play",
-      "sales": 106,
-      "ratingStar": 4.7,
-      "commissionRate": 0.12,
-      "category": "Games"
-    },
-    {
-      "itemId": "19175030415",
-      "name": "Coqueteleira Memes Divertidos - Garrafinha Academia Shaker",
-      "sales": 105,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23892036204",
-      "name": "Coqueteleira Shakeira Shaker Garrafa Copo Whey Academia 500ml Esfera Mola Misturadora Metal Tampa Flip Alça Creatina BPA",
-      "sales": 105,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22194163978",
-      "name": "Kit Elastico Extensor 11 Peças Treino Academia Exercícios Musculação Yoga Pilates Em Casa",
+      "itemId": "19698953456",
+      "name": "Kit Elásticos Extensores + 5 Mini Bands Fortes Treino Funcional em Casa e Academia Resistência",
       "sales": 102,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
+      "ratingStar": 4.7,
+      "commissionRate": 0.09,
       "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 1321,
+    "duplicate": 1413,
     "not_enough_sales": 200,
-    "rating_below_4_5_or_missing": 30
+    "rating_below_4_5_or_missing": 32
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 1,
-  "candidatePool": 49,
+  "searchErrors": 0,
+  "candidatePool": 5,
   "minimums": {
     "sales": 100,
     "rating": 4.5,
@@ -644,5 +293,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-03T10:54:30.694390-03:00"
+  "updatedAt": "2026-12-04T06:20:50.296339-03:00"
 }
