@@ -18755,23 +18755,45 @@ async function loadShopeeImageMap(){
 }
 loadShopeeImageMap();
 
-// GA4: eventos personalizados para medir interacoes no site
-// Clique em ofertas/links de afiliado
-document.addEventListener('click', function(event) {
-  const offer = event.target.closest('a.offer[href]');
-  if (!offer) return;
-  const productCard = offer.closest('.card');
-  const productName = productCard?.querySelector('h3')?.textContent?.trim() || 'Produto';
-  const category = productCard?.querySelector('.catlabel')?.textContent?.trim() || 'Não informada';
-  if (typeof gtag === 'function') {
-    gtag('event', 'product_click', {
+// GA4: rastreamento unificado de cliques afiliados.
+// Um clique gera apenas um evento personalizado: affiliate_click.
+// Abrange cards do catálogo e links de produtos exibidos pelo Certinho.
+if (!window.__vcAffiliateTrackingBound) {
+  window.__vcAffiliateTrackingBound = true;
+  document.addEventListener('click', function(event) {
+    const link = event.target.closest('a[href][rel~="sponsored"]');
+    if (!link || link.dataset.vcTracked === '1' || typeof gtag !== 'function') return;
+    link.dataset.vcTracked = '1';
+
+    const card = link.closest('.card, .ai-result, .product-card');
+    const productName = card?.querySelector('h2, h3, strong')?.textContent?.trim()
+      || link.getAttribute('aria-label')
+      || link.textContent.trim()
+      || 'Produto';
+    const category = card?.querySelector('.product-category, .catlabel')?.textContent?.trim() || '';
+    const host = new URL(link.href, location.href).hostname.toLowerCase();
+    const marketplace = /shopee/.test(host) ? 'Shopee'
+      : /(mercadolivre|mercadolibre|meli\.la)/.test(host) ? 'Mercado Livre'
+      : /amazon/.test(host) ? 'Amazon'
+      : 'Outro';
+    const productId = productName.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    gtag('event', 'affiliate_click', {
       product_name: productName,
-      product_category: category,
-      link_url: offer.href,
-      outbound: true
+      product_id: productId,
+      product_category: category || 'Não informada',
+      marketplace: marketplace,
+      link_url: link.href,
+      link_domain: host,
+      link_text: link.textContent.trim(),
+      page_path: location.pathname,
+      event_source: card?.classList.contains('ai-result') ? 'certinho' : 'vitrine',
+      outbound: true,
+      transport_type: 'beacon'
     });
-  }
-});
+  });
+}
 
 // Clique em categoria
 document.querySelectorAll('.filter').forEach(function(button) {
@@ -18862,22 +18884,7 @@ document.querySelectorAll('.catbox[data-target]').forEach(box=>box.addEventListe
 
 
 
-// VC:AFFILIATE_TRACKING_START
-if(!window.__vcAffiliateTrackingBound){
-  window.__vcAffiliateTrackingBound=true;
-  document.addEventListener('click',function(event){
-    const link=event.target.closest('a[rel~="sponsored"]');
-    if(!link || typeof gtag!=='function')return;
-    const card=link.closest('.product-card,.card');
-    const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-    const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
-    gtag('event','affiliate_click',{
-      product_name:title,product_category:category,link_url:link.href,
-      page_path:location.pathname,transport_type:'beacon'
-    });
-  });
-}
-// VC:AFFILIATE_TRACKING_END
+
 });
 </script>
 
