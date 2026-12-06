@@ -18885,6 +18885,22 @@ document.querySelectorAll('.catbox[data-target]').forEach(box=>box.addEventListe
 
 
 
+// VC:AFFILIATE_TRACKING_START
+if(!window.__vcAffiliateTrackingBound){
+  window.__vcAffiliateTrackingBound=true;
+  document.addEventListener('click',function(event){
+    const link=event.target.closest('a[rel~="sponsored"]');
+    if(!link || typeof gtag!=='function')return;
+    const card=link.closest('.product-card,.card');
+    const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+    const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+    gtag('event','affiliate_click',{
+      product_name:title,product_category:category,link_url:link.href,
+      page_path:location.pathname,transport_type:'beacon'
+    });
+  });
+}
+// VC:AFFILIATE_TRACKING_END
 });
 </script>
 
