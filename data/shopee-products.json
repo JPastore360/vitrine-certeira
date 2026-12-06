@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-05T01:44:59.488488-03:00",
+  "lastValidatedAt": "2026-12-06T01:19:55.039509-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -22579,6 +22579,46 @@
       "shopName": "L&C Armarinhos e Cosméticos",
       "productLink": "https://shopee.com.br/product/968309061/23494147290",
       "addedAt": "2026-12-05"
+    },
+    {
+      "id": "shopee-18006346741",
+      "itemId": "18006346741",
+      "store": "Shopee",
+      "name": "Capa Para Bancos Automotivos Tecido Original Fiat Uno Siena Palio Punto Todas Versões",
+      "category": "auto",
+      "categoryName": "Automotivo",
+      "description": "Mais vendido na Shopee: 1144 vendas registradas. Avaliação 4.8/5 na loja LG-CAPAS AUTOMOTIVAS.",
+      "price": "R$ 59,90 a R$ 109,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820la-mvdwy2xsdipu78",
+      "affiliateUrl": "https://s.shopee.com.br/70MFlvouSD",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 1144,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "shopName": "LG-CAPAS AUTOMOTIVAS",
+      "productLink": "https://shopee.com.br/product/322884794/18006346741",
+      "addedAt": "2026-12-06"
+    },
+    {
+      "id": "shopee-14884321994",
+      "itemId": "14884321994",
+      "store": "Shopee",
+      "name": "Relógio Quadrado Digital led casual Masculino Feminino moda luxo",
+      "category": "fitness",
+      "categoryName": "Academia & Fitness",
+      "description": "Mais vendido na Shopee: 691 vendas registradas. Avaliação 4.7/5 na loja relógio de moda.",
+      "price": "R$ 12,34 a R$ 19,79",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820mf-muhl1fsvoflt2d",
+      "affiliateUrl": "https://s.shopee.com.br/5qAINsDKVT",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 691,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "shopName": "relógio de moda",
+      "productLink": "https://shopee.com.br/product/421297937/14884321994",
+      "addedAt": "2026-12-06"
     }
   ],
   "dailyBatches": [
@@ -22592,8 +22632,9 @@
     "2026-12-02",
     "2026-12-03",
     "2026-12-04",
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06"
   ],
-  "lastDailyAdded": 11,
+  "lastDailyAdded": 2,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "target": 100,
   "mode": "daily",
-  "added": 11,
+  "added": 2,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -238,102 +238,30 @@
   ],
   "selected": [
     {
-      "itemId": "58262387632",
-      "name": "Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi",
-      "sales": 11298,
-      "ratingStar": 4.9,
-      "commissionRate": 0.21,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "10903353881",
-      "name": "Capacete Moto Aberto New Atomic Elite Masculino Feminino Pro Tork Com Viseira Interna",
-      "sales": 2487,
+      "itemId": "18006346741",
+      "name": "Capa Para Bancos Automotivos Tecido Original Fiat Uno Siena Palio Punto Todas Versões",
+      "sales": 1144,
       "ratingStar": 4.8,
-      "commissionRate": 0.03,
+      "commissionRate": 0.13,
       "category": "Automotivo"
     },
     {
-      "itemId": "22998865188",
-      "name": "￼Sapateira Multiuso Para Calçados 9-3 Andares Organizador Desmontável  organizador de sapatos tênis",
-      "sales": 2303,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "58201165889",
-      "name": "Rolo Modelador De Cabelo De Silicone Cachos Perfeitos",
-      "sales": 1846,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22998096615",
-      "name": "PELÍCULA APPLE WATCH Smartwatch Gel 3D Nano Curvada 38mm 40mm 41mm 42mm 44mm 45mm 49mm 42mm novo 46mm novo",
-      "sales": 1002,
+      "itemId": "14884321994",
+      "name": "Relógio Quadrado Digital led casual Masculino Feminino moda luxo",
+      "sales": 691,
       "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58251117701",
-      "name": "Fita De LED 5050 RGB 5M/10M/15M Com APP e Controle IR 24 Teclas Sincroniza Música Quarto Sala TV Gamer Bivolt",
-      "sales": 847,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Games"
-    },
-    {
-      "itemId": "14172996262",
-      "name": "Relógio feminino digital m4 led A prova água Esportivo masculino Unissex",
-      "sales": 755,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "19399076220",
-      "name": "Mouse Gamer Com Fio USB 4D Fighter 7 Cores LED RGB MS-62",
-      "sales": 175,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Games"
-    },
-    {
-      "itemId": "20399758343",
-      "name": "Halter 1kg 2kg 3kg 4kg 5kg (UNIDADE) Emborrachados Ferro Fundido Treino Em Casa Peso de Academia Promoção",
-      "sales": 118,
-      "ratingStar": 4.9,
-      "commissionRate": 0.09,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23695182471",
-      "name": "Kit Faixas Elásticas Fitness 17 18 20 Itens Extensor Mini Bands Treino em Casa Musculação Academia",
-      "sales": 103,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23494147290",
-      "name": "Kit Com 24, 12 ou 6 Porta Escova De Dentes Protege a Escova em Viagens Academia e Banheiro Higiênico",
-      "sales": 100,
-      "ratingStar": 4.9,
       "commissionRate": 0.13,
       "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 1407,
+    "duplicate": 1416,
     "not_enough_sales": 201,
     "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
   "searchErrors": 0,
-  "candidatePool": 11,
+  "candidatePool": 2,
   "minimums": {
     "sales": 100,
     "rating": 4.5,
@@ -341,5 +269,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-05T01:44:59.488488-03:00"
+  "updatedAt": "2026-12-06T01:19:55.039509-03:00"
 }
