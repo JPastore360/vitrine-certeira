@@ -3,6 +3,12 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#111111">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/favicon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vitrine Certeira">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Descubra achados úteis, tecnologia, ferramentas, produtos para casa, games e acessórios com curadoria Vitrine Certeira.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://vitrinecerteira.com.br/">
@@ -18993,4 +18999,12 @@ if(!window.__vcAffiliateTrackingBound){
 <script src="vitrine-enhancements.js"></script>
 <script src="/certinho-motion.js"></script>
 <script src="/vitrine-mobile-nav.js" defer></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/service-worker.js', { scope: '/' })
+      .catch(function (error) { console.warn('Vitrine Certeira: não foi possível ativar o modo instalável.', error); });
+  });
+}
+</script>
 </body></html>
