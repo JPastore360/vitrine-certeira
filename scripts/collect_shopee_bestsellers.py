@@ -231,34 +231,44 @@ def signed_graphql(app_id, secret, query):
 
 
 def fetch_keyword(app_id, secret, keyword):
-    query = """{
-      productOfferV2(
-        keyword: %s,
-        sortType: 2,
-        page: 1,
-        limit: %d
-      ) {
-        nodes {
-          itemId
-          productName
-          productLink
-          offerLink
-          imageUrl
-          priceMin
-          priceMax
-          priceDiscountRate
-          sales
-          ratingStar
-          commissionRate
-          shopId
-          shopName
-        }
-        pageInfo { page limit hasNextPage }
-      }
-    }""" % (json.dumps(keyword, ensure_ascii=False), RESULTS_PER_KEYWORD)
-    response = signed_graphql(app_id, secret, query)
-    result = ((response.get("data") or {}).get("productOfferV2") or {})
-    return result.get("nodes") or []
+    # Read two pages per search. This widens discovery beyond the first 50
+    # listings while keeping the request volume bounded for the free API tier.
+    collected = []
+    for page in (1, 2):
+        query = """{
+          productOfferV2(
+            keyword: %s,
+            sortType: 2,
+            page: %d,
+            limit: %d
+          ) {
+            nodes {
+              itemId
+              productName
+              productLink
+              offerLink
+              imageUrl
+              priceMin
+              priceMax
+              priceDiscountRate
+              sales
+              ratingStar
+              commissionRate
+              shopId
+              shopName
+            }
+            pageInfo { page limit hasNextPage }
+          }
+        }""" % (json.dumps(keyword, ensure_ascii=False), page, RESULTS_PER_KEYWORD)
+        response = signed_graphql(app_id, secret, query)
+        result = ((response.get("data") or {}).get("productOfferV2") or {})
+        nodes = result.get("nodes") or []
+        collected.extend(nodes)
+        page_info = result.get("pageInfo") or {}
+        if not nodes or page_info.get("hasNextPage") is False:
+            break
+        time.sleep(REQUEST_PAUSE)
+    return collected
 
 
 def price_for(item):
