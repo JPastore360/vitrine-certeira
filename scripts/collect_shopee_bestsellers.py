@@ -81,6 +81,19 @@ SEARCHES = [
     ("fitness", "Academia & Fitness", "garrafa shaker"),
     ("fitness", "Academia & Fitness", "banco supino"),
     ("fitness", "Academia & Fitness", "acessorios fitness"),
+    # Termos adicionais para diversificar resultados e reduzir dependência de poucas buscas.
+    ("tech", "Tecnologia", "caixa de som bluetooth"),
+    ("tech", "Tecnologia", "hub usb adaptador"),
+    ("tech", "Tecnologia", "suporte celular"),
+    ("casa", "Casa & Cozinha", "panela antiaderente"),
+    ("casa", "Casa & Cozinha", "luminaria led"),
+    ("casa", "Casa & Cozinha", "ventilador mesa"),
+    ("tools", "Ferramentas", "parafusadeira bateria"),
+    ("games", "Games", "headset gamer"),
+    ("perfume", "Perfumes", "perfume masculino"),
+    ("auto", "Automotivo", "limpeza automotiva"),
+    ("agro", "Agro", "pulverizador manual"),
+    ("fitness", "Academia & Fitness", "colchonete exercicios"),
 ]
 
 STOP_WORDS = {
