@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "target": 100,
   "mode": "daily",
-  "added": 2,
+  "added": 4,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -238,30 +238,46 @@
   ],
   "selected": [
     {
-      "itemId": "18006346741",
-      "name": "Capa Para Bancos Automotivos Tecido Original Fiat Uno Siena Palio Punto Todas Versões",
-      "sales": 1144,
+      "itemId": "50050794690",
+      "name": "Esmerilhadeira e Lixadeira Angular Elétrica 900w - 8000rpm 115mm Multifunções 6 Velocidades",
+      "sales": 1101,
       "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Automotivo"
+      "commissionRate": 0.03,
+      "category": "Ferramentas"
     },
     {
-      "itemId": "14884321994",
-      "name": "Relógio Quadrado Digital led casual Masculino Feminino moda luxo",
-      "sales": 691,
+      "itemId": "22198011290",
+      "name": "2024 Novo T800 Ultra 2 Series 9 Resposta Ao Gesto Smart Watch Carregador Sem Fio À Prova D'água SmartWatch Esportivo",
+      "sales": 330,
       "ratingStar": 4.7,
-      "commissionRate": 0.13,
+      "commissionRate": 0.12,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58203761767",
+      "name": "Faixa Elástica de Exercício Extra-Forte Prottector | Rubber Band para Treino em Casa, Academia ou Pilates",
+      "sales": 209,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
       "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23097771262",
+      "name": "Teclado Gamer TGT M16L, Rainbow, ABNT2, Preto, TGT-M16L-RBW01",
+      "sales": 155,
+      "ratingStar": 4.9,
+      "commissionRate": 0.04,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 1416,
-    "not_enough_sales": 201,
-    "rating_below_4_5_or_missing": 31
+    "duplicate": 1414,
+    "not_enough_sales": 202,
+    "rating_below_4_5_or_missing": 30
   },
   "duplicateCandidatesRemoved": 0,
   "searchErrors": 0,
-  "candidatePool": 2,
+  "candidatePool": 4,
   "minimums": {
     "sales": 100,
     "rating": 4.5,
@@ -269,5 +285,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-06T01:19:55.039509-03:00"
+  "updatedAt": "2026-12-07T01:38:34.244412-03:00"
 }
