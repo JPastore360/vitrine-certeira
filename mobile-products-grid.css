@@ -97,3 +97,28 @@
   #productGrid .product-body h3 { font-size: 11px; }
   #productGrid .product-tag { font-size: 7px; }
 }
+
+
+/* Preço com destaque visual em todos os tamanhos de tela */
+#productGrid .product-price {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 5px 0 2px !important;
+  padding: 7px 10px !important;
+  border-radius: 9px;
+  background: rgba(255, 138, 24, .12);
+  color: #ffad42 !important;
+  font-size: 21px !important;
+  font-weight: 950 !important;
+  line-height: 1.2 !important;
+  letter-spacing: -.35px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  #productGrid .product-price {
+    margin: 3px 0 1px !important;
+    padding: 6px 8px !important;
+    font-size: 17px !important;
+  }
+}
