@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Vitrine Certeira",
+  "short_name": "Vitrine",
+  "description": "Achados úteis, ofertas e produtos selecionados pela Vitrine Certeira.",
+  "lang": "pt-BR",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#0c0c0d",
+  "theme_color": "#111111",
+  "categories": ["shopping"],
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
