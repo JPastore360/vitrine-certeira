@@ -3,7 +3,7 @@
 
 Collects by Shopee Affiliate Open API productOfferV2 sorted by sales,
 validates affiliate link/image/price/sales/rating/commission, deduplicates
-against the existing HTML catalog and feed, then appends up to 100 products
+against the existing HTML catalog and feed, then appends up to DAILY_TARGET products
 per scheduled run when enough high-quality candidates are available.
 """
 import difflib
@@ -28,7 +28,7 @@ ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql"
 USER_AGENT = "VitrineCerteiraBestsellers/1.0"
 
 try:
-    DAILY_TARGET = int(os.environ.get("SHOPEE_TARGET_PRODUCTS", "100"))
+    DAILY_TARGET = int(os.environ.get("SHOPEE_TARGET_PRODUCTS", "10"))
 except ValueError as exc:
     raise SystemExit("SHOPEE_TARGET_PRODUCTS precisa ser um número inteiro.") from exc
 

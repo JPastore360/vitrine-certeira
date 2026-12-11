@@ -1,0 +1,109 @@
+name: Shopee - teste real isolado (sem publicação)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/collect_shopee_bestsellers.py"
+      - "scripts/build_catalog_pages.py"
+      - "scripts/seo_bot_quality_gate.py"
+      - ".github/workflows/shopee-live-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shopee-live-test-isolated-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  live-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout isolado da branch
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preparar cópia descartável do marcador diário
+        run: |
+          python - <<'PY'
+          import json
+          from datetime import datetime
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          path = Path("data/shopee-products.json")
+          feed = json.loads(path.read_text(encoding="utf-8"))
+          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+          batches = feed.get("dailyBatches", [])
+          if today in batches:
+              feed["dailyBatches"] = [item for item in batches if item != today]
+              path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print("Workspace descartável preparado; nenhum dado da main será alterado.")
+          PY
+
+      - name: Testar chamadas reais à API de afiliados Shopee (até 10 produtos)
+        id: collector
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+          SHOPEE_TARGET_PRODUCTS: "10"
+          SHOPEE_ALLOW_SUPPLEMENTAL: "false"
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          import collect_shopee_bestsellers as collector
+
+          # One representative live API request per category keeps this smoke test short.
+          by_category = {}
+          for search in collector.SEARCHES:
+              by_category.setdefault(search[0], search)
+          collector.SEARCHES = list(by_category.values())
+          print(f"Teste limitado a {len(collector.SEARCHES)} buscas, uma por categoria.")
+          collector.main()
+          PY
+
+      - name: Gerar páginas estáticas no workspace descartável
+        run: python scripts/build_catalog_pages.py
+
+      - name: Validar catálogo gerado e SEO
+        run: python scripts/seo_bot_quality_gate.py
+
+      - name: Registrar resultado sem expor credenciais
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          import os
+
+          path = Path("data/shopee-bestsellers-report.json")
+          summary = Path(os.environ["GITHUB_STEP_SUMMARY"])
+          if not path.exists():
+              summary.write_text("## Teste real Shopee\n\nRelatório não foi criado; verifique as etapas anteriores.\n", encoding="utf-8")
+              raise SystemExit(0)
+          report = json.loads(path.read_text(encoding="utf-8"))
+          searches = report.get("searches", [])
+          successful = sum(1 for row in searches if row.get("status") == "ok")
+          lines = [
+              "## Teste real Shopee — ambiente isolado",
+              "",
+              f"- Meta testada: {report.get('target', 10)} produtos",
+              f"- Produtos selecionados: {report.get('added', len(report.get('selected', [])))}",
+              f"- Buscas bem-sucedidas: {successful}/{len(searches)}",
+              f"- Tipo de execução: {report.get('mode', 'daily')}",
+              "- Publicação/commit: não realizado (permissão somente leitura).",
+              "- Os arquivos gerados existiram apenas no workspace descartável do runner.",
+          ]
+          with summary.open("a", encoding="utf-8") as handle:
+              handle.write("\n".join(lines) + "\n")
+          PY

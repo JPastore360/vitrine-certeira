@@ -1,0 +1,47 @@
+name: SEO Bot - validação isolada
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/**"
+      - "data/shopee-products.json"
+      - "index.html"
+      - "sitemap.xml"
+      - "robots.txt"
+      - "achados/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seo-bot-validation-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout da branch em teste
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verificar sintaxe Python
+        run: |
+          python -m py_compile \
+            scripts/collect_shopee_bestsellers.py \
+            scripts/build_catalog_pages.py \
+            scripts/seo_bot_quality_gate.py \
+            scripts/sync_shopee_images.py \
+            scripts/sync_mercado_livre_images.py
+
+      - name: Validar catálogo e páginas SEO geradas
+        run: python scripts/seo_bot_quality_gate.py
+
