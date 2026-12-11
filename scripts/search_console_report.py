@@ -123,8 +123,6 @@ def main() -> int:
 
     total_rows = query_search_analytics(session, site_url, start_date, end_date)
     daily_rows = query_search_analytics(session, site_url, start_date, end_date, ["date"])
-    query_rows = query_search_analytics(session, site_url, start_date, end_date, ["query"])
-    page_rows = query_search_analytics(session, site_url, start_date, end_date, ["page"])
 
     daily = []
     for row in daily_rows:
@@ -162,8 +160,6 @@ def main() -> int:
         "period": {"start_date": start_date, "end_date": end_date},
         "metrics_28d": metric_row(total_rows),
         "daily_rows_returned": len(daily_rows),
-        "query_rows_sampled": len(query_rows),
-        "page_rows_sampled": len(page_rows),
         "history": history,
         "privacy": "Aggregate metrics only. Individual search queries and page URLs are not stored.",
     }
