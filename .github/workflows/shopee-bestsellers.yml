@@ -1,4 +1,4 @@
-name: Shopee - catálogo diário de até 100 produtos
+name: Shopee - catálogo diário de até 10 produtos
 
 on:
   push:
@@ -6,6 +6,7 @@ on:
     paths:
       - "scripts/collect_shopee_bestsellers.py"
       - "scripts/build_catalog_pages.py"
+      - "scripts/seo_bot_quality_gate.py"
       - ".github/workflows/shopee-bestsellers.yml"
   # Three daily windows provide automatic retries if GitHub delays or drops a scheduled event.
   # Times are UTC: 08:45, 14:45 and 20:45 in America/Sao_Paulo.
@@ -14,11 +15,11 @@ on:
   workflow_dispatch:
     inputs:
       target_products:
-        description: "Quantidade máxima de produtos para esta coleta"
+        description: "Lote manual excepcional. A rotina automática permanece limitada a 10 produtos por dia."
         required: true
         type: choice
-        options: ["100", "500"]
-        default: "100"
+        options: ["10", "100", "500"]
+        default: "10"
       allow_supplemental:
         description: "Permite adicionar um lote extra mesmo que a coleta diária já tenha ocorrido"
         required: false
@@ -53,12 +54,32 @@ jobs:
         env:
           SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
           SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
-          SHOPEE_TARGET_PRODUCTS: ${{ github.event_name == 'workflow_dispatch' && inputs.target_products || (contains(github.event.head_commit.message || '', '[bulk-500]') && '500' || (contains(github.event.head_commit.message || '', '[bulk-100]') && '100' || '100')) }}
-          SHOPEE_ALLOW_SUPPLEMENTAL: ${{ (github.event_name == 'workflow_dispatch' && inputs.allow_supplemental) || contains(github.event.head_commit.message || '', '[bulk-500]') || contains(github.event.head_commit.message || '', '[bulk-100]') }}
+          SHOPEE_TARGET_PRODUCTS: ${{ github.event_name == 'workflow_dispatch' && inputs.target_products || '10' }}
+          SHOPEE_ALLOW_SUPPLEMENTAL: ${{ github.event_name == 'workflow_dispatch' && inputs.allow_supplemental || 'false' }}
         run: python scripts/collect_shopee_bestsellers.py
 
       - name: Gerar HTML estático, páginas de categoria e sitemap
         run: python scripts/build_catalog_pages.py
+
+      - name: Validar qualidade SEO antes de salvar o catálogo
+        run: python scripts/seo_bot_quality_gate.py
+
+      - name: Garantir limite automático de 10 produtos por dia
+        if: github.event_name != 'workflow_dispatch'
+        env:
+          PRODUCTS_ADDED: ${{ steps.collector.outputs.products_added }}
+        run: |
+          python - <<'PY'
+          import os
+          import sys
+          try:
+              added = int(os.environ.get("PRODUCTS_ADDED", "0"))
+          except ValueError:
+              raise SystemExit("O coletor retornou uma quantidade inválida de produtos.")
+          if added < 0 or added > 10:
+              raise SystemExit(f"Limite automático excedido: {added} produtos (máximo 10).")
+          print(f"Limite automático aprovado: {added}/10 produtos adicionados.")
+          PY
 
       - name: Salvar catálogo e relatório diário
         run: |
