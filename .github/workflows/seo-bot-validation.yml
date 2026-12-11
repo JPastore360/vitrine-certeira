@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: seo-bot-validation-${{ github.event.pull_request.number || github.ref }}
+  group: seo-bot-validation-${{ github.sha }}
   cancel-in-progress: true
 
 jobs:
