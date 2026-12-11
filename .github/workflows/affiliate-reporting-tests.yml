@@ -7,7 +7,7 @@ on:
       - "tests/**"
       - ".github/workflows/affiliate-reporting-tests.yml"
   push:
-    branches: [main]
+    branches: [main, feature/conversion-first-affiliate-analytics]
     paths:
       - "scripts/analyze_affiliate_performance.py"
       - "tests/**"
