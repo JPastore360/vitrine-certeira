@@ -3,7 +3,7 @@
 
 Collects by Shopee Affiliate Open API productOfferV2 sorted by sales,
 validates affiliate link/image/price/sales/rating/commission, deduplicates
-against the existing HTML catalog and feed, then appends up to 100 products
+against the existing HTML catalog and feed, then appends up to DAILY_TARGET products
 per scheduled run when enough high-quality candidates are available.
 """
 import difflib
