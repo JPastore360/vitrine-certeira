@@ -1,0 +1,8 @@
+# Relatórios de afiliados e comissões são privados: nunca publique no GitHub Pages.
+/data/private/
+/reports/private/
+
+# Arquivos temporários do Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
