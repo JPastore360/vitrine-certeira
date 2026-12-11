@@ -43,9 +43,6 @@ jobs:
             scripts/sync_shopee_images.py \
             scripts/sync_mercado_livre_images.py
 
-      - name: Gerar cópia de teste do catálogo e sitemap
-        run: python scripts/build_catalog_pages.py
-
       - name: Validar catálogo e páginas SEO geradas
         run: python scripts/seo_bot_quality_gate.py
 
