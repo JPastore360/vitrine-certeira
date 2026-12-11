@@ -89,7 +89,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Nenhum produto novo ou alteração no relatório."
           else
-            git commit -m "Atualiza catálogo Shopee diariamente [daily-100]"
+            git commit -m "Atualiza catálogo Shopee diariamente [daily-10]"
             git push
           fi
 
