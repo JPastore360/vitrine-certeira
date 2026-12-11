@@ -76,7 +76,7 @@ def parse_number(value: Any, *, money: bool = False) -> Decimal:
             raw = raw.replace(",", "")
     elif "," in raw:
         raw = raw.replace(".", "").replace(",", ".")
-    elif not money and raw.count(".") == 1:
+    elif raw.count(".") == 1:
         left, right = raw.split(".")
         if len(right) == 3 and left.lstrip("-").isdigit() and right.isdigit():
             raw = left + right
@@ -160,7 +160,7 @@ def read_csv_rows(path: Path) -> list[dict[str, Any]]:
     return output
 
 
-def aggregate_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def aggregate_rows(rows: list[dict[str, Any]], min_clicks: int = 20) -> list[dict[str, Any]]:
     grouped: dict[tuple[str, ...], dict[str, Any]] = {}
     for row in rows:
         key = tuple(str(row.get(field) or "").strip() for field in GROUP_FIELDS)
@@ -192,13 +192,13 @@ def aggregate_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
 
         if cancellation_rate >= 0.20 and canceled:
             recommendation = "Investigar cancelamentos/devoluções"
-        elif clicks < 20:
+        elif clicks < min_clicks:
             recommendation = "Amostra insuficiente: coletar mais dados"
         elif confirmed > 0:
             recommendation = "Priorizar divulgação: comissão confirmada"
         elif estimated > 0 or orders > 0:
             recommendation = "Acompanhar validação da comissão"
-        elif clicks >= 20:
+        elif clicks >= min_clicks:
             recommendation = "Revisar oferta, preço, imagem e chamada"
         else:
             recommendation = "Acompanhar"
@@ -299,7 +299,7 @@ th{{background:#242427;color:#ffb04c;position:sticky;top:0}}td small{{display:bl
 def export_report(rows: list[dict[str, Any]], output_dir: Path, min_clicks: int) -> dict[str, Path]:
     if not rows:
         raise ValueError("O CSV não contém linhas de dados.")
-    grouped = aggregate_rows(rows)
+    grouped = aggregate_rows(rows, min_clicks)
     summary = build_summary(rows, grouped)
     dates = [r["period_start"] for r in rows] + [r["period_end"] for r in rows]
     period = f"{min(dates)} a {max(dates)}"
