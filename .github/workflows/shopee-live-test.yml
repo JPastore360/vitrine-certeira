@@ -1,13 +1,6 @@
 name: Shopee - teste real isolado (sem publicação)
 
 on:
-  push:
-    branches: [feature/seo-bot-foundation]
-    paths:
-      - "scripts/collect_shopee_bestsellers.py"
-      - "scripts/build_catalog_pages.py"
-      - "scripts/seo_bot_quality_gate.py"
-      - ".github/workflows/shopee-live-test.yml"
   pull_request:
     branches: [main]
     paths:
