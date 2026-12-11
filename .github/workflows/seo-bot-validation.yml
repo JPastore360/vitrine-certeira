@@ -47,3 +47,6 @@ jobs:
 
       - name: Validar catálogo e páginas SEO geradas
         run: python scripts/seo_bot_quality_gate.py
+
+      - name: Testar modo sem credenciais do Search Console
+        run: python scripts/google_search_console_report.py
