@@ -14,13 +14,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: shopee-live-test-isolated
+  group: shopee-live-test-isolated-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
   live-test:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - name: Checkout isolado da branch
         uses: actions/checkout@v4
@@ -55,7 +55,22 @@ jobs:
           SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
           SHOPEE_TARGET_PRODUCTS: "10"
           SHOPEE_ALLOW_SUPPLEMENTAL: "false"
-        run: python scripts/collect_shopee_bestsellers.py
+        run: |
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("scripts").resolve()))
+          import collect_shopee_bestsellers as collector
+
+          # One representative live API request per category keeps this smoke test short.
+          by_category = {}
+          for search in collector.SEARCHES:
+              by_category.setdefault(search[0], search)
+          collector.SEARCHES = list(by_category.values())
+          print(f"Teste limitado a {len(collector.SEARCHES)} buscas, uma por categoria.")
+          collector.main()
+          PY
 
       - name: Gerar páginas estáticas no workspace descartável
         run: python scripts/build_catalog_pages.py
