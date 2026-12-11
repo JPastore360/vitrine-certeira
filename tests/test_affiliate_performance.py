@@ -1,6 +1,7 @@
 import csv
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 from scripts.analyze_affiliate_performance import (
@@ -13,8 +14,8 @@ from scripts.analyze_affiliate_performance import (
 
 class AffiliatePerformanceTests(unittest.TestCase):
     def test_brazilian_currency(self):
-        self.assertEqual(parse_number("R$ 1.234,56", money=True), 1234.56)
-        self.assertEqual(parse_number("125,90", money=True), 125.90)
+        self.assertEqual(parse_number("R$ 1.234,56", money=True), Decimal("1234.56"))
+        self.assertEqual(parse_number("125,90", money=True), Decimal("125.90"))
 
     def test_aggregates_clicks_and_orders(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -41,16 +42,15 @@ class AffiliatePerformanceTests(unittest.TestCase):
         self.assertEqual(grouped[0]["clicks"], 120)
         self.assertEqual(grouped[0]["orders"], 6)
         self.assertAlmostEqual(grouped[0]["conversion_rate"], 0.05)
-        self.assertEqual(grouped[0]["commission_confirmed_brl"], 72)
-
+        self.assertEqual(grouped[0]["commission_confirmed_brl"], Decimal("72.00"))
 
     def test_custom_minimum_clicks_is_respected(self):
         row = {
             "marketplace": "Shopee", "tracking_id": "", "sub_id": "", "channel": "",
             "campaign": "", "product_id": "2", "product_name": "Produto",
             "category": "Casa", "clicks": 25, "orders": 1, "items_sold": 1,
-            "gross_sales_brl": 100, "commission_estimated_brl": 10,
-            "commission_confirmed_brl": 0, "cancelled_orders": 0,
+            "gross_sales_brl": Decimal("100"), "commission_estimated_brl": Decimal("10"),
+            "commission_confirmed_brl": Decimal("0"), "cancelled_orders": 0,
             "period_start": "2026-12-01", "period_end": "2026-12-07",
         }
         result = aggregate_rows([row], min_clicks=30)[0]
@@ -61,8 +61,8 @@ class AffiliatePerformanceTests(unittest.TestCase):
             "marketplace": "Amazon", "tracking_id": "vc-site", "sub_id": "", "channel": "site",
             "campaign": "", "product_id": "3", "product_name": "Produto Amazon",
             "category": "Tech", "clicks": 50, "orders": 3, "items_sold": 3,
-            "gross_sales_brl": 300, "commission_estimated_brl": 20,
-            "commission_confirmed_brl": 18, "cancelled_orders": 0,
+            "gross_sales_brl": Decimal("300"), "commission_estimated_brl": Decimal("20"),
+            "commission_confirmed_brl": Decimal("18"), "cancelled_orders": 0,
             "period_start": "2026-12-01", "period_end": "2026-12-07",
         }
         with tempfile.TemporaryDirectory() as folder:
@@ -77,8 +77,8 @@ class AffiliatePerformanceTests(unittest.TestCase):
             "marketplace": "Shopee", "tracking_id": "", "sub_id": "", "channel": "",
             "campaign": "", "product_id": "1", "product_name": "Produto",
             "category": "Casa", "clicks": 100, "orders": 4, "items_sold": 4,
-            "gross_sales_brl": 500, "commission_estimated_brl": 50,
-            "commission_confirmed_brl": 30, "cancelled_orders": 2,
+            "gross_sales_brl": Decimal("500"), "commission_estimated_brl": Decimal("50"),
+            "commission_confirmed_brl": Decimal("30"), "cancelled_orders": 2,
             "period_start": "2026-12-01", "period_end": "2026-12-07",
         }
         result = aggregate_rows([item])[0]
