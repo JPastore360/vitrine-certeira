@@ -124,7 +124,7 @@ def main() -> int:
     errors: list[str] = []
     warnings: list[str] = []
 
-    for required in (FEED_FILE, SITEMAP_FILE, ROBOTS_FILE, HOME_FILE):
+    for required in (FEED_FILE, REPORT_FILE, GROWTH_REPORT_FILE, SITEMAP_FILE, ROBOTS_FILE, HOME_FILE):
         if not required.is_file():
             add_error(errors, f"Arquivo obrigatório ausente: {required.relative_to(ROOT)}")
 
@@ -137,6 +137,17 @@ def main() -> int:
     if not isinstance(products, list):
         add_error(errors, "O feed Shopee não contém uma lista 'products'.")
         products = []
+
+    try:
+        growth_report = json.loads(GROWTH_REPORT_FILE.read_text(encoding="utf-8"))
+        if growth_report.get("promotion_channel") != "Google orgânico (SEO)":
+            add_error(errors, "O relatório Growth Bot não está configurado para Google orgânico.")
+        if growth_report.get("catalog", {}).get("total_records") != len(products):
+            add_error(errors, "O relatório Growth Bot está desatualizado em relação ao feed.")
+        if growth_report.get("google_presence", {}).get("sitemap_status") != "valid":
+            add_error(errors, "O Growth Bot não confirmou um sitemap XML válido.")
+    except Exception as exc:
+        add_error(errors, f"Relatório Google Growth Bot ausente ou inválido: {exc}")
 
     seen_links: set[str] = set()
     seen_ids: set[str] = set()
