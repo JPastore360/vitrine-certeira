@@ -95,6 +95,122 @@ CATEGORY_META = {
     },
 }
 
+
+COMMERCIAL_GUIDES = [
+    {
+        "slug": "tira-manchas-e-limpeza",
+        "title": "Tira-manchas para roupas: como comparar opções e escolher",
+        "description": "Compare opções de tira-manchas, percarbonato e limpeza de lavadora. Veja critérios de escolha, avaliações e ofertas disponíveis.",
+        "h1": "Tira-manchas e produtos de limpeza: compare antes de comprar",
+        "eyebrow": "GUIA DE COMPRA • LIMPEZA",
+        "intro": "A escolha de um produto para remover manchas depende do tecido, da sujeira e das instruções de uso. Reunimos opções do catálogo com dados de vendas, avaliação e comissão informados pela loja para facilitar a comparação — sem substituir o rótulo ou as orientações do fabricante.",
+        "category": "casa",
+        "match": r"percarbonato|tira manchas|limpa lavadora|pastilha.*lavadora|mop|limpador",
+        "criteria": [
+            "Identifique o tecido e confira se o produto é indicado para roupas brancas, coloridas ou para superfícies específicas.",
+            "Leia a composição, a diluição e o tempo de ação indicados no rótulo; não misture produtos de limpeza.",
+            "Compare quantidade e preço por unidade ou peso, não apenas o valor da embalagem.",
+            "Confira avaliações recentes, vendedor, frete e política de devolução na página da loja."
+        ],
+        "faqs": [
+            ("Percarbonato serve para qualquer tecido?", "Não presuma que serve para todos. Consulte o rótulo, verifique as restrições do fabricante e faça o teste recomendado em uma área discreta quando aplicável."),
+            ("Posso misturar tira-manchas com outros produtos?", "Não misture produtos de limpeza. Siga a instrução de uso e os avisos de segurança de cada fabricante."),
+            ("Como comparar embalagens de tamanhos diferentes?", "Compare o preço por grama ou por aplicação, considerando a dosagem indicada no rótulo e não apenas o preço total.")
+        ],
+        "empty": "A seleção será exibida quando houver produtos que atendam aos critérios de qualidade e tenham correspondência clara com este tema."
+    },
+    {
+        "slug": "fones-bluetooth",
+        "title": "Fones Bluetooth: o que comparar antes de escolher",
+        "description": "Compare fones Bluetooth sem fio por compatibilidade, encaixe, microfone, autonomia e avaliações. Veja ofertas selecionadas do catálogo.",
+        "h1": "Fones Bluetooth: compare recursos antes de comprar",
+        "eyebrow": "GUIA DE COMPRA • ÁUDIO",
+        "intro": "O melhor fone depende de como você pretende usar: chamadas, música, academia ou deslocamentos. Esta seleção reúne fones identificados no catálogo e prioriza dados de vendas, avaliação e comissão informados nas ofertas. Confira as especificações completas antes de decidir.",
+        "category": "tech",
+        "match": r"fone|fones|headphone|earbud|airdot|auricular",
+        "criteria": [
+            "Confirme se o fone é compatível com seu celular, computador ou console e verifique o tipo de conexão.",
+            "Para chamadas, procure informações sobre microfone e redução de ruído; não confunda isso com cancelamento ativo de ruído para ouvir música.",
+            "Compare autonomia anunciada do fone e do estojo, tempo de recarga e tipo de conector.",
+            "Considere formato, ponteiras, conforto e resistência à água conforme o uso pretendido."
+        ],
+        "faqs": [
+            ("Todo fone Bluetooth funciona em qualquer celular?", "A compatibilidade depende do aparelho, do sistema e dos recursos suportados. Confira os requisitos do anúncio e do fabricante."),
+            ("O que devo olhar para usar em chamadas?", "Verifique se há microfone, como ele é descrito e se o anúncio informa redução de ruído nas chamadas. Procure avaliações que mencionem esse uso."),
+            ("A autonomia anunciada é garantida?", "A duração real varia conforme volume, chamadas, codec, bateria e condições de uso. Use a especificação como referência, não como garantia.")
+        ],
+        "empty": "Novos fones serão incluídos quando houver dados suficientes de vendas, avaliação, preço e link de afiliado."
+    },
+    {
+        "slug": "organizadores-para-casa",
+        "title": "Organizadores para casa: compare medidas, materiais e uso",
+        "description": "Veja organizadores para banheiro, cozinha, guarda-roupa e sapatos. Compare dimensões, instalação, capacidade e avaliações.",
+        "h1": "Organizadores para casa: escolha pelo espaço e pela função",
+        "eyebrow": "GUIA DE COMPRA • CASA",
+        "intro": "Organizadores funcionam melhor quando correspondem ao espaço e ao tipo de objeto que precisam guardar. Reunimos opções do catálogo para banheiro, cozinha, armários e calçados. Antes da compra, compare dimensões, material e forma de instalação.",
+        "category": "casa",
+        "match": r"organizador|sapateira|prateleira|porta shampoo|dispenser|cesto|pote hermético|caixa.*armazenamento",
+        "criteria": [
+            "Meça largura, altura e profundidade do local e compare com as medidas externas do produto.",
+            "Confira capacidade, peso suportado, material e instruções de limpeza.",
+            "Em modelos adesivos ou sem furo, verifique o tipo de superfície indicado e o tempo de cura da fixação.",
+            "Para cozinha e geladeira, confira se o material é adequado ao contato e à temperatura previstos pelo fabricante."
+        ],
+        "faqs": [
+            ("Como escolher uma sapateira?", "Considere quantidade e tipo de calçados, espaço disponível, altura entre prateleiras, estabilidade e material da estrutura."),
+            ("Organizador adesivo aguenta qualquer parede?", "Não. A fixação depende da superfície, umidade, preparação e peso. Siga os limites e as instruções do fabricante."),
+            ("Vale escolher pelo número de andares?", "Compare também as dimensões de cada nicho, a capacidade total, a estabilidade e o espaço que o produto ocupa.")
+        ],
+        "empty": "A página mostrará opções assim que produtos de organização compatíveis passarem pela curadoria."
+    },
+    {
+        "slug": "cuidados-automotivos",
+        "title": "Cuidados automotivos: compare acessórios para carro e moto",
+        "description": "Compare produtos de cuidado automotivo, limpeza, proteção e acessórios para carro e moto. Confira compatibilidade e instruções.",
+        "h1": "Cuidados automotivos: o que conferir antes de comprar",
+        "eyebrow": "GUIA DE COMPRA • AUTOMOTIVO",
+        "intro": "Produtos automotivos atendem a necessidades diferentes: limpeza, acabamento, proteção e acessórios. A seleção abaixo considera itens classificados na categoria automotiva do catálogo. Confirme aplicação, compatibilidade com o veículo e instruções do fabricante antes de usar.",
+        "category": "auto",
+        "match": r".*",
+        "criteria": [
+            "Identifique se o produto é destinado à pintura, plástico, vidro, pneu, interior ou outra superfície específica.",
+            "Confira compatibilidade com modelo, ano e versão do veículo quando se tratar de peça ou acessório.",
+            "Leia as instruções de aplicação, cuidados, restrições e equipamentos de proteção indicados pelo fabricante.",
+            "Compare quantidade, acessórios incluídos, reputação do vendedor, garantia e política de devolução."
+        ],
+        "faqs": [
+            ("Cera automotiva serve para qualquer pintura?", "Confira a indicação do fabricante, o estado da superfície e as restrições de aplicação antes de usar."),
+            ("Posso usar o mesmo limpador no interior e na pintura?", "Não presuma que sim. Produtos são formulados para superfícies diferentes; siga o rótulo e a indicação de uso."),
+            ("Como verificar se um acessório serve no meu veículo?", "Compare modelo, ano, versão, medidas e conectores. Em caso de dúvida, confirme com o fabricante ou instalador qualificado.")
+        ],
+        "empty": "A seleção automotiva será atualizada conforme produtos relevantes passarem pelos critérios de qualidade."
+    },
+    {
+        "slug": "ventiladores-para-casa",
+        "title": "Ventiladores para casa: como comparar modelos de mesa e teto",
+        "description": "Compare ventiladores de mesa, teto e portáteis por tamanho, potência, voltagem, instalação e recursos.",
+        "h1": "Ventiladores para casa: compare tamanho, potência e instalação",
+        "eyebrow": "GUIA DE COMPRA • CASA",
+        "intro": "Antes de escolher um ventilador, considere o tamanho do ambiente, o local de instalação, a voltagem e o nível de ruído esperado. A seleção reúne modelos identificados no catálogo; confira os dados técnicos e as condições atualizadas na loja.",
+        "category": "casa",
+        "match": r"ventilador",
+        "exclude": r"escova|limpador|espanador",
+        "criteria": [
+            "Escolha entre mesa, parede, teto ou portátil conforme o ambiente e a instalação disponível.",
+            "Confira diâmetro, potência, número de velocidades, voltagem e consumo informado pelo fabricante.",
+            "Considere ruído, facilidade de limpeza, estabilidade e disponibilidade de peças.",
+            "Para modelos de teto, verifique peso, fixação e necessidade de instalação por profissional qualificado."
+        ],
+        "faqs": [
+            ("Ventilador mais potente é sempre melhor?", "Não necessariamente. Considere o tamanho do ambiente, vazão de ar informada, ruído, consumo e finalidade."),
+            ("Como escolher entre 127 V e 220 V?", "Confira a tensão disponível no local e escolha um modelo compatível. Não conecte o aparelho a uma tensão diferente da indicada."),
+            ("O que observar em um ventilador de teto?", "Verifique dimensões, peso, tipo de fixação, tensão, controle e requisitos de instalação descritos pelo fabricante.")
+        ],
+        "empty": "A seleção será preenchida quando houver modelos que atendam aos critérios comerciais e tenham correspondência com este guia."
+    }
+]
+
+
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 
 
@@ -267,6 +383,84 @@ def card_html(p: dict, compact: bool = False) -> str:
 </article>"""
 
 
+
+def commercial_guide_page(meta: dict, products: list[dict], updated: str) -> str:
+    canonical = f"{BASE_URL}/guias/{meta['slug']}/"
+    cards = "\\n".join(card_html(p) for p in products)
+    criteria = "\\n".join(f"<li>{esc(item)}</li>" for item in meta["criteria"])
+    faqs = "\\n".join(
+        f"<article class='faq-item'><h3>{esc(question)}</h3><p>{esc(answer)}</p></article>"
+        for question, answer in meta["faqs"]
+    )
+    structured = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": meta["title"],
+        "description": meta["description"],
+        "url": canonical,
+        "dateModified": updated,
+        "isPartOf": {"@type": "WebSite", "name": "Vitrine Certeira", "url": BASE_URL + "/"},
+        "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Início", "item": BASE_URL + "/"},
+                {"@type": "ListItem", "position": 2, "name": "Guias de compra", "item": BASE_URL + "/#guias-comparativos"},
+                {"@type": "ListItem", "position": 3, "name": meta["h1"], "item": canonical},
+            ],
+        },
+    }
+    structured_json = json.dumps(structured, ensure_ascii=False).replace("<", "\\u003c")
+    return f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="description" content="{esc(meta['description'])}">
+<link rel="canonical" href="{esc(canonical)}">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vitrine Certeira">
+<meta property="og:title" content="{esc(meta['title'])}">
+<meta property="og:description" content="{esc(meta['description'])}">
+<meta property="og:url" content="{esc(canonical)}">
+<title>{esc(meta['title'])}</title>
+<script type="application/ld+json">{structured_json}</script>
+<style>
+:root{{--bg:#0d0d0f;--panel:#19191d;--text:#f5f5f6;--muted:#b8b8c0;--accent:#ff921f;--border:#303037}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}}
+a{{color:inherit;text-decoration:none}}.wrap{{width:min(1180px,100% - 36px);margin:auto}}
+header{{border-bottom:1px solid var(--border);background:#101012}}.nav{{min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}}.brand{{font-weight:900;letter-spacing:.4px}}.brand b{{color:var(--accent)}}.navlinks{{display:flex;gap:18px;flex-wrap:wrap;color:#ddd;font-size:14px}}
+.breadcrumbs{{padding:18px 0;color:var(--muted);font-size:13px}}.hero{{padding:26px 0 24px;max-width:900px}}.eyebrow{{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:1.4px}}h1{{font-size:clamp(34px,5vw,54px);line-height:1.08;letter-spacing:-1.5px;margin:12px 0}}h2{{line-height:1.2}}.intro{{color:var(--muted);font-size:18px;max-width:850px}}
+.panel{{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0 30px}}.panel h2{{margin:0 0 10px;font-size:22px}}.panel ul{{margin:0;padding-left:22px;color:#ddd}}.panel li{{margin:8px 0}}
+.products{{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}}.product-card{{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}}.product-photo{{height:220px;background:#fff;position:relative;display:grid;place-items:center;padding:12px}}.product-photo img{{width:100%;height:100%;object-fit:contain}}.product-tag{{position:absolute;left:10px;top:10px;border-radius:30px;background:#21170e;color:#ffc17d;padding:5px 9px;font-size:10px;font-weight:800}}.product-body{{padding:15px;display:flex;flex-direction:column;flex:1}}.product-category{{color:var(--accent);font-size:11px;font-weight:800;text-transform:uppercase;margin:0 0 5px}}.product-body h2{{font-size:16px;line-height:1.35;margin:0 0 8px}}.product-description{{color:var(--muted);font-size:13px;margin:0 0 8px}}.card-proof{{display:flex;gap:7px;flex-wrap:wrap;margin:2px 0 8px}}.card-proof span{{font-size:11px;color:#ccc;background:#25252a;padding:4px 7px;border-radius:20px}}.proof-rating{{color:#ffd18b!important}}.product-price{{font-size:17px;font-weight:850;margin:auto 0 12px;padding-top:8px}}.product-button{{display:block;text-align:center;padding:11px;background:var(--accent);color:#171717;font-weight:850;border-radius:10px;font-size:13px}}
+.faq{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:18px 0}}.faq-item{{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:18px}}.faq-item h3{{font-size:16px;margin:0 0 8px}}.faq-item p{{color:var(--muted);margin:0;font-size:14px}}.note{{color:var(--muted);font-size:13px}}.links{{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}}.links a{{color:#ffb45c;text-decoration:underline}}.disclosure{{color:#92929a;font-size:12px;border-top:1px solid var(--border);padding:22px 0;margin-top:30px}}
+@media(max-width:820px){{.products{{grid-template-columns:repeat(2,minmax(0,1fr))}}.product-photo{{height:190px}}}}
+@media(max-width:500px){{.wrap{{width:min(100% - 24px,1180px)}}.nav{{align-items:flex-start;flex-direction:column;padding:13px 0}}.navlinks{{gap:12px;font-size:13px}}.products{{gap:10px}}.product-photo{{height:145px;padding:7px}}.product-body{{padding:11px}}.product-body h2{{font-size:14px}}.product-description{{font-size:12px}}.product-price{{font-size:15px}}.product-button{{font-size:11px;padding:9px}}.faq{{grid-template-columns:1fr}}}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ZRZ9ZCZJEH');
+document.addEventListener('click',function(event){{const link=event.target.closest('a[rel~="sponsored"]');if(!link||typeof gtag!=='function')return;const card=link.closest('.product-card,.card');gtag('event','affiliate_click',{{product_name:card?.querySelector('h2,h3')?.textContent?.trim()||'',product_category:card?.querySelector('.product-category,.catlabel')?.textContent?.trim()||'',link_url:link.href,page_path:location.pathname,transport_type:'beacon'}});}});
+</script>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">VITRINE <b>CERTEIRA</b></a><nav class="navlinks"><a href="/">Início</a><a href="/categorias.html">Categorias</a><a href="/#guias-comparativos">Guias de compra</a><a href="/#achados">Ofertas</a></nav></div></header>
+<main class="wrap">
+<nav class="breadcrumbs" aria-label="Navegação estrutural"><a href="/">Início</a> › <a href="/#guias-comparativos">Guias de compra</a> › {esc(meta['h1'])}</nav>
+<section class="hero"><span class="eyebrow">{esc(meta['eyebrow'])}</span><h1>{esc(meta['h1'])}</h1><p class="intro">{esc(meta['intro'])}</p></section>
+<section class="panel"><h2>O que comparar antes de comprar</h2><ul>{criteria}</ul></section>
+<section><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:28px 0 14px"><h2 style="margin:0">Produtos selecionados para comparar</h2><span class="note">{len(products)} opções com dados comerciais e link de afiliado</span></div>
+{('<div class="products">' + cards + '</div>') if products else ('<p class="note">' + esc(meta['empty']) + '</p>')}
+<p class="note">Os dados de vendas e avaliação são os informados nas ofertas e podem mudar. A Vitrine Certeira não afirma ter testado fisicamente os produtos. Preços, estoque, frete e condições devem ser confirmados na loja.</p>
+</section>
+<section style="margin-top:38px"><h2>Perguntas frequentes</h2><div class="faq">{faqs}</div></section>
+<nav class="links" aria-label="Navegação relacionada"><a href="/">Voltar à vitrine</a><a href="/categorias.html">Explorar categorias</a><a href="/guia-compra.html">Como comprar com mais segurança</a></nav>
+<p class="disclosure">Alguns links desta página são links de afiliado. Se você comprar por eles, a Vitrine Certeira poderá receber uma comissão, sem custo adicional para você. A venda, o pagamento, o estoque, a entrega e o atendimento são de responsabilidade da loja parceira.</p>
+</main>
+</body>
+</html>"""
+
+
 def category_page(key: str, meta: dict, products: list[dict], updated: str) -> str:
     canonical = f"{BASE_URL}/achados/{meta['slug']}/"
     product_cards = "\n".join(card_html(p, compact=True) for p in products)
@@ -395,6 +589,56 @@ def main() -> None:
         content = category_page(key, meta, products, category_updated)
         page_path.write_text(content, encoding="utf-8")
         generated_paths.append((key, page_path, meta, products))
+
+    # Generate commercial-intent buying guides from eligible products in the current catalog.
+    generated_guide_paths = []
+    guide_cards = []
+    for guide in COMMERCIAL_GUIDES:
+        category_products = products_by_category.get(guide["category"], [])
+        matcher = re.compile(guide["match"], re.I)
+        exclude = re.compile(guide.get("exclude", r"(?!)"), re.I)
+        selected = [
+            p for p in category_products
+            if matcher.search(str(p.get("name") or "")) and not exclude.search(str(p.get("name") or ""))
+        ]
+        selected.sort(
+            key=lambda p: (
+                float(p.get("growthScore") or 0),
+                float(p.get("sales") or 0),
+                float(p.get("ratingStar") or 0),
+            ),
+            reverse=True,
+        )
+        selected = selected[:12]
+        guide_dir = ROOT / "guias" / guide["slug"]
+        guide_dir.mkdir(parents=True, exist_ok=True)
+        guide_path = guide_dir / "index.html"
+        guide_path.write_text(commercial_guide_page(guide, selected, updated), encoding="utf-8")
+        generated_guide_paths.append((guide, guide_path, selected))
+        guide_cards.append(
+            f'<article class="product-card" style="padding:20px"><span class="stepnum">{esc(guide["eyebrow"])}</span>'
+            f'<h3>{esc(guide["h1"])}</h3><p>{esc(guide["description"])}</p>'
+            f'<a class="btn primary" href="/guias/{guide["slug"]}/">Comparar opções ↗</a></article>'
+        )
+
+    # Refresh the homepage's internal links to all generated buying guides.
+    guide_section = (
+        '<section class="wrap section" id="guias-comparativos">'
+        '<div class="sectionhead"><div><h2>Guias de comparação e compra</h2>'
+        '<p>Critérios práticos e produtos selecionados para ajudar na decisão de compra.</p></div></div>'
+        '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px">'
+        + "".join(guide_cards) + '</div></section>'
+    )
+    guide_start = home.find('<!-- VC:COMMERCIAL_GUIDES_START -->')
+    guide_end = home.find('<!-- VC:COMMERCIAL_GUIDES_END -->')
+    if guide_start >= 0 and guide_end > guide_start:
+        guide_end += len('<!-- VC:COMMERCIAL_GUIDES_END -->')
+        home = home[:guide_start] + '<!-- VC:COMMERCIAL_GUIDES_START -->\\n' + guide_section + '\\n<!-- VC:COMMERCIAL_GUIDES_END -->' + home[guide_end:]
+    else:
+        about_marker = '<section class="wrap section" id="sobre">'
+        if about_marker not in home:
+            raise RuntimeError("Não encontrei a seção 'sobre' para inserir os links dos guias comerciais.")
+        home = home.replace(about_marker, '<!-- VC:COMMERCIAL_GUIDES_START -->\\n' + guide_section + '\\n<!-- VC:COMMERCIAL_GUIDES_END -->\\n' + about_marker, 1)
 
     # Server-render product cards in the homepage HTML, before any JavaScript runs.
     cards = "\n".join(card_html(p) for p in all_products)
@@ -563,6 +807,24 @@ if(!window.__vcAffiliateTrackingBound){
             lastmod = ET.SubElement(url, f"{{{NS['sm']}}}lastmod")
         lastmod.text = max((str(p.get("addedAt") or today) for p in products), default=today)
 
+    for guide, guide_path, guide_products in generated_guide_paths:
+        guide_url = f"{BASE_URL}/guias/{guide['slug']}/"
+        if guide_url in existing:
+            url = existing[guide_url]
+        else:
+            url = ET.SubElement(root, f"{{{NS['sm']}}}url")
+            ET.SubElement(url, f"{{{NS['sm']}}}loc").text = guide_url
+            ET.SubElement(url, f"{{{NS['sm']}}}priority").text = "0.85"
+            existing[guide_url] = url
+        lastmod = url.find("sm:lastmod", NS)
+        if lastmod is None:
+            lastmod = ET.SubElement(url, f"{{{NS['sm']}}}lastmod")
+        lastmod.text = today
+        changefreq = url.find("sm:changefreq", NS)
+        if changefreq is None:
+            changefreq = ET.SubElement(url, f"{{{NS['sm']}}}changefreq")
+        changefreq.text = "weekly"
+
     ET.indent(tree, space="  ")
     ET.register_namespace("", NS["sm"])
     tree.write(SITEMAP_FILE, encoding="utf-8", xml_declaration=True)
@@ -572,6 +834,7 @@ if(!window.__vcAffiliateTrackingBound){
     print(f"HTML inicial: {len(all_products)} produtos elegíveis (vendas >=100, nota >=4,5 e comissão positiva).")
     print(f"Feed: {len(feed_products)} registros; {excluded_feed} excluídos dos cards pelos critérios comerciais.")
     print(f"Páginas de categoria geradas: {len(generated_paths)}")
+    print(f"Guias comerciais gerados: {len(generated_guide_paths)}; produtos selecionados: {sum(len(items) for _, _, items in generated_guide_paths)}")
     print("Distribuição: " + ", ".join(f"{name}={count}" for name, count in summary.items()))
     print(f"Sitemap atualizado: {len(root.findall('sm:url', NS))} URLs.")
 
