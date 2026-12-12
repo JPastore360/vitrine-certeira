@@ -9,6 +9,7 @@ per scheduled run when enough high-quality candidates are available.
 import difflib
 import hashlib
 import json
+import math
 import os
 import re
 import time
@@ -439,9 +440,18 @@ def main():
                 raise
         time.sleep(REQUEST_PAUSE)
 
+    max_sales = max((item["sales"] for item in candidates.values()), default=0)
+    max_commission = max((item["commissionRate"] for item in candidates.values()), default=0.0)
+    for candidate in candidates.values():
+        sales_score = 100.0 * math.log1p(candidate["sales"]) / math.log1p(max_sales) if max_sales > 0 else 0.0
+        rating_score = min(100.0, max(0.0, candidate["ratingStar"] * 20.0))
+        commission_score = min(100.0, 100.0 * candidate["commissionRate"] / max_commission) if max_commission > 0 else 0.0
+        candidate["growthScore"] = round(
+            0.55 * sales_score + 0.30 * rating_score + 0.15 * commission_score, 2
+        )
     ranked = sorted(
         candidates.values(),
-        key=lambda x: (x["sales"], x["ratingStar"], x["commissionRate"]),
+        key=lambda x: (x["growthScore"], x["sales"], x["ratingStar"]),
         reverse=True,
     )
     selected = []
@@ -476,6 +486,7 @@ def main():
             "icon": "🏆",
             "sales": candidate["sales"],
             "ratingStar": candidate["ratingStar"],
+            "growthScore": candidate["growthScore"],
             "commissionRate": candidate["commissionRate"],
             "shopName": candidate["shopName"],
             "productLink": candidate["productLink"],
@@ -488,6 +499,7 @@ def main():
             "sales": candidate["sales"],
             "ratingStar": candidate["ratingStar"],
             "commissionRate": candidate["commissionRate"],
+            "growthScore": candidate["growthScore"],
             "category": candidate["categoryName"],
         })
         all_names.append(candidate["name"])
@@ -497,6 +509,7 @@ def main():
     report["added"] = len(selected)
     report["searchErrors"] = search_errors
     report["candidatePool"] = len(ranked)
+    report["rankingModel"] = "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote"
     report["minimums"] = {
         "sales": MIN_SALES,
         "rating": MIN_RATING,
@@ -508,7 +521,8 @@ def main():
 
     # Mark the day only if enough searches succeeded to make a meaningful decision.
     successful_searches = sum(1 for item in report["searches"] if item.get("status") == "ok")
-    if successful_searches >= 5:
+    required_successful_searches = max(5, math.ceil(len(SEARCHES) * 0.6))
+    if successful_searches >= required_successful_searches:
         if today not in feed["dailyBatches"]:
             feed["dailyBatches"].append(today)
         feed["dailyBatches"] = feed["dailyBatches"][-90:]
@@ -519,7 +533,7 @@ def main():
             "valid affiliate link, valid image, valid price and no duplicates."
         )
     else:
-        print("Menos de cinco categorias responderam. A data não será marcada como processada.")
+        print(f"Somente {successful_searches}/{len(SEARCHES)} buscas responderam; são necessárias {required_successful_searches}. A data não será marcada como processada para permitir uma nova tentativa automática.")
 
     FEED_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
