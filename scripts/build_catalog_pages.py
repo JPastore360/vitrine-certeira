@@ -386,9 +386,9 @@ def card_html(p: dict, compact: bool = False) -> str:
 
 def commercial_guide_page(meta: dict, products: list[dict], updated: str) -> str:
     canonical = f"{BASE_URL}/guias/{meta['slug']}/"
-    cards = "\\n".join(card_html(p) for p in products)
-    criteria = "\\n".join(f"<li>{esc(item)}</li>" for item in meta["criteria"])
-    faqs = "\\n".join(
+    cards = "\n".join(card_html(p) for p in products)
+    criteria = "\n".join(f"<li>{esc(item)}</li>" for item in meta["criteria"])
+    faqs = "\n".join(
         f"<article class='faq-item'><h3>{esc(question)}</h3><p>{esc(answer)}</p></article>"
         for question, answer in meta["faqs"]
     )
@@ -633,12 +633,12 @@ def main() -> None:
     guide_end = home.find('<!-- VC:COMMERCIAL_GUIDES_END -->')
     if guide_start >= 0 and guide_end > guide_start:
         guide_end += len('<!-- VC:COMMERCIAL_GUIDES_END -->')
-        home = home[:guide_start] + '<!-- VC:COMMERCIAL_GUIDES_START -->\\n' + guide_section + '\\n<!-- VC:COMMERCIAL_GUIDES_END -->' + home[guide_end:]
+        home = home[:guide_start] + '<!-- VC:COMMERCIAL_GUIDES_START -->\n' + guide_section + '\n<!-- VC:COMMERCIAL_GUIDES_END -->' + home[guide_end:]
     else:
         about_marker = '<section class="wrap section" id="sobre">'
         if about_marker not in home:
             raise RuntimeError("Não encontrei a seção 'sobre' para inserir os links dos guias comerciais.")
-        home = home.replace(about_marker, '<!-- VC:COMMERCIAL_GUIDES_START -->\\n' + guide_section + '\\n<!-- VC:COMMERCIAL_GUIDES_END -->\\n' + about_marker, 1)
+        home = home.replace(about_marker, '<!-- VC:COMMERCIAL_GUIDES_START -->\n' + guide_section + '\n<!-- VC:COMMERCIAL_GUIDES_END -->\n' + about_marker, 1)
 
     # Server-render product cards in the homepage HTML, before any JavaScript runs.
     cards = "\n".join(card_html(p) for p in all_products)
