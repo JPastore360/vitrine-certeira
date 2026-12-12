@@ -245,10 +245,11 @@ def signed_graphql(app_id, secret, query):
 
 
 def fetch_keyword(app_id, secret, keyword):
-    # Read two pages per search. This widens discovery beyond the first 50
-    # listings while keeping the request volume bounded for the free API tier.
+    # One top-50 page per keyword keeps the free API workload bounded.
+    # The keyword set spans categories; the daily ranking still screens and deduplicates
+    # all candidates before applying the 100-product cap.
     collected = []
-    for page in (1, 2):
+    for page in (1,):
         query = """{
           productOfferV2(
             keyword: %s,
