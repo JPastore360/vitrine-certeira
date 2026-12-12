@@ -336,9 +336,15 @@ def main():
     })
     feed.setdefault("products", [])
     feed.setdefault("dailyBatches", [])
+    today = local_today()
+    today_products = [p for p in feed["products"] if p.get("addedAt") == today]
+    already_added_today = len(today_products)
+    run_target = DAILY_TARGET if ALLOW_SUPPLEMENTAL else max(0, DAILY_TARGET - already_added_today)
     report = {
-        "date": local_today(),
+        "date": today,
         "target": DAILY_TARGET,
+        "alreadyAddedToday": already_added_today,
+        "remainingTarget": run_target,
         "mode": "supplemental_bulk" if ALLOW_SUPPLEMENTAL else "daily",
         "added": 0,
         "searches": [],
@@ -346,14 +352,15 @@ def main():
         "rejected": {},
     }
 
-    today = local_today()
-    if today in feed["dailyBatches"] and not ALLOW_SUPPLEMENTAL:
-        today_products = [p for p in feed["products"] if p.get("addedAt") == today]
-        print(f"A meta diária de {today} já foi processada: {len(today_products)} produtos no feed.")
-        print("Execução ignorada para evitar duplicar a coleta diária.")
+    if run_target <= 0 and not ALLOW_SUPPLEMENTAL:
+        print(f"A meta diária de {today} já foi atingida: {already_added_today}/{DAILY_TARGET} produtos.")
+        print("Execução ignorada para evitar ultrapassar o limite diário.")
         set_output("products_added", "0")
         set_output("feed_changed", "false")
         return
+
+    if already_added_today > 0 and not ALLOW_SUPPLEMENTAL:
+        print(f"Completando a meta diária: {already_added_today}/{DAILY_TARGET} já incluídos; faltam {run_target}.")
 
     if today in feed["dailyBatches"] and ALLOW_SUPPLEMENTAL:
         print(f"Modo de lote extra habilitado para {today}; a coleta pode acrescentar novos produtos sem repetir os já existentes.")
@@ -463,7 +470,7 @@ def main():
             continue
         selected.append(candidate)
         selected_names.append(candidate["name"])
-        if len(selected) >= DAILY_TARGET:
+        if len(selected) >= run_target:
             break
 
     report["duplicateCandidatesRemoved"] = duplicate_candidates
@@ -527,7 +534,7 @@ def main():
             feed["dailyBatches"].append(today)
         feed["dailyBatches"] = feed["dailyBatches"][-90:]
         feed["lastValidatedAt"] = report["updatedAt"]
-        feed["lastDailyAdded"] = len(selected)
+        feed["lastDailyAdded"] = already_added_today + len(selected)
         feed["selectionRule"] = (
             f"Top {DAILY_TARGET} by sales (sortType=2), rating >= 4.5, positive commission, "
             "valid affiliate link, valid image, valid price and no duplicates."
@@ -542,14 +549,14 @@ def main():
     set_output("feed_changed", "true" if feed_changed else "false")
 
     print("========================================")
-    print(f"Produtos novos adicionados nesta execução: {len(selected)} de {DAILY_TARGET}")
+    print(f"Produtos novos adicionados nesta execução: {len(selected)} de {run_target} restantes; total do dia: {already_added_today + len(selected)}/{DAILY_TARGET}")
     print(f"Pool aprovado antes do corte diário: {len(ranked)}")
     print(f"Buscas com erro: {search_errors}")
     print("Critérios: vendidos, avaliação mínima 4,5, comissão positiva, foto, preço e link afiliado.")
     for index, item in enumerate(selected, 1):
         print(f"{index:02d}. {item['name']} | vendas={item['sales']} | nota={item['ratingStar']:.1f} | {item['price']}")
-    if len(selected) < DAILY_TARGET:
-        print(f"Atenção: apenas {len(selected)} produtos passaram em todos os critérios para a meta de {DAILY_TARGET}. Não foram incluídos produtos fracos para completar a meta.")
+    if len(selected) < run_target:
+        print(f"Atenção: apenas {len(selected)} dos {run_target} restantes passaram em todos os critérios. Total do dia: {already_added_today + len(selected)}/{DAILY_TARGET}. Não foram incluídos produtos fracos para completar a meta.")
 
 
 if __name__ == "__main__":
