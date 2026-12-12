@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-11",
-  "target": 100,
+  "date": "2026-12-12",
+  "target": 10,
   "mode": "daily",
-  "added": 100,
+  "added": 10,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -322,814 +322,94 @@
   ],
   "selected": [
     {
-      "itemId": "22197514607",
-      "name": "Ventilador de Mesa Prime Air Maxx Force 6 pás 60W AVTE01",
-      "sales": 16855,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22198344930",
-      "name": "Necessaire Bolsa masculino feminina de Viagem Organizador de Objetos de Higiene Pessoal Com Divisória 002",
-      "sales": 4933,
-      "ratingStar": 4.9,
+      "itemId": "55865986117",
+      "name": "JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea",
+      "sales": 35717,
+      "ratingStar": 5.0,
       "commissionRate": 0.13,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23699034826",
-      "name": "Conjunto de capa de chuva com capô dividida à prova de vento e de chuva para motocicleta",
-      "sales": 3876,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "19697662682",
-      "name": "5/10/15 Pares Gancho Adesivo Macho Fêmea Dupla Face Transparente Sem Furos Pregos Para Banheiro E Cozinha",
-      "sales": 3806,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19698331679",
-      "name": "Suporte Celular Carro Veicular Trava Anti Queda 360º GPS Ventosa Painel Anti Queda",
-      "sales": 3690,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58253946940",
-      "name": "Frigideira 24cm/28cm Antiaderente De Alumínio Revestimento Cerâmico Premium Funda Cabo Madeira Não Gruda",
-      "sales": 3624,
-      "ratingStar": 4.9,
-      "commissionRate": 0.04,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23294925206",
-      "name": "Jogo de Panela Pressão Antiaderente 4,5 Litros e 3 Litros Cozillar",
-      "sales": 3546,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58209766348",
-      "name": "Kit Skincare Kokeshi Cosméticos Completo 6 Itens Hidratação e Tratamento Facial",
-      "sales": 3543,
-      "ratingStar": 4.9,
-      "commissionRate": 0.21,
       "category": "Perfumes"
     },
     {
-      "itemId": "9211748912",
-      "name": "Jogo Panelas Antiaderente 5 Peças Caçarola Teflon Antiaderente com Tampa de Vidro",
-      "sales": 3507,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22599021469",
-      "name": "Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome",
-      "sales": 3505,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58255620498",
-      "name": "Suporte Magnético 360° para Celular Carro, Base a Vácuo Ajustável, Dobrável Universal e Seguro",
-      "sales": 3475,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58268233715",
-      "name": "Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g",
-      "sales": 3435,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "52765424149",
-      "name": "Pretinho Baba de Camelo Automotivo Concentrado Restaurador de Borracha 500ml",
-      "sales": 3400,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "20599569632",
-      "name": "Luminária Solar Parede 108 COB Carregar LED Luz Branco frio Prova D'Água Sensor Presença 3 funções",
-      "sales": 3391,
-      "ratingStar": 4.7,
-      "commissionRate": 0.09,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58261970452",
-      "name": "Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D'água Decoração Externa",
-      "sales": 3390,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23899639170",
-      "name": "Alaxe Caixa de Som Bluetooth Portátil 5W RGB Wireless V5.4 à Prova d'Água IPX7 Recarregável USB Mini Speaker Sem Fio",
-      "sales": 3389,
+      "itemId": "21197505669",
+      "name": "Suporte de Celular GPS Carro Resistente Ajuste Rotação 360 Base",
+      "sales": 3452,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
       "category": "Tecnologia"
     },
     {
-      "itemId": "20399608340",
-      "name": "Kit 9 Pincéis Para Arte De Unhas Conjunto De Ferramentas Desenho De Polimento De Gel",
-      "sales": 3382,
+      "itemId": "23993565028",
+      "name": "Suporte Celular Carro Veicular Trava Automática anti queda",
+      "sales": 2607,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23594688900",
+      "name": "Headsets Fones de ouvido Bluetooth sem fio Colorido Dobrável Para Jogos Com Microfone",
+      "sales": 2605,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "46013185900",
+      "name": "Parafusadeira Furadeira Com 48V Bateria 2 Velocidades Uso Doméstico Com Baterias Duplas E Caixa De Ferramentas",
+      "sales": 2531,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Ferramentas"
     },
     {
-      "itemId": "58266385053",
-      "name": "Luminária UV LED para Unhas Secador de Esmalte em Gel para Manicure Profissional com Clipe e Haste Flexível",
-      "sales": 3365,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22398454743",
-      "name": "Luminária Solar Poste Rua Refletor Sensor Movimento Com controle 9 Led",
-      "sales": 3346,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58206041804",
-      "name": "Panelas Antiaderente Kit 8 Peças Teflon Premium 5 Camadas Qualidade e com Tampa de Vidro – MARF",
-      "sales": 3331,
-      "ratingStar": 4.8,
-      "commissionRate": 0.05,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "13111211968",
-      "name": "Frigideira Panquequeira Antiaderente 22Cm Nacional",
-      "sales": 3294,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19597455368",
-      "name": "Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio",
-      "sales": 3277,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "11294878718",
-      "name": "Mini Ventilador De Mão Portátil Recarregável Usb com suporte Para Escritório",
-      "sales": 3264,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "42226908068",
-      "name": "KIT 2 Luminaria Luz Led Recarregável Sensor de Movimento Arandela de Madeira Minimalista Para Mesa Parede",
-      "sales": 3260,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58212787670",
-      "name": "Gel Creme Hidratante Facial Hialurônico Toque Seco com Ácido Hialurônico e Niacinamida, Peles Mistas e Oleosas, 85g",
-      "sales": 3250,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "21499250769",
-      "name": "Mini Lâmpada De Mesa LED Alimentada Por Bateria Livro De Leitura com Clipe De suporte Luz Ajustável Portátil.",
-      "sales": 3237,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58215552398",
-      "name": "Fones De Ouvido Bluetooth X55 Para Dormir Sem Entrar Na Orelha Sem Fio Estéreo Com Display De Bateria Longa Duração",
-      "sales": 3236,
-      "ratingStar": 4.7,
-      "commissionRate": 0.09,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23298979814",
-      "name": "Principia Kit Limpeza e Hidratação Dia a Dia c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01",
-      "sales": 3234,
-      "ratingStar": 4.9,
-      "commissionRate": 0.17,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58210724935",
-      "name": "LANBENA Máscara Peel Off de Carvão de Bambu para Remoção de Cravos Nasais de Limpeza Profunda+60 unidades de papel",
-      "sales": 3221,
-      "ratingStar": 4.9,
-      "commissionRate": 0.18,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "22199182572",
-      "name": "Prateleira Adesiva Multiuso – Organizador de Cozinha e Banheiro Criativo Bonequinho",
-      "sales": 3203,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23599455006",
-      "name": "Kit de Sacos a Vácuo com Bomba Elétrica Bivolt para Organização de Roupas",
-      "sales": 3194,
-      "ratingStar": 4.9,
-      "commissionRate": 0.082,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "51665428662",
-      "name": "Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade",
-      "sales": 3186,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "48456298850",
-      "name": "Seringa Insulina 1ml Agulha Fixa 8x0,30mm Venper - Kit 10 / 30 / 50",
-      "sales": 3162,
-      "ratingStar": 5.0,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58203484210",
-      "name": "Estante  Prateleira Organizadora de Plástico Modular Multiuso para Cozinha e Quarto Promoção",
-      "sales": 3116,
-      "ratingStar": 4.8,
-      "commissionRate": 0.05,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58214172298",
-      "name": "Mini Fones De Ouvido TWS Sem Fio Bluetooth 5.0 Colorido Macaron Estéreo",
-      "sales": 3105,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58266177953",
-      "name": "Hidrabene Sérum Facial GHK-Cu Peptídeo de Cobre – Firmeza e Densidade 700 Nano Peptídeos",
-      "sales": 3095,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23593250416",
-      "name": "Carregador Super Rápido Turbo 125w Fonte Tipo C para celular",
-      "sales": 3089,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22294868526",
-      "name": "Kit Ganchos De Parede Transparente Não Marcante Autoadesivo Suporte Para Prateleira de Encaixe",
-      "sales": 3088,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "27620799823",
-      "name": "[OFFICIAL] Numbuzin No.9 NAD+ Bio Lifting-sil Essence 50ml / 30ml",
-      "sales": 3081,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "22198011069",
-      "name": "Kit Conjunto 19 Pçs De Utensílios Facas Silicone e Plástico Cozinha Jogo Completo Batedeira Colher Pegador",
-      "sales": 3079,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19699759524",
-      "name": "Kit até 50 Unidade de Cabide Infantil Ideal para Enxoval - Escolha Cor e Quantidade Desejada",
-      "sales": 3071,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "25155478447",
-      "name": "MEDICUBE zero pore pad 2.0,zero pore pad mild 3types(original pad/refill)",
-      "sales": 3035,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "20798293895",
-      "name": "kit com 2 Mesas de Cabeceira MAX com porta celular – Compacta, Moderna e Funcional ( a mais vendida do Brasil",
-      "sales": 3024,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "57863165599",
-      "name": "Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios",
-      "sales": 3001,
-      "ratingStar": 4.8,
-      "commissionRate": 0.11,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "21399839116",
-      "name": "Lampião Luminária Carregador Solar Camping Usb Led Lanterna",
-      "sales": 2998,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19771589018",
-      "name": "Mancebo Cabideiro Chão Roupas 12 Ganchos Organizador Casaco Chapéu",
-      "sales": 2994,
-      "ratingStar": 4.8,
-      "commissionRate": 0.12,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "43314832668",
-      "name": "Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY",
-      "sales": 2977,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58266614870",
-      "name": "KIT de Utensílios Para Cozinha em Silicone e Bambu 12 Peças",
-      "sales": 2977,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58270709986",
-      "name": "Ventilador suporte polvo flexível portátil mesa carro bebê silencioso",
-      "sales": 2960,
-      "ratingStar": 5.0,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58250399366",
-      "name": "Cordão Luminária Fio C/ 20 LEDS 3 Metros Para Decoração 30916",
-      "sales": 2956,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18198180338",
-      "name": "Chaleira Elétrica Inox Portátil 1,8l Jarra Térmica Esquenta Chá Ferve Água Rápido Inma 110v ou 220v",
-      "sales": 2953,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "51202463928",
-      "name": "Sapateira Retrátil Inclinável 3 Portas Basculantes Organizador Multiuso Puxador Cava-Para Calçados Hall Entrada e Quarto",
-      "sales": 2943,
-      "ratingStar": 4.5,
-      "commissionRate": 0.08,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58260342838",
-      "name": "Kit Spa Facial 6 Peças Skincare Completo Limpeza e Massagem Relaxante Limpeza de Skincare Essencial",
-      "sales": 2942,
-      "ratingStar": 5.0,
-      "commissionRate": 0.03,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58251133312",
-      "name": "Porta Talheres Escorredor Organizador Aço Inox Vazado Pia Cozinha Portatil Suporte Talheres",
-      "sales": 2934,
-      "ratingStar": 4.9,
-      "commissionRate": 0.04,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23499011933",
-      "name": "Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede",
-      "sales": 2914,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23299674188",
-      "name": "Estante de Cozinha  4/5/6 Andares em Aço com Rodinhas Organizador Multiuso para Casa Cozinha Banheiro Quarto e Sala",
-      "sales": 2897,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58260043103",
-      "name": "Luminaria Sensor USB LED LUZ Noturna De Presença e Movimento 1/2/3PCS LUZ FRIO/LUZ QUENTE",
-      "sales": 2890,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22399365280",
-      "name": "Saco de lavar Tênis sapatos para máquina de lavar roupa Bolsa Anti Deformação 39 x 25cm",
-      "sales": 2875,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18499777394",
-      "name": "Sérum Crescimento Cílios e Sobrancelha Niraj 8ml",
-      "sales": 2873,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58256624715",
-      "name": "Rádio Portátil Bluetooth Painel Solar com lanterna BT TF USB Radio Retro Caixa de Som Usb Sd Am Fm multimídia",
-      "sales": 2873,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58264426449",
-      "name": "Bastão Pau de Selfie Bluetooth Retrátil suporte tripé para celular",
-      "sales": 2863,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58219256191",
-      "name": "KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT",
-      "sales": 2854,
-      "ratingStar": 4.8,
-      "commissionRate": 0.12,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23892138482",
-      "name": "Porta-Jóias Duplo Mini Portátil de Couro | Organizador Multifuncional para Bijuterias",
-      "sales": 2852,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23594149969",
-      "name": "Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros",
-      "sales": 2831,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22298458546",
-      "name": "Parafusadeira Furadeira impacto 3 funções 21V ou 48V Sem Fio 2 Baterias Acessórios Completo Maleta",
-      "sales": 2818,
+      "itemId": "19097375500",
+      "name": "Kit Porta de Correr até 80cm Natural Roldana Concava 4 Rodas",
+      "sales": 2527,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Ferramentas"
     },
     {
-      "itemId": "22894246754",
-      "name": "BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO",
-      "sales": 2796,
+      "itemId": "21698201803",
+      "name": "Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto",
+      "sales": 2514,
       "ratingStar": 4.7,
       "commissionRate": 0.16,
-      "category": "Perfumes"
+      "category": "Ferramentas"
     },
     {
-      "itemId": "58201279644",
-      "name": "KIT 2  Luz Noturna com Sensor Movimento LED Lâmpada Magnética Recarregável-Parede/Cabeceira para Corredor/Quarto/Escadas",
-      "sales": 2792,
+      "itemId": "19598262403",
+      "name": "Power Bank 20000mAh Portátil Display Digital Carregamento Rápido 4 Saídas Universal",
+      "sales": 2509,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
+      "category": "Tecnologia"
     },
     {
-      "itemId": "19797523723",
-      "name": "Esteira Para Sofá Porta Copos Suporte Para Controles Chaves Celulares Braço Poltrona Organizador",
-      "sales": 2786,
+      "itemId": "23593499944",
+      "name": "Suporte Para Celular Multifuncional 360 Drive Premium 3589",
+      "sales": 2491,
       "ratingStar": 4.6,
-      "commissionRate": 0.08,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58250181831",
-      "name": "Pipoqueira Elétrica Philco 2 em 1 Antiaderente 65g PPIE03A",
-      "sales": 2783,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18899305822",
-      "name": "Suporte De Base Com Rodinha Para Geladeira Fogão Máquina Lavar Lousa Base Carrinho até 200kg",
-      "sales": 2774,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22594445793",
-      "name": "2/4/8pcs Ganchos Autoadesivos Para Suporte Para Barra de Cortina Adesivo Instalação Sem Pregos e Ajuste",
-      "sales": 2773,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "20199773414",
-      "name": "Mini Processador Multifunções 120W - Kian",
-      "sales": 2741,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23596940037",
-      "name": "Funil Flexível Peças Plástico Sanfonado Óleo Motos Carros Gasolina Combustível Álcool",
-      "sales": 2733,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "25745811858",
-      "name": "Jogo de Panelas Legacy Antiaderente Revestimento Cerâmico 5 Peças Tampa de Vidro",
-      "sales": 2729,
-      "ratingStar": 4.9,
-      "commissionRate": 0.19,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19498596268",
-      "name": "Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção",
-      "sales": 2716,
-      "ratingStar": 4.8,
-      "commissionRate": 0.15,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22897433377",
-      "name": "Mini Projetor De Luz Noturna Estrela De Astronauta Decoração Para Galáxia Luz De Luminaria Girado Céu Estrelada",
-      "sales": 2705,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22694295490",
-      "name": "Creme Natyflora Cosméticos original 50g TM 1 unidade",
-      "sales": 2704,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58202589001",
-      "name": "KIT 3/6 Sacos de Armazenamento | Organizador de Guarda-Roupa Roupas Viagem Anti Poeira Umidade Dobrável Multiuso",
-      "sales": 2696,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18599922423",
-      "name": "Kit Skin Care Geleia de colágeno e olhos de gueixa kokeshi",
-      "sales": 2695,
-      "ratingStar": 4.9,
-      "commissionRate": 0.26,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23999245522",
-      "name": "Caixa de Som Bluetooth Potente Com 4 Alto Falantes Soundbar PC Notebook TV",
-      "sales": 2675,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58252834152",
-      "name": "Lavadora de Alta Pressão Kit Completo com Maleta e Bateria Recarregável para Carros e Uso Doméstico",
-      "sales": 2665,
-      "ratingStar": 4.7,
-      "commissionRate": 0.04,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58219057027",
-      "name": "Luminária Spot Solar p/ Parede Kit 2-6 pcs Impermeável (IP65) Luz Branca Quente 4/6/8 LEDs",
-      "sales": 2660,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19098752815",
-      "name": "Suporte Veicular Carro Para Celular 360 ° Giratório Universal Multifuncional Ventilacao Ar",
-      "sales": 2651,
-      "ratingStar": 4.9,
       "commissionRate": 0.03,
       "category": "Tecnologia"
     },
     {
-      "itemId": "23794156083",
-      "name": "Kit 10 Máscara Adesivo Removedor de Cravos a Base de Carvão de Bambu Limpeza Profunda dos Poros Nose Pore ORIGINAL",
-      "sales": 2618,
+      "itemId": "21499360913",
+      "name": "Suporte Celular Para-brisa Super Fixador Para Painel Carro",
+      "sales": 2469,
       "ratingStar": 4.5,
-      "commissionRate": 0.15,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58218163928",
-      "name": "Luminária UV LED de Mesa USB com Haste Flexível e Pedal Luz Ultravioleta Roxa Para Molde F1",
-      "sales": 2616,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "29776165755",
-      "name": "CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml",
-      "sales": 2605,
-      "ratingStar": 5.0,
-      "commissionRate": 0.28,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58220153241",
-      "name": "Cera Alien Carnaúba Automotiva 120g Espelhamento Tira Riscos e Queimado de Sol Brilho Proteção UV Carro Lataria",
-      "sales": 2593,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58205979239",
-      "name": "Principia Kit Limpa Hidrata e Protege c/ Gel de Limpeza GL-01 + Creme Hidratante CH-01 + Protetor Cor PS-05 FPS 70",
-      "sales": 2578,
-      "ratingStar": 4.9,
-      "commissionRate": 0.17,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "51608731933",
-      "name": "Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES",
-      "sales": 2578,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22498011626",
-      "name": "Smart Luminária Inteligente Ultra LED com sensor de movimento sem fio e Recarregável USB fino barra 10/20/30/50cm",
-      "sales": 2570,
-      "ratingStar": 4.7,
-      "commissionRate": 0.07,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "21599887999",
-      "name": "kit 1/2/3/4 Pomada Micosan Creme 50g Original - Tratamento Auxiliar  Micoses e Clareador de Manchas",
-      "sales": 2563,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "48455645740",
-      "name": "PROMOÇÃO！Atualizar！Suporte Para Celular e Tablet Dobrável Portátil Ajustável Apoio Mesa GEEK",
-      "sales": 2554,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
+      "commissionRate": 0.13,
       "category": "Tecnologia"
-    },
-    {
-      "itemId": "22993403731",
-      "name": "Kit Suporte Adesivo para Varão de Cortina - Instalação Sem Pregos e Ajuste Fácil",
-      "sales": 2551,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22894650386",
-      "name": "Cabides Veludo Para Roupas Antideslizante Com Gancho Giratório 360º Adulto Resistente Organizadores",
-      "sales": 2521,
-      "ratingStar": 4.9,
-      "commissionRate": 0.1,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "41573420120",
-      "name": "Fogão de Piso à Gás Braslar New Sirius 4 Bocas Preto Mesa Inox – Acendimento Manual",
-      "sales": 2508,
-      "ratingStar": 4.6,
-      "commissionRate": 0.06,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23998069453",
-      "name": "Pincel Automotivo Detalhamento Limpeza Interno Remoção Poeira Escova Multifuncional  Carro Macio Forma De Taça De Vinho",
-      "sales": 2501,
-      "ratingStar": 4.8,
-      "commissionRate": 0.05,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58251816037",
-      "name": "SANDUICHEIRA GRILL ELÉTRICA 2 EM 1 MULTIUSO INOX PRETA KAZA+",
-      "sales": 2497,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22493846646",
-      "name": "Filtro Purificador Arejador Com Filtro De Água Purificador Carvão Ativado 3 em 1 Bico Arejador Para Torneira De Cozinha",
-      "sales": 2482,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "49463815651",
-      "name": "Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo",
-      "sales": 2479,
-      "ratingStar": 4.7,
-      "commissionRate": 0.15,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23998851011",
-      "name": "Kit Skin care Rosa Mosqueta Limpeza de Pele Completo",
-      "sales": 2466,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Perfumes"
     }
   ],
   "rejected": {
-    "duplicate": 2011,
-    "not_enough_sales": 674,
+    "duplicate": 2149,
+    "not_enough_sales": 677,
     "rating_below_4_5_or_missing": 81
   },
-  "duplicateCandidatesRemoved": 5,
+  "duplicateCandidatesRemoved": 0,
   "searchErrors": 0,
-  "candidatePool": 1623,
+  "candidatePool": 1482,
   "minimums": {
     "sales": 100,
     "rating": 4.5,
@@ -1137,5 +417,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-11T01:57:22.925997-03:00"
+  "updatedAt": "2026-12-12T01:44:43.955938-03:00"
 }
