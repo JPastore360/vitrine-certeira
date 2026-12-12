@@ -50,6 +50,14 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Validar sintaxe dos scripts de coleta, SEO e inteligência comercial
+        run: |
+          python -m py_compile \
+            scripts/collect_shopee_bestsellers.py \
+            scripts/build_catalog_pages.py \
+            scripts/google_growth_bot.py \
+            scripts/seo_bot_quality_gate.py
+
       - name: Buscar os produtos mais vendidos na Shopee
         id: collector
         env:
