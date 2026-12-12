@@ -18,6 +18,8 @@ from urllib.parse import unquote, urlparse
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://vitrinecerteira.com.br"
 FEED_FILE = ROOT / "data" / "shopee-products.json"
+REPORT_FILE = ROOT / "data" / "shopee-bestsellers-report.json"
+GROWTH_REPORT_FILE = ROOT / "data" / "google-growth-report.json"
 SITEMAP_FILE = ROOT / "sitemap.xml"
 ROBOTS_FILE = ROOT / "robots.txt"
 HOME_FILE = ROOT / "index.html"
