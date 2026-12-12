@@ -98,7 +98,6 @@ def main() -> int:
                 "price": str(p.get("price") or ""),
                 "sales": int(sales),
                 "rating": round(rating, 2),
-                "commission_rate": round(commission, 5),
                 "growth_score": growth_score(p, max_sales, max_commission),
                 "affiliate_link_valid": is_https(p.get("affiliateUrl")),
                 "image_valid": is_https(p.get("image")),
