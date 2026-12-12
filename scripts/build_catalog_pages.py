@@ -114,6 +114,29 @@ def normal_name(value: object) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def meets_commercial_rules(item: dict) -> bool:
+    """Only expose products with real sales proof, strong rating and affiliate commission."""
+    try:
+        sales = float(item.get("sales") or 0)
+        rating = float(item.get("ratingStar") or 0)
+        commission = float(item.get("commissionRate") or 0)
+    except (TypeError, ValueError):
+        return False
+    name = str(item.get("name") or "").strip()
+    price = str(item.get("price") or "").strip()
+    image = str(item.get("image") or "").strip()
+    affiliate = str(item.get("affiliateUrl") or "").strip()
+    if not name or not price or "consulte na loja" in price.lower():
+        return False
+    return (
+        sales >= 100
+        and rating >= 4.5
+        and commission > 0
+        and valid_https(image)
+        and valid_https(affiliate)
+    )
+
+
 def read_static_products(home: str) -> list[dict]:
     start = home.find("const products = [")
     if start < 0:
@@ -153,6 +176,8 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
     for source in (feed_products, static_products):
         for raw in source:
             item = dict(raw)
+            if not meets_commercial_rules(item):
+                continue
             name = str(item.get("name") or "").strip()
             image = str(item.get("image") or "").strip()
             link = str(item.get("affiliateUrl") or "").strip()
@@ -372,7 +397,8 @@ def main() -> None:
     home = home[:grid_open.end()] + grid_content + home[grid_close:]
 
     # Embed the same feed in the initial document so the existing filters/search work immediately.
-    safe_feed_json = json.dumps({"products": feed_products}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    eligible_feed_products = [p for p in feed_products if meets_commercial_rules(p)]
+    safe_feed_json = json.dumps({"products": eligible_feed_products}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     feed_script = '<script id="vc-prerendered-feed" type="application/json">' + safe_feed_json + "</script>\n"
     home = re.sub(r'<script id="vc-prerendered-feed" type="application/json">[\s\S]*?</script>\s*', "", home)
     if "</head>" not in home:
@@ -385,12 +411,15 @@ def main() -> None:
   const node=document.getElementById('vc-prerendered-feed');
   if(!node)return;
   try{
+    const qualifies=p=>Number(p.sales||0)>=100&&Number(p.ratingStar||0)>=4.5&&Number(p.commissionRate||0)>0&&String(p.price||'').trim()!==''&&!/consulte na loja/i.test(String(p.price||''))&&String(p.affiliateUrl||'').startsWith('https://')&&String(p.image||'').startsWith('https://')&&Boolean(String(p.name||'').trim());
+    // Remove legacy static items that do not meet the same commercial rules as new products.
+    for(let i=products.length-1;i>=0;i--){if(!qualifies(products[i]))products.splice(i,1);}
     const feed=JSON.parse(node.textContent||'{}');
     const existing=new Set(products.map(p=>p.affiliateUrl).filter(Boolean));
     (Array.isArray(feed.products)?feed.products:[]).forEach(p=>{
       const affiliateUrl=String(p.affiliateUrl||'');
       const image=String(p.image||'');
-      if(!affiliateUrl.startsWith('https://')||!image.startsWith('https://')||!p.name||existing.has(affiliateUrl))return;
+      if(!qualifies(p)||!affiliateUrl.startsWith('https://')||!image.startsWith('https://')||!p.name||existing.has(affiliateUrl))return;
       products.push({
         name:String(p.name),category:String(p.category||'util'),
         categoryName:String(p.categoryName||'Achados'),
@@ -509,7 +538,9 @@ if(!window.__vcAffiliateTrackingBound){
     tree.write(SITEMAP_FILE, encoding="utf-8", xml_declaration=True)
 
     summary = {CATEGORY_META[key]["name"]: len(products) for key, products in products_by_category.items() if products}
-    print(f"HTML inicial: {len(all_products)} produtos com imagem e link afiliado.")
+    excluded_feed = len(feed_products) - len(eligible_feed_products)
+    print(f"HTML inicial: {len(all_products)} produtos elegíveis (vendas >=100, nota >=4,5 e comissão positiva).")
+    print(f"Feed: {len(feed_products)} registros; {excluded_feed} excluídos dos cards pelos critérios comerciais.")
     print(f"Páginas de categoria geradas: {len(generated_paths)}")
     print("Distribuição: " + ", ".join(f"{name}={count}" for name, count in summary.items()))
     print(f"Sitemap atualizado: {len(root.findall('sm:url', NS))} URLs.")
