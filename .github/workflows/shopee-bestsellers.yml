@@ -97,7 +97,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/shopee-products.json data/shopee-bestsellers-report.json data/google-growth-report.json index.html sitemap.xml achados/
+          git add data/shopee-products.json data/shopee-bestsellers-report.json data/google-growth-report.json index.html sitemap.xml achados/ guias/
           if git diff --cached --quiet; then
             echo "Nenhum produto novo ou alteração no relatório."
           else
