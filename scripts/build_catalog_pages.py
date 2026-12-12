@@ -208,7 +208,96 @@ COMMERCIAL_GUIDES = [
         ],
         "empty": "A seleção será preenchida quando houver modelos que atendam aos critérios comerciais e tenham correspondência com este guia."
     }
-]
+,
+    {
+        "slug": "suportes-para-celular",
+        "title": "Suporte para celular: compare modelos de mesa, carro e bicicleta",
+        "description": "Compare suportes para celular e tablet por tipo de fixação, ajuste, compatibilidade e estabilidade. Veja ofertas selecionadas.",
+        "h1": "Suportes para celular: escolha o modelo certo para cada uso",
+        "eyebrow": "GUIA DE COMPRA • ACESSÓRIOS",
+        "intro": "Um suporte de mesa atende a uma necessidade diferente de um suporte para carro ou bicicleta. Nesta seleção, reunimos modelos encontrados no catálogo e organizamos a comparação por tipo de uso. Antes de comprar, confira as medidas do aparelho, o sistema de fixação e as condições reais de utilização.",
+        "category": "tech",
+        "match": r"suporte.*(celular|smartphone|tablet)|suporte.*retrovisor|suporte.*painel",
+        "criteria": [
+            "Defina onde o suporte será usado: mesa, carro, moto, bicicleta, parede ou outra superfície.",
+            "Confira a faixa de tamanho do aparelho, a largura da capa e o peso máximo suportado.",
+            "Compare estabilidade, articulação, rotação, material e facilidade de ajuste.",
+            "Em suportes veiculares, confira o tipo de fixação e se ele não prejudica a visibilidade nem interfere nos comandos do veículo."
+        ],
+        "faqs": [
+            ("Qual suporte é melhor para usar na mesa?", "Compare a estabilidade da base, a regulagem de altura e inclinação, o espaço ocupado e a compatibilidade com o tamanho do aparelho."),
+            ("Todo suporte de carro serve em qualquer veículo?", "Não. A fixação pode ser por painel, para-brisa, saída de ar ou outro ponto. Confira o formato e as instruções do fabricante."),
+            ("O que observar em suporte para bicicleta ou moto?", "Verifique a faixa de tamanho do celular, a fixação compatível com o guidão e a segurança do conjunto para o tipo de percurso.")
+        ],
+        "empty": "Novos suportes serão exibidos quando os produtos correspondentes passarem pelos critérios comerciais da curadoria."
+    },
+    {
+        "slug": "caixas-de-som-bluetooth",
+        "title": "Caixa de som Bluetooth: como comparar modelos portáteis",
+        "description": "Compare caixas de som Bluetooth por potência informada, autonomia, conexões, proteção e tamanho. Veja opções selecionadas.",
+        "h1": "Caixas de som Bluetooth: o que comparar antes de escolher",
+        "eyebrow": "GUIA DE COMPRA • ÁUDIO",
+        "intro": "Uma caixa de som portátil pode ser usada em casa, viagens, encontros ou ambientes externos. O modelo adequado depende do volume necessário, da autonomia, do tamanho e das conexões. A seleção abaixo reúne ofertas identificadas no catálogo; confirme os dados técnicos na página da loja.",
+        "category": "tech",
+        "match": r"caixa.*som|speaker.*bluetooth",
+        "criteria": [
+            "Compare a potência em watts RMS quando informada e procure avaliações que descrevam o volume e a distorção em uso real.",
+            "Confira a autonomia anunciada, o tempo de recarga e o tipo de conector de energia.",
+            "Verifique Bluetooth, entradas USB, cartão de memória, rádio, microfone e pareamento estéreo apenas se forem recursos importantes para você.",
+            "Para uso externo, confira a classificação de resistência à água e poeira; não confunda termos promocionais com certificação técnica."
+        ],
+        "faqs": [
+            ("Quanto maior a potência, melhor o som?", "Potência sozinha não determina qualidade. Considere também projeto acústico, tamanho, distorção, bateria e avaliações de uso."),
+            ("Posso usar qualquer caixa Bluetooth na piscina?", "Não. Confira a classificação de proteção contra água e as restrições do fabricante. Resistência a respingos não significa que o produto pode ser submerso."),
+            ("O que significa TWS?", "Em alguns modelos, TWS permite parear duas caixas compatíveis para reprodução conjunta. Confirme se os modelos e versões suportam esse recurso.")
+        ],
+        "empty": "A seleção será preenchida quando caixas de som com dados comerciais suficientes estiverem disponíveis no catálogo."
+    },
+    {
+        "slug": "iluminacao-led-e-solar",
+        "title": "Luminárias LED e solares: compare opções para cada ambiente",
+        "description": "Compare luminárias LED, solares e de emergência por instalação, autonomia, potência, voltagem e uso indicado.",
+        "h1": "Iluminação LED e solar: como escolher a luminária adequada",
+        "eyebrow": "GUIA DE COMPRA • ILUMINAÇÃO",
+        "intro": "A iluminação correta depende do ambiente, da instalação e da finalidade: luz geral, apoio, jardim ou emergência. Reunimos produtos de iluminação encontrados no catálogo para facilitar a comparação. Confira fluxo luminoso, potência, temperatura de cor, proteção e requisitos de instalação na descrição do fabricante.",
+        "category": "casa",
+        "match": r"lumin[aá]ria solar|lumin[aá]ria.*mesa|plafon|luz de emerg[eê]ncia|refletor.*led|l[aâ]mpada.*led",
+        "exclude": r"ventilador|unhas|natal|casamento|festa|cortina",
+        "criteria": [
+            "Defina se a luminária será usada em ambiente interno, externo, jardim, corredor ou como iluminação de emergência.",
+            "Compare lúmens para avaliar a quantidade de luz; watts indicam consumo elétrico, não brilho por si só.",
+            "Confira voltagem, tipo de soquete, forma de instalação e temperatura de cor.",
+            "Em modelos solares, verifique autonomia anunciada, tempo de carga, posição do painel e classificação de proteção contra água e poeira."
+        ],
+        "faqs": [
+            ("Lâmpada com mais watts ilumina mais?", "Não necessariamente. Para comparar brilho, observe os lúmens. A potência em watts informa principalmente o consumo elétrico."),
+            ("Luminária solar funciona em local sombreado?", "A carga depende da exposição do painel à luz solar. Confira as orientações de posicionamento e a autonomia declarada pelo fabricante."),
+            ("Qual temperatura de cor escolher?", "Luz quente costuma ser usada em ambientes de descanso; luz neutra ou fria pode atender melhor tarefas e áreas de serviço. A preferência e o ambiente devem orientar a escolha.")
+        ],
+        "empty": "A seleção de iluminação será atualizada quando houver produtos relevantes que cumpram os critérios de qualidade."
+    },
+    {
+        "slug": "panelas-e-utensilios-de-cozinha",
+        "title": "Panelas e utensílios de cozinha: compare materiais e conjuntos",
+        "description": "Compare panelas e utensílios por material, revestimento, compatibilidade com fogão, tamanho e facilidade de limpeza.",
+        "h1": "Panelas e utensílios: o que conferir antes de comprar",
+        "eyebrow": "GUIA DE COMPRA • COZINHA",
+        "intro": "Um conjunto de panelas precisa combinar com o tipo de fogão, a rotina e o espaço disponível. Já os utensílios devem ser adequados ao revestimento e à forma de preparo. A seleção reúne opções identificadas no catálogo; confirme composição, medidas e instruções de uso na página do fabricante ou da loja.",
+        "category": "casa",
+        "match": r"panela|frigideira|jogo.*panelas|utens[ií]lios.*cozinha|kit.*utens[ií]lios",
+        "criteria": [
+            "Confira quais peças acompanham o conjunto, o diâmetro, a capacidade e o peso de cada panela.",
+            "Verifique a compatibilidade com fogão a gás, elétrico, vitrocerâmico ou indução; nem todo fundo funciona em indução.",
+            "Leia as instruções de uso e limpeza do revestimento e evite utensílios que possam danificá-lo.",
+            "Compare espessura, material dos cabos, tampas, garantia, preço por peça e custo de frete."
+        ],
+        "faqs": [
+            ("Toda panela antiaderente serve para indução?", "Não. A compatibilidade com indução depende da construção do fundo. Procure a indicação explícita do fabricante."),
+            ("Como cuidar de um revestimento antiaderente?", "Siga as instruções do fabricante, evite utensílios abrasivos e não aqueça a panela vazia se isso for desaconselhado."),
+            ("Vale mais comprar um conjunto grande?", "Depende do espaço, da frequência de preparo e das peças que você realmente usa. Compare o conteúdo e o preço por peça, não apenas a quantidade.")
+        ],
+        "empty": "Novas panelas e utensílios serão exibidos quando as ofertas correspondentes atenderem aos critérios comerciais."
+    }]
 
 
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
