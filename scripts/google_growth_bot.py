@@ -120,7 +120,7 @@ def main() -> int:
             sitemap_status = "invalid_xml"
 
     home = HOME_FILE.read_text(encoding="utf-8", errors="replace") if HOME_FILE.is_file() else ""
-    measurement_ids = sorted(set(re.findall(r"gtag/js\\?id=(G-[A-Z0-9]+)", home)))
+    measurement_ids = sorted(set(re.findall(r"gtag/js\?id=(G-[A-Z0-9]+)", home)))
     affiliate_event_installed = "affiliate_click" in home and 'rel~="sponsored"' in home
     ga_status = "configured" if measurement_ids and affiliate_event_installed else "incomplete"
 
@@ -163,7 +163,7 @@ def main() -> int:
     }
 
     REPORT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    REPORT_FILE.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     summary = [
         "## Vitrine Certeira — Google Growth Bot",
         f"- Catálogo: **{len(products)}** registros.",
@@ -174,14 +174,14 @@ def main() -> int:
         "- Canal de divulgação configurado: **Google orgânico**; redes sociais não são usadas.",
         "- Pedidos e comissões confirmados: **não inferidos por cliques**.",
     ]
-    print("\\n".join(summary))
+    print("\n".join(summary))
     summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary_path:
         with open(summary_path, "a", encoding="utf-8") as out:
-            out.write("\\n".join(summary) + "\\n")
-            out.write("\\n### Produtos prioritários (pontuação comercial)\\n")
+            out.write("\n".join(summary) + "\n")
+            out.write("\n### Produtos prioritários (pontuação comercial)\n")
             for item in ranked[:10]:
-                out.write(f"- {item['name']} — score {item['growth_score']}, vendas {item['sales']}, nota {item['rating']:.1f}\\n")
+                out.write(f"- {item['name']} — score {item['growth_score']}, vendas {item['sales']}, nota {item['rating']:.1f}\n")
     return 0
 
 if __name__ == "__main__":
