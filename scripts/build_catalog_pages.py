@@ -217,7 +217,7 @@ COMMERCIAL_GUIDES = [
         "eyebrow": "GUIA DE COMPRA • ACESSÓRIOS",
         "intro": "Um suporte de mesa atende a uma necessidade diferente de um suporte para carro ou bicicleta. Nesta seleção, reunimos modelos encontrados no catálogo e organizamos a comparação por tipo de uso. Antes de comprar, confira as medidas do aparelho, o sistema de fixação e as condições reais de utilização.",
         "category": "tech",
-        "match": r"suporte\\s*(para\\s*)?(celular|smartphone|tablet)|suporte.*(carro|veicular|moto|bicicleta|bike)",
+        "match": r"suporte\s*(para\s*)?(celular|smartphone|tablet)|suporte.*(carro|veicular|moto|bicicleta|bike)",
         "exclude": r"controle remoto|lente|ampliadora|patch|cordão",
         "criteria": [
             "Defina onde o suporte será usado: mesa, carro, moto, bicicleta, parede ou outra superfície.",
