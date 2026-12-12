@@ -217,7 +217,8 @@ COMMERCIAL_GUIDES = [
         "eyebrow": "GUIA DE COMPRA • ACESSÓRIOS",
         "intro": "Um suporte de mesa atende a uma necessidade diferente de um suporte para carro ou bicicleta. Nesta seleção, reunimos modelos encontrados no catálogo e organizamos a comparação por tipo de uso. Antes de comprar, confira as medidas do aparelho, o sistema de fixação e as condições reais de utilização.",
         "category": "tech",
-        "match": r"suporte.*(celular|smartphone|tablet)|suporte.*retrovisor|suporte.*painel",
+        "match": r"suporte\\s*(para\\s*)?(celular|smartphone|tablet)|suporte.*(carro|veicular|moto|bicicleta|bike)",
+        "exclude": r"controle remoto|lente|ampliadora|patch|cordão",
         "criteria": [
             "Defina onde o suporte será usado: mesa, carro, moto, bicicleta, parede ou outra superfície.",
             "Confira a faixa de tamanho do aparelho, a largura da capa e o peso máximo suportado.",
@@ -262,7 +263,7 @@ COMMERCIAL_GUIDES = [
         "intro": "A iluminação correta depende do ambiente, da instalação e da finalidade: luz geral, apoio, jardim ou emergência. Reunimos produtos de iluminação encontrados no catálogo para facilitar a comparação. Confira fluxo luminoso, potência, temperatura de cor, proteção e requisitos de instalação na descrição do fabricante.",
         "category": "casa",
         "match": r"lumin[aá]ria solar|lumin[aá]ria.*mesa|plafon|luz de emerg[eê]ncia|refletor.*led|l[aâ]mpada.*led",
-        "exclude": r"ventilador|unhas|natal|casamento|festa|cortina",
+        "exclude": r"ventilador|unhas|natal|casamento|festa|cortina|bluetooth|caixa de som",
         "criteria": [
             "Defina se a luminária será usada em ambiente interno, externo, jardim, corredor ou como iluminação de emergência.",
             "Compare lúmens para avaliar a quantidade de luz; watts indicam consumo elétrico, não brilho por si só.",
@@ -285,6 +286,7 @@ COMMERCIAL_GUIDES = [
         "intro": "Um conjunto de panelas precisa combinar com o tipo de fogão, a rotina e o espaço disponível. Já os utensílios devem ser adequados ao revestimento e à forma de preparo. A seleção reúne opções identificadas no catálogo; confirme composição, medidas e instruções de uso na página do fabricante ou da loja.",
         "category": "casa",
         "match": r"panela|frigideira|jogo.*panelas|utens[ií]lios.*cozinha|kit.*utens[ií]lios",
+        "exclude": r"escova|dispenser|organizador|suporte|ovo|misturador|batedor|gancho|limpeza",
         "criteria": [
             "Confira quais peças acompanham o conjunto, o diâmetro, a capacidade e o peso de cada panela.",
             "Verifique a compatibilidade com fogão a gás, elétrico, vitrocerâmico ou indução; nem todo fundo funciona em indução.",
