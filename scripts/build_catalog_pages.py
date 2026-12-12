@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import html
 import json
+import math
 import re
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -171,7 +172,7 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
     output = []
     seen_links = set()
     seen_ids = set()
-    seen_names = []
+    seen_names: dict[tuple[str, int], list[str]] = {}
     # Prefer official current feed data to older inline listings.
     for source in (feed_products, static_products):
         for raw in source:
@@ -188,8 +189,13 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
             normalized = normal_name(name)
             if link_key in seen_links or (item_id and item_id in seen_ids):
                 continue
-            # Remove only near-identical titles, not ordinary products in the same family.
-            if any(SequenceMatcher(None, normalized, prior).ratio() >= 0.97 for prior in seen_names):
+            # Compare only near-identical title buckets to avoid quadratic work on large catalogs.
+            # Products with the same item ID or affiliate URL are still deduplicated exactly above.
+            name_bucket = (normalized[:10], len(normalized) // 20)
+            candidates = []
+            for length_bucket in (name_bucket[1] - 1, name_bucket[1], name_bucket[1] + 1):
+                candidates.extend(seen_names.get((name_bucket[0], length_bucket), []))
+            if any(SequenceMatcher(None, normalized, prior).ratio() >= 0.97 for prior in candidates):
                 continue
             item["name"] = name
             item["image"] = image
@@ -203,7 +209,31 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
             seen_links.add(link_key)
             if item_id:
                 seen_ids.add(item_id)
-            seen_names.append(normalized)
+            seen_names.setdefault(name_bucket, []).append(normalized)
+
+    # Put the strongest commercial offers first on the homepage and category pages.
+    max_sales = max((max(0.0, float(p.get("sales") or 0)) for p in output), default=0.0)
+    max_commission = max((max(0.0, float(p.get("commissionRate") or 0)) for p in output), default=0.0)
+
+    def commercial_score(item: dict) -> float:
+        sales = max(0.0, float(item.get("sales") or 0))
+        rating = min(5.0, max(0.0, float(item.get("ratingStar") or 0)))
+        commission = max(0.0, float(item.get("commissionRate") or 0))
+        sales_score = 100.0 * math.log1p(sales) / math.log1p(max_sales) if max_sales > 0 else 0.0
+        rating_score = rating * 20.0
+        commission_score = min(100.0, 100.0 * commission / max_commission) if max_commission > 0 else 0.0
+        return round(0.55 * sales_score + 0.30 * rating_score + 0.15 * commission_score, 2)
+
+    for item in output:
+        item["growthScore"] = commercial_score(item)
+    output.sort(
+        key=lambda item: (
+            float(item.get("growthScore") or 0),
+            float(item.get("sales") or 0),
+            float(item.get("ratingStar") or 0),
+        ),
+        reverse=True,
+    )
     return output
 
 
@@ -397,7 +427,7 @@ def main() -> None:
     home = home[:grid_open.end()] + grid_content + home[grid_close:]
 
     # Embed the same feed in the initial document so the existing filters/search work immediately.
-    eligible_feed_products = [p for p in feed_products if meets_commercial_rules(p)]
+    eligible_feed_products = prepare_products(feed_products, [])
     safe_feed_json = json.dumps({"products": eligible_feed_products}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
     feed_script = '<script id="vc-prerendered-feed" type="application/json">' + safe_feed_json + "</script>\n"
     home = re.sub(r'<script id="vc-prerendered-feed" type="application/json">[\s\S]*?</script>\s*', "", home)
