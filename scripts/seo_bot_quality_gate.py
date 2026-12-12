@@ -24,6 +24,15 @@ SITEMAP_FILE = ROOT / "sitemap.xml"
 ROBOTS_FILE = ROOT / "robots.txt"
 HOME_FILE = ROOT / "index.html"
 
+COMMERCIAL_GUIDE_SLUGS = [
+    "tira-manchas-e-limpeza",
+    "fones-bluetooth",
+    "organizadores-para-casa",
+    "cuidados-automotivos",
+    "ventiladores-para-casa",
+]
+
+
 CATEGORY_SLUGS = {
     "tech": "tecnologia",
     "fitness": "academia-fitness",
@@ -244,12 +253,24 @@ def main() -> int:
         page_path = ROOT / "achados" / slug / "index.html"
         category_pages.append(inspect_page(page_path, url, errors, True))
 
+    commercial_guide_pages = []
+    for slug in COMMERCIAL_GUIDE_SLUGS:
+        guide_url = f"{BASE_URL}/guias/{slug}/"
+        if f"/guias/{slug}/" not in sitemap_paths:
+            add_error(errors, f"Guia comercial fora do sitemap: {guide_url}")
+        guide_path = ROOT / "guias" / slug / "index.html"
+        metadata = inspect_page(guide_path, guide_url, errors, True)
+        if metadata and metadata.get("sponsored_links", 0) < 1:
+            add_error(errors, f"Guia comercial sem produtos afiliados: {guide_url}")
+        commercial_guide_pages.append(metadata)
+
     report = {
         "status": "failed" if errors else "passed",
         "feed_products": len(products),
         "unique_affiliate_links": len(seen_links),
         "sitemap_urls": len(locs),
         "category_pages_checked": len(category_pages),
+        "commercial_guide_pages_checked": len(commercial_guide_pages),
         "category_product_counts": {
             CATEGORY_SLUGS[key]: count for key, count in sorted(category_counts.items())
         },
