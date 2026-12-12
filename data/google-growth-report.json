@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:30:28.236178-03:00",
+  "generated_at": "2026-12-12T10:56:08.861585-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
@@ -7,6 +7,15 @@
     "total_records": 1436,
     "valid_cards_with_image_price_and_affiliate_link": 1436,
     "products_meeting_sales_rating_and_commission_rules": 1431,
+    "products_eligible_for_public_listing": 1431,
+    "products_excluded_from_public_listing": 5,
+    "public_listing_rules": {
+      "minimum_sales": 100,
+      "minimum_rating": 4.5,
+      "commission": "positive",
+      "price": "required",
+      "image_and_affiliate_link": "valid_https"
+    },
     "category_counts": {
       "Academia & Fitness": 248,
       "Agro": 89,
@@ -588,7 +597,7 @@
     ],
     "affiliate_click_event_installed": true,
     "ga4_status": "configured",
-    "search_console_api_connected": false
+    "search_console_data_imported_by_this_bot": false
   },
   "measurement_limits": {
     "affiliate_clicks": "O código do site envia o evento affiliate_click ao GA4.",
