@@ -123,4 +123,34 @@
     <priority>0.8</priority>
     <lastmod>2026-12-12</lastmod>
   </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/guias/tira-manchas-e-limpeza/</loc>
+    <priority>0.85</priority>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/guias/fones-bluetooth/</loc>
+    <priority>0.85</priority>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/guias/organizadores-para-casa/</loc>
+    <priority>0.85</priority>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/guias/cuidados-automotivos/</loc>
+    <priority>0.85</priority>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/guias/ventiladores-para-casa/</loc>
+    <priority>0.85</priority>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+  </url>
 </urlset>

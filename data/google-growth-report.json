@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T10:56:08.861585-03:00",
+  "generated_at": "2026-12-12T11:06:03.145458-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
@@ -589,7 +589,7 @@
   },
   "google_presence": {
     "sitemap_status": "valid",
-    "sitemap_url_count": 22,
+    "sitemap_url_count": 27,
     "sitemap_homepage_included": true,
     "robots_txt_present": true,
     "ga4_measurement_ids_detected": [
