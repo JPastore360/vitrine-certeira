@@ -1,415 +1,1148 @@
 {
   "date": "2026-12-12",
-  "target": 10,
+  "target": 100,
+  "alreadyAddedToday": 10,
+  "remainingTarget": 90,
   "mode": "daily",
-  "added": 10,
+  "added": 90,
   "searches": [
     {
       "keyword": "fone bluetooth",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "celular smartphone",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "carregador usb c",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "limpeza",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "skincare",
       "category": "Perfumes",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "organizacao",
       "category": "Utilidades",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "halteres musculacao",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "suporte celular",
       "category": "Tecnologia",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "ventilador mesa",
       "category": "Casa & Cozinha",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "pulverizador manual",
       "category": "Agro",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
       "keyword": "colchonete exercicios",
       "category": "Academia & Fitness",
-      "returned": 100,
+      "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     }
   ],
   "selected": [
     {
-      "itemId": "55865986117",
-      "name": "JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea",
-      "sales": 35717,
-      "ratingStar": 5.0,
-      "commissionRate": 0.13,
+      "itemId": "55260497129",
+      "name": "Kit Estética Automotiva Vonixx V-Floc Tok Final Intense 240ml Pneu Pretinho Pano Pincel E Aplicador",
+      "sales": 3877,
+      "ratingStar": 4.9,
+      "commissionRate": 0.14,
+      "growthScore": 91.64,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58214135072",
+      "name": "Revitalizador de Plásticos Reviva Plast Vênus Car 200ML Alta Durabilidade Restaurador Automotivo Interno e Externo",
+      "sales": 1980,
+      "ratingStar": 4.8,
+      "commissionRate": 0.23,
+      "growthScore": 91.23,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22697502615",
+      "name": "Perfume Masculino Lattitude Brave Hinode 100ml",
+      "sales": 967,
+      "ratingStar": 4.9,
+      "commissionRate": 0.29,
+      "growthScore": 90.16,
       "category": "Perfumes"
     },
     {
-      "itemId": "21197505669",
-      "name": "Suporte de Celular GPS Carro Resistente Ajuste Rotação 360 Base",
-      "sales": 3452,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23993565028",
-      "name": "Suporte Celular Carro Veicular Trava Automática anti queda",
-      "sales": 2607,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23594688900",
-      "name": "Headsets Fones de ouvido Bluetooth sem fio Colorido Dobrável Para Jogos Com Microfone",
-      "sales": 2605,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "46013185900",
-      "name": "Parafusadeira Furadeira Com 48V Bateria 2 Velocidades Uso Doméstico Com Baterias Duplas E Caixa De Ferramentas",
-      "sales": 2531,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "19097375500",
-      "name": "Kit Porta de Correr até 80cm Natural Roldana Concava 4 Rodas",
-      "sales": 2527,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "21698201803",
-      "name": "Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto",
-      "sales": 2514,
+      "itemId": "18698799993",
+      "name": "Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports",
+      "sales": 2387,
       "ratingStar": 4.7,
-      "commissionRate": 0.16,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "19598262403",
-      "name": "Power Bank 20000mAh Portátil Display Digital Carregamento Rápido 4 Saídas Universal",
-      "sales": 2509,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
+      "commissionRate": 0.15,
+      "growthScore": 87.73,
       "category": "Tecnologia"
     },
     {
-      "itemId": "23593499944",
-      "name": "Suporte Para Celular Multifuncional 360 Drive Premium 3589",
-      "sales": 2491,
+      "itemId": "20456488740",
+      "name": "Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D' Água Externa 3 Modos Iluminação Casa Decoração",
+      "sales": 2170,
+      "ratingStar": 4.8,
+      "commissionRate": 0.15,
+      "growthScore": 87.7,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "29838973263",
+      "name": "Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D'água De Carro",
+      "sales": 2453,
+      "ratingStar": 4.7,
+      "commissionRate": 0.14,
+      "growthScore": 87.4,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "47550807236",
+      "name": "Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium",
+      "sales": 1998,
+      "ratingStar": 4.9,
+      "commissionRate": 0.14,
+      "growthScore": 87.23,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "49466540071",
+      "name": "Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento",
+      "sales": 1946,
+      "ratingStar": 4.9,
+      "commissionRate": 0.14,
+      "growthScore": 87.06,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58269551385",
+      "name": "Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca",
+      "sales": 2102,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 87.05,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22998858410",
+      "name": "Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°",
+      "sales": 2227,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 86.84,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58268023974",
+      "name": "KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL",
+      "sales": 1465,
+      "ratingStar": 4.8,
+      "commissionRate": 0.18,
+      "growthScore": 86.64,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22794149442",
+      "name": "Suporte Tablet e Celular Metálico Rotativo de Liga de Alumínio Resistente Elegante e Totalmente Ajustável",
+      "sales": 1895,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 86.36,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "43603374213",
+      "name": "Le Parfum AUDACITY masculino 75ml",
+      "sales": 1383,
+      "ratingStar": 4.8,
+      "commissionRate": 0.17,
+      "growthScore": 85.74,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "28686594574",
+      "name": "Almofada De Sucção De Silicone Para Dispositivo Elétrico De Celular , Ventosa De Borracha Com Suporte",
+      "sales": 2185,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "growthScore": 85.67,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "56907337811",
+      "name": "Caixa de Som Portátil 20W Impermeável com Bluetooth USB Tipo C MicroSD Som Limpo e Potente",
+      "sales": 1983,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 85.63,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58216309711",
+      "name": "KIT 3 Panos Microfibra Premium Gigantes 60x80 para Limpeza Automotiva Casa em Vários Cores",
+      "sales": 1660,
+      "ratingStar": 4.8,
+      "commissionRate": 0.14,
+      "growthScore": 85.4,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22092582205",
+      "name": "Suporte de Celular Fixação Para Parede De Controle Remoto Com Adesivo",
+      "sales": 2216,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "growthScore": 85.25,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58206192037",
+      "name": "Kit 5 Bodysplash Masculinos Famosos Perfumes Arabes Spray 60ml",
+      "sales": 1924,
+      "ratingStar": 4.6,
+      "commissionRate": 0.14,
+      "growthScore": 85.18,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "46806231294",
+      "name": "Fone KZ EDX Pro Profissional Intra-auricular Driver Dinâmico Magnético 10mm Original Gamer ou Case Protetora para Fone",
+      "sales": 1345,
+      "ratingStar": 4.9,
+      "commissionRate": 0.15,
+      "growthScore": 85.12,
+      "category": "Games"
+    },
+    {
+      "itemId": "58208469031",
+      "name": "Suporte Multifuncional Reutilizável com Ventosas Dupla Face p/ Celular | Fixação e Praticidade em Superfícies Lisas",
+      "sales": 1846,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 84.99,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "3384826272",
+      "name": "Luminaria Mini Com Projeções Espaciais Ou Reflexos Abajur Infantil Céu Estrelado Lua Usb Iluminação Colorida 360º",
+      "sales": 1655,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 84.86,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23098130556",
+      "name": "Snow Foam Pulverizador Manual Borrifador Alta Pressão 2 Litros Espuma Automotivo Lavagem Carro Moto",
+      "sales": 1268,
+      "ratingStar": 4.8,
+      "commissionRate": 0.16,
+      "growthScore": 84.64,
+      "category": "Agro"
+    },
+    {
+      "itemId": "51551740372",
+      "name": "Caixa de Som Bluetooth JBL Boombox 4, com Auracast, IP68 Bivolt Preta",
+      "sales": 2407,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 84.33,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22694181207",
+      "name": "Perfume Árabe Masculino Intense Men Eau de Parfum 100ml",
+      "sales": 1548,
+      "ratingStar": 4.7,
+      "commissionRate": 0.14,
+      "growthScore": 84.33,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "53468969478",
+      "name": "Removedor de Ferrugem Automotivo Uno Clean 500ml Spray para Moto Carro Motor Peças Metálicas Ferramentas e Chassi",
+      "sales": 2408,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 84.17,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "17690009744",
+      "name": "Luminária Abajur de Mesa LED Luz Recarregável Touch Haste Flexível Lâmpada De Estudo Sem Fio BigTech",
+      "sales": 2156,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 84.12,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22101448576",
+      "name": "kit 2/3/5  Luminária Solar 100 Led Solar Light With Sensor For Outdoor Garden Waterproof Solar Led Light Lamp",
+      "sales": 2270,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 83.86,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23193576254",
+      "name": "Luminária Kit 3 Lâmpada Led Spot Sem Fio Controle Remoto Lâmpada Led Sem Fio",
+      "sales": 1379,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 83.65,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "18199529292",
+      "name": "BUBA Luminária Led Luz Noturna com Sensor Automático Quarto Bebê 13144",
+      "sales": 2372,
+      "ratingStar": 4.8,
+      "commissionRate": 0.06,
+      "growthScore": 83.63,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58215693918",
+      "name": "Lustre Pendente Luminaria De Teto Led Moderna Quadrada Quarto Dourado Sala Corredor Mesa Jantar 22w 127/220v",
+      "sales": 2133,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 83.44,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23498738268",
+      "name": "BODY SPLASH MASCULINO MIDTOWN 200ML - PRIMACIAL PERFUME FRESCO AMADEIRADO",
+      "sales": 1051,
+      "ratingStar": 4.8,
+      "commissionRate": 0.16,
+      "growthScore": 83.39,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "58206210370",
+      "name": "Basike 100 modos Ventilador De Mesa 30db Baixo ruído 5000mah Bateria com duração de 7H",
+      "sales": 1584,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 83.1,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "46708139953",
+      "name": "Bomba Costal Pulverizador Veneno Agrícola Manual 20 Litros Speedmax Resistente Com Alça",
+      "sales": 980,
+      "ratingStar": 4.8,
+      "commissionRate": 0.16,
+      "growthScore": 82.93,
+      "category": "Agro"
+    },
+    {
+      "itemId": "20798026236",
+      "name": "Mini Ventilador Portátil Silencioso Recarregável  Mão/Mesa com Suporte de Celular.",
+      "sales": 2445,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 82.88,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58203229098",
+      "name": "Kit 10-20 Luminária Spot Led 10w Embutir Quadrado Redondo Direcionável Branco Frio/Quente/Neutro LUM",
+      "sales": 1791,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 82.88,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22694066991",
+      "name": "Alaxe5 Geração Alto Falante Original Envio Imediato Melhor Preço",
+      "sales": 1967,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 82.82,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58208063237",
+      "name": "1 ou 2 Pulverizador de Pressão 1,5L Borrifador Manual Jardim Limpeza",
+      "sales": 1113,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 82.82,
+      "category": "Agro"
+    },
+    {
+      "itemId": "19199870733",
+      "name": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
+      "sales": 1741,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 82.69,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58219444966",
+      "name": "Perfumes Body Splash Masculinos 200ml Importados Fixação Longa Duração Deo Colônia NeoNoble",
+      "sales": 1483,
+      "ratingStar": 4.7,
+      "commissionRate": 0.11,
+      "growthScore": 82.5,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "40534196101",
+      "name": "Ventilador Mesa e Parede 180W 8 Pás 50cm WAP FLOW TURBO WV03ES 127V",
+      "sales": 1799,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 82.39,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22398859733",
+      "name": "Mini Ventilador Portátil 5 Modos Dobrável Digital USB Recarregável Mesa Escritório Presente",
+      "sales": 2245,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 82.32,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58212890521",
+      "name": "Kit 5 Pincéis Automotivos Detalhamento Limpeza Interno e Externo",
+      "sales": 2045,
+      "ratingStar": 4.8,
+      "commissionRate": 0.05,
+      "growthScore": 82.13,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "47459978276",
+      "name": "Caixa de som Bluetooth portátil com bateria de longa duração e iluminação ambiente RGB, perfeita para praias e festas",
+      "sales": 1167,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 82.1,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "53318329121",
+      "name": "Colchonete para Academia 90x40 cm Espuma D23 Fit Mat Yoga e Pilates Exercícios Impermeável Utiliz",
+      "sales": 1905,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 82.09,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "49266898969",
+      "name": "Intense Men Perfume Masculino 100ml - Beleza Que Só",
+      "sales": 1006,
+      "ratingStar": 4.8,
+      "commissionRate": 0.14,
+      "growthScore": 82.07,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23394279595",
+      "name": "Ventilador de Teto 100w Bivolt 6 helices Oval LED Com bulbo 3 Cores E27 Controle Função Timing Luminária de Teto Ventila",
+      "sales": 2363,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 82.06,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58264199595",
+      "name": "KINETX Chave De Impacto Parafusadeira Furadeira Elétrica 3200RPM Profissional Bivolt com 2 Baterias e Kit Maleta",
+      "sales": 1461,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 82.04,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "48518033982",
+      "name": "KIT 2 BODY SPLASH MASCULINO ZAHAD + NUIT ABSOLUE CÍTRICO AMADEIRADO ESPECIADO",
+      "sales": 1077,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 82.0,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23994354386",
+      "name": "COLCHONETE ACADEMIA IMPERMEÁVEL 90 x 40 x 2CM ESPUMA D20 TREINO YOGA PILATES EXERCÍCIO ABDOMINAL ESCOLA",
+      "sales": 2321,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 81.94,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "48162338874",
+      "name": "Nautica Voyage Masculino Eau de Toilette 100ml",
+      "sales": 1124,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 81.85,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23094633667",
+      "name": "Caixa Som Bluetooth KTS Potente Recarregavel Radio FM Portatil LED Alto Falante Compacto",
+      "sales": 1132,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "growthScore": 81.82,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58254764131",
+      "name": "Kit 02 Perfumes Masculinos Árabes 100ml",
+      "sales": 1026,
+      "ratingStar": 4.7,
+      "commissionRate": 0.14,
+      "growthScore": 81.6,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23193935526",
+      "name": "Luminárias Led S/ Fio Com Sensor Presença Usb Recarregável Luz Quente e Fria",
+      "sales": 1092,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "growthScore": 81.58,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22492844651",
+      "name": "Fones de Ouvido gamer Bluetooth Com Microfone",
+      "sales": 2328,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 81.36,
+      "category": "Games"
+    },
+    {
+      "itemId": "23999166202",
+      "name": "Parafusadeira Furadeira Impacto Brushless 48v 10mm 2 Baterias Sem Fio",
+      "sales": 1943,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 81.36,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22897494215",
+      "name": "Ventilador de Mesa Britânia 40cm BVT400 150W Preto",
+      "sales": 1939,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 81.34,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "44230742944",
+      "name": "Kit Jogo De Panelas Brasilia 8 Peças Antiaderente Teflon",
+      "sales": 2012,
+      "ratingStar": 4.5,
+      "commissionRate": 0.07,
+      "growthScore": 81.26,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58269881419",
+      "name": "Parafusadeira Furadeira De Impacto 12V Sem Fio Epsilon EPS-8572 com 2 Baterias ou 1 Bateria Portátil",
+      "sales": 1891,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 81.17,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23598777709",
+      "name": "Controle Joystick Bluetooth Universal + cabo usb + suporte para Celular Tablet Android Ipad",
+      "sales": 1883,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 81.15,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22498803972",
+      "name": "Luminária 1 2 3 ou 4 Unidades Abajur Luz Noturno Led Tomada Bivolt",
+      "sales": 1873,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 81.11,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58262884933",
+      "name": "Kit 5 Perfumes Masculinos 100ml | Fragrâncias Variadas de Alta Fixação | Ideal para Present",
+      "sales": 877,
+      "ratingStar": 4.7,
+      "commissionRate": 0.15,
+      "growthScore": 81.07,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23094302247",
+      "name": "Caixa de Som Bluetooth Portátil Mini – Som Potente, Rádio FM e Design Compacto",
+      "sales": 1379,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "growthScore": 81.06,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "9853949121",
+      "name": "Capacete Fechado Automático Pro Tork Sport Moto 788",
+      "sales": 2031,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 81.05,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23998779906",
+      "name": "Inova caixa de som bluetooth tws Luz RGB Xtreme 4 Pen Drive FM Tipo-C Resistente A Água IPX6 Caixinha de Som Boombox",
+      "sales": 991,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 81.02,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23698860115",
+      "name": "Ventilador de mesa 30 cm 6 pás 3 velocidades - Turbo 6 Ventisol",
+      "sales": 1346,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 80.98,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22094981741",
+      "name": "Caixa de Som Portátil Bluetooth 50W TWS LED/USB/SD/FM com Graves Potentes",
+      "sales": 1448,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 80.95,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23091081617",
+      "name": "Frigideira Wok Antiaderente 32 cm Tampa de Vidro Profissional",
+      "sales": 1820,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 80.92,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23294205061",
+      "name": "Suporte para Garrafa de Água Bolsa para Celular Manga para Garrafa de Água para Caminhada e Trekking",
+      "sales": 1818,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 80.91,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58253866047",
+      "name": "Ventilador De Ar Portátil Para Escritório Umidificador Com Led e Reservatório De Água",
+      "sales": 2371,
       "ratingStar": 4.6,
       "commissionRate": 0.03,
+      "growthScore": 80.88,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58254952015",
+      "name": "Caixa De Som C/ 2 Microfones Bluetooth 5.0 Karaokê Luzes led, Entretenimento em Casa",
+      "sales": 1239,
+      "ratingStar": 4.8,
+      "commissionRate": 0.09,
+      "growthScore": 80.87,
       "category": "Tecnologia"
     },
     {
-      "itemId": "21499360913",
-      "name": "Suporte Celular Para-brisa Super Fixador Para Painel Carro",
-      "sales": 2469,
-      "ratingStar": 4.5,
+      "itemId": "58212351660",
+      "name": "Adaptador USB-C 3 Em 1 Leitor De Cartão SD Micro SD Com USB",
+      "sales": 1239,
+      "ratingStar": 4.8,
+      "commissionRate": 0.09,
+      "growthScore": 80.87,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58265061170",
+      "name": "Perfume Masculino 100ml Fragrância Amadeirada Marcante",
+      "sales": 984,
+      "ratingStar": 4.7,
       "commissionRate": 0.13,
+      "growthScore": 80.8,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22198455145",
+      "name": "Frigideira Eletrica Antiaderente Chapa Assadeira Grill Multifuncional 600W 110v ou 220v",
+      "sales": 2341,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 80.79,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58207133504",
+      "name": "Caixa de som Bluetooth portátil com iluminação RGB potência de compatível com TWS entrada para  essencial para festas",
+      "sales": 1944,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.76,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23197903598",
+      "name": "Hub Cabo USB 3.0 Adaptador 4 e 7 Portas Alta Velocidade Notebook PC Teclado 5Gbps Speed Pen Drive",
+      "sales": 866,
+      "ratingStar": 4.9,
+      "commissionRate": 0.12,
+      "growthScore": 80.64,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23394735827",
+      "name": "Caixa de Som K12 Bluetooth Portátil com 1 ou 2 Microfones Mini Alto-Falante Karaokê",
+      "sales": 2071,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 80.58,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58200603103",
+      "name": "Luminária Solar 100 Led Com Sensor Prova D'Água Refletor Solar Parede Luz Led Solar Luminaria para Jardim Solar",
+      "sales": 1883,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.55,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22194652188",
+      "name": "ORIGINAL - Caixa de som com Bluetooth, Led modelo Alexa DE UM APARELHO SUPER BASS",
+      "sales": 1396,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 80.54,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58203263616",
+      "name": "Headset Gamer 7.1 Surround Rgb Delta-f7140 Com Microfone Para Pc E Console",
+      "sales": 783,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 80.48,
+      "category": "Games"
+    },
+    {
+      "itemId": "58201950240",
+      "name": "Fone De Ouvido Qkz Ak6 Ultra Gamer Músico Com Mic E Case FLUX",
+      "sales": 1862,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.47,
+      "category": "Games"
+    },
+    {
+      "itemId": "23698065593",
+      "name": "Headset Fone Gamer Led RGB com microfone USB e P2 Para PC Computador Headphone Videogame",
+      "sales": 1011,
+      "ratingStar": 4.7,
+      "commissionRate": 0.12,
+      "growthScore": 80.47,
+      "category": "Games"
+    },
+    {
+      "itemId": "22499513376",
+      "name": "KIT COM 2 BODY SPLASH MASCULINO VIBRATION + BLUNN 200ML - PRIMACIAL CÍTRICO FRESCO",
+      "sales": 851,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 80.44,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22798875695",
+      "name": "Headset Gamer TGT Diver V2, Rainbow, Drivers 40mm, Preto, TGT-DVR-RGB02",
+      "sales": 1536,
+      "ratingStar": 4.9,
+      "commissionRate": 0.04,
+      "growthScore": 80.31,
+      "category": "Games"
+    },
+    {
+      "itemId": "22227000645",
+      "name": "Suporte De Celular por carro Multifuncional Ajustável Rotação 360 Graus",
+      "sales": 1734,
+      "ratingStar": 4.5,
+      "commissionRate": 0.07,
+      "growthScore": 80.27,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "45716461227",
+      "name": "Bosch Furadeira Parafusadeira 48V GSB 6-115 Com 2 Baterias ComAcessórios e Caixas Profissional",
+      "sales": 828,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 80.25,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58267613321",
+      "name": "Colchonete  - 90 x 40 x 2cm - Academia Ginastica Exercicios Treinos",
+      "sales": 1785,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.19,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22393587994",
+      "name": "Suporte Celular Veícular Universal Trava Automática Anti-Queda (2601)",
+      "sales": 1784,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.19,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23599524996",
+      "name": "INOVA Caixa de Som Bluetooth 30W Potente IPX6 RGB TWS Bateria 3000mAh 8h Portátil USB TF",
+      "sales": 1288,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 80.17,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22893843149",
+      "name": "Mini Ventilador Portátil USB De Mesa Premium Potente E Silencioso",
+      "sales": 894,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 80.16,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "21198258216",
+      "name": "Suporte para Celular Tablet Dobrável com Tripé Portátil e Antiderrapante",
+      "sales": 1512,
+      "ratingStar": 4.8,
+      "commissionRate": 0.05,
+      "growthScore": 80.12,
       "category": "Tecnologia"
     }
   ],
   "rejected": {
-    "duplicate": 2149,
-    "not_enough_sales": 677,
-    "rating_below_4_5_or_missing": 81
+    "duplicate": 1640,
+    "not_enough_sales": 207,
+    "rating_below_4_5_or_missing": 44
   },
-  "duplicateCandidatesRemoved": 0,
+  "duplicateCandidatesRemoved": 6,
   "searchErrors": 0,
-  "candidatePool": 1482,
+  "candidatePool": 358,
+  "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
     "rating": 4.5,
@@ -417,5 +1150,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-12T01:44:43.955938-03:00"
+  "updatedAt": "2026-12-12T10:27:53.591307-03:00"
 }

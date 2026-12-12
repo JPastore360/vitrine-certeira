@@ -1,0 +1,603 @@
+{
+  "generated_at": "2026-12-12T10:30:28.236178-03:00",
+  "site": "https://vitrinecerteira.com.br",
+  "promotion_channel": "Google orgânico (SEO)",
+  "social_networks": "disabled_by_project_scope",
+  "catalog": {
+    "total_records": 1436,
+    "valid_cards_with_image_price_and_affiliate_link": 1436,
+    "products_meeting_sales_rating_and_commission_rules": 1431,
+    "category_counts": {
+      "Academia & Fitness": 248,
+      "Agro": 89,
+      "Automotivo": 104,
+      "Casa & Cozinha": 338,
+      "Ferramentas": 94,
+      "Games": 92,
+      "Perfumes": 137,
+      "Tecnologia": 289,
+      "Utilidades": 45
+    },
+    "quality_issues": {
+      "nota_abaixo_de_4_5_ou_nao_informada": 5,
+      "vendas_abaixo_de_100_ou_nao_informadas": 5
+    }
+  },
+  "commercial_intelligence": {
+    "ranking_model": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
+    "top_products": [
+      {
+        "id": "23199132850",
+        "name": "Kit 7 Saquinhos Maternidade Organizador Mala Bebê 27 x 33 MALA/VIAGEM/ROUPA MOLHADA e SECA",
+        "category": "Utilidades",
+        "price": "R$ 12,99 a R$ 18,81",
+        "sales": 6698,
+        "rating": 4.8,
+        "growth_score": 88.12,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "25293647491",
+        "name": "Celimax The Vita A Retinal Shot Tightening Booster 15ml",
+        "category": "Perfumes",
+        "price": "R$ 136,49",
+        "sales": 16012,
+        "rating": 5.0,
+        "growth_score": 87.77,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58256439593",
+        "name": "Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas",
+        "category": "Casa & Cozinha",
+        "price": "R$ 16,49 a R$ 52,99",
+        "sales": 56020,
+        "rating": 4.9,
+        "growth_score": 87.54,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "55865986117",
+        "name": "JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea",
+        "category": "Perfumes",
+        "price": "R$ 3,49",
+        "sales": 35717,
+        "rating": 5.0,
+        "growth_score": 87.27,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58214668571",
+        "name": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
+        "category": "Perfumes",
+        "price": "R$ 32,90 a R$ 139,90",
+        "sales": 29686,
+        "rating": 4.9,
+        "growth_score": 85.74,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22494391164",
+        "name": "Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg",
+        "category": "Casa & Cozinha",
+        "price": "R$ 10,00 a R$ 27,90",
+        "sales": 30028,
+        "rating": 4.8,
+        "growth_score": 85.2,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "23994387054",
+        "name": "Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa",
+        "category": "Perfumes",
+        "price": "R$ 31,90",
+        "sales": 10461,
+        "rating": 4.9,
+        "growth_score": 85.03,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "21678240017",
+        "name": "Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g",
+        "category": "Perfumes",
+        "price": "R$ 31,90",
+        "sales": 9115,
+        "rating": 4.9,
+        "growth_score": 84.68,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "20797743913",
+        "name": "Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água",
+        "category": "Automotivo",
+        "price": "R$ 27,99 a R$ 52,99",
+        "sales": 27727,
+        "rating": 4.7,
+        "growth_score": 84.55,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "43852360893",
+        "name": "Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g",
+        "category": "Perfumes",
+        "price": "R$ 39,00",
+        "sales": 8756,
+        "rating": 4.9,
+        "growth_score": 84.13,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "20698275228",
+        "name": "Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】",
+        "category": "Casa & Cozinha",
+        "price": "R$ 8,59 a R$ 31,99",
+        "sales": 16959,
+        "rating": 4.8,
+        "growth_score": 84.07,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58262387632",
+        "name": "Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi",
+        "category": "Perfumes",
+        "price": "R$ 74,90",
+        "sales": 11298,
+        "rating": 4.9,
+        "growth_score": 83.67,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22094238842",
+        "name": "BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL",
+        "category": "Perfumes",
+        "price": "R$ 24,90",
+        "sales": 6240,
+        "rating": 4.8,
+        "growth_score": 83.57,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22999553517",
+        "name": "Protetor Solar Facial L'Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g",
+        "category": "Perfumes",
+        "price": "R$ 44,90 a R$ 60,99",
+        "sales": 8955,
+        "rating": 4.9,
+        "growth_score": 83.55,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58270243088",
+        "name": "Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g",
+        "category": "Perfumes",
+        "price": "R$ 29,90",
+        "sales": 16657,
+        "rating": 4.9,
+        "growth_score": 83.53,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22494941454",
+        "name": "Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno",
+        "category": "Perfumes",
+        "price": "R$ 59,90",
+        "sales": 10469,
+        "rating": 4.9,
+        "growth_score": 83.29,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "23096150316",
+        "name": "1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa",
+        "category": "Casa & Cozinha",
+        "price": "R$ 9,89 a R$ 19,87",
+        "sales": 8639,
+        "rating": 4.9,
+        "growth_score": 83.02,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "23794938691",
+        "name": "Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca",
+        "category": "Casa & Cozinha",
+        "price": "R$ 15,99",
+        "sales": 19369,
+        "rating": 4.8,
+        "growth_score": 82.99,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "40331456554",
+        "name": "Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova",
+        "category": "Tecnologia",
+        "price": "R$ 19,29 a R$ 25,72",
+        "sales": 18434,
+        "rating": 4.8,
+        "growth_score": 82.74,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "25046330542",
+        "name": "Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml",
+        "category": "Perfumes",
+        "price": "R$ 134,99",
+        "sales": 5269,
+        "rating": 5.0,
+        "growth_score": 82.18,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "19697980846",
+        "name": "Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt",
+        "category": "Casa & Cozinha",
+        "price": "R$ 43,99 a R$ 149,99",
+        "sales": 14199,
+        "rating": 4.8,
+        "growth_score": 82.13,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "18866975811",
+        "name": "beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]",
+        "category": "Perfumes",
+        "price": "R$ 38,99 a R$ 78,99",
+        "sales": 5669,
+        "rating": 5.0,
+        "growth_score": 81.85,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58209769278",
+        "name": "Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa",
+        "category": "Perfumes",
+        "price": "R$ 124,90",
+        "sales": 7466,
+        "rating": 4.9,
+        "growth_score": 81.59,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "55702430893",
+        "name": "Revitalizador de farol remove amarelado e aspecto fosco",
+        "category": "Casa & Cozinha",
+        "price": "R$ 16,00",
+        "sales": 20101,
+        "rating": 4.7,
+        "growth_score": 81.53,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58264684239",
+        "name": "Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete, Protetor 70 FPS e Sérum Multicorretivo",
+        "category": "Perfumes",
+        "price": "R$ 71,16 a R$ 170,91",
+        "sales": 12700,
+        "rating": 4.9,
+        "growth_score": 81.47,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "19798129665",
+        "name": "Fita Selante De Pvc À Prova D 'Água Para Cozinha / Banheiro / Banheira",
+        "category": "Ferramentas",
+        "price": "R$ 10,00 a R$ 19,00",
+        "sales": 19002,
+        "rating": 4.7,
+        "growth_score": 81.25,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22995057755",
+        "name": "Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g",
+        "category": "Perfumes",
+        "price": "R$ 27,90",
+        "sales": 3967,
+        "rating": 4.9,
+        "growth_score": 81.2,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58252352902",
+        "name": "Kit 6 Ponta Bits Magnéticas K5 Ph2 Philips Alta Dureza e RImpactos Para Chaves Elétricas",
+        "category": "Ferramentas",
+        "price": "R$ 18,99",
+        "sales": 11906,
+        "rating": 4.9,
+        "growth_score": 81.14,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58269531963",
+        "name": "Kit Coala Coleção de Lançamentos - Limpadores Perfumados Coala 500ml",
+        "category": "Casa & Cozinha",
+        "price": "R$ 29,90",
+        "sales": 11836,
+        "rating": 4.9,
+        "growth_score": 81.12,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22392992790",
+        "name": "Batedor Misturador Mixer Elétrico para Bebidas Leite Café Clara de Ovo 2 em 1",
+        "category": "Casa & Cozinha",
+        "price": "R$ 18,69",
+        "sales": 13281,
+        "rating": 4.8,
+        "growth_score": 81.09,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58262787945",
+        "name": "Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g",
+        "category": "Perfumes",
+        "price": "R$ 34,90",
+        "sales": 4075,
+        "rating": 4.9,
+        "growth_score": 80.98,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58257776035",
+        "name": "Espuma Spray Zip Clean 300ml Limpa a Seco Sofá, Estofado, Banco de Carro Limpeza Profunda",
+        "category": "Casa & Cozinha",
+        "price": "R$ 13,99 a R$ 49,99",
+        "sales": 18247,
+        "rating": 4.8,
+        "growth_score": 80.95,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "44074380649",
+        "name": "Principia Gel de Limpeza Suave - GL-02 c/ 200g",
+        "category": "Casa & Cozinha",
+        "price": "R$ 38,70",
+        "sales": 6965,
+        "rating": 4.9,
+        "growth_score": 80.89,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "49512792618",
+        "name": "[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL",
+        "category": "Perfumes",
+        "price": "R$ 193,05",
+        "sales": 3432,
+        "rating": 5.0,
+        "growth_score": 80.72,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "54359629558",
+        "name": "Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi",
+        "category": "Perfumes",
+        "price": "R$ 24,90",
+        "sales": 5054,
+        "rating": 4.9,
+        "growth_score": 80.67,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22898980977",
+        "name": "Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60",
+        "category": "Perfumes",
+        "price": "R$ 80,99",
+        "sales": 5336,
+        "rating": 4.9,
+        "growth_score": 80.6,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "42363772189",
+        "name": "Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo",
+        "category": "Perfumes",
+        "price": "R$ 107,89 a R$ 191,00",
+        "sales": 4419,
+        "rating": 5.0,
+        "growth_score": 80.6,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "23292858291",
+        "name": "Principia Gel de Limpeza GL-02 350g",
+        "category": "Perfumes",
+        "price": "R$ 49,00",
+        "sales": 4269,
+        "rating": 4.9,
+        "growth_score": 80.52,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22199407844",
+        "name": "Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma",
+        "category": "Automotivo",
+        "price": "R$ 19,80 a R$ 31,80",
+        "sales": 4004,
+        "rating": 4.8,
+        "growth_score": 80.3,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22693536592",
+        "name": "Escova Removedor de Pelos Cachorro Gatos  Multifuncional Roupas Remoção De Pó DT9461",
+        "category": "Casa & Cozinha",
+        "price": "R$ 13,99",
+        "sales": 9843,
+        "rating": 4.9,
+        "growth_score": 80.19,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "23893966960",
+        "name": "Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70",
+        "category": "Perfumes",
+        "price": "R$ 163,08",
+        "sales": 4879,
+        "rating": 4.9,
+        "growth_score": 80.15,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "58203349505",
+        "name": "Porta Frios Duplo Preto para Presunto e Queijo Com Fundo Removível Para Conservar e Organizar a Geladeira Hermetico",
+        "category": "Casa & Cozinha",
+        "price": "R$ 17,53",
+        "sales": 13929,
+        "rating": 4.6,
+        "growth_score": 80.13,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22691297138",
+        "name": "[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml",
+        "category": "Perfumes",
+        "price": "R$ 47,98 a R$ 169,98",
+        "sales": 3904,
+        "rating": 5.0,
+        "growth_score": 79.97,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "20199206047",
+        "name": "Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",
+        "category": "Casa & Cozinha",
+        "price": "R$ 199,00",
+        "sales": 4685,
+        "rating": 4.9,
+        "growth_score": 79.94,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22299211998",
+        "name": "Suporte Adesivo para Pisca Pisca, Decoração de Natal - Organizador de Fios MZ Clip 6mm Transparente",
+        "category": "Casa & Cozinha",
+        "price": "R$ 18,10 a R$ 25,90",
+        "sales": 6585,
+        "rating": 4.9,
+        "growth_score": 79.91,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "40673390454",
+        "name": "Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto",
+        "category": "Perfumes",
+        "price": "R$ 20,89",
+        "sales": 5312,
+        "rating": 4.9,
+        "growth_score": 79.88,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22697063003",
+        "name": "1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção",
+        "category": "Casa & Cozinha",
+        "price": "R$ 22,99 a R$ 54,99",
+        "sales": 5191,
+        "rating": 4.8,
+        "growth_score": 79.86,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "12016728643",
+        "name": "Cesto De Roupa Grande 40x70/30x50CM Caixa Cesto Dobrável Para Roupas E Brinquedos Cesto Infantil Casa Caixa Organizado",
+        "category": "Casa & Cozinha",
+        "price": "R$ 14,99 a R$ 21,98",
+        "sales": 7968,
+        "rating": 4.9,
+        "growth_score": 79.82,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "22099046331",
+        "name": "1/2 Peças Suporte de Canto e Reta Porta Shampoo Prateleira Para Banheiro Organizador com Adesivo",
+        "category": "Casa & Cozinha",
+        "price": "R$ 11,45 a R$ 19,99",
+        "sales": 22664,
+        "rating": 4.7,
+        "growth_score": 79.69,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "21197690424",
+        "name": "Chaleira Jarra Elétrica 110V ou 220V 1.8 Litros Inox Prateada",
+        "category": "Casa & Cozinha",
+        "price": "R$ 43,99",
+        "sales": 13213,
+        "rating": 4.9,
+        "growth_score": 79.58,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      }
+    ]
+  },
+  "google_presence": {
+    "sitemap_status": "valid",
+    "sitemap_url_count": 22,
+    "sitemap_homepage_included": true,
+    "robots_txt_present": true,
+    "ga4_measurement_ids_detected": [
+      "G-ZRZ9ZCZJEH"
+    ],
+    "affiliate_click_event_installed": true,
+    "ga4_status": "configured",
+    "search_console_api_connected": false
+  },
+  "measurement_limits": {
+    "affiliate_clicks": "O código do site envia o evento affiliate_click ao GA4.",
+    "confirmed_orders": "Não são inferidos a partir de cliques. Precisam de relatório de pedidos da rede afiliada.",
+    "confirmed_commissions": "Não disponíveis neste feed de ofertas; não são estimadas como receita realizada."
+  },
+  "next_actions": [
+    "Acompanhar indexação, consultas e páginas no Google Search Console.",
+    "Comparar cliques affiliate_click com pedidos e comissões confirmados no painel da rede afiliada.",
+    "Atualizar conteúdos editoriais úteis; não criar páginas em massa apenas para palavras-chave."
+  ]
+}
