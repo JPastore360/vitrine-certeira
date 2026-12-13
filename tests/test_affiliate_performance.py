@@ -72,6 +72,29 @@ class AffiliatePerformanceTests(unittest.TestCase):
             self.assertTrue(result["csv"].is_file())
             self.assertIn("Comissão confirmada", result["html"].read_text(encoding="utf-8"))
 
+
+    def test_confirmed_commission_ranks_ahead_of_larger_estimate(self):
+        base = {
+            "marketplace": "Shopee", "tracking_id": "", "sub_id": "", "channel": "",
+            "campaign": "", "category": "Casa", "clicks": 100, "orders": 2,
+            "items_sold": 2, "gross_sales_brl": Decimal("1000"),
+            "commission_estimated_brl": Decimal("0"), "commission_confirmed_brl": Decimal("0"),
+            "cancelled_orders": 0, "period_start": "2026-12-01", "period_end": "2026-12-07",
+        }
+        provisional = {
+            **base, "product_id": "estimate", "product_name": "Estimativa alta",
+            "commission_estimated_brl": Decimal("500"),
+        }
+        confirmed = {
+            **base, "product_id": "confirmed", "product_name": "Comissão confirmada",
+            "commission_estimated_brl": Decimal("20"),
+            "commission_confirmed_brl": Decimal("10"),
+        }
+        ranked = aggregate_rows([provisional, confirmed])
+        self.assertEqual(ranked[0]["product_id"], "confirmed")
+        self.assertEqual(ranked[0]["priority_rank"], 0)
+        self.assertEqual(ranked[1]["priority_rank"], 1)
+
     def test_cancellation_warning_has_priority(self):
         item = {
             "marketplace": "Shopee", "tracking_id": "", "sub_id": "", "channel": "",
