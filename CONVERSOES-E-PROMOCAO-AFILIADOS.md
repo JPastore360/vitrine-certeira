@@ -84,7 +84,7 @@ Não misture linhas de total geral com linhas detalhadas do mesmo relatório, po
 - **Investigar cancelamentos/devoluções:** a taxa de cancelamento chega a 20%.
 - **Revisar oferta, preço, imagem e chamada:** houve volume de cliques, mas nenhum pedido/ganho.
 
-O sistema não apaga produtos por poucos cliques e não confunde comissão estimada com dinheiro confirmado.
+O sistema não apaga produtos por poucos cliques e não confunde comissão estimada com dinheiro confirmado. A classificação coloca primeiro produtos com comissão confirmada; estimativas ficam em uma faixa provisória e nunca superam ganhos confirmados apenas por terem valor bruto maior. Produtos com cancelamentos relevantes ficam no fim da fila.
 
 ## Autopromoção nas redes sociais
 
@@ -97,5 +97,6 @@ Até que isso seja conectado, não existe autorização técnica para publicar e
 - A métrica \`affiliate_click\` do GA4 representa cliques de saída do site.
 - Pedidos, vendas e comissões vêm dos relatórios dos marketplaces.
 - A consolidação inicial é por importação de CSV normalizado; não presume que as credenciais atuais da API de catálogo da Shopee autorizem endpoints de conversão.
+- O ranking por conversão e comissão é atualizado quando novos relatórios oficiais são importados. O workflow diário de catálogo não consegue ler arquivos privados ignorados pelo Git; portanto, não existe ainda atualização automática do ranking com vendas reais sem um canal seguro de importação.
 - O fluxo do Mercado Livre usa etiquetas do portal; não presume liberação de API de afiliados.
 - Este painel é local/privado e não é incorporado ao site público.
