@@ -202,20 +202,42 @@ def aggregate_rows(rows: list[dict[str, Any]], min_clicks: int = 20) -> list[dic
             recommendation = "Revisar oferta, preço, imagem e chamada"
         else:
             recommendation = "Acompanhar"
+        priority_rank = {
+            "Priorizar divulgação: comissão confirmada": 0,
+            "Acompanhar validação da comissão": 1,
+            "Amostra insuficiente: coletar mais dados": 2,
+            "Revisar oferta, preço, imagem e chamada": 3,
+            "Acompanhar": 3,
+            "Investigar cancelamentos/devoluções": 4,
+        }.get(recommendation, 5)
+        ranking_commission = confirmed if confirmed > 0 else estimated
+        ranking_commission_per_100 = (
+            ranking_commission * 100 / clicks if clicks else Decimal("0")
+        )
         item.update({
             "conversion_rate": conversion,
             "cancellation_rate": cancellation_rate,
             "commission_used_brl": usable_commission,
             "commission_basis": "confirmada" if confirmed > 0 else ("estimada" if estimated > 0 else "sem comissão"),
             "commission_per_100_clicks_brl": commission_per_100,
+            "priority_rank": priority_rank,
+            "ranking_commission_per_100_clicks_brl": ranking_commission_per_100,
             "recommendation": recommendation,
         })
         results.append(item)
 
+    # Confirmed earnings always outrank provisional estimates. Cancellation risk
+    # is deliberately last, even when the raw estimated commission looks high.
     return sorted(
         results,
-        key=lambda item: (item["commission_per_100_clicks_brl"], item["orders"], item["clicks"]),
-        reverse=True,
+        key=lambda item: (
+            item["priority_rank"],
+            item["ranking_commission_per_100_clicks_brl"],
+            item["conversion_rate"],
+            item["orders"],
+            item["clicks"],
+        ),
+        reverse=False,
     )
 
 
@@ -321,6 +343,8 @@ def export_report(rows: list[dict[str, Any]], output_dir: Path, min_clicks: int)
                 "conversion_rate": round(item["conversion_rate"], 6),
                 "cancellation_rate": round(item["cancellation_rate"], 6),
                 "commission_per_100_clicks_brl": decimal_text(item["commission_per_100_clicks_brl"]),
+                "priority_rank": item["priority_rank"],
+                "ranking_commission_per_100_clicks_brl": decimal_text(item["ranking_commission_per_100_clicks_brl"]),
             }
             for item in grouped
         ],
@@ -332,7 +356,8 @@ def export_report(rows: list[dict[str, Any]], output_dir: Path, min_clicks: int)
     columns = list(GROUP_FIELDS) + [
         "period_start", "period_end", "clicks", "orders", "conversion_rate", "items_sold",
         "gross_sales_brl", "commission_basis", "commission_used_brl",
-        "commission_per_100_clicks_brl", "cancelled_orders", "cancellation_rate", "recommendation",
+        "commission_per_100_clicks_brl", "priority_rank", "ranking_commission_per_100_clicks_brl",
+        "cancelled_orders", "cancellation_rate", "recommendation",
     ]
     with csv_path.open("w", encoding="utf-8-sig", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
@@ -343,6 +368,7 @@ def export_report(rows: list[dict[str, Any]], output_dir: Path, min_clicks: int)
             exported["cancellation_rate"] = f"{item['cancellation_rate']:.6f}"
             exported["commission_used_brl"] = decimal_text(item["commission_used_brl"])
             exported["commission_per_100_clicks_brl"] = decimal_text(item["commission_per_100_clicks_brl"])
+            exported["ranking_commission_per_100_clicks_brl"] = decimal_text(item["ranking_commission_per_100_clicks_brl"])
             exported["gross_sales_brl"] = decimal_text(item["gross_sales_brl"])
             writer.writerow(exported)
 
