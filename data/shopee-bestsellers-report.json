@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "target": 100,
-  "alreadyAddedToday": 10,
-  "remainingTarget": 90,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 90,
+  "added": 100,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -324,824 +324,914 @@
   ],
   "selected": [
     {
-      "itemId": "55260497129",
-      "name": "Kit Estética Automotiva Vonixx V-Floc Tok Final Intense 240ml Pneu Pretinho Pano Pincel E Aplicador",
-      "sales": 3877,
-      "ratingStar": 4.9,
-      "commissionRate": 0.14,
-      "growthScore": 91.64,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58214135072",
-      "name": "Revitalizador de Plásticos Reviva Plast Vênus Car 200ML Alta Durabilidade Restaurador Automotivo Interno e Externo",
-      "sales": 1980,
-      "ratingStar": 4.8,
-      "commissionRate": 0.23,
-      "growthScore": 91.23,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22697502615",
-      "name": "Perfume Masculino Lattitude Brave Hinode 100ml",
-      "sales": 967,
-      "ratingStar": 4.9,
-      "commissionRate": 0.29,
-      "growthScore": 90.16,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "18698799993",
-      "name": "Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports",
-      "sales": 2387,
-      "ratingStar": 4.7,
-      "commissionRate": 0.15,
-      "growthScore": 87.73,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "20456488740",
-      "name": "Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D' Água Externa 3 Modos Iluminação Casa Decoração",
-      "sales": 2170,
-      "ratingStar": 4.8,
-      "commissionRate": 0.15,
-      "growthScore": 87.7,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "29838973263",
-      "name": "Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D'água De Carro",
-      "sales": 2453,
-      "ratingStar": 4.7,
-      "commissionRate": 0.14,
-      "growthScore": 87.4,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "47550807236",
-      "name": "Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium",
-      "sales": 1998,
-      "ratingStar": 4.9,
-      "commissionRate": 0.14,
-      "growthScore": 87.23,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "49466540071",
-      "name": "Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento",
-      "sales": 1946,
-      "ratingStar": 4.9,
-      "commissionRate": 0.14,
-      "growthScore": 87.06,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58269551385",
-      "name": "Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca",
-      "sales": 2102,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 87.05,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22998858410",
-      "name": "Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°",
-      "sales": 2227,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 86.84,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58268023974",
-      "name": "KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL",
-      "sales": 1465,
-      "ratingStar": 4.8,
-      "commissionRate": 0.18,
-      "growthScore": 86.64,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "22794149442",
-      "name": "Suporte Tablet e Celular Metálico Rotativo de Liga de Alumínio Resistente Elegante e Totalmente Ajustável",
-      "sales": 1895,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 86.36,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "43603374213",
-      "name": "Le Parfum AUDACITY masculino 75ml",
-      "sales": 1383,
-      "ratingStar": 4.8,
-      "commissionRate": 0.17,
-      "growthScore": 85.74,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "28686594574",
-      "name": "Almofada De Sucção De Silicone Para Dispositivo Elétrico De Celular , Ventosa De Borracha Com Suporte",
-      "sales": 2185,
-      "ratingStar": 4.8,
-      "commissionRate": 0.11,
-      "growthScore": 85.67,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "56907337811",
-      "name": "Caixa de Som Portátil 20W Impermeável com Bluetooth USB Tipo C MicroSD Som Limpo e Potente",
-      "sales": 1983,
+      "itemId": "58212047034",
+      "name": "Lampião Solar LED Recarregável Camping Lanterna USB Luz Emergência Power Bank Portátil",
+      "sales": 1274,
       "ratingStar": 4.9,
       "commissionRate": 0.11,
-      "growthScore": 85.63,
+      "growthScore": 90.4,
       "category": "Tecnologia"
     },
     {
-      "itemId": "58216309711",
-      "name": "KIT 3 Panos Microfibra Premium Gigantes 60x80 para Limpeza Automotiva Casa em Vários Cores",
-      "sales": 1660,
+      "itemId": "19597106871",
+      "name": "Kit 6 Cesto Em Silicone Antiaderente Air Fryer Reutilizável Protetor Microondas Panela Forno Cesta",
+      "sales": 1003,
+      "ratingStar": 4.6,
+      "commissionRate": 0.12,
+      "growthScore": 87.64,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23998549773",
+      "name": "Jogo de Panelas 8 Peças Marfim decorado Antiaderente Teflon Premium 5 Camadas com Tampa de Vidro",
+      "sales": 1398,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 87.51,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "49606086815",
+      "name": "Ventilador Mesa Mondial Nvsp-30-b2 30cm Super Power II 60W",
+      "sales": 689,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 87.49,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58217658915",
+      "name": "Caixa De Som Emborrachado Banheiro Prova D'água Resistente A Água Bluetooth Android iOS Portátil",
+      "sales": 921,
       "ratingStar": 4.8,
-      "commissionRate": 0.14,
-      "growthScore": 85.4,
+      "commissionRate": 0.11,
+      "growthScore": 87.43,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23399440533",
+      "name": "KIT COM ( 3 , 2 OU 1 UNIDADE )  Cheirinho CARRO NOVO SPRAY  Aromatizante Automotivo de Qualidade Concentrado para Carros",
+      "sales": 1073,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "growthScore": 87.16,
       "category": "Automotivo"
     },
     {
-      "itemId": "22092582205",
-      "name": "Suporte de Celular Fixação Para Parede De Controle Remoto Com Adesivo",
-      "sales": 2216,
+      "itemId": "47208059451",
+      "name": "Parafusadeira Furadeira 48V Sem Fio com 2 OU 1 Bateria, Acessórios Completos e Maleta de Transporte OU caixa de papelão",
+      "sales": 812,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 87.11,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23193261357",
+      "name": "Perfume Sedutor Masculino Intense Men 100ml",
+      "sales": 692,
+      "ratingStar": 4.7,
+      "commissionRate": 0.14,
+      "growthScore": 87.11,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "40833924998",
+      "name": "Caixa de Som Bluetooth Portátil Prova D'Água IPX5 com LED RGB TWS Som Potente Estéreo Longa Bateria",
+      "sales": 994,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 87.01,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58262231858",
+      "name": "Caixa de Som Bluetooth Basike RAD438 Boombox 200W 18000mAh IPX6 à prova d'água RGB TWS Graves Potentes",
+      "sales": 796,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 86.96,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "48618401947",
+      "name": "Borrifador Pulverizador Manual Multiuso Pratico 25x 8cm Transparente Casa Dona",
+      "sales": 507,
+      "ratingStar": 4.9,
+      "commissionRate": 0.15,
+      "growthScore": 86.83,
+      "category": "Agro"
+    },
+    {
+      "itemId": "56814065454",
+      "name": "Ventilador Espanta Mosca Repelente Para Mesa Cozinha Churrasco Comida",
+      "sales": 681,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 86.8,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "41368657771",
+      "name": "Astgn X Basike Caixa de Som Bluetooth Estéreo  80W Potente IPX6 TWS RGB",
+      "sales": 734,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 86.37,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "14478149714",
+      "name": "Caixa de Som Bluetooth LED RGB PartyBox Wireless Subwoofer Karaokê Com Microfone",
+      "sales": 865,
       "ratingStar": 4.8,
       "commissionRate": 0.1,
-      "growthScore": 85.25,
+      "growthScore": 86.18,
       "category": "Tecnologia"
     },
     {
-      "itemId": "58206192037",
-      "name": "Kit 5 Bodysplash Masculinos Famosos Perfumes Arabes Spray 60ml",
-      "sales": 1924,
+      "itemId": "58203254207",
+      "name": "Kit Parafusadeira/furadeira 48 pçs Portátil carregador Usb Leve Forte Desmontar e montar",
+      "sales": 910,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "growthScore": 85.95,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22893143878",
+      "name": "Snow Foam Pulverizador Espuma Manual 3 Em 1 , 2000ml Profissional Premium - BJB equipamentos",
+      "sales": 289,
+      "ratingStar": 4.9,
+      "commissionRate": 0.19,
+      "growthScore": 85.88,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23392637020",
+      "name": "Relógio T10 Ultra NPC 9 Novo Inteligente Watch 9 Ultra 2 Série 9 Bússola 2.2 Tela 49mm Homens",
+      "sales": 1221,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 85.73,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58259849867",
+      "name": "Limpa Vidro Automotivo Tira Manchas de Chuva - Restaura Vidros e Para-Brisas -  Uso Profissional",
+      "sales": 1221,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 85.73,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "18898304916",
+      "name": "Panela Pressão - 4,5 litros - Antiaderente - Cores: Cereja e Preto - Média",
+      "sales": 315,
+      "ratingStar": 4.9,
+      "commissionRate": 0.18,
+      "growthScore": 85.72,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22393485784",
+      "name": "Jogo De Frigideira Rotoprint Antiaderente 3 Peças",
+      "sales": 1121,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 85.71,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "21699716896",
+      "name": "Kit 4 Perfumes Masculinos 100ml Aromas Sofisticados Amadeirados Marcante Intenso Uso Diario",
+      "sales": 856,
       "ratingStar": 4.6,
-      "commissionRate": 0.14,
-      "growthScore": 85.18,
+      "commissionRate": 0.11,
+      "growthScore": 85.69,
       "category": "Perfumes"
     },
     {
-      "itemId": "46806231294",
-      "name": "Fone KZ EDX Pro Profissional Intra-auricular Driver Dinâmico Magnético 10mm Original Gamer ou Case Protetora para Fone",
-      "sales": 1345,
+      "itemId": "23893313535",
+      "name": "Conjunto de Panelas 10 Peças Luxo Alumínio Antiaderente Com Utensílios e Tampa de Vidro Fogão a Gás",
+      "sales": 804,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "growthScore": 85.65,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58267718530",
+      "name": "Conjunto de Panelas na Cor MADEIRA MARF 8 Peças Antiaderente Teflon Premium 5 Camadas + Talheres Cor Madeira",
+      "sales": 629,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 85.62,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23300932279",
+      "name": "Caixa De Som Bluetooth Amplificada Potente LED RGB USB SD Radio Fm Mp3 Celular Note Tablet Conexão TWS",
+      "sales": 1201,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 85.61,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58218414456",
+      "name": "Ventilador de Mesa Ventisol Turbo 6P 30cm",
+      "sales": 1565,
       "ratingStar": 4.9,
-      "commissionRate": 0.15,
-      "growthScore": 85.12,
+      "commissionRate": 0.03,
+      "growthScore": 85.59,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58208305021",
+      "name": "Panela De Pressao 4,5 litros Antiaderente Kit Convencional Tampa Vidro",
+      "sales": 1679,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 85.5,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23892661522",
+      "name": "Ventilador de Mesa Mondial ULTRA V-30, 30 cm, 3 Velocidades, Branco e Azul",
+      "sales": 1546,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 85.5,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58203053079",
+      "name": "Luz de cabeceira Luminária de mesa moderna Lâmpada Touch com tempo de ajuste de controle remoto Luz Led",
+      "sales": 1543,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 85.49,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "26894959240",
+      "name": "Jogo De 9 Panelas Antiaderente Teflon Com Panela Pressão 2l",
+      "sales": 923,
+      "ratingStar": 4.7,
+      "commissionRate": 0.09,
+      "growthScore": 85.27,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22193358156",
+      "name": "Chave De Impacto Parafusadeira Reforçada Portátil 1/2\" 21v  Carregador Bivolt",
+      "sales": 538,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 85.08,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22594956433",
+      "name": "kIT 5 PERFUMES MASCULINO IMPORTADO 100ML",
+      "sales": 582,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 85.05,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22993695412",
+      "name": "Bastão de selfie telescópico Bluetooth com controle remoto para celular com suporte de tripé com luz para selfie",
+      "sales": 1570,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 85.01,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22694955766",
+      "name": "Carregador 21v  / Ferramentas 1ah  Bateria 48V para lava jato Roçadeira Sobrador Parafusadeira..",
+      "sales": 931,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 84.95,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58205060088",
+      "name": "Suporte De Cintura Universal Todos os Modelos de Celulares !",
+      "sales": 1688,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 84.94,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23599146969",
+      "name": "Mini Ventilador Portátil USB Recarregável Silencioso 3 Velocidades Cartoon Infantil C/ Suporte Mesa",
+      "sales": 1429,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 84.92,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58214581668",
+      "name": "Arandela Luminária Luna LED E27 Moderna Quarto Cabeceira Sala Decorativa",
+      "sales": 1676,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 84.89,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "20418213905",
+      "name": "Capacete Automático Pro Tork Sport Moto 788 Viseira Fumê",
+      "sales": 1537,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 84.86,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "42567295002",
+      "name": "Kit 1/2/4 Espanta Mosca Mini Ventilador Repelente Mosquito Mesa",
+      "sales": 893,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "growthScore": 84.83,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23998630535",
+      "name": "Panos de Chão Microfibra Gigante Kit 6 Un 80x60cm Qualidade Premium Estética automotiva Frete Grátis",
+      "sales": 1515,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 84.75,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "47367852291",
+      "name": "Body Splash Masculino Shakan 60ml Sedução Fragrância Marcante Perfume Corporal para o Dia a Dia e Presente Masculino",
+      "sales": 544,
+      "ratingStar": 4.6,
+      "commissionRate": 0.14,
+      "growthScore": 84.75,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22898911318",
+      "name": "INOVA fone sem fio bluetooth original fone iphone e Android sem fio headset gamer earpods microfone",
+      "sales": 466,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 84.63,
       "category": "Games"
     },
     {
-      "itemId": "58208469031",
-      "name": "Suporte Multifuncional Reutilizável com Ventosas Dupla Face p/ Celular | Fixação e Praticidade em Superfícies Lisas",
-      "sales": 1846,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "growthScore": 84.99,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "3384826272",
-      "name": "Luminaria Mini Com Projeções Espaciais Ou Reflexos Abajur Infantil Céu Estrelado Lua Usb Iluminação Colorida 360º",
-      "sales": 1655,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 84.86,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23098130556",
-      "name": "Snow Foam Pulverizador Manual Borrifador Alta Pressão 2 Litros Espuma Automotivo Lavagem Carro Moto",
-      "sales": 1268,
-      "ratingStar": 4.8,
-      "commissionRate": 0.16,
-      "growthScore": 84.64,
-      "category": "Agro"
-    },
-    {
-      "itemId": "51551740372",
-      "name": "Caixa de Som Bluetooth JBL Boombox 4, com Auracast, IP68 Bivolt Preta",
-      "sales": 2407,
+      "itemId": "58269896532",
+      "name": "Suporte Celular Magnético 6 Imãs Para Moto Forte Seguro",
+      "sales": 1364,
       "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 84.33,
+      "commissionRate": 0.03,
+      "growthScore": 84.58,
       "category": "Tecnologia"
     },
     {
-      "itemId": "22694181207",
-      "name": "Perfume Árabe Masculino Intense Men Eau de Parfum 100ml",
-      "sales": 1548,
+      "itemId": "4780102583",
+      "name": "Suporte De Papel Higiênico Rolos Lenços Umedecido Luxo Suporte Celular Preto",
+      "sales": 1589,
       "ratingStar": 4.7,
-      "commissionRate": 0.14,
-      "growthScore": 84.33,
+      "commissionRate": 0.03,
+      "growthScore": 84.5,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58206936831",
+      "name": "Perfume 100 Ml Men Masculino 100ml Aroma Amadeirado Sofisticado Longa Duração",
+      "sales": 1587,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 84.49,
       "category": "Perfumes"
     },
     {
-      "itemId": "53468969478",
-      "name": "Removedor de Ferrugem Automotivo Uno Clean 500ml Spray para Moto Carro Motor Peças Metálicas Ferramentas e Chassi",
-      "sales": 2408,
-      "ratingStar": 4.7,
+      "itemId": "50801661798",
+      "name": "Caixa de Som Bluetooth JBL Boombox 4, com Auracast, IP68 Azul - 28913918",
+      "sales": 969,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 84.45,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58219554613",
+      "name": "Ventosa de Silicone para Celular com Adesivo Dupla Face – Suporte para Vídeos e Espelhos – 1, 2, 4 ou 10 Peças",
+      "sales": 1337,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 84.44,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58215428507",
+      "name": "Kit com 3 Body Splash Masculino 200ml Premium",
+      "sales": 1839,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 84.37,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "58261375508",
+      "name": "Pulverizador de Espuma de Pressão Manual, 2 Bicos para Lavar Carro e Jardinagem",
+      "sales": 762,
+      "ratingStar": 4.9,
       "commissionRate": 0.08,
-      "growthScore": 84.17,
+      "growthScore": 84.28,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58218071734",
+      "name": "Parafusadeira Furadeira de Impacto 48V 55 Nm Sem Fio 2 Baterias 3 Funções com Maleta e Acessórios Kit",
+      "sales": 1170,
+      "ratingStar": 4.9,
+      "commissionRate": 0.04,
+      "growthScore": 84.25,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58216570677",
+      "name": "parafusadeira furadeira de impacto sem escova 3 funções 2 Baterias Com Maleta e Acessórios 28pcs",
+      "sales": 757,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 84.23,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22894649504",
+      "name": "Mini Caixa Caixinha De Som XDG-887 Portátil Bluetooth com Rádio FM SD USB XTRAD",
+      "sales": 1006,
+      "ratingStar": 4.8,
+      "commissionRate": 0.06,
+      "growthScore": 84.13,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58258418041",
+      "name": "Fone P47 Bluetooth 5.0 Sem Fio | Estéreo Premium com Microfone para Celular, Escola e Gamer",
+      "sales": 1358,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 83.95,
+      "category": "Games"
+    },
+    {
+      "itemId": "22198726475",
+      "name": "VENTOSA DUPLAAAA PARA CELULAR suporte almofada de ventosa assista ou grave vídeos",
+      "sales": 1717,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 83.87,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23294843862",
+      "name": "Mini Ar Condicionado Umidificador Ventilador Portátil USB Led Quarto Sala De Estar Escritório Mesa",
+      "sales": 1441,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 83.79,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "21898130192",
+      "name": "Panela De Pressão 4,5 Litros Antiaderente Teflon Com Tampa Externa Cinza PROMOÇAO",
+      "sales": 557,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "growthScore": 83.75,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58263241685",
+      "name": "Parafusadeira Furadeira Sem Fio 48V｜Dupla Função: Bateria Única (Caixa) / Duas Baterias+Maleta, acessórios inclusos",
+      "sales": 1212,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 83.72,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58213469366",
+      "name": "Parafusadeira Furadeira Sem Fio 48V | Modo Duplo Dupla Bateria | Versão com Caixa de Ferramentas",
+      "sales": 1209,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 83.7,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58260732637",
+      "name": "Kit Masculino 4 Body Splash Kayrox + Essencia + Madeira + Arabe 60ml",
+      "sales": 1542,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 83.68,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "52909976653",
+      "name": "Lubrificante Para Vidro Automotivo Travando | Silicone Canaleta Anti Ruído 300ml",
+      "sales": 1308,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 83.68,
       "category": "Automotivo"
     },
     {
-      "itemId": "17690009744",
-      "name": "Luminária Abajur de Mesa LED Luz Recarregável Touch Haste Flexível Lâmpada De Estudo Sem Fio BigTech",
-      "sales": 2156,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 84.12,
+      "itemId": "22794880529",
+      "name": "Frigideira Elétrica Antiaderente Grill Portátil 110V 220V Panela Elétrica Chapa Grill para Cozinha",
+      "sales": 325,
+      "ratingStar": 4.5,
+      "commissionRate": 0.18,
+      "growthScore": 83.55,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "22101448576",
-      "name": "kit 2/3/5  Luminária Solar 100 Led Solar Light With Sensor For Outdoor Garden Waterproof Solar Led Light Lamp",
-      "sales": 2270,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "growthScore": 83.86,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23193576254",
-      "name": "Luminária Kit 3 Lâmpada Led Spot Sem Fio Controle Remoto Lâmpada Led Sem Fio",
-      "sales": 1379,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 83.65,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18199529292",
-      "name": "BUBA Luminária Led Luz Noturna com Sensor Automático Quarto Bebê 13144",
-      "sales": 2372,
-      "ratingStar": 4.8,
-      "commissionRate": 0.06,
-      "growthScore": 83.63,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58215693918",
-      "name": "Lustre Pendente Luminaria De Teto Led Moderna Quadrada Quarto Dourado Sala Corredor Mesa Jantar 22w 127/220v",
-      "sales": 2133,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "growthScore": 83.44,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23498738268",
-      "name": "BODY SPLASH MASCULINO MIDTOWN 200ML - PRIMACIAL PERFUME FRESCO AMADEIRADO",
-      "sales": 1051,
-      "ratingStar": 4.8,
-      "commissionRate": 0.16,
-      "growthScore": 83.39,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "58206210370",
-      "name": "Basike 100 modos Ventilador De Mesa 30db Baixo ruído 5000mah Bateria com duração de 7H",
-      "sales": 1584,
-      "ratingStar": 4.9,
-      "commissionRate": 0.09,
-      "growthScore": 83.1,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "46708139953",
-      "name": "Bomba Costal Pulverizador Veneno Agrícola Manual 20 Litros Speedmax Resistente Com Alça",
-      "sales": 980,
-      "ratingStar": 4.8,
-      "commissionRate": 0.16,
-      "growthScore": 82.93,
-      "category": "Agro"
-    },
-    {
-      "itemId": "20798026236",
-      "name": "Mini Ventilador Portátil Silencioso Recarregável  Mão/Mesa com Suporte de Celular.",
-      "sales": 2445,
+      "itemId": "58266394015",
+      "name": "Parafusadeira Furadeira Sem Fio 48V Kit Completo 2 Baterias com Maleta, para Reparos e Montagens",
+      "sales": 1167,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 82.88,
-      "category": "Casa & Cozinha"
+      "growthScore": 83.44,
+      "category": "Ferramentas"
     },
     {
-      "itemId": "58203229098",
-      "name": "Kit 10-20 Luminária Spot Led 10w Embutir Quadrado Redondo Direcionável Branco Frio/Quente/Neutro LUM",
-      "sales": 1791,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 82.88,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22694066991",
-      "name": "Alaxe5 Geração Alto Falante Original Envio Imediato Melhor Preço",
-      "sales": 1967,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "growthScore": 82.82,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58208063237",
-      "name": "1 ou 2 Pulverizador de Pressão 1,5L Borrifador Manual Jardim Limpeza",
-      "sales": 1113,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 82.82,
-      "category": "Agro"
-    },
-    {
-      "itemId": "19199870733",
-      "name": "INOVA Caixa De Som Bluetooth Tws Estéreo Alta Hifi Longa Duração IPX6 Speaker Portátil Som Potente Casa Caixa Som P2 FM",
-      "sales": 1741,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 82.69,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58219444966",
-      "name": "Perfumes Body Splash Masculinos 200ml Importados Fixação Longa Duração Deo Colônia NeoNoble",
-      "sales": 1483,
-      "ratingStar": 4.7,
-      "commissionRate": 0.11,
-      "growthScore": 82.5,
+      "itemId": "58259339979",
+      "name": "Kit 5 Bodysplash Masculinos de Grife Perfumes Famosos 60ml",
+      "sales": 1475,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 83.36,
       "category": "Perfumes"
     },
     {
-      "itemId": "40534196101",
-      "name": "Ventilador Mesa e Parede 180W 8 Pás 50cm WAP FLOW TURBO WV03ES 127V",
-      "sales": 1799,
-      "ratingStar": 4.9,
+      "itemId": "58267862362",
+      "name": "HUB 3.0 De Porta USB Tipo C 8 Em 1 RJ45 Adaptador HDMI Para Laptop Adequado Laptops E Computadores",
+      "sales": 527,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "growthScore": 83.35,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "21999322451",
+      "name": "Caixa De Som Portátil Bluetooth Rádio Fm Usb Sd Controle Remoto Microfone Torre",
+      "sales": 1245,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 83.32,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23298110004",
+      "name": "Bateria Recarregável 48v 96v Carregador Pistola Lava Jato Lavadora Parafusadeira Chave de Impacto",
+      "sales": 860,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 83.17,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23594826061",
+      "name": "Kit 2 perfumes masculino 100ml cada",
+      "sales": 1523,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 82.99,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "58209092322",
+      "name": "Conjuntos de Panelas Antiaderente, 8, 10 ou 11 Peças, Escolha seu kit",
+      "sales": 859,
+      "ratingStar": 4.8,
       "commissionRate": 0.06,
-      "growthScore": 82.39,
+      "growthScore": 82.97,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "22398859733",
-      "name": "Mini Ventilador Portátil 5 Modos Dobrável Digital USB Recarregável Mesa Escritório Presente",
-      "sales": 2245,
+      "itemId": "22298850633",
+      "name": "Pulverizador de Pressão Manual 1,5L Multiuso – Jardim, Limpeza e Automotivo",
+      "sales": 1084,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 82.9,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23594959395",
+      "name": "Furadeira Parafusadeira de Impacto Bosch 48V – 2 Baterias Inclusas | Ferramenta Elétrica",
+      "sales": 399,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 82.9,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22120264436",
+      "name": "Suporte Universal de Carro Para Celular com Base de Ventosa Painel Carro Liso GPS Uber Motorista App",
+      "sales": 1167,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 82.84,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58216027283",
+      "name": "NOVO - Chave De Impacto A Bateria*2 Brushless 880Nm 1/2 Bivolt Parafusadeira E Furadeira + 68Vf Profissional KINETX",
+      "sales": 678,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "growthScore": 82.82,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23697353677",
+      "name": "Frigideira De Indução E Gás Revestimento Cerâmico Antiaderente 4 mm Reforçada Com Cabo Ergonômico Top",
+      "sales": 1065,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 82.77,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22498712967",
+      "name": "Headset Fone de Ouvido Gamer com Fio P2 3.5mm e Microfone Design Moderno Compatível com PC Notebook Som Premium",
+      "sales": 447,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 82.75,
+      "category": "Games"
+    },
+    {
+      "itemId": "10971341240",
+      "name": "Panela Pressão 4,5 Litros Fechamento Externo Antiaderente",
+      "sales": 742,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 82.69,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58269520928",
+      "name": "Hub USB-C Type-C 8 em 1 USB 3.0 Leitor SD TF Áudio 3.5mm Adaptador para MacBook Notebook PC Laptop Mouse Teclado",
+      "sales": 915,
+      "ratingStar": 4.8,
+      "commissionRate": 0.05,
+      "growthScore": 82.64,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22193502150",
+      "name": "110V Mini elétrica antiaderente máquina de cozimento de bolo quiche/forno/máquina de ovo mini ferro",
+      "sales": 1130,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 82.61,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22092889705",
+      "name": "Parafusadeira Furadeira 12V 2 Baterias Sem Fio Com Maleta Bivolt 110V/220V 2 Velocidades",
+      "sales": 606,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 82.6,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "53620936931",
+      "name": "Snow Foam Pulverizador Manual 2L Alta Pressão com 2 Bicos para Espuma Automotiva Carro Moto Preto",
+      "sales": 1016,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 82.43,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58217142163",
+      "name": "Headphone Gamer Onistek ON-FN635 Branco com RGB 50mm Microfone para PC e Notebook",
+      "sales": 654,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 82.37,
+      "category": "Games"
+    },
+    {
+      "itemId": "58258076775",
+      "name": "Perfume Masculino  SAUVOO tampa magnetica cheiro de presença homem cheiroso presente de natal  100ml Fixação Forte",
+      "sales": 333,
+      "ratingStar": 4.8,
+      "commissionRate": 0.14,
+      "growthScore": 82.37,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22899518755",
+      "name": "Perfume Importado Nyc Scents Brao Hero  30ml - Masculino Nyc No008 Dourado Amadeirado",
+      "sales": 1001,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
       "growthScore": 82.32,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "58216251722",
+      "name": "Headset Gamer Camuflado Com Fio Estéreo Microfone USB P2 50mm Para PC PS4 Xbox-Onistek",
+      "sales": 339,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 82.31,
+      "category": "Games"
+    },
+    {
+      "itemId": "51052808487",
+      "name": "10/30/50cm Smart Luminária Inteligente Ultra LED com sensor de movimento sem fio Recarregável USB para Baixo do Armário",
+      "sales": 1172,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 82.27,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "58212890521",
-      "name": "Kit 5 Pincéis Automotivos Detalhamento Limpeza Interno e Externo",
-      "sales": 2045,
-      "ratingStar": 4.8,
-      "commissionRate": 0.05,
-      "growthScore": 82.13,
-      "category": "Automotivo"
+      "itemId": "58261537400",
+      "name": "Headset Gamer HAVIT H2232d Fone De Ouvido Com Fio cabo 2 P2 3.5mm, Modo Gamer com IA Drivers 50mm 7.1 Surroun",
+      "sales": 519,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 82.26,
+      "category": "Games"
     },
     {
-      "itemId": "47459978276",
-      "name": "Caixa de som Bluetooth portátil com bateria de longa duração e iluminação ambiente RGB, perfeita para praias e festas",
-      "sales": 1167,
+      "itemId": "58256630651",
+      "name": "Fritadeira Air Fryer 5,5L Cyclone Preto e Inox Midea",
+      "sales": 971,
       "ratingStar": 4.9,
-      "commissionRate": 0.11,
+      "commissionRate": 0.03,
+      "growthScore": 82.1,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23398384844",
+      "name": "Caixa de Som Com Alça Premium Portátil Com Bluetooth XTREM 3 - MUITO POTENTE",
+      "sales": 537,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
       "growthScore": 82.1,
       "category": "Tecnologia"
     },
     {
-      "itemId": "53318329121",
-      "name": "Colchonete para Academia 90x40 cm Espuma D23 Fit Mat Yoga e Pilates Exercícios Impermeável Utiliz",
-      "sales": 1905,
-      "ratingStar": 4.7,
-      "commissionRate": 0.07,
-      "growthScore": 82.09,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "49266898969",
-      "name": "Intense Men Perfume Masculino 100ml - Beleza Que Só",
-      "sales": 1006,
-      "ratingStar": 4.8,
-      "commissionRate": 0.14,
-      "growthScore": 82.07,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23394279595",
-      "name": "Ventilador de Teto 100w Bivolt 6 helices Oval LED Com bulbo 3 Cores E27 Controle Função Timing Luminária de Teto Ventila",
-      "sales": 2363,
+      "itemId": "23398056629",
+      "name": "Mini Máquina de Assar Bolo Elétrica Antiaderente Quiche/De Forno/Eggette Maker Mini Ferro 110V",
+      "sales": 1047,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "growthScore": 82.06,
+      "growthScore": 82.05,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "58264199595",
-      "name": "KINETX Chave De Impacto Parafusadeira Furadeira Elétrica 3200RPM Profissional Bivolt com 2 Baterias e Kit Maleta",
-      "sales": 1461,
+      "itemId": "58268712668",
+      "name": "Fone Q71 Bluetooth Sem Fio para Gamer e Esporte, Baixa Latência e Fixação Segura, Android e iOS.",
+      "sales": 964,
       "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 82.04,
-      "category": "Ferramentas"
+      "commissionRate": 0.03,
+      "growthScore": 82.05,
+      "category": "Games"
     },
     {
-      "itemId": "48518033982",
-      "name": "KIT 2 BODY SPLASH MASCULINO ZAHAD + NUIT ABSOLUE CÍTRICO AMADEIRADO ESPECIADO",
-      "sales": 1077,
+      "itemId": "18199595185",
+      "name": "Headset Fone Gamer Free Fire Pubg Cod Microfone Surround P2",
+      "sales": 606,
       "ratingStar": 4.8,
-      "commissionRate": 0.13,
+      "commissionRate": 0.08,
       "growthScore": 82.0,
+      "category": "Games"
+    },
+    {
+      "itemId": "22698707921",
+      "name": "Kit com 4 Perfumes Árabes Masculinos 100ml Cada Alta Fixação Importados",
+      "sales": 1224,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 81.99,
       "category": "Perfumes"
     },
     {
-      "itemId": "23994354386",
-      "name": "COLCHONETE ACADEMIA IMPERMEÁVEL 90 x 40 x 2CM ESPUMA D20 TREINO YOGA PILATES EXERCÍCIO ABDOMINAL ESCOLA",
-      "sales": 2321,
-      "ratingStar": 4.8,
+      "itemId": "58252333942",
+      "name": "Caneta Touch Screen Universal Ponta Fina Alta Precisão para Tablets e Smartphones",
+      "sales": 948,
+      "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 81.94,
-      "category": "Academia & Fitness"
+      "growthScore": 81.92,
+      "category": "Tecnologia"
     },
     {
-      "itemId": "48162338874",
-      "name": "Nautica Voyage Masculino Eau de Toilette 100ml",
-      "sales": 1124,
+      "itemId": "20497494532",
+      "name": "Caçarola Antiaderente Avulsa Panela com Tampa de Vidro",
+      "sales": 947,
       "ratingStar": 4.9,
-      "commissionRate": 0.11,
+      "commissionRate": 0.03,
+      "growthScore": 81.92,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22293698148",
+      "name": "Panela de Pressão Panelux 4,5 Litros Antiaderente Teflon Magnific Preta OU POLIDA de 4.5 Litros",
+      "sales": 939,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
       "growthScore": 81.85,
-      "category": "Perfumes"
+      "category": "Casa & Cozinha"
     },
     {
-      "itemId": "23094633667",
-      "name": "Caixa Som Bluetooth KTS Potente Recarregavel Radio FM Portatil LED Alto Falante Compacto",
-      "sales": 1132,
-      "ratingStar": 4.8,
-      "commissionRate": 0.12,
+      "itemId": "22394425476",
+      "name": "Ventilador Portátil Dobrável 180° USB Recarregável 6h de Uso Silencioso 3 Velocidades Mesa Doméstico",
+      "sales": 1101,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
       "growthScore": 81.82,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58254764131",
-      "name": "Kit 02 Perfumes Masculinos Árabes 100ml",
-      "sales": 1026,
-      "ratingStar": 4.7,
-      "commissionRate": 0.14,
-      "growthScore": 81.6,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23193935526",
-      "name": "Luminárias Led S/ Fio Com Sensor Presença Usb Recarregável Luz Quente e Fria",
-      "sales": 1092,
-      "ratingStar": 4.8,
-      "commissionRate": 0.12,
-      "growthScore": 81.58,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "22492844651",
-      "name": "Fones de Ouvido gamer Bluetooth Com Microfone",
-      "sales": 2328,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 81.36,
-      "category": "Games"
-    },
-    {
-      "itemId": "23999166202",
-      "name": "Parafusadeira Furadeira Impacto Brushless 48v 10mm 2 Baterias Sem Fio",
-      "sales": 1943,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 81.36,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "22897494215",
-      "name": "Ventilador de Mesa Britânia 40cm BVT400 150W Preto",
-      "sales": 1939,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 81.34,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "44230742944",
-      "name": "Kit Jogo De Panelas Brasilia 8 Peças Antiaderente Teflon",
-      "sales": 2012,
-      "ratingStar": 4.5,
-      "commissionRate": 0.07,
-      "growthScore": 81.26,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58269881419",
-      "name": "Parafusadeira Furadeira De Impacto 12V Sem Fio Epsilon EPS-8572 com 2 Baterias ou 1 Bateria Portátil",
-      "sales": 1891,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 81.17,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "23598777709",
-      "name": "Controle Joystick Bluetooth Universal + cabo usb + suporte para Celular Tablet Android Ipad",
-      "sales": 1883,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 81.15,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22498803972",
-      "name": "Luminária 1 2 3 ou 4 Unidades Abajur Luz Noturno Led Tomada Bivolt",
-      "sales": 1873,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 81.11,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58262884933",
-      "name": "Kit 5 Perfumes Masculinos 100ml | Fragrâncias Variadas de Alta Fixação | Ideal para Present",
-      "sales": 877,
-      "ratingStar": 4.7,
-      "commissionRate": 0.15,
-      "growthScore": 81.07,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "23094302247",
-      "name": "Caixa de Som Bluetooth Portátil Mini – Som Potente, Rádio FM e Design Compacto",
-      "sales": 1379,
+      "itemId": "22192842145",
+      "name": "Pulverizador Spray Borrifador Compressão Manual Com Pressão Prévia - 1,5 Litros",
+      "sales": 581,
       "ratingStar": 4.8,
       "commissionRate": 0.08,
-      "growthScore": 81.06,
-      "category": "Tecnologia"
+      "growthScore": 81.69,
+      "category": "Agro"
     },
     {
-      "itemId": "9853949121",
-      "name": "Capacete Fechado Automático Pro Tork Sport Moto 788",
-      "sales": 2031,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 81.05,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "23998779906",
-      "name": "Inova caixa de som bluetooth tws Luz RGB Xtreme 4 Pen Drive FM Tipo-C Resistente A Água IPX6 Caixinha de Som Boombox",
-      "sales": 991,
-      "ratingStar": 4.9,
-      "commissionRate": 0.11,
-      "growthScore": 81.02,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23698860115",
-      "name": "Ventilador de mesa 30 cm 6 pás 3 velocidades - Turbo 6 Ventisol",
-      "sales": 1346,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 80.98,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22094981741",
-      "name": "Caixa de Som Portátil Bluetooth 50W TWS LED/USB/SD/FM com Graves Potentes",
-      "sales": 1448,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 80.95,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23091081617",
-      "name": "Frigideira Wok Antiaderente 32 cm Tampa de Vidro Profissional",
-      "sales": 1820,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 80.92,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23294205061",
-      "name": "Suporte para Garrafa de Água Bolsa para Celular Manga para Garrafa de Água para Caminhada e Trekking",
-      "sales": 1818,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 80.91,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58253866047",
-      "name": "Ventilador De Ar Portátil Para Escritório Umidificador Com Led e Reservatório De Água",
-      "sales": 2371,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 80.88,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58254952015",
-      "name": "Caixa De Som C/ 2 Microfones Bluetooth 5.0 Karaokê Luzes led, Entretenimento em Casa",
-      "sales": 1239,
-      "ratingStar": 4.8,
-      "commissionRate": 0.09,
-      "growthScore": 80.87,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58212351660",
-      "name": "Adaptador USB-C 3 Em 1 Leitor De Cartão SD Micro SD Com USB",
-      "sales": 1239,
-      "ratingStar": 4.8,
-      "commissionRate": 0.09,
-      "growthScore": 80.87,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58265061170",
-      "name": "Perfume Masculino 100ml Fragrância Amadeirada Marcante",
-      "sales": 984,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "growthScore": 80.8,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "22198455145",
-      "name": "Frigideira Eletrica Antiaderente Chapa Assadeira Grill Multifuncional 600W 110v ou 220v",
-      "sales": 2341,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 80.79,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58207133504",
-      "name": "Caixa de som Bluetooth portátil com iluminação RGB potência de compatível com TWS entrada para  essencial para festas",
-      "sales": 1944,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.76,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23197903598",
-      "name": "Hub Cabo USB 3.0 Adaptador 4 e 7 Portas Alta Velocidade Notebook PC Teclado 5Gbps Speed Pen Drive",
-      "sales": 866,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "growthScore": 80.64,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23394735827",
-      "name": "Caixa de Som K12 Bluetooth Portátil com 1 ou 2 Microfones Mini Alto-Falante Karaokê",
-      "sales": 2071,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 80.58,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58200603103",
-      "name": "Luminária Solar 100 Led Com Sensor Prova D'Água Refletor Solar Parede Luz Led Solar Luminaria para Jardim Solar",
-      "sales": 1883,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.55,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22194652188",
-      "name": "ORIGINAL - Caixa de som com Bluetooth, Led modelo Alexa DE UM APARELHO SUPER BASS",
-      "sales": 1396,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "growthScore": 80.54,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58203263616",
-      "name": "Headset Gamer 7.1 Surround Rgb Delta-f7140 Com Microfone Para Pc E Console",
-      "sales": 783,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 80.48,
-      "category": "Games"
-    },
-    {
-      "itemId": "58201950240",
-      "name": "Fone De Ouvido Qkz Ak6 Ultra Gamer Músico Com Mic E Case FLUX",
-      "sales": 1862,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.47,
-      "category": "Games"
-    },
-    {
-      "itemId": "23698065593",
-      "name": "Headset Fone Gamer Led RGB com microfone USB e P2 Para PC Computador Headphone Videogame",
-      "sales": 1011,
-      "ratingStar": 4.7,
-      "commissionRate": 0.12,
-      "growthScore": 80.47,
-      "category": "Games"
-    },
-    {
-      "itemId": "22499513376",
-      "name": "KIT COM 2 BODY SPLASH MASCULINO VIBRATION + BLUNN 200ML - PRIMACIAL CÍTRICO FRESCO",
-      "sales": 851,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 80.44,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "22798875695",
-      "name": "Headset Gamer TGT Diver V2, Rainbow, Drivers 40mm, Preto, TGT-DVR-RGB02",
-      "sales": 1536,
-      "ratingStar": 4.9,
-      "commissionRate": 0.04,
-      "growthScore": 80.31,
-      "category": "Games"
-    },
-    {
-      "itemId": "22227000645",
-      "name": "Suporte De Celular por carro Multifuncional Ajustável Rotação 360 Graus",
-      "sales": 1734,
-      "ratingStar": 4.5,
-      "commissionRate": 0.07,
-      "growthScore": 80.27,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "45716461227",
-      "name": "Bosch Furadeira Parafusadeira 48V GSB 6-115 Com 2 Baterias ComAcessórios e Caixas Profissional",
-      "sales": 828,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 80.25,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58267613321",
-      "name": "Colchonete  - 90 x 40 x 2cm - Academia Ginastica Exercicios Treinos",
-      "sales": 1785,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.19,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22393587994",
-      "name": "Suporte Celular Veícular Universal Trava Automática Anti-Queda (2601)",
-      "sales": 1784,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.19,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23599524996",
-      "name": "INOVA Caixa de Som Bluetooth 30W Potente IPX6 RGB TWS Bateria 3000mAh 8h Portátil USB TF",
-      "sales": 1288,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 80.17,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22893843149",
-      "name": "Mini Ventilador Portátil USB De Mesa Premium Potente E Silencioso",
-      "sales": 894,
-      "ratingStar": 4.7,
-      "commissionRate": 0.13,
-      "growthScore": 80.16,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "21198258216",
-      "name": "Suporte para Celular Tablet Dobrável com Tripé Portátil e Antiderrapante",
-      "sales": 1512,
+      "itemId": "58266642553",
+      "name": "Fone de Ouvido Gamer Bluetooth Fone TWS Gamer Com Redução de ruído original",
+      "sales": 792,
       "ratingStar": 4.8,
       "commissionRate": 0.05,
-      "growthScore": 80.12,
+      "growthScore": 81.59,
+      "category": "Games"
+    },
+    {
+      "itemId": "22899439434",
+      "name": "Adaptador Hub USB 4 em 1 Entrada Tipo C ou USB",
+      "sales": 965,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 81.45,
       "category": "Tecnologia"
+    },
+    {
+      "itemId": "40783338492",
+      "name": "Jogo de Panelas Cerâmico Haushop 10 Peças Antiaderente Marmorizado com Tampa de Vidro Cozinha Completa",
+      "sales": 639,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 81.41,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58268143808",
+      "name": "Parafusadeira e Furadeira de Impacto KINETX 3200RPM 48VF 3em1 Sem Fio com 2 Baterias e Maleta Bivolt",
+      "sales": 508,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 81.31,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "21799712915",
+      "name": "Pulverizador Manual de Pressão – 2 Litros | Ideal para Jardinagem, lavar carro, Limpeza em geral.",
+      "sales": 609,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 81.25,
+      "category": "Agro"
     }
   ],
   "rejected": {
-    "duplicate": 1640,
-    "not_enough_sales": 207,
-    "rating_below_4_5_or_missing": 44
+    "duplicate": 1759,
+    "not_enough_sales": 210,
+    "rating_below_4_5_or_missing": 43
   },
-  "duplicateCandidatesRemoved": 6,
+  "duplicateCandidatesRemoved": 5,
   "searchErrors": 0,
-  "candidatePool": 358,
+  "candidatePool": 237,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -1150,5 +1240,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-12T10:27:53.591307-03:00"
+  "updatedAt": "2026-12-13T00:23:59.653328-03:00"
 }
