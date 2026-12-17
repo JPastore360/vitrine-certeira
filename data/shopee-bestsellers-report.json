@@ -1,10 +1,10 @@
 {
   "date": "2026-12-17",
   "target": 100,
-  "alreadyAddedToday": 11,
-  "remainingTarget": 89,
+  "alreadyAddedToday": 69,
+  "remainingTarget": 31,
   "mode": "daily",
-  "added": 58,
+  "added": 5,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -58,8 +58,9 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -71,8 +72,9 @@
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "limpeza",
@@ -84,9 +86,8 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
@@ -119,9 +120,8 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "protetor solar facial",
@@ -182,8 +182,9 @@
     {
       "keyword": "halteres musculacao",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit academia em casa",
@@ -209,8 +210,9 @@
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luvas academia",
@@ -242,14 +244,16 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "hub usb adaptador",
@@ -261,8 +265,9 @@
     {
       "keyword": "suporte celular",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "panela antiaderente",
@@ -295,15 +300,15 @@
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza automotiva",
@@ -315,8 +320,9 @@
     {
       "keyword": "pulverizador manual",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "colchonete exercicios",
@@ -328,536 +334,59 @@
   ],
   "selected": [
     {
-      "itemId": "23394690451",
-      "name": "Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60",
-      "sales": 4375,
-      "ratingStar": 4.9,
-      "commissionRate": 0.17,
-      "growthScore": 94.21,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "19598142136",
-      "name": "Ollie Protetor Solar em Bastão Com Cor FPS 95",
-      "sales": 3387,
-      "ratingStar": 5.0,
-      "commissionRate": 0.18,
-      "growthScore": 93.71,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "40229158245",
-      "name": "[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções",
-      "sales": 2128,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "growthScore": 93.54,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "29564832567",
-      "name": "Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml",
-      "sales": 2001,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "growthScore": 93.14,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58262796052",
-      "name": "Garnier Sérum de Limpeza Facial Iluminador com Vitamina C, Antimarcas, Pele normal a oleosa, Serumnete 100G",
-      "sales": 1611,
-      "ratingStar": 5.0,
-      "commissionRate": 0.24,
-      "growthScore": 92.29,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "43133292290",
-      "name": "Celimax The Vita A Retinal Shot Tightening Dual Cream 50ml",
-      "sales": 1221,
-      "ratingStar": 5.0,
-      "commissionRate": 0.26,
-      "growthScore": 91.63,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "55761873036",
-      "name": "[OFFICIAL] Dr.Reju-All Advanced PDRN Copper Peptide Serum 30ml",
-      "sales": 1524,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "growthScore": 91.35,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "8509877651",
-      "name": "Sérum Principia 10% Niacinamida + 1% Zinco Pca NC-10",
-      "sales": 2162,
+      "itemId": "15449866381",
+      "name": "Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare",
+      "sales": 1214,
       "ratingStar": 4.9,
       "commissionRate": 0.2,
-      "growthScore": 91.32,
+      "growthScore": 99.4,
       "category": "Beleza & Skincare"
     },
     {
-      "itemId": "23524387565",
-      "name": "[OFFICIAL] SKIN1004 madagascar tone brightening capsule ampoule 30ml,50ml,100ml",
-      "sales": 1507,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "growthScore": 91.28,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58208432235",
-      "name": "Principia Kit Anti-Acne Essencial c/ Gel de Limpeza GL-01 + Hidratação GH-01 + Sérum Mix-01 + Protetor Solar PS-01 FPS60",
-      "sales": 2598,
+      "itemId": "4993804853",
+      "name": "Sérum Principia Vitamina C VC-10 30ml",
+      "sales": 1175,
       "ratingStar": 4.9,
-      "commissionRate": 0.17,
-      "growthScore": 90.79,
+      "commissionRate": 0.2,
+      "growthScore": 99.15,
       "category": "Beleza & Skincare"
     },
     {
-      "itemId": "54916858731",
-      "name": "Protetor Solar em Bastão L'Oréal Paris Solar Expertise Cloud Skin FPS 50 12.2g",
-      "sales": 1071,
+      "itemId": "58268769932",
+      "name": "Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g",
+      "sales": 1056,
       "ratingStar": 5.0,
-      "commissionRate": 0.26,
-      "growthScore": 90.77,
+      "commissionRate": 0.15,
+      "growthScore": 95.17,
       "category": "Beleza & Skincare"
     },
     {
-      "itemId": "25316598909",
-      "name": "SKIN1004 Madagascar Centella Asiatica Ampoule Facial Serum 55ml, 100ml",
-      "sales": 1561,
-      "ratingStar": 5.0,
-      "commissionRate": 0.21,
-      "growthScore": 90.36,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "42333046944",
-      "name": "Simple Organic Ultra Sérum Niacinamida",
-      "sales": 1645,
-      "ratingStar": 5.0,
-      "commissionRate": 0.18,
-      "growthScore": 88.97,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58203832002",
-      "name": "Cicatribem Clareamento Total Sérum Clareador & Clareador Dérmico 60g + Firmador Íntimo de Brinde",
-      "sales": 1619,
+      "itemId": "58206254096",
+      "name": "EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml",
+      "sales": 826,
       "ratingStar": 4.9,
       "commissionRate": 0.18,
-      "growthScore": 88.27,
+      "growthScore": 94.92,
       "category": "Beleza & Skincare"
     },
     {
-      "itemId": "58200183117",
-      "name": "Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3",
-      "sales": 1704,
-      "ratingStar": 4.9,
-      "commissionRate": 0.17,
-      "growthScore": 88.02,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "56351528139",
-      "name": "[OFFICIAL] Arencia Vitamina C / Retinal / PDRN / NAD+ / Glycolic Acid / TXA / Azelaic Acid Booster Shot 10, 30ml",
-      "sales": 1000,
-      "ratingStar": 5.0,
-      "commissionRate": 0.22,
-      "growthScore": 88.02,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58218169635",
-      "name": "Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g",
-      "sales": 1858,
+      "itemId": "22993484089",
+      "name": "Furadeira e Parafusadeira de Impacto 48v 2 Baterias Elétrica 10mm Mandril Broca Potente Resistente",
+      "sales": 342,
       "ratingStar": 4.9,
       "commissionRate": 0.15,
-      "growthScore": 87.44,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58215825145",
-      "name": "Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml",
-      "sales": 1835,
-      "ratingStar": 4.9,
-      "commissionRate": 0.15,
-      "growthScore": 87.36,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58218259415",
-      "name": "Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade",
-      "sales": 1831,
-      "ratingStar": 4.9,
-      "commissionRate": 0.15,
-      "growthScore": 87.34,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58212627183",
-      "name": "Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L'Oréal Paris 40g",
-      "sales": 1178,
-      "ratingStar": 4.9,
-      "commissionRate": 0.2,
-      "growthScore": 87.33,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58256247007",
-      "name": "EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml",
-      "sales": 1645,
-      "ratingStar": 5.0,
-      "commissionRate": 0.15,
-      "growthScore": 87.24,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "20085741266",
-      "name": "[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea",
-      "sales": 801,
-      "ratingStar": 5.0,
-      "commissionRate": 0.23,
-      "growthScore": 87.14,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58220641124",
-      "name": "Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG",
-      "sales": 2251,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 86.94,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "3039379996",
-      "name": "Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)",
-      "sales": 1076,
-      "ratingStar": 4.9,
-      "commissionRate": 0.2,
-      "growthScore": 86.74,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "16271693872",
-      "name": "Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1",
-      "sales": 977,
-      "ratingStar": 5.0,
-      "commissionRate": 0.2,
-      "growthScore": 86.71,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58263573164",
-      "name": "Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05",
-      "sales": 1314,
-      "ratingStar": 4.9,
-      "commissionRate": 0.17,
-      "growthScore": 86.32,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58200486959",
-      "name": "Protetor Solar Stick Tonalizante FPS 80",
-      "sales": 2396,
-      "ratingStar": 5.0,
-      "commissionRate": 0.09,
-      "growthScore": 86.24,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "22193849980",
-      "name": "Sérum Clareador de Manchas Facial - Hidratante 30ml",
-      "sales": 779,
-      "ratingStar": 4.8,
-      "commissionRate": 0.23,
-      "growthScore": 85.76,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58261587690",
-      "name": "Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial",
-      "sales": 1103,
-      "ratingStar": 4.9,
-      "commissionRate": 0.18,
-      "growthScore": 85.75,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "22999526564",
-      "name": "Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L'Oreal Paris, 40g",
-      "sales": 914,
-      "ratingStar": 4.9,
-      "commissionRate": 0.2,
-      "growthScore": 85.67,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "23393513882",
-      "name": "Protetor Solar Facial Episol Color Tom 2 Claro FPS70 40mL",
-      "sales": 1793,
-      "ratingStar": 5.0,
-      "commissionRate": 0.11,
-      "growthScore": 85.5,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58266070880",
-      "name": "Kit Linha Coreana Hidrabene K-Sérum Harmonizador Facial + Sérum GHK-Cu + Sérum PDRN Skincare",
-      "sales": 1538,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 85.04,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "43810947698",
-      "name": "Principia Kit Dupla Diária Todo Tipo de Pele c/ Protetor Solar PS-01 FPS 60 + Creme Hidratante CH-01",
-      "sales": 965,
-      "ratingStar": 5.0,
-      "commissionRate": 0.17,
-      "growthScore": 84.9,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "53359444013",
-      "name": "Australian Gold Protetor Solar Facial FPS 60 40g",
-      "sales": 1502,
-      "ratingStar": 4.7,
-      "commissionRate": 0.15,
-      "growthScore": 84.84,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "23897437955",
-      "name": "Sérum Clareador Clear 30ml Dermachem",
-      "sales": 1427,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 84.55,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "46465538834",
-      "name": "[B : LAB] Tamanho Da Amostra Matcha Cleanser/CICA Barrier Apple Cera Cream/Yuja Spot Serum",
-      "sales": 1836,
-      "ratingStar": 5.0,
-      "commissionRate": 0.09,
-      "growthScore": 84.5,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58267172910",
-      "name": "Principia Serums Produtos perfeitos para o cuidado da pelePresente ideal",
-      "sales": 3642,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 84.33,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "48712278328",
-      "name": "Sérum de Vitamina C Arencia com Glutationa e Niacinamida - Manchas Escuras e Antienvelhecimento, Cuidados Coreanos com a",
-      "sales": 1540,
-      "ratingStar": 4.9,
-      "commissionRate": 0.11,
-      "growthScore": 83.9,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "19897499204",
-      "name": "Protetor Solar Facial com Cor Toque Seco FPS 50 Alta Proteção Efeito Natural Sunless Envio Imediato",
-      "sales": 1629,
-      "ratingStar": 4.9,
-      "commissionRate": 0.09,
-      "growthScore": 83.11,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "25858294722",
-      "name": "SKIN1004 Madagascar Centella Probio-cica Intensive Ampoule 50ml/95ml",
-      "sales": 993,
-      "ratingStar": 5.0,
-      "commissionRate": 0.13,
-      "growthScore": 82.78,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "21399092679",
-      "name": "Protetor Solar Facial com Base em Bastão FPS 50 Efeito Matte Sunless Stick Envio Imediato",
-      "sales": 1622,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 82.51,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58263155891",
-      "name": "Protetor Solar Facial FPS 70 Abelha Rainha Toque Seco Sem Cor & Efeito Base Escolha Sua Cor",
-      "sales": 1218,
-      "ratingStar": 4.9,
-      "commissionRate": 0.11,
-      "growthScore": 82.36,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58252642051",
-      "name": "Protetor Solar Bastão Sallve Antimanchas com Cor Fps 90",
-      "sales": 1699,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 82.24,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "23495056014",
-      "name": "Sérum Clareador Facial Hidrabene 30ml Antimanchas Niacinamida e Ácido Tranexâmico",
-      "sales": 977,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 82.07,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58216131698",
-      "name": "Skincare Facial Dia e Noite | Vitamina C VC-10 e Sérum Retinol RN-0,3 para Cuidados Faciais",
-      "sales": 1405,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 80.99,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58268411537",
-      "name": "Sérum Principia Mix-02 5% Cafeína + Ácido Tranexâmico - Skincare Anti-Olheiras",
-      "sales": 904,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "growthScore": 80.98,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "22294232103",
-      "name": "Sérum Antioxidante Clareador - Vitamina C Gold -Creamy Skincare - 30ml",
-      "sales": 1406,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 80.42,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58254501035",
-      "name": "Skincare Vitamina C Dermachem serum clareador sabonete esfoliante mousse de limpeza",
-      "sales": 1624,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 79.63,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58270079905",
-      "name": "KIT Sunless Protetor Solar FPS 70 200g + Protetor Solar Facial Sem Cor FPS 70 30g",
-      "sales": 1393,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 78.63,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "21397796445",
-      "name": "Promo Neutrogena Sun Fresh Facial SPF 70 40g + Purified Skin 60g",
-      "sales": 1283,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 78.09,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "23899444816",
-      "name": "Kit Antioleosidade - Limpador Facial, Gel Creme Hidratante Facial Calming Cream, Protetor Solar FPS 60",
-      "sales": 1099,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 77.07,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "23797487584",
-      "name": "Sérum Clareador Dermachem de Melasma Uniformiza Tom da Pele Clareia Manchas Antirrugas Niacinamida",
-      "sales": 1158,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 76.82,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58203142791",
-      "name": "Protetor Solar Rosto FPS 60 Dermachem -Validade 2027 Sem Cor Toque Seco  Rejuvenescedor 40g,",
-      "sales": 711,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 76.53,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "49705333465",
-      "name": "[amostra] SKIN1004 Madagascar Centella Ampoule (Brinde: 1 un. aleatória)",
-      "sales": 958,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 76.17,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58265861335",
-      "name": "Kits com 50 ou 100 Máscaras Facial Comprimida Pastilhas de Algodão para Sérum Skincare",
-      "sales": 875,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 75.58,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "50815623138",
-      "name": "Sunless Protetor Solar FPS 70 200g | Facial 30g | Kit FPS 70 | FPS 60 + Vitamina C | Escolha a Variação",
-      "sales": 720,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 74.3,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "20097806552",
-      "name": "Protetor Solar Facial e Corporal FPS 70 Alta proteção 120ml Rosto e Corpo",
-      "sales": 782,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 74.24,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "50352584260",
-      "name": "Chams Stick Multifuncional Com Cor FPS 50 e 80 12g Color Adapt",
-      "sales": 255,
-      "ratingStar": 4.8,
-      "commissionRate": 0.15,
-      "growthScore": 73.83,
-      "category": "Beleza & Skincare"
+      "growthScore": 85.86,
+      "category": "Ferramentas"
     }
   ],
   "rejected": {
-    "duplicate": 1538,
-    "not_enough_sales": 211,
-    "rating_below_4_5_or_missing": 33
+    "duplicate": 1890,
+    "not_enough_sales": 224,
+    "rating_below_4_5_or_missing": 31
   },
-  "duplicateCandidatesRemoved": 8,
-  "searchErrors": 10,
-  "candidatePool": 66,
+  "duplicateCandidatesRemoved": 0,
+  "searchErrors": 4,
+  "candidatePool": 5,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -866,5 +395,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-17T15:18:23.641823-03:00"
+  "updatedAt": "2026-12-17T18:36:27.380542-03:00"
 }
