@@ -64,7 +64,9 @@ SEARCHES = [
     ("games", "Games", "controle gamer"),
     ("games", "Games", "mouse teclado gamer"),
     ("perfume", "Perfumes", "perfume feminino"),
-    ("perfume", "Perfumes", "skincare"),
+    ("beauty", "Beleza & Skincare", "skincare"),
+    ("beauty", "Beleza & Skincare", "protetor solar facial"),
+    ("beauty", "Beleza & Skincare", "serum facial"),
     ("auto", "Automotivo", "acessorios automotivos"),
     ("auto", "Automotivo", "acessorios moto"),
     # Agro, utilidades e fitness

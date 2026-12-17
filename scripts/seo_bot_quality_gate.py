@@ -41,6 +41,7 @@ CATEGORY_SLUGS = {
     "auto": "automotivo",
     "agro": "agro-campo",
     "perfume": "perfumes-cuidados",
+    "beauty": "beleza-skincare",
     "games": "games",
     "util": "utilidades",
 }
