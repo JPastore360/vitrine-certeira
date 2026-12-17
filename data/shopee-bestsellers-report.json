@@ -1,10 +1,10 @@
 {
   "date": "2026-12-17",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 1,
+  "remainingTarget": 99,
   "mode": "daily",
-  "added": 1,
+  "added": 10,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -23,9 +23,8 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "carregador usb c",
@@ -72,9 +71,8 @@
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza",
@@ -100,9 +98,8 @@
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -184,9 +181,8 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -254,9 +250,8 @@
     {
       "keyword": "suporte celular",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "panela antiaderente",
@@ -303,9 +298,8 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "pulverizador manual",
@@ -324,23 +318,104 @@
   ],
   "selected": [
     {
-      "itemId": "48450936951",
-      "name": "Relógio inteligente BETTDOW, à prova d'água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn",
-      "sales": 411,
+      "itemId": "22998865164",
+      "name": "Fita Adesiva de Vedação PVC 5M Impermeável Multiuso para Cozinha e Banheiro",
+      "sales": 2548,
+      "ratingStar": 4.7,
+      "commissionRate": 0.06,
+      "growthScore": 90.12,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "42352440292",
+      "name": "Multimetro Digital Auto Ranging De Alta Precisão RMS 620A com 6000 Contagens",
+      "sales": 1141,
       "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 88.0,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23094696654",
+      "name": "Adaptador Tipo-C USBC e Leitor de Cartão de Memória SD, TF E USB OTG Hub Android Iphone",
+      "sales": 1700,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 85.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "49905733336",
+      "name": "Furadeira parafusadeira 48V furadeira de impacto 2 Baterias Bosch Original GSB 6-115 elétrica",
+      "sales": 255,
+      "ratingStar": 4.8,
       "commissionRate": 0.13,
-      "growthScore": 99.4,
-      "category": "Academia & Fitness"
+      "growthScore": 82.68,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58205639179",
+      "name": "Jogo De Panela Omega Cerâmica Premium 20 Pç Antiaderente Rose Rosa 7 Camadas Fundo Triplo Indução Tampa Vidro Temperado",
+      "sales": 532,
+      "ratingStar": 5.0,
+      "commissionRate": 0.06,
+      "growthScore": 80.95,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "20975432900",
+      "name": "Liquidificador Britânia Diamante 1050W 4 Velocidades 2,6L",
+      "sales": 939,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 80.87,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "27493417129",
+      "name": "Parafusadeira Furadeira 48V 2 Baterias Com Maleta e Acessórios Completo Black Friday",
+      "sales": 280,
+      "ratingStar": 4.9,
+      "commissionRate": 0.1,
+      "growthScore": 80.48,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58253921897",
+      "name": "Body Splash Árabe Soul Feminino 200ml - Perfume Corporal Refrescante Leve Sensual Desodorante Diario",
+      "sales": 673,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 77.93,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22194289172",
+      "name": "Headset Fone De Ouvido Gamer Led Rgb Com Microfone Ps3 USB PC PS4 Xbox Computador Note Headphone",
+      "sales": 327,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 72.88,
+      "category": "Games"
+    },
+    {
+      "itemId": "23393523173",
+      "name": "Parafusadeira Furadeira de Elétrica Sem Fio Impacto 48V Bateria 3 funções Kit Completo Acessórios",
+      "sales": 127,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 70.3,
+      "category": "Ferramentas"
     }
   ],
   "rejected": {
-    "duplicate": 1982,
-    "not_enough_sales": 226,
-    "rating_below_4_5_or_missing": 41
+    "duplicate": 1687,
+    "not_enough_sales": 217,
+    "rating_below_4_5_or_missing": 36
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 1,
+  "searchErrors": 6,
+  "candidatePool": 10,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -349,5 +424,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-17T00:36:17.215515-03:00"
+  "updatedAt": "2026-12-17T14:27:00.674353-03:00"
 }
