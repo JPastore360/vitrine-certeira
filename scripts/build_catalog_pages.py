@@ -72,9 +72,9 @@ CATEGORY_META = {
     "perfume": {
         "slug": "perfumes-cuidados", "name": "Perfumes & Cuidados", "emoji": "🧴",
         "title": "Achados de perfumes e cuidados pessoais | Vitrine Certeira",
-        "description": "Fragrâncias e produtos de cuidado pessoal. Compare volume, concentração, perfil olfativo, vendedor e condições da oferta.",
-        "intro": "A seleção de perfumes e cuidados pessoais ajuda a descobrir opções e comparar apresentações. A percepção de uma fragrância varia de pessoa para pessoa; consulte a descrição do fabricante, confira o volume e dê preferência a vendedores com procedência e informações claras.",
-        "tips": ["Observe família olfativa, concentração e descrição do fabricante.", "Compare volume e preço por mililitro.", "Confira procedência, lacre, vendedor e política de devolução.", "Considere que a fixação percebida varia conforme pele, clima e uso."],
+        "description": "Fragrâncias e cuidados com a pele, incluindo skincare e protetores solares. Compare concentração e volume de perfumes; para skincare, confira composição, tipo de pele, modo de uso e procedência.",
+        "intro": "Esta seleção reúne perfumes e produtos de cuidados pessoais, incluindo skincare e protetores solares. Para fragrâncias, compare concentração, volume e perfil olfativo; para skincare, confira composição, tipo de pele indicado e modo de uso. Em todos os casos, verifique fabricante, vendedor, procedência e descrição completa antes de comprar.",
+        "tips": ["Para perfumes, compare família olfativa, concentração, volume e preço por mililitro.", "Para skincare, confira composição, tipo de pele indicado, modo de uso e alertas do fabricante.", "Verifique procedência, lacre, vendedor e política de devolução.", "Consulte a descrição completa e confirme as condições atuais diretamente na loja."],
         "guide": "perfumes.html",
     },
     "games": {
