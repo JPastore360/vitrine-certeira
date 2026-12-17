@@ -1,10 +1,10 @@
 {
   "date": "2026-12-17",
   "target": 100,
-  "alreadyAddedToday": 69,
-  "remainingTarget": 31,
+  "alreadyAddedToday": 74,
+  "remainingTarget": 26,
   "mode": "daily",
-  "added": 5,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -44,9 +44,8 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utensilios cozinha",
@@ -86,8 +85,9 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
@@ -106,9 +106,8 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume feminino",
@@ -120,8 +119,9 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "protetor solar facial",
@@ -140,16 +140,14 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "jardinagem ferramentas",
@@ -224,8 +222,9 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
@@ -293,9 +292,8 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "headset gamer",
@@ -307,8 +305,9 @@
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "limpeza automotiva",
@@ -334,59 +333,23 @@
   ],
   "selected": [
     {
-      "itemId": "15449866381",
-      "name": "Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare",
-      "sales": 1214,
+      "itemId": "58270203180",
+      "name": "Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM",
+      "sales": 1075,
       "ratingStar": 4.9,
-      "commissionRate": 0.2,
+      "commissionRate": 0.08,
       "growthScore": 99.4,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "4993804853",
-      "name": "Sérum Principia Vitamina C VC-10 30ml",
-      "sales": 1175,
-      "ratingStar": 4.9,
-      "commissionRate": 0.2,
-      "growthScore": 99.15,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58268769932",
-      "name": "Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g",
-      "sales": 1056,
-      "ratingStar": 5.0,
-      "commissionRate": 0.15,
-      "growthScore": 95.17,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58206254096",
-      "name": "EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml",
-      "sales": 826,
-      "ratingStar": 4.9,
-      "commissionRate": 0.18,
-      "growthScore": 94.92,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "22993484089",
-      "name": "Furadeira e Parafusadeira de Impacto 48v 2 Baterias Elétrica 10mm Mandril Broca Potente Resistente",
-      "sales": 342,
-      "ratingStar": 4.9,
-      "commissionRate": 0.15,
-      "growthScore": 85.86,
-      "category": "Ferramentas"
+      "category": "Tecnologia"
     }
   ],
   "rejected": {
-    "duplicate": 1890,
-    "not_enough_sales": 224,
+    "duplicate": 1841,
+    "not_enough_sales": 227,
     "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 4,
-  "candidatePool": 5,
+  "searchErrors": 5,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -395,5 +358,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-17T18:36:27.380542-03:00"
+  "updatedAt": "2026-12-17T20:46:33.872833-03:00"
 }

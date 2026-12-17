@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-17T18:36:30.058280-03:00",
+  "generated_at": "2026-12-17T20:46:36.631264-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
   "catalog": {
-    "total_records": 1762,
-    "valid_cards_with_image_price_and_affiliate_link": 1762,
-    "products_meeting_sales_rating_and_commission_rules": 1757,
-    "products_eligible_for_public_listing": 1757,
+    "total_records": 1763,
+    "valid_cards_with_image_price_and_affiliate_link": 1763,
+    "products_meeting_sales_rating_and_commission_rules": 1758,
+    "products_eligible_for_public_listing": 1758,
     "products_excluded_from_public_listing": 5,
     "public_listing_rules": {
       "minimum_sales": 100,
@@ -20,12 +20,12 @@
       "Academia & Fitness": 264,
       "Agro": 115,
       "Automotivo": 111,
-      "Beleza & Skincare": 106,
-      "Casa & Cozinha": 406,
+      "Beleza & Skincare": 116,
+      "Casa & Cozinha": 405,
       "Ferramentas": 133,
       "Games": 119,
-      "Perfumes": 111,
-      "Tecnologia": 349,
+      "Perfumes": 102,
+      "Tecnologia": 350,
       "Utilidades": 48
     },
     "quality_issues": {
@@ -391,7 +391,7 @@
       {
         "id": "44074380649",
         "name": "Principia Gel de Limpeza Suave - GL-02 c/ 200g",
-        "category": "Casa & Cozinha",
+        "category": "Beleza & Skincare",
         "price": "R$ 38,70",
         "sales": 6965,
         "rating": 4.9,
@@ -435,7 +435,7 @@
       {
         "id": "42363772189",
         "name": "Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 107,89 a R$ 191,00",
         "sales": 4419,
         "rating": 5.0,
@@ -446,7 +446,7 @@
       {
         "id": "23292858291",
         "name": "Principia Gel de Limpeza GL-02 350g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 49,00",
         "sales": 4269,
         "rating": 4.9,
