@@ -13,6 +13,8 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from urllib.parse import urlparse
 
+from product_taxonomy import classify_product_category
+
 ROOT = Path(__file__).resolve().parents[1]
 FEED_FILE = ROOT / "data" / "shopee-products.json"
 HOME_FILE = ROOT / "index.html"
@@ -415,8 +417,9 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
             item["name"] = name
             item["image"] = image
             item["affiliateUrl"] = link
-            item["category"] = str(item.get("category") or "util")
-            item["categoryName"] = str(item.get("categoryName") or CATEGORY_META.get(item["category"], {}).get("name", "Achados"))
+            current_category = str(item.get("category") or "util")
+            item["category"] = classify_product_category(name, current_category)
+            item["categoryName"] = CATEGORY_META.get(item["category"], {}).get("name", "Achados")
             item["description"] = str(item.get("description") or "Consulte as especificações e condições diretamente na loja.")
             item["price"] = str(item.get("price") or "Consulte na loja")
             item["tag"] = str(item.get("tag") or "ACHADO SELECIONADO")
@@ -656,6 +659,17 @@ document.addEventListener('click',function(event){{
 def main() -> None:
     feed = json.loads(FEED_FILE.read_text(encoding="utf-8"))
     feed_products = feed.get("products") or []
+    reclassified = 0
+    for product in feed_products:
+        current = str(product.get("category") or "util")
+        corrected = classify_product_category(product.get("name") or "", current)
+        if corrected != current:
+            product["category"] = corrected
+            product["categoryName"] = CATEGORY_META[corrected]["name"]
+            reclassified += 1
+    if reclassified:
+        FEED_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Taxonomia corrigida automaticamente: {reclassified} produtos (sem alterar ofertas ou links).")
     home = HOME_FILE.read_text(encoding="utf-8")
     static_products = read_static_products(home)
     all_products = prepare_products(feed_products, static_products)

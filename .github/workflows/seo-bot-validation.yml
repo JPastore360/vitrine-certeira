@@ -39,8 +39,12 @@ jobs:
             scripts/collect_shopee_bestsellers.py \
             scripts/build_catalog_pages.py \
             scripts/seo_bot_quality_gate.py \
+            scripts/product_taxonomy.py \
             scripts/sync_shopee_images.py \
             scripts/sync_mercado_livre_images.py
+
+      - name: Executar testes unitários
+        run: python -m unittest discover -s tests -p "test_*.py"
 
       - name: Validar catálogo e páginas SEO geradas
         run: python scripts/seo_bot_quality_gate.py

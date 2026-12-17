@@ -21,6 +21,8 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from product_taxonomy import classify_product_category
+
 ROOT = Path(__file__).resolve().parents[1]
 FEED_FILE = ROOT / "data" / "shopee-products.json"
 REPORT_FILE = ROOT / "data" / "shopee-bestsellers-report.json"
@@ -418,6 +420,10 @@ def main():
                     report["rejected"]["duplicate"] = report["rejected"].get("duplicate", 0) + 1
                     continue
 
+                resolved_category = classify_product_category(name, category)
+                resolved_category_name = (
+                    "Beleza & Skincare" if resolved_category == "beauty" else category_name
+                )
                 candidate = {
                     "itemId": item_id,
                     "name": name,
@@ -430,8 +436,8 @@ def main():
                     "commissionRate": commission,
                     "shopId": str(item.get("shopId") or ""),
                     "shopName": str(item.get("shopName") or ""),
-                    "category": category,
-                    "categoryName": category_name,
+                    "category": resolved_category,
+                    "categoryName": resolved_category_name,
                     "keyword": keyword,
                 }
                 current = candidates.get(item_id)
