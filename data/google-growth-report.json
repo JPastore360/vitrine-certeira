@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-17T14:27:03.392727-03:00",
+  "generated_at": "2026-12-17T15:18:25.721273-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
   "catalog": {
-    "total_records": 1699,
-    "valid_cards_with_image_price_and_affiliate_link": 1699,
-    "products_meeting_sales_rating_and_commission_rules": 1694,
-    "products_eligible_for_public_listing": 1694,
+    "total_records": 1757,
+    "valid_cards_with_image_price_and_affiliate_link": 1757,
+    "products_meeting_sales_rating_and_commission_rules": 1752,
+    "products_eligible_for_public_listing": 1752,
     "products_excluded_from_public_listing": 5,
     "public_listing_rules": {
       "minimum_sales": 100,
@@ -20,10 +20,11 @@
       "Academia & Fitness": 264,
       "Agro": 115,
       "Automotivo": 111,
+      "Beleza & Skincare": 102,
       "Casa & Cozinha": 406,
       "Ferramentas": 132,
       "Games": 119,
-      "Perfumes": 155,
+      "Perfumes": 111,
       "Tecnologia": 349,
       "Utilidades": 48
     },
@@ -49,7 +50,7 @@
       {
         "id": "25293647491",
         "name": "Celimax The Vita A Retinal Shot Tightening Booster 15ml",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 136,49",
         "sales": 16012,
         "rating": 5.0,
@@ -71,7 +72,7 @@
       {
         "id": "55865986117",
         "name": "JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 3,49",
         "sales": 35717,
         "rating": 5.0,
@@ -82,7 +83,7 @@
       {
         "id": "58214668571",
         "name": "Hidrabene Protetor Solar Clareador Facial 70 FPS",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 32,90 a R$ 139,90",
         "sales": 29686,
         "rating": 4.9,
@@ -115,7 +116,7 @@
       {
         "id": "21678240017",
         "name": "Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 31,90",
         "sales": 9115,
         "rating": 4.9,
@@ -137,7 +138,7 @@
       {
         "id": "43852360893",
         "name": "Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 39,00",
         "sales": 8756,
         "rating": 4.9,
@@ -159,7 +160,7 @@
       {
         "id": "58262387632",
         "name": "Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 74,90",
         "sales": 11298,
         "rating": 4.9,
@@ -181,7 +182,7 @@
       {
         "id": "22999553517",
         "name": "Protetor Solar Facial L'Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 44,90 a R$ 60,99",
         "sales": 8955,
         "rating": 4.9,
@@ -192,7 +193,7 @@
       {
         "id": "58270243088",
         "name": "Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 29,90",
         "sales": 16657,
         "rating": 4.9,
@@ -203,7 +204,7 @@
       {
         "id": "22494941454",
         "name": "Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 59,90",
         "sales": 10469,
         "rating": 4.9,
@@ -269,7 +270,7 @@
       {
         "id": "18866975811",
         "name": "beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 38,99 a R$ 78,99",
         "sales": 5669,
         "rating": 5.0,
@@ -280,7 +281,7 @@
       {
         "id": "58209769278",
         "name": "Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 124,90",
         "sales": 7466,
         "rating": 4.9,
@@ -302,7 +303,7 @@
       {
         "id": "58264684239",
         "name": "Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete, Protetor 70 FPS e Sérum Multicorretivo",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 71,16 a R$ 170,91",
         "sales": 12700,
         "rating": 4.9,
@@ -324,7 +325,7 @@
       {
         "id": "22995057755",
         "name": "Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 27,90",
         "sales": 3967,
         "rating": 4.9,
@@ -368,7 +369,7 @@
       {
         "id": "58262787945",
         "name": "Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 34,90",
         "sales": 4075,
         "rating": 4.9,
@@ -401,7 +402,7 @@
       {
         "id": "49512792618",
         "name": "[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 193,05",
         "sales": 3432,
         "rating": 5.0,
@@ -412,7 +413,7 @@
       {
         "id": "54359629558",
         "name": "Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 24,90",
         "sales": 5054,
         "rating": 4.9,
@@ -423,7 +424,7 @@
       {
         "id": "22898980977",
         "name": "Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 80,99",
         "sales": 5336,
         "rating": 4.9,
@@ -478,7 +479,7 @@
       {
         "id": "23893966960",
         "name": "Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 163,08",
         "sales": 4879,
         "rating": 4.9,
@@ -500,7 +501,7 @@
       {
         "id": "22691297138",
         "name": "[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 47,98 a R$ 169,98",
         "sales": 3904,
         "rating": 5.0,
@@ -533,7 +534,7 @@
       {
         "id": "40673390454",
         "name": "Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 20,89",
         "sales": 5312,
         "rating": 4.9,
@@ -589,7 +590,7 @@
   },
   "google_presence": {
     "sitemap_status": "valid",
-    "sitemap_url_count": 31,
+    "sitemap_url_count": 32,
     "sitemap_homepage_included": true,
     "robots_txt_present": true,
     "ga4_measurement_ids_detected": [
