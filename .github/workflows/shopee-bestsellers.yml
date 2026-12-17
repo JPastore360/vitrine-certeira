@@ -7,6 +7,7 @@ on:
       - "scripts/collect_shopee_bestsellers.py"
       - "scripts/build_catalog_pages.py"
       - "scripts/seo_bot_quality_gate.py"
+      - "scripts/product_taxonomy.py"
       - "scripts/google_growth_bot.py"
       - ".github/workflows/shopee-bestsellers.yml"
   # Three daily windows provide automatic retries if GitHub delays or drops a scheduled event.
