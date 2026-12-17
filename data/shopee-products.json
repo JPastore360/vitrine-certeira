@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-16T17:32:00.356324-03:00",
+  "lastValidatedAt": "2026-12-17T00:36:17.215515-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -34081,6 +34081,27 @@
       "shopName": "KINETX Ferramentas",
       "productLink": "https://shopee.com.br/product/1691026165/58264004002",
       "addedAt": "2026-12-16"
+    },
+    {
+      "id": "shopee-48450936951",
+      "itemId": "48450936951",
+      "store": "Shopee",
+      "name": "Relógio inteligente BETTDOW, à prova d'água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn",
+      "category": "fitness",
+      "categoryName": "Academia & Fitness",
+      "description": "Mais vendido na Shopee: 411 vendas registradas. Avaliação 4.9/5 na loja Bettdow.",
+      "price": "R$ 139,00",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820ln-mrs4kxqepybq5c",
+      "affiliateUrl": "https://s.shopee.com.br/8VBL3T1Zo8",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 411,
+      "ratingStar": 4.9,
+      "growthScore": 99.4,
+      "commissionRate": 0.13,
+      "shopName": "Bettdow",
+      "productLink": "https://shopee.com.br/product/1114645438/48450936951",
+      "addedAt": "2026-12-17"
     }
   ],
   "dailyBatches": [
@@ -34102,8 +34123,9 @@
     "2026-12-12",
     "2026-12-13",
     "2026-12-15",
-    "2026-12-16"
+    "2026-12-16",
+    "2026-12-17"
   ],
-  "lastDailyAdded": 52,
+  "lastDailyAdded": 1,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

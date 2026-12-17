@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "target": 100,
-  "alreadyAddedToday": 44,
-  "remainingTarget": 56,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 8,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -44,14 +44,16 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
@@ -196,8 +198,9 @@
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luvas academia",
@@ -230,8 +233,9 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -243,8 +247,9 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular",
@@ -319,86 +324,23 @@
   ],
   "selected": [
     {
-      "itemId": "23297318230",
-      "name": "Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute",
-      "sales": 4263,
+      "itemId": "48450936951",
+      "name": "Relógio inteligente BETTDOW, à prova d'água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn",
+      "sales": 411,
       "ratingStar": 4.9,
-      "commissionRate": 0.22,
+      "commissionRate": 0.13,
       "growthScore": 99.4,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23792358483",
-      "name": "Lâmpada LED Luminária Recarregavel Branca",
-      "sales": 3604,
-      "ratingStar": 4.7,
-      "commissionRate": 0.06,
-      "growthScore": 86.19,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22394903623",
-      "name": "Kit 05 Pano Microfibra 60x80 Chão Carro Estética Automotiva Secagem Alta Absorção",
-      "sales": 1790,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "growthScore": 82.95,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "23093208814",
-      "name": "kit 20 Itens  de Treino em casa  Elásticos + Mini Band + Thera Band + Corda De Pular acessórios esportivos",
-      "sales": 206,
-      "ratingStar": 4.8,
-      "commissionRate": 0.16,
-      "growthScore": 74.8,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "2937163940",
-      "name": "Lustre Infantil Pendente Xbox Preto Video Game preto console controle decoração gamer jogo video",
-      "sales": 136,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "growthScore": 69.96,
-      "category": "Games"
-    },
-    {
-      "itemId": "29493872865",
-      "name": "Parafusadeira Furadeira 48V 2 Baterias Com Maleta e 26 Bits Acessórios Completo",
-      "sales": 219,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "growthScore": 69.75,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58257043096",
-      "name": "Liquidificador Triturador Compacto para suco com Led - suco e frutas Bivolt 600ml   novo ZZJ",
-      "sales": 396,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "growthScore": 68.42,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58264004002",
-      "name": "Barra Fixa De Porta Ajustável Sem Furar Exercício Musculação Treino Em Casa Pull Up Calistenia Fácil Instalação",
-      "sales": 114,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 66.08,
       "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 1739,
-    "not_enough_sales": 221,
-    "rating_below_4_5_or_missing": 32
+    "duplicate": 1982,
+    "not_enough_sales": 226,
+    "rating_below_4_5_or_missing": 41
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 5,
-  "candidatePool": 8,
+  "searchErrors": 0,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -407,5 +349,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-16T17:32:00.356324-03:00"
+  "updatedAt": "2026-12-17T00:36:17.215515-03:00"
 }
