@@ -85,7 +85,7 @@ CATEGORY_META = {
         "description": "Produtos de beleza e skincare selecionados. Compare composição, tipo de pele indicado, modo de uso, procedência, avaliação e condições da oferta.",
         "intro": "Esta seleção reúne produtos de cuidados com a pele, como séruns, hidratantes e protetores solares. Compare composição, ativos informados pelo fabricante, tipo de pele indicado e modo de uso. Confira procedência, vendedor, preço final e condições atualizadas na loja antes de comprar.",
         "tips": ["Confira a composição e os ativos informados pelo fabricante; não presuma resultados que o anúncio não comprove.","Verifique o tipo de pele indicado, o modo de uso e os alertas do fabricante.","Compare volume, quantidade por embalagem e preço por unidade ou mililitro.","Confira procedência, vendedor, avaliações recentes, frete e política de devolução."],
-        "guide": "guia-compra.html",
+        "guide": "guias/skincare-facial/",
     },
     "games": {
         "slug": "games", "name": "Games & Acessórios", "emoji": "🎮",
@@ -309,6 +309,32 @@ COMMERCIAL_GUIDES = [
             ("Vale mais comprar um conjunto grande?", "Depende do espaço, da frequência de preparo e das peças que você realmente usa. Compare o conteúdo e o preço por peça, não apenas a quantidade.")
         ],
         "empty": "Novas panelas e utensílios serão exibidos quando as ofertas correspondentes atenderem aos critérios comerciais."
+    },
+    {
+        "slug": "skincare-facial",
+        "title": "Skincare facial: como comparar séruns, hidratantes e protetores solares",
+        "description": "Guia de compra de skincare facial: compare composição declarada, indicação para a pele, FPS, volume, modo de uso e avaliações antes de escolher.",
+        "h1": "Skincare facial: o que comparar antes de comprar",
+        "eyebrow": "GUIA DE COMPRA • BELEZA & SKINCARE",
+        "intro": "Séruns, hidratantes e protetores solares têm funções e instruções diferentes. Este guia reúne critérios objetivos para comparar as informações declaradas pelos fabricantes e apresenta ofertas encontradas na curadoria da Vitrine Certeira. Não promete resultados: confira o rótulo, a composição completa, as advertências e a indicação de uso de cada produto.",
+        "category": "beauty",
+        "match": r"protetor solar|serum|sérum|vitamina c|niacinamida|retinol|retinal|gel de limpeza|hidratante facial|creme hidratante|ampoule|pdrn|centella|kit.*pele|pele sensivel|pele oleosa",
+        "exclude": r"clareador dermico|firmador intimo|oleo vegetal.*rosa mosqueta",
+        "criteria": [
+            "Tipo de produto e finalidade: diferencie limpeza, hidratação, sérum e proteção solar; compare apenas itens com funções semelhantes.",
+            "Composição e ativos: confira a lista completa de ingredientes e a concentração quando o fabricante a declarar. Não deduza concentração nem eficácia pelo nome comercial.",
+            "Indicação e modo de uso: verifique tipo de pele indicado, frequência, ordem de aplicação, advertências e restrições descritas no rótulo.",
+            "Protetor solar: confira FPS, proteção UVA/UVB quando informada, resistência à água, quantidade recomendada e necessidade de reaplicação conforme o fabricante.",
+            "Custo e embalagem: compare volume em ml ou peso em g, quantidade por embalagem e preço por unidade de medida; considere frete e variações de tamanho.",
+            "Procedência e avaliação: confira vendedor, loja oficial quando aplicável, lote/validade quando disponíveis, avaliações recentes e política de devolução."
+        ],
+        "faqs": [
+            ("Como escolher um sérum facial?", "Comece pela finalidade declarada e pela composição. Compare os ativos e as concentrações informadas, a indicação do fabricante e as instruções de uso. Evite combinar produtos sem conferir as orientações e advertências dos rótulos."),
+            ("O que conferir em um protetor solar facial?", "Verifique FPS, proteção UVA/UVB quando declarada, indicação para o tipo de pele, resistência à água, quantidade, validade e instruções de aplicação e reaplicação."),
+            ("Como comparar hidratantes para tipos de pele diferentes?", "Leia a indicação do fabricante, a textura, os ingredientes e os alertas. Não presuma que um produto serve para todos os tipos de pele."),
+            ("Posso combinar retinol, ácidos e vitamina C?", "A compatibilidade depende das fórmulas e da rotina. Siga os rótulos e orientações do fabricante; em caso de irritação, dúvida, gestação ou condição dermatológica, procure orientação profissional.")
+        ],
+        "empty": "A seleção será exibida quando houver produtos de skincare com dados comerciais e correspondência suficientes para este guia."
     }]
 
 
