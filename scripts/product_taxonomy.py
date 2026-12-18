@@ -12,7 +12,7 @@ def _normalize(value: object) -> str:
 
 
 _SKINCARE = re.compile(
-    r"\b(?:skincare|serum|protetor solar|hidratante (?:facial|labial|corporal)|"
+    r"\b(?:skincare|serum|protetor solar|renovadores? faciais?|hidratante (?:facial|labial|corporal)|"
     r"creme hidratante|creme para olhos|gel de limpeza|mascara labial|cuidados labiais|"
     r"oleo labial|bepantol derma|retinal|retinol|niacinamida|ampoule|centella)\b"
 )
