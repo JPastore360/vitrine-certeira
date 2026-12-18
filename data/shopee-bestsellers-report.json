@@ -1,10 +1,10 @@
 {
   "date": "2026-12-17",
   "target": 100,
-  "alreadyAddedToday": 74,
-  "remainingTarget": 26,
+  "alreadyAddedToday": 75,
+  "remainingTarget": 25,
   "mode": "daily",
-  "added": 1,
+  "added": 3,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -44,8 +44,9 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utensilios cozinha",
@@ -106,8 +107,9 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume feminino",
@@ -140,14 +142,16 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "jardinagem ferramentas",
@@ -292,8 +296,9 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "headset gamer",
@@ -333,23 +338,41 @@
   ],
   "selected": [
     {
-      "itemId": "58270203180",
-      "name": "Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM",
-      "sales": 1075,
+      "itemId": "58211442575",
+      "name": "Deo Colônia Kaiak Miniatura Masculino 25ml",
+      "sales": 1528,
+      "ratingStar": 5.0,
+      "commissionRate": 0.16,
+      "growthScore": 100.0,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "22794270362",
+      "name": "Jogo de Panelas Kit 9 Pçs Antiaderente Tampa Vidro Teflon",
+      "sales": 539,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 82.56,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58252528657",
+      "name": "【Hanabi】Parafusadeira Furadeira de Impacto Brushless 80NM Hanabi sem Fio com 21V Profissional LJ-2005",
+      "sales": 277,
       "ratingStar": 4.9,
       "commissionRate": 0.08,
-      "growthScore": 99.4,
-      "category": "Tecnologia"
+      "growthScore": 79.11,
+      "category": "Ferramentas"
     }
   ],
   "rejected": {
-    "duplicate": 1841,
-    "not_enough_sales": 227,
-    "rating_below_4_5_or_missing": 31
+    "duplicate": 2080,
+    "not_enough_sales": 229,
+    "rating_below_4_5_or_missing": 38
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 5,
-  "candidatePool": 1,
+  "searchErrors": 0,
+  "candidatePool": 3,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -358,5 +381,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-17T20:46:33.872833-03:00"
+  "updatedAt": "2026-12-17T23:48:08.065844-03:00"
 }

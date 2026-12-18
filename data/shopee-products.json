@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-17T20:46:33.872833-03:00",
+  "lastValidatedAt": "2026-12-17T23:48:08.065844-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -35656,6 +35656,69 @@
       "shopName": "BASIKE & INOVA Loja Oficial",
       "productLink": "https://shopee.com.br/product/1625647300/58270203180",
       "addedAt": "2026-12-17"
+    },
+    {
+      "id": "shopee-58211442575",
+      "itemId": "58211442575",
+      "store": "Shopee",
+      "name": "Deo Colônia Kaiak Miniatura Masculino 25ml",
+      "category": "perfume",
+      "categoryName": "Perfumes",
+      "description": "Mais vendido na Shopee: 1528 vendas registradas. Avaliação 5.0/5 na loja NATURA.",
+      "price": "R$ 65,70",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-823pk-mopv3g8qnk7h17",
+      "affiliateUrl": "https://s.shopee.com.br/1qeSesgG0W",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 1528,
+      "ratingStar": 5.0,
+      "growthScore": 100.0,
+      "commissionRate": 0.16,
+      "shopName": "NATURA",
+      "productLink": "https://shopee.com.br/product/1785523344/58211442575",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "shopee-22794270362",
+      "itemId": "22794270362",
+      "store": "Shopee",
+      "name": "Jogo de Panelas Kit 9 Pçs Antiaderente Tampa Vidro Teflon",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 539 vendas registradas. Avaliação 4.8/5 na loja outletdaspanelas.",
+      "price": "R$ 148,90 a R$ 159,90",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-8257s-mto4iul9kdtz1b",
+      "affiliateUrl": "https://s.shopee.com.br/7Afz0daMdn",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 539,
+      "ratingStar": 4.8,
+      "growthScore": 82.56,
+      "commissionRate": 0.07,
+      "shopName": "outletdaspanelas",
+      "productLink": "https://shopee.com.br/product/1595311947/22794270362",
+      "addedAt": "2026-12-17"
+    },
+    {
+      "id": "shopee-58252528657",
+      "itemId": "58252528657",
+      "store": "Shopee",
+      "name": "【Hanabi】Parafusadeira Furadeira de Impacto Brushless 80NM Hanabi sem Fio com 21V Profissional LJ-2005",
+      "category": "tools",
+      "categoryName": "Ferramentas",
+      "description": "Mais vendido na Shopee: 277 vendas registradas. Avaliação 4.9/5 na loja Hanabi Farramentas.",
+      "price": "R$ 457,98",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-81ztd-miv0z1nm2bcw6b",
+      "affiliateUrl": "https://s.shopee.com.br/70MYoMIWWP",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 277,
+      "ratingStar": 4.9,
+      "growthScore": 79.11,
+      "commissionRate": 0.08,
+      "shopName": "Hanabi Farramentas",
+      "productLink": "https://shopee.com.br/product/1669365668/58252528657",
+      "addedAt": "2026-12-17"
     }
   ],
   "dailyBatches": [
@@ -35680,6 +35743,6 @@
     "2026-12-16",
     "2026-12-17"
   ],
-  "lastDailyAdded": 75,
+  "lastDailyAdded": 78,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
