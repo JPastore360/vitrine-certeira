@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "target": 100,
-  "alreadyAddedToday": 75,
-  "remainingTarget": 25,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 3,
+  "added": 4,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -86,9 +86,8 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
@@ -289,9 +288,8 @@
     {
       "keyword": "ventilador mesa",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -324,9 +322,8 @@
     {
       "keyword": "pulverizador manual",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "colchonete exercicios",
@@ -338,41 +335,50 @@
   ],
   "selected": [
     {
-      "itemId": "58211442575",
-      "name": "Deo Colônia Kaiak Miniatura Masculino 25ml",
-      "sales": 1528,
-      "ratingStar": 5.0,
-      "commissionRate": 0.16,
-      "growthScore": 100.0,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "22794270362",
-      "name": "Jogo de Panelas Kit 9 Pçs Antiaderente Tampa Vidro Teflon",
-      "sales": 539,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "growthScore": 82.56,
+      "itemId": "18599202928",
+      "name": "Bebedouro Philco 10L e 20L Natural e Gelada Bivolt PBE14",
+      "sales": 6999,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 90.32,
       "category": "Casa & Cozinha"
     },
     {
-      "itemId": "58252528657",
-      "name": "【Hanabi】Parafusadeira Furadeira de Impacto Brushless 80NM Hanabi sem Fio com 21V Profissional LJ-2005",
-      "sales": 277,
+      "itemId": "53467837388",
+      "name": "Protetor Solar ANTISSINAIS FPS70 Dandas 150ml Toque Seco Imediato Uso DIARIO UVA UVB ROSTO/CORPO",
+      "sales": 1654,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.76,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "58255162766",
+      "name": "Luminária Luz Noturna Led Abajur 1/2/3/4 Un Luz Tomada Bivolt Quarto Sala Lampada",
+      "sales": 1572,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.45,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58201795830",
+      "name": "Kynetic Inversor Veicular 350W 12V Para 220V IF-378 Com Tomada USB Turbo e USB C Conversor de Energia MultiCar",
+      "sales": 141,
       "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 79.11,
-      "category": "Ferramentas"
+      "commissionRate": 0.076,
+      "growthScore": 75.19,
+      "category": "Tecnologia"
     }
   ],
   "rejected": {
-    "duplicate": 2080,
-    "not_enough_sales": 229,
-    "rating_below_4_5_or_missing": 38
+    "duplicate": 1936,
+    "not_enough_sales": 228,
+    "rating_below_4_5_or_missing": 32
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 3,
+  "searchErrors": 3,
+  "candidatePool": 4,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -381,5 +387,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-17T23:48:08.065844-03:00"
+  "updatedAt": "2026-12-18T14:01:01.569291-03:00"
 }
