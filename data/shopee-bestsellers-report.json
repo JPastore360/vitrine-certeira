@@ -1,10 +1,10 @@
 {
   "date": "2026-12-18",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 4,
+  "remainingTarget": 96,
   "mode": "daily",
-  "added": 4,
+  "added": 2,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -44,9 +44,8 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utensilios cozinha",
@@ -86,8 +85,9 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
@@ -106,9 +106,8 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume feminino",
@@ -127,16 +126,14 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "serum facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios automotivos",
@@ -260,9 +257,8 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "suporte celular",
@@ -274,9 +270,8 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luminaria led",
@@ -288,8 +283,9 @@
     {
       "keyword": "ventilador mesa",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -322,8 +318,9 @@
     {
       "keyword": "pulverizador manual",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "colchonete exercicios",
@@ -335,50 +332,32 @@
   ],
   "selected": [
     {
-      "itemId": "18599202928",
-      "name": "Bebedouro Philco 10L e 20L Natural e Gelada Bivolt PBE14",
-      "sales": 6999,
+      "itemId": "58251845128",
+      "name": "Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C",
+      "sales": 1505,
       "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 90.32,
-      "category": "Casa & Cozinha"
+      "commissionRate": 0.13,
+      "growthScore": 99.4,
+      "category": "Tecnologia"
     },
     {
-      "itemId": "53467837388",
-      "name": "Protetor Solar ANTISSINAIS FPS70 Dandas 150ml Toque Seco Imediato Uso DIARIO UVA UVB ROSTO/CORPO",
-      "sales": 1654,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.76,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58255162766",
-      "name": "Luminária Luz Noturna Led Abajur 1/2/3/4 Un Luz Tomada Bivolt Quarto Sala Lampada",
-      "sales": 1572,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.45,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58201795830",
-      "name": "Kynetic Inversor Veicular 350W 12V Para 220V IF-378 Com Tomada USB Turbo e USB C Conversor de Energia MultiCar",
-      "sales": 141,
+      "itemId": "20999260272",
+      "name": "Suporte Coelhinho Para Smartphone Dobrável Resistente",
+      "sales": 267,
       "ratingStar": 4.9,
-      "commissionRate": 0.076,
-      "growthScore": 75.19,
+      "commissionRate": 0.13,
+      "growthScore": 86.42,
       "category": "Tecnologia"
     }
   ],
   "rejected": {
-    "duplicate": 1936,
-    "not_enough_sales": 228,
-    "rating_below_4_5_or_missing": 32
+    "duplicate": 1787,
+    "not_enough_sales": 230,
+    "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 3,
-  "candidatePool": 4,
+  "searchErrors": 6,
+  "candidatePool": 2,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -387,5 +366,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-18T14:01:01.569291-03:00"
+  "updatedAt": "2026-12-18T18:25:31.649905-03:00"
 }
