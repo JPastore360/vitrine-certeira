@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-19T13:09:16.394214-03:00",
+  "lastValidatedAt": "2026-12-19T17:37:04.044358-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -35992,6 +35992,69 @@
       "shopName": "Lojas Afubra",
       "productLink": "https://shopee.com.br/product/412527932/19097749659",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "shopee-58263566182",
+      "itemId": "58263566182",
+      "store": "Shopee",
+      "name": "Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 526 vendas registradas. Avaliação 4.8/5 na loja Cicloshop.",
+      "price": "R$ 20,99 a R$ 78,99",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820lo-mt5s2w6grjlzeb",
+      "affiliateUrl": "https://s.shopee.com.br/2BHLpjq1CL",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 526,
+      "ratingStar": 4.8,
+      "growthScore": 94.67,
+      "commissionRate": 0.08,
+      "shopName": "Cicloshop",
+      "productLink": "https://shopee.com.br/product/419526318/58263566182",
+      "addedAt": "2026-12-19"
+    },
+    {
+      "id": "shopee-58219329991",
+      "itemId": "58219329991",
+      "store": "Shopee",
+      "name": "1 a 3 Dispensers Vidro Spray para Azeite 470ml Borrifador de Óleo Personalizável  Vinagre Culinário Galheteiro Air Fryer",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 876 vendas registradas. Avaliação 4.9/5 na loja PeupMix.",
+      "price": "R$ 22,99 a R$ 64,99",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820l6-mtzhrubhlypv6d",
+      "affiliateUrl": "https://s.shopee.com.br/4fygo1adL8",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 876,
+      "ratingStar": 4.9,
+      "growthScore": 90.03,
+      "commissionRate": 0.03,
+      "shopName": "PeupMix",
+      "productLink": "https://shopee.com.br/product/1619018226/58219329991",
+      "addedAt": "2026-12-19"
+    },
+    {
+      "id": "shopee-19699761943",
+      "itemId": "19699761943",
+      "store": "Shopee",
+      "name": "Parafusadeira Furadeira profissinal com 2 Baterias Maleta Completa Acessórios Kit Potente Torque MAX",
+      "category": "tools",
+      "categoryName": "Ferramentas",
+      "description": "Mais vendido na Shopee: 185 vendas registradas. Avaliação 4.9/5 na loja MixMania BR.",
+      "price": "R$ 119,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820m4-mrbri7lhi6110c",
+      "affiliateUrl": "https://s.shopee.com.br/5AuxPGvrQC",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 185,
+      "ratingStar": 4.9,
+      "growthScore": 84.94,
+      "commissionRate": 0.07,
+      "shopName": "MixMania BR",
+      "productLink": "https://shopee.com.br/product/1447668497/19699761943",
+      "addedAt": "2026-12-19"
     }
   ],
   "dailyBatches": [
@@ -36018,6 +36081,6 @@
     "2026-12-18",
     "2026-12-19"
   ],
-  "lastDailyAdded": 5,
+  "lastDailyAdded": 8,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
