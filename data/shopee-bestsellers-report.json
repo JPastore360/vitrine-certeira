@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "target": 100,
-  "alreadyAddedToday": 6,
-  "remainingTarget": 94,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 2,
+  "added": 5,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -30,9 +30,8 @@
     {
       "keyword": "carregador usb c",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "power bank",
@@ -93,16 +92,14 @@
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -170,9 +167,8 @@
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizacao",
@@ -219,9 +215,8 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "corda pular",
@@ -247,9 +242,8 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -282,16 +276,14 @@
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "ventilador mesa",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -310,9 +302,8 @@
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza automotiva",
@@ -331,39 +322,65 @@
     {
       "keyword": "colchonete exercicios",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     }
   ],
   "selected": [
     {
-      "itemId": "22094074235",
-      "name": "Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz",
-      "sales": 663,
+      "itemId": "22999418698",
+      "name": "Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção",
+      "sales": 959,
       "ratingStar": 4.7,
-      "commissionRate": 0.18,
+      "commissionRate": 0.13,
       "growthScore": 98.2,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "48113659736",
+      "name": "ADVANCED PEPTIDE - 4 IN 1 TECNOLOGY",
+      "sales": 542,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 89.07,
       "category": "Beleza & Skincare"
     },
     {
-      "itemId": "22794170243",
-      "name": "Conversor Adaptador USB Tipo C para HDMI 4K Ultra HD Multi - WI373",
-      "sales": 428,
-      "ratingStar": 4.7,
+      "itemId": "58267779423",
+      "name": "Kit 12/6/3 Mini Forminhas Furo Central Cupcake Bolo Pudim Quiche Silicone Vulcão Antiaderente Forno e Airfryer Não Gruda",
+      "sales": 668,
+      "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 82.0,
-      "category": "Tecnologia"
+      "growthScore": 84.97,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22698451598",
+      "name": "Kit Gamer: Teclado Semi Mecânico RGB + Mouse RGB Óptico + Mouse Pad  Profissional, PC, Not, Xbox,Ps5",
+      "sales": 152,
+      "ratingStar": 4.9,
+      "commissionRate": 0.12,
+      "growthScore": 83.54,
+      "category": "Games"
+    },
+    {
+      "itemId": "19097749659",
+      "name": "Pulverizador Costal 2 em 1 Elétrico a Bateria e Manual Brudden SS-20B 20L - 9320195",
+      "sales": 223,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 76.21,
+      "category": "Agro"
     }
   ],
   "rejected": {
-    "duplicate": 2074,
-    "not_enough_sales": 236,
-    "rating_below_4_5_or_missing": 38
+    "duplicate": 1632,
+    "not_enough_sales": 182,
+    "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 2,
+  "searchErrors": 10,
+  "candidatePool": 5,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -372,5 +389,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-18T23:43:57.150612-03:00"
+  "updatedAt": "2026-12-19T13:09:16.394214-03:00"
 }
