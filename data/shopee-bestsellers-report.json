@@ -1,8 +1,8 @@
 {
   "date": "2026-12-18",
   "target": 100,
-  "alreadyAddedToday": 4,
-  "remainingTarget": 96,
+  "alreadyAddedToday": 6,
+  "remainingTarget": 94,
   "mode": "daily",
   "added": 2,
   "searches": [
@@ -44,8 +44,9 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utensilios cozinha",
@@ -106,8 +107,9 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume feminino",
@@ -126,14 +128,16 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "serum facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios automotivos",
@@ -257,8 +261,9 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular",
@@ -270,8 +275,9 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luminaria led",
@@ -332,31 +338,31 @@
   ],
   "selected": [
     {
-      "itemId": "58251845128",
-      "name": "Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C",
-      "sales": 1505,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 99.4,
-      "category": "Tecnologia"
+      "itemId": "22094074235",
+      "name": "Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz",
+      "sales": 663,
+      "ratingStar": 4.7,
+      "commissionRate": 0.18,
+      "growthScore": 98.2,
+      "category": "Beleza & Skincare"
     },
     {
-      "itemId": "20999260272",
-      "name": "Suporte Coelhinho Para Smartphone Dobrável Resistente",
-      "sales": 267,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 86.42,
+      "itemId": "22794170243",
+      "name": "Conversor Adaptador USB Tipo C para HDMI 4K Ultra HD Multi - WI373",
+      "sales": 428,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 82.0,
       "category": "Tecnologia"
     }
   ],
   "rejected": {
-    "duplicate": 1787,
-    "not_enough_sales": 230,
-    "rating_below_4_5_or_missing": 31
+    "duplicate": 2074,
+    "not_enough_sales": 236,
+    "rating_below_4_5_or_missing": 38
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 6,
+  "searchErrors": 0,
   "candidatePool": 2,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
@@ -366,5 +372,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-18T18:25:31.649905-03:00"
+  "updatedAt": "2026-12-18T23:43:57.150612-03:00"
 }

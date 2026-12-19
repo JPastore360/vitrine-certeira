@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-18T18:25:31.649905-03:00",
+  "lastValidatedAt": "2026-12-18T23:43:57.150612-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -35845,6 +35845,48 @@
       "shopName": "CML ACESSÓRIOS",
       "productLink": "https://shopee.com.br/product/1096594733/20999260272",
       "addedAt": "2026-12-18"
+    },
+    {
+      "id": "shopee-22094074235",
+      "itemId": "22094074235",
+      "store": "Shopee",
+      "name": "Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz",
+      "category": "beauty",
+      "categoryName": "Beleza & Skincare",
+      "description": "Mais vendido na Shopee: 663 vendas registradas. Avaliação 4.7/5 na loja Le Moritz.",
+      "price": "R$ 131,00",
+      "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-mcw92rakcfsxe0",
+      "affiliateUrl": "https://s.shopee.com.br/LpgSW3Btb",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 663,
+      "ratingStar": 4.7,
+      "growthScore": 98.2,
+      "commissionRate": 0.18,
+      "shopName": "Le Moritz",
+      "productLink": "https://shopee.com.br/product/1499844451/22094074235",
+      "addedAt": "2026-12-18"
+    },
+    {
+      "id": "shopee-22794170243",
+      "itemId": "22794170243",
+      "store": "Shopee",
+      "name": "Conversor Adaptador USB Tipo C para HDMI 4K Ultra HD Multi - WI373",
+      "category": "tech",
+      "categoryName": "Tecnologia",
+      "description": "Mais vendido na Shopee: 428 vendas registradas. Avaliação 4.7/5 na loja Multi Oficial.",
+      "price": "R$ 12,90",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-7ra2s-mbe7l9a0ru5yd3",
+      "affiliateUrl": "https://s.shopee.com.br/BWGGLr2xA",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 428,
+      "ratingStar": 4.7,
+      "growthScore": 82.0,
+      "commissionRate": 0.03,
+      "shopName": "Multi Oficial",
+      "productLink": "https://shopee.com.br/product/389315825/22794170243",
+      "addedAt": "2026-12-18"
     }
   ],
   "dailyBatches": [
@@ -35870,6 +35912,6 @@
     "2026-12-17",
     "2026-12-18"
   ],
-  "lastDailyAdded": 6,
+  "lastDailyAdded": 8,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
