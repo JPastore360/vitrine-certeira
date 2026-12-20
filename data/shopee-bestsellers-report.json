@@ -4,7 +4,7 @@
   "alreadyAddedToday": 2,
   "remainingTarget": 98,
   "mode": "daily",
-  "added": 0,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -37,9 +37,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -86,9 +85,8 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
@@ -128,9 +126,8 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "serum facial",
@@ -156,15 +153,15 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utilidades domesticas",
@@ -176,9 +173,8 @@
     {
       "keyword": "organizacao",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "halteres musculacao",
@@ -197,8 +193,9 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -224,14 +221,16 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "banco supino",
@@ -271,15 +270,15 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "ventilador mesa",
@@ -298,15 +297,15 @@
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza automotiva",
@@ -318,9 +317,8 @@
     {
       "keyword": "pulverizador manual",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "colchonete exercicios",
@@ -330,15 +328,25 @@
       "status": "ok"
     }
   ],
-  "selected": [],
+  "selected": [
+    {
+      "itemId": "58267850147",
+      "name": "Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6",
+      "sales": 192,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 98.8,
+      "category": "Games"
+    }
+  ],
   "rejected": {
-    "duplicate": 1822,
-    "not_enough_sales": 191,
-    "rating_below_4_5_or_missing": 37
+    "duplicate": 1679,
+    "not_enough_sales": 245,
+    "rating_below_4_5_or_missing": 25
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 6,
-  "candidatePool": 0,
+  "searchErrors": 8,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -347,5 +355,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-20T14:23:04.204419-03:00"
+  "updatedAt": "2026-12-20T17:50:20.627704-03:00"
 }

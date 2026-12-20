@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-20T14:23:04.204419-03:00",
+  "lastValidatedAt": "2026-12-20T17:50:20.627704-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -36139,6 +36139,27 @@
       "shopName": "rcacomercial",
       "productLink": "https://shopee.com.br/product/1377920727/58254403996",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "shopee-58267850147",
+      "itemId": "58267850147",
+      "store": "Shopee",
+      "name": "Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6",
+      "category": "games",
+      "categoryName": "Games",
+      "description": "Mais vendido na Shopee: 192 vendas registradas. Avaliação 4.8/5 na loja Vortek Lab3D.",
+      "price": "R$ 46,95",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820mf-msxidirga878a2",
+      "affiliateUrl": "https://s.shopee.com.br/9pgoZNxduZ",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 192,
+      "ratingStar": 4.8,
+      "growthScore": 98.8,
+      "commissionRate": 0.03,
+      "shopName": "Vortek Lab3D",
+      "productLink": "https://shopee.com.br/product/636652396/58267850147",
+      "addedAt": "2026-12-20"
     }
   ],
   "dailyBatches": [
@@ -36166,6 +36187,6 @@
     "2026-12-19",
     "2026-12-20"
   ],
-  "lastDailyAdded": 2,
+  "lastDailyAdded": 3,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
