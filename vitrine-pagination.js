@@ -5,6 +5,22 @@
     if (!grid || grid.dataset.vcPaginationReady === 'true') return;
     grid.dataset.vcPaginationReady = 'true';
 
+    var search = document.getElementById('search');
+    var searchSection = search ? search.closest('.sectionhead') : null;
+    var header = document.querySelector('header.topbar');
+    function placeSearch() {
+      if (!search || !searchSection || !header) return;
+      if (window.matchMedia('(max-width: 900px)').matches) {
+        search.classList.add('vc-header-search');
+        header.appendChild(search);
+      } else {
+        search.classList.remove('vc-header-search');
+        searchSection.appendChild(search);
+      }
+    }
+    placeSearch();
+    window.addEventListener('resize', placeSearch, { passive: true });
+
     var page = 1;
     var pageSize = 20;
     var cards = [];
