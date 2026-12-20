@@ -35,7 +35,9 @@ jobs:
           python-version: "3.12"
 
       - name: Verificar sintaxe JavaScript do Certinho
-        run: node --check certinho-motion.js
+        run: |
+          node --check certinho-motion.js
+          node --check cloudflare/certinho-gemini-worker.js
 
       - name: Verificar sintaxe Python
         run: |
