@@ -62,7 +62,8 @@
     "quero", "quero", "mostrar", "mostre", "encontre", "produto", "produtos",
     "para", "com", "uma", "uns", "das", "dos", "mais", "interessantes",
     "buscar", "pesquisar", "por", "favor", "me", "um", "de", "do", "da",
-    "qual", "quais", "melhor", "melhores", "barato", "baratos", "barata"
+    "qual", "quais", "melhor", "melhores", "barato", "baratos", "barata",
+    "achado", "achados", "ver", "mostra", "opcoes", "opcao"
   ]);
 
   function selectProducts(query) {
