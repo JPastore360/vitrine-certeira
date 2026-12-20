@@ -6,3 +6,4 @@ workers_dev = true
 # Preserve non-secret variables configured in the Cloudflare dashboard.
 # Cloudflare Worker secrets (such as GEMINI_API_KEY) are preserved by deploys.
 keep_vars = true
+preview_urls = false
