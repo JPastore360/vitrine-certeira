@@ -63,7 +63,9 @@
     "para", "com", "uma", "uns", "das", "dos", "mais", "interessantes",
     "buscar", "pesquisar", "por", "favor", "me", "um", "de", "do", "da",
     "qual", "quais", "melhor", "melhores", "barato", "baratos", "barata",
-    "achado", "achados", "ver", "mostra", "opcoes", "opcao"
+    "achado", "achados", "ver", "mostra", "opcoes", "opcao",
+    "oi", "ola", "bom", "boa", "dia", "tarde", "noite", "tudo", "bem",
+    "obrigado", "obrigada", "fale", "sobre", "busco", "procuro"
   ]);
 
   function selectProducts(query) {
@@ -74,6 +76,10 @@
     )?.[0] || null;
 
     const words = q.split(/\s+/).filter(word => word.length > 2 && !stopWords.has(word));
+    const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
+
+    // Cumprimentos e conversa geral não devem disparar uma lista aleatória de produtos.
+    if (!category && words.length === 0 && !popularIntent) return [];
 
     const candidates = list
       .filter(product =>
