@@ -111,7 +111,7 @@ jobs:
           fi
 
       - name: Notificar URLs alteradas ao IndexNow
-        if: success() && hashFiles('indexnow-key.txt') != ''
+        if: success()
         continue-on-error: true
         run: python scripts/submit_indexnow.py --submit "$RUNNER_TEMP/indexnow-urls.json"
 

@@ -1,5 +1,6 @@
 import importlib.util
 import unittest
+import tempfile
 from pathlib import Path
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "submit_indexnow.py"
@@ -35,6 +36,32 @@ class IndexNowUrlTests(unittest.TestCase):
         url = MODULE.public_url_for_path("guias/ofertas/index.html")
         self.assertTrue(url.startswith("https://vitrinecerteira.com.br/"))
         self.assertNotIn("www.", url)
+
+
+    def test_reads_key_from_public_filename(self):
+        key = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        with tempfile.TemporaryDirectory() as directory:
+            key_file = Path(directory) / f"{key}.txt"
+            key_file.write_text(key + "\n", encoding="utf-8")
+            self.assertEqual(MODULE.read_key(Path(directory)), key)
+
+    def test_rejects_public_key_file_content_mismatch(self):
+        filename_key = "a1b2c3d4e5f60718293a4b5c6d7e8f90"
+        with tempfile.TemporaryDirectory() as directory:
+            key_file = Path(directory) / f"{filename_key}.txt"
+            key_file.write_text("different-public-key", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                MODULE.read_key(Path(directory))
+
+    def test_rejects_multiple_public_key_files(self):
+        with tempfile.TemporaryDirectory() as directory:
+            for key in (
+                "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+                "b1b2c3d4e5f60718293a4b5c6d7e8f90",
+            ):
+                (Path(directory) / f"{key}.txt").write_text(key, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                MODULE.read_key(Path(directory))
 
 
 if __name__ == "__main__":

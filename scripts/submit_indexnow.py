@@ -19,15 +19,33 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://vitrinecerteira.com.br"
-KEY_FILE = ROOT / "indexnow-key.txt"
 ENDPOINT = "https://api.indexnow.org/indexnow"
 MAX_URLS = 10_000
 
 
-def read_key() -> str:
-    key = KEY_FILE.read_text(encoding="utf-8").strip()
+def find_key_file(root: Path = ROOT) -> Path:
+    """Find the public IndexNow verification file named after its key."""
+    candidates = sorted(
+        path for path in root.glob("*.txt")
+        if re.fullmatch(r"[A-Za-z0-9-]{8,128}", path.stem)
+    )
+    if len(candidates) != 1:
+        raise ValueError(
+            "Era esperado exatamente um arquivo público de chave IndexNow "
+            f"na raiz, mas foram encontrados {len(candidates)}."
+        )
+    return candidates[0]
+
+
+def read_key(root: Path = ROOT) -> str:
+    key_file = find_key_file(root)
+    key = key_file.read_text(encoding="utf-8").strip()
     if not re.fullmatch(r"[A-Za-z0-9-]{8,128}", key):
         raise ValueError("A chave IndexNow deve ter 8 a 128 letras, números ou hífens.")
+    if key != key_file.stem:
+        raise ValueError(
+            "O conteúdo do arquivo público IndexNow deve corresponder ao nome do arquivo."
+        )
     return key
 
 
