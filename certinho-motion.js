@@ -7,7 +7,7 @@
   const messages = document.getElementById("aiMessages");
   if (!panel || !launch || !input || !form || !messages) return;
 
-  const WORKER_URL = "https://certinho-gemini.juliocpastore.workers.dev/";
+  const WORKER_URL = "https://certinho-gemini.juliocpastore.workers.dev/chat";
   const setMood = (mood) => {
     panel.dataset.mood = mood;
     launch.dataset.mood = mood;
