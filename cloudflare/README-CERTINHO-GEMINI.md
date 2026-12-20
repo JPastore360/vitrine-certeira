@@ -18,6 +18,7 @@ Nunca coloque a chave no site, no JavaScript público ou neste repositório.
 - Somente requisições POST (além do preflight OPTIONS).
 - Limite de 1.500 caracteres por mensagem e 20 KB por corpo.
 - Até 8 produtos por chamada, sem enviar links de afiliado ao modelo.
+- Nível de pensamento `low` no Gemini 3.8 Flash para reduzir latência de respostas de atendimento simples.
 - Tempo máximo de 25 segundos para aguardar o Google.
 - Limitação inicial local de 10 chamadas por IP a cada 60 segundos, com resposta HTTP 429 e Retry-After.
 
