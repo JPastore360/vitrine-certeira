@@ -3,8 +3,9 @@
  * Deployment name: certinho-gemini
  * Required secret: GEMINI_API_KEY
  *
- * Gemini requests run in the documented Interactions background mode.
- * This avoids holding the browser request open while the model is generating.
+ * Chat generation uses Gemini 3.5 Flash-Lite via GenerateContent.
+ * This model is optimized for high-throughput workloads and returns a
+ * completed text response directly, without Interactions background polling.
  *
  * The in-memory limiter is best-effort per Worker isolate. For strong,
  * globally shared protection, configure Cloudflare Rate Limiting at the edge.
@@ -15,7 +16,8 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.vitrinecerteira.com.br"
 ]);
 
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash-lite";
+const GEMINI_GENERATE_CONTENT_BASE = "https://generativelanguage.googleapis.com/v1beta/models";
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 
@@ -36,6 +38,8 @@ const SYSTEM_INSTRUCTIONS = [
   "Quando não encontrar algo no catálogo, diga isso com transparência.",
   "Nunca prometa que um preço ou promoção continuará disponível.",
   "Não crie links de compra. O site apresenta os links afiliados reais.",
+  "Nunca solicite dados pessoais sensíveis, documentos, senhas ou dados financeiros.",
+  "Se o visitante enviar dados sensíveis, oriente-o a removê-los da conversa.",
   "Seja útil, sem pressionar o visitante a comprar.",
   "Responda de forma breve quando a pergunta for simples."
 ].join("\n");
@@ -94,7 +98,7 @@ async function fetchWithBackoff(url, options, maxRetries = 2) {
 
   for (let attempt = 0; attempt <= maxRetries; attempt++) {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 10_000);
+    const timeout = setTimeout(() => controller.abort(), 20_000);
 
     try {
       lastResponse = await fetch(url, {
@@ -105,7 +109,8 @@ async function fetchWithBackoff(url, options, maxRetries = 2) {
       clearTimeout(timeout);
     }
 
-    const retryable = [408, 429, 500, 502, 503, 504].includes(lastResponse.status);
+    // Daily/quota 429 responses do not recover on a short retry; fail fast.
+    const retryable = [408, 500, 502, 503, 504].includes(lastResponse.status);
 
     if (lastResponse.ok || !retryable || attempt === maxRetries) {
       return lastResponse;
@@ -137,6 +142,16 @@ function extractText(result) {
     .flatMap(step => Array.isArray(step.content) ? step.content : [])
     .filter(part => part.type === "text")
     .map(part => part.text || "")
+    .join("\n")
+    .trim();
+}
+
+function extractGenerateContentText(result) {
+  const candidates = Array.isArray(result?.candidates) ? result.candidates : [];
+  return candidates
+    .flatMap(candidate => Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [])
+    .filter(part => typeof part?.text === "string")
+    .map(part => part.text)
     .join("\n")
     .trim();
 }
@@ -503,27 +518,34 @@ export default {
         "correspondentes, faça perguntas úteis para entender melhor o pedido."
       ].join("\n");
 
+      const providerUrl = GEMINI_GENERATE_CONTENT_BASE +
+        "/" + encodeURIComponent(MODEL) + ":generateContent";
+
       const providerResponse = await fetchWithBackoff(
-        GEMINI_BASE,
+        providerUrl,
         {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY,
-            "Api-Revision": API_REVISION
+            "x-goog-api-key": env.GEMINI_API_KEY
           },
           body: JSON.stringify({
-            model: MODEL,
-            system_instruction: SYSTEM_INSTRUCTIONS,
-            input,
-            generation_config: {
-              thinking_level: "low"
+            systemInstruction: {
+              parts: [{ text: SYSTEM_INSTRUCTIONS }]
             },
-            background: true,
-            store: true
+            contents: [{
+              role: "user",
+              parts: [{ text: input }]
+            }],
+            generationConfig: {
+              thinkingConfig: {
+                thinkingLevel: "LOW"
+              },
+              maxOutputTokens: 512
+            }
           })
         },
-        2
+        1
       );
 
       const { data, raw } = await readJsonResponse(providerResponse);
@@ -533,14 +555,18 @@ export default {
           raw.slice(0, 800) ||
           "A API Gemini não informou detalhes.";
 
-        console.error("Erro ao iniciar interação Gemini:", {
+        console.error("Erro ao gerar resposta com Gemini GenerateContent:", {
+          model: MODEL,
           status: providerResponse.status,
           details
         });
 
+        const quotaError = providerResponse.status === 429;
         return jsonResponse(
           {
-            error: "Não foi possível iniciar a resposta do Gemini.",
+            error: quotaError
+              ? "A cota do Gemini para este modelo foi atingida. Tente novamente mais tarde."
+              : "Não foi possível gerar a resposta do Gemini.",
             provider_status: providerResponse.status
           },
           502,
@@ -550,43 +576,37 @@ export default {
 
       if (!data) {
         return jsonResponse(
-          { error: "O Gemini não retornou um identificador de interação válido." },
+          { error: "O Gemini não retornou uma resposta válida." },
           502,
           origin
         );
       }
 
-      // Some interactions may finish before the initial response is returned.
-      const immediateReply = extractText(data);
-      if (data.status === "completed" && immediateReply) {
-        return jsonResponse(
-          { success: true, status: "completed", reply: immediateReply },
-          200,
-          origin
-        );
-      }
-
-      if (typeof data.id !== "string" || !/^v1_[A-Za-z0-9_-]{8,200}$/.test(data.id)) {
-        console.error("Resposta Gemini sem ID válido:", {
-          status: data.status,
+      const reply = extractGenerateContentText(data);
+      if (!reply) {
+        console.error("Gemini GenerateContent sem texto:", {
+          model: MODEL,
+          blockReason: data.promptFeedback?.blockReason || null,
+          finishReason: data.candidates?.[0]?.finishReason || null,
           body: raw.slice(0, 800)
         });
 
         return jsonResponse(
-          { error: "O Gemini não retornou um identificador de interação válido." },
+          {
+            error: data.promptFeedback?.blockReason
+              ? "A solicitação não pôde ser respondida pelos filtros de segurança."
+              : "O Gemini não retornou texto nesta tentativa."
+          },
           502,
           origin
         );
       }
 
+      // GenerateContent returns the final answer in the initial response.
+      // The frontend already accepts this completed-response shape and skips polling.
       return jsonResponse(
-        {
-          success: true,
-          status: data.status || "in_progress",
-          pending: true,
-          interaction_id: data.id
-        },
-        202,
+        { success: true, status: "completed", reply },
+        200,
         origin
       );
 
