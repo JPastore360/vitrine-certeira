@@ -29,7 +29,7 @@ Para aplicar uma regra de rate limiting na borda:
 
 1. Confirme que `vitrinecerteira.com.br` é uma zona ativa na mesma conta Cloudflare.
 2. No Worker `certinho-gemini`, acesse Domains (ou Settings > Domains & Routes) e avalie adicionar o subdomínio dedicado `api.vitrinecerteira.com.br` como Custom Domain. A Cloudflare só consegue criar isso se a zona estiver ativa e o hostname não tiver um CNAME conflitante.
-3. Depois de o domínio personalizado estar funcional, use uma rota exclusiva como `/chat` para o endpoint e atualize o Worker e `certinho-motion.js` para esse endereço.
+3. Este Worker já aceita somente a rota `/chat`. Depois de o domínio personalizado estar funcional, altere apenas o host em `WORKER_URL` dentro de `certinho-motion.js` para `https://api.vitrinecerteira.com.br/chat`.
 4. Em Security > Security rules, crie uma Rate limiting rule para o caminho `/chat`, contando por IP. Em contas Free, a documentação informa limites de disponibilidade menores (uma regra, período de 10 segundos, contagem por IP); escolha a taxa e a duração compatíveis com o plano exibido na conta.
 5. Teste o endpoint, a requisição OPTIONS e a chamada pelo site antes de retirar o endereço workers.dev.
 
