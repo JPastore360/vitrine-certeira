@@ -37,6 +37,7 @@
   <script>
   (() => {
     const WORKER = "https://certinho-gemini.juliocpastore.workers.dev/";
+    const WORKER_BASE = WORKER.endsWith("/") ? WORKER.slice(0, -1) : WORKER;
     const origin = window.location.origin;
     const output = document.getElementById("status");
     const button = document.getElementById("run");
@@ -58,7 +59,25 @@
       output.textContent = "";
       let phase = "POST inicial";
       try {
-        log("1/3 — Enviando mensagem ao Worker…");
+        log("1/4 — Verificando conectividade e CORS do Worker com GET…");
+        const probe = await fetch(
+          WORKER_BASE + "/status?id=invalid-cors-probe",
+          { method: "GET", cache: "no-store" }
+        );
+        const probeText = await probe.text();
+        log("GET de diagnóstico respondeu HTTP " + probe.status,
+          probe.status === 400 ? "ok" : (probe.ok ? "ok" : "bad"));
+        log("Resposta esperada nesta etapa: HTTP 400 com 'Identificador de interação inválido'.");
+        log(probeText.slice(0, 1200));
+
+        if (probe.status === 403) {
+          throw new Error("O Worker recusou a origem do site (HTTP 403). Confira a lista ALLOWED_ORIGINS da versão implantada.");
+        }
+        if (probe.status !== 400) {
+          throw new Error("A resposta do teste CORS não foi a esperada. Verifique a origem e a versão implantada do Worker.");
+        }
+
+        log("CORS/GET confirmado. Agora testando o POST inicial…", "ok");
         const start = await fetch(WORKER, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=UTF-8" },
@@ -89,12 +108,12 @@
 
         phase = "GET /status";
         const id = startData.interaction_id;
-        log("2/3 — Solicitação aceita. ID: " + id, "ok");
-        log("3/3 — Consultando a resposta automaticamente…");
+        log("3/4 — Solicitação aceita. ID: " + id, "ok");
+        log("4/4 — Consultando a resposta automaticamente…");
 
         for (let attempt = 0; attempt < 36; attempt++) {
           await new Promise(resolve => setTimeout(resolve, 2500));
-          const url = WORKER.replace(/\/$/, "") +
+          const url = WORKER_BASE +
             "/status?id=" + encodeURIComponent(id) +
             "&attempt=" + attempt;
 
