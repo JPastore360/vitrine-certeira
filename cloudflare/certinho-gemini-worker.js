@@ -240,6 +240,9 @@ export default {
             model: MODEL,
             system_instruction: SYSTEM_INSTRUCTIONS,
             input,
+            generation_config: {
+              thinking_level: "low"
+            },
             store: false
           }),
           signal: controller.signal
