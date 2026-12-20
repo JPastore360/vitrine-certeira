@@ -213,13 +213,10 @@
       { role: "visitante", text: message }
     ].map(item => item.role + ": " + item.text).join("\n").slice(-1450);
 
-    const loading = addMessage("Estou consultando o catálogo e preparando uma resposta...");
-
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 30000);
+    const loading = addMessage("Estou iniciando a resposta do Certinho...");
 
     try {
-      const response = await fetch(WORKER_URL, {
+      const startResponse = await fetch(WORKER_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -232,23 +229,81 @@
             rating: product.ratingStar ?? null,
             sales: product.sales ?? null
           }))
-        }),
-        signal: controller.signal
+        })
       });
 
-      const data = await response.json().catch(() => ({}));
-      loading.remove();
+      const startData = await startResponse.json().catch(() => ({}));
 
-      if (!response.ok || !data.success || typeof data.reply !== "string") {
-        console.error("Certinho Worker:", response.status, data);
-        addMessage(data.error || "Não consegui responder agora. Tente novamente em instantes.");
+      if (!startResponse.ok || !startData.success) {
+        loading.remove();
+        console.error("Certinho Worker:", startResponse.status, startData);
+        addMessage(startData.error || "Não consegui iniciar a resposta. Tente novamente.");
         return;
       }
 
-      addMessage(data.reply);
+      let finalData = startData;
+
+      // Background interactions return an ID quickly. Poll the Worker for completion.
+      if (startData.pending && startData.interaction_id) {
+        loading.textContent = "O Certinho está pensando. Já volto com a resposta...";
+        const statusUrl = WORKER_URL.replace(/\/$/, "") + "/status";
+        const maxAttempts = 36;
+        let completed = false;
+
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 2500));
+
+          const statusController = new AbortController();
+          const statusTimeout = setTimeout(() => statusController.abort(), 12000);
+
+          try {
+            const statusResponse = await fetch(statusUrl, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                interaction_id: startData.interaction_id
+              }),
+              signal: statusController.signal
+            });
+
+            const statusData = await statusResponse.json().catch(() => ({}));
+
+            if (!statusResponse.ok || !statusData.success) {
+              throw new Error(statusData.error || "Falha ao consultar a resposta.");
+            }
+
+            if (statusData.status === "completed" && typeof statusData.reply === "string") {
+              finalData = statusData;
+              completed = true;
+              break;
+            }
+
+            if (statusData.status === "failed" || statusData.status === "cancelled") {
+              throw new Error(statusData.error || "O Gemini não conseguiu concluir a resposta.");
+            }
+
+            loading.textContent = "O Certinho está preparando a resposta...";
+          } finally {
+            clearTimeout(statusTimeout);
+          }
+        }
+
+        if (!completed) {
+          throw new Error("A resposta ainda está sendo processada. Envie uma nova mensagem em instantes.");
+        }
+      }
+
+      loading.remove();
+
+      if (typeof finalData.reply !== "string") {
+        addMessage("O Certinho não retornou uma resposta. Tente novamente.");
+        return;
+      }
+
+      addMessage(finalData.reply);
       history.push(
         { role: "visitante", text: message },
-        { role: "Certinho", text: data.reply.slice(0, 700) }
+        { role: "Certinho", text: finalData.reply.slice(0, 700) }
       );
       if (history.length > 8) history.splice(0, history.length - 8);
 
@@ -256,13 +311,8 @@
     } catch (error) {
       loading.remove();
       console.error("Falha ao conversar com o Certinho:", error);
-      addMessage(
-        error.name === "AbortError"
-          ? "A resposta demorou mais que o esperado. Tente novamente."
-          : "Não consegui acessar o assistente. Verifique sua conexão e tente novamente."
-      );
+      addMessage(error.message || "Não consegui acessar o assistente. Verifique sua conexão e tente novamente.");
     } finally {
-      clearTimeout(timeout);
       setBusy(false);
       input.focus();
       setMood("idle");
