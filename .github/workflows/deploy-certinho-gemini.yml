@@ -47,3 +47,31 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: "4"
           command: deploy
+
+      - name: Smoke test Worker CORS endpoint
+        shell: bash
+        env:
+          WORKER_URL: https://certinho-gemini.juliocrpastore.workers.dev
+        run: |
+          set -euo pipefail
+          headers_file="$(mktemp)"
+          body_file="$(mktemp)"
+          status="$(curl --silent --show-error --dump-header "$headers_file" --output "$body_file" --write-out "%{http_code}" \
+            --header "Origin: https://vitrinecerteira.com.br" \
+            "$WORKER_URL/status?id=invalid-cors-probe")"
+          if [[ "$status" != "400" ]]; then
+            echo "::error::Worker smoke test expected HTTP 400, received $status."
+            cat "$body_file"
+            exit 1
+          fi
+          if ! grep -Eiq '^access-control-allow-origin: https://vitrinecerteira\.com\.br' "$headers_file"; then
+            echo "::error::Worker did not return the expected CORS allow-origin header."
+            cat "$headers_file"
+            exit 1
+          fi
+          if ! grep -q "Identificador de interação inválido" "$body_file"; then
+            echo "::error::Worker returned an unexpected diagnostic body."
+            cat "$body_file"
+            exit 1
+          fi
+          echo "Worker endpoint, DNS, and CORS smoke test passed."
