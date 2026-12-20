@@ -1,6 +1,6 @@
 # Certinho com Gemini — Cloudflare Worker
 
-O arquivo `certinho-gemini-worker.js` é a fonte versionada do Worker criado no painel Cloudflare como `certinho-gemini`.
+O arquivo `certinho-gemini-worker.js` é a fonte versionada do Worker criado no painel Cloudflare como `certinho-gemini`. O chat usa o modelo `gemini-3.5-flash-lite` pela API `generateContent`, em resposta síncrona curta.
 
 ## Segredo obrigatório
 
@@ -18,10 +18,10 @@ Nunca coloque a chave no site, no JavaScript público ou neste repositório.
 - Somente requisições POST (além do preflight OPTIONS); a raiz inicia uma interação e `/status` consulta o andamento.
 - Limite de 1.500 caracteres por mensagem e 20 KB por corpo.
 - Até 8 produtos por chamada, sem enviar links de afiliado ao modelo.
-- Nível de pensamento `low` no Gemini 3.8 Flash para reduzir latência de respostas de atendimento simples.
-- O Gemini é iniciado com `background: true` e `store: true`; o navegador consulta `/status` até a interação concluir.
-- O Worker repete automaticamente até duas vezes chamadas que retornem erros transitórios (408/429/5xx), com espera exponencial e respeito a `Retry-After`.
-- O Worker limita a chamada inicial a 15 segundos e cada consulta de status a 12 segundos, sem manter a conexão original aberta durante toda a geração.
+- Nível de pensamento `LOW` no Gemini 3.5 Flash-Lite para manter respostas de atendimento curtas e rápidas.
+- O chat usa `gemini-3.5-flash-lite` pela API `generateContent` e devolve a resposta final na mesma chamada HTTP. Esse modelo é otimizado para tarefas de alto volume; não depende do modo de interação em segundo plano. A rota `/status` continua disponível apenas para compatibilidade com IDs de interações anteriores, mas não é usada pelo fluxo novo.
+- O Worker repete automaticamente até duas vezes chamadas que retornem erros transitórios (408/5xx), com espera exponencial. Erros 429 de cota são retornados sem tentativas extras, pois repetir não libera a cota diária.
+- O Worker limita cada chamada à API a 20 segundos. O navegador recebe a resposta final diretamente quando a geração termina.
 - Limitação inicial local por IP: 8 inícios de conversa e 40 consultas de status por minuto, com resposta HTTP 429 e Retry-After.
 
 **Limitação importante:** o contador em memória é uma proteção inicial de melhor esforço. Workers podem executar em vários isolados e locais de Cloudflare, então esse contador não é um limite global ou rigoroso. CORS também não é autenticação; clientes fora do navegador podem falsificar o cabeçalho Origin.
