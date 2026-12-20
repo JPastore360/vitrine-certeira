@@ -16,8 +16,9 @@
     {
       "keyword": "celular smartphone",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "smartwatch",
@@ -57,8 +58,9 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -77,8 +79,9 @@
     {
       "keyword": "limpeza",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "ferramentas eletricas",
@@ -111,14 +114,16 @@
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "protetor solar facial",
@@ -158,9 +163,8 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utilidades domesticas",
@@ -186,15 +190,15 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -213,22 +217,21 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "banco supino",
@@ -247,8 +250,9 @@
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "hub usb adaptador",
@@ -267,9 +271,8 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luminaria led",
@@ -288,15 +291,15 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume masculino",
@@ -308,8 +311,9 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "pulverizador manual",
@@ -328,12 +332,12 @@
   ],
   "selected": [],
   "rejected": {
-    "duplicate": 1625,
-    "not_enough_sales": 204,
-    "rating_below_4_5_or_missing": 21
+    "duplicate": 1822,
+    "not_enough_sales": 191,
+    "rating_below_4_5_or_missing": 37
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 10,
+  "searchErrors": 6,
   "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
@@ -343,5 +347,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-20T13:25:34.383476-03:00"
+  "updatedAt": "2026-12-20T14:23:04.204419-03:00"
 }
