@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "target": 100,
-  "alreadyAddedToday": 8,
-  "remainingTarget": 92,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
   "added": 2,
   "searches": [
@@ -23,9 +23,8 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "carregador usb c",
@@ -37,9 +36,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -51,9 +49,8 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "liquidificador",
@@ -149,16 +146,14 @@
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "irrigacao jardim",
@@ -198,9 +193,8 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -226,9 +220,8 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
@@ -261,9 +254,8 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "suporte celular",
@@ -331,38 +323,37 @@
     {
       "keyword": "colchonete exercicios",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     }
   ],
   "selected": [
     {
-      "itemId": "23693095072",
-      "name": "Kit Halter Sextavado 4kg Caneleira 4kg Treino em Casa Academia Funcional Fortalecimento Fitness",
-      "sales": 103,
-      "ratingStar": 4.9,
-      "commissionRate": 0.09,
-      "growthScore": 93.13,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22193688649",
-      "name": "Teclado Gamer Fortrek Fearless 65 Compact Rgb Edition",
-      "sales": 188,
+      "itemId": "43860401299",
+      "name": "Ácido Salicílico Acne Creme Remover Cravo Controle De Óleo Anti-Tratamento Reparação Espinha Cicatriz Clareamento Facial",
+      "sales": 1051,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 89.4,
-      "category": "Games"
+      "growthScore": 90.83,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "58254403996",
+      "name": "Kit de 5 Faixas de Resistência Mini Band para Aquecimento, Pilates e Treino de Mobilidade em Casa e na Academia",
+      "sales": 220,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 87.07,
+      "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 2074,
-    "not_enough_sales": 238,
-    "rating_below_4_5_or_missing": 36
+    "duplicate": 1643,
+    "not_enough_sales": 224,
+    "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
+  "searchErrors": 9,
   "candidatePool": 2,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
@@ -372,5 +363,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-19T23:25:48.807918-03:00"
+  "updatedAt": "2026-12-20T12:18:54.311423-03:00"
 }
