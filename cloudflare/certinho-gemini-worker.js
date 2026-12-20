@@ -15,7 +15,7 @@ const ALLOWED_ORIGINS = new Set([
   "https://www.vitrinecerteira.com.br"
 ]);
 
-const MODEL = "gemini-3.8-flash";
+const MODEL = "gemini-3.5-flash-lite";
 const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/interactions";
 const API_REVISION = "2026-05-20";
 
