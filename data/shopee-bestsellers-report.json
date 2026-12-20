@@ -1,10 +1,10 @@
 {
   "date": "2026-12-19",
   "target": 100,
-  "alreadyAddedToday": 5,
-  "remainingTarget": 95,
+  "alreadyAddedToday": 8,
+  "remainingTarget": 92,
   "mode": "daily",
-  "added": 3,
+  "added": 2,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -51,8 +51,9 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
@@ -99,8 +100,9 @@
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -119,14 +121,16 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "serum facial",
@@ -187,8 +191,9 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "elastico faixa treino",
@@ -249,14 +254,16 @@
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular",
@@ -296,8 +303,9 @@
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume masculino",
@@ -309,8 +317,9 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "pulverizador manual",
@@ -329,41 +338,32 @@
   ],
   "selected": [
     {
-      "itemId": "58263566182",
-      "name": "Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala",
-      "sales": 526,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "growthScore": 94.67,
-      "category": "Casa & Cozinha"
+      "itemId": "23693095072",
+      "name": "Kit Halter Sextavado 4kg Caneleira 4kg Treino em Casa Academia Funcional Fortalecimento Fitness",
+      "sales": 103,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 93.13,
+      "category": "Academia & Fitness"
     },
     {
-      "itemId": "58219329991",
-      "name": "1 a 3 Dispensers Vidro Spray para Azeite 470ml Borrifador de Óleo Personalizável  Vinagre Culinário Galheteiro Air Fryer",
-      "sales": 876,
+      "itemId": "22193688649",
+      "name": "Teclado Gamer Fortrek Fearless 65 Compact Rgb Edition",
+      "sales": 188,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 90.03,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "19699761943",
-      "name": "Parafusadeira Furadeira profissinal com 2 Baterias Maleta Completa Acessórios Kit Potente Torque MAX",
-      "sales": 185,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 84.94,
-      "category": "Ferramentas"
+      "growthScore": 89.4,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 1657,
-    "not_enough_sales": 205,
-    "rating_below_4_5_or_missing": 35
+    "duplicate": 2074,
+    "not_enough_sales": 238,
+    "rating_below_4_5_or_missing": 36
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 9,
-  "candidatePool": 3,
+  "searchErrors": 0,
+  "candidatePool": 2,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -372,5 +372,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-19T17:37:04.044358-03:00"
+  "updatedAt": "2026-12-19T23:25:48.807918-03:00"
 }

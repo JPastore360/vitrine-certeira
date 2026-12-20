@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-19T17:37:04.044358-03:00",
+  "lastValidatedAt": "2026-12-19T23:25:48.807918-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -36055,6 +36055,48 @@
       "shopName": "MixMania BR",
       "productLink": "https://shopee.com.br/product/1447668497/19699761943",
       "addedAt": "2026-12-19"
+    },
+    {
+      "id": "shopee-23693095072",
+      "itemId": "23693095072",
+      "store": "Shopee",
+      "name": "Kit Halter Sextavado 4kg Caneleira 4kg Treino em Casa Academia Funcional Fortalecimento Fitness",
+      "category": "fitness",
+      "categoryName": "Academia & Fitness",
+      "description": "Mais vendido na Shopee: 103 vendas registradas. Avaliação 4.9/5 na loja Giga Fitness.",
+      "price": "R$ 139,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820ly-muuzbdu96eir65",
+      "affiliateUrl": "https://s.shopee.com.br/AUwTSX8r7L",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 103,
+      "ratingStar": 4.9,
+      "growthScore": 93.13,
+      "commissionRate": 0.09,
+      "shopName": "Giga Fitness",
+      "productLink": "https://shopee.com.br/product/624538925/23693095072",
+      "addedAt": "2026-12-19"
+    },
+    {
+      "id": "shopee-22193688649",
+      "itemId": "22193688649",
+      "store": "Shopee",
+      "name": "Teclado Gamer Fortrek Fearless 65 Compact Rgb Edition",
+      "category": "games",
+      "categoryName": "Games",
+      "description": "Mais vendido na Shopee: 188 vendas registradas. Avaliação 4.9/5 na loja Sou Commerce.",
+      "price": "R$ 79,62",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-7rbmc-m5j2220hrphc8f",
+      "affiliateUrl": "https://s.shopee.com.br/3B9tPN25Qg",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 188,
+      "ratingStar": 4.9,
+      "growthScore": 89.4,
+      "commissionRate": 0.03,
+      "shopName": "Sou Commerce",
+      "productLink": "https://shopee.com.br/product/1153847515/22193688649",
+      "addedAt": "2026-12-19"
     }
   ],
   "dailyBatches": [
@@ -36081,6 +36123,6 @@
     "2026-12-18",
     "2026-12-19"
   ],
-  "lastDailyAdded": 8,
+  "lastDailyAdded": 10,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
