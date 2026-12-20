@@ -218,7 +218,7 @@
     try {
       const startResponse = await fetch(WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
         body: JSON.stringify({
           message: context,
           products: selected.map(product => ({
@@ -259,7 +259,7 @@
           try {
             const statusResponse = await fetch(statusUrl, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "text/plain;charset=UTF-8" },
               body: JSON.stringify({
                 interaction_id: startData.interaction_id
               }),
@@ -311,7 +311,7 @@
     } catch (error) {
       loading.remove();
       console.error("Falha ao conversar com o Certinho:", error);
-      addMessage(error.message || "Não consegui acessar o assistente. Verifique sua conexão e tente novamente.");
+      addMessage(error instanceof TypeError && error.message === "Failed to fetch" ? "Não consegui alcançar o serviço do Certinho. Tente novamente em alguns instantes." : (error.message || "Não consegui acessar o assistente. Verifique sua conexão e tente novamente."));
     } finally {
       setBusy(false);
       input.focus();
