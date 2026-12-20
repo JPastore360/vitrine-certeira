@@ -88,6 +88,43 @@ function checkLocalRateLimit(ip, bucket, limit, now = Date.now()) {
   return { allowed: true, retryAfter: 0 };
 }
 
+
+async function fetchWithBackoff(url, options, maxRetries = 2) {
+  let lastResponse = null;
+
+  for (let attempt = 0; attempt <= maxRetries; attempt++) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10_000);
+
+    try {
+      lastResponse = await fetch(url, {
+        ...options,
+        signal: controller.signal
+      });
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    const retryable = [408, 429, 500, 502, 503, 504].includes(lastResponse.status);
+
+    if (lastResponse.ok || !retryable || attempt === maxRetries) {
+      return lastResponse;
+    }
+
+    const retryAfterHeader = Number(lastResponse.headers.get("Retry-After") || 0);
+    const exponentialDelay = 1000 * (2 ** attempt);
+    const delay = Math.min(
+      6000,
+      Math.max(retryAfterHeader > 0 ? retryAfterHeader * 1000 : 0, exponentialDelay)
+    );
+
+    // Exponential backoff: retry only transient provider/server errors.
+    await new Promise(resolve => setTimeout(resolve, delay));
+  }
+
+  return lastResponse;
+}
+
 function extractText(result) {
   if (typeof result?.output_text === "string") {
     return result.output_text.trim();
@@ -228,25 +265,17 @@ export default {
           );
         }
 
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 12_000);
-        let providerResponse;
-
-        try {
-          providerResponse = await fetch(
-            GEMINI_BASE + "/" + encodeURIComponent(interactionId),
-            {
-              method: "GET",
-              headers: {
-                "x-goog-api-key": env.GEMINI_API_KEY,
-                "Api-Revision": API_REVISION
-              },
-              signal: controller.signal
+        const providerResponse = await fetchWithBackoff(
+          GEMINI_BASE + "/" + encodeURIComponent(interactionId),
+          {
+            method: "GET",
+            headers: {
+              "x-goog-api-key": env.GEMINI_API_KEY,
+              "Api-Revision": API_REVISION
             }
-          );
-        } finally {
-          clearTimeout(timeout);
-        }
+          },
+          2
+        );
 
         const { data, raw } = await readJsonResponse(providerResponse);
 
@@ -292,13 +321,23 @@ export default {
         }
 
         if (data.status === "failed" || data.status === "cancelled") {
+          const providerErrors = Array.isArray(data.errors)
+            ? data.errors.map(item => String(item?.message || item?.code || item)).join("; ").slice(0, 700)
+            : "";
+
           console.error("Interação Gemini terminou sem sucesso:", {
             status: data.status,
-            errors: data.errors
+            errors: providerErrors || data.errors
           });
 
           return jsonResponse(
-            { success: false, status: data.status, error: "O Gemini não conseguiu concluir a resposta." },
+            {
+              success: false,
+              status: data.status,
+              error: providerErrors
+                ? "O Gemini não concluiu a solicitação: " + providerErrors
+                : "O Gemini não conseguiu concluir a resposta."
+            },
             502,
             origin
           );
@@ -350,16 +389,14 @@ export default {
         "correspondentes, faça perguntas úteis para entender melhor o pedido."
       ].join("\n");
 
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 15_000);
-      let providerResponse;
-
-      try {
-        providerResponse = await fetch(GEMINI_BASE, {
+      const providerResponse = await fetchWithBackoff(
+        GEMINI_BASE,
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            "x-goog-api-key": env.GEMINI_API_KEY
+            "x-goog-api-key": env.GEMINI_API_KEY,
+            "Api-Revision": API_REVISION
           },
           body: JSON.stringify({
             model: MODEL,
@@ -370,12 +407,10 @@ export default {
             },
             background: true,
             store: true
-          }),
-          signal: controller.signal
-        });
-      } finally {
-        clearTimeout(timeout);
-      }
+          })
+        },
+        2
+      );
 
       const { data, raw } = await readJsonResponse(providerResponse);
 
