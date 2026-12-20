@@ -95,6 +95,9 @@ jobs:
           print(f"Limite automático aprovado: {added}/100 produtos adicionados.")
           PY
 
+      - name: Preparar URLs HTML alteradas para IndexNow
+        run: python scripts/submit_indexnow.py --prepare "$RUNNER_TEMP/indexnow-urls.json"
+
       - name: Salvar catálogo e relatório diário
         run: |
           git config user.name "github-actions[bot]"
@@ -106,6 +109,11 @@ jobs:
             git commit -m "Atualiza catálogo Shopee diariamente [daily-100]"
             git push
           fi
+
+      - name: Notificar URLs alteradas ao IndexNow
+        if: success() && hashFiles('indexnow-key.txt') != ''
+        continue-on-error: true
+        run: python scripts/submit_indexnow.py --submit "$RUNNER_TEMP/indexnow-urls.json"
 
       # GitHub Pages already deploys automatically from the main branch on every push.
       # A second manual upload/deploy here was redundant and produced intermittent artifact-not-found errors.
