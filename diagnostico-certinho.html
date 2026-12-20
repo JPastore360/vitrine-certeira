@@ -24,7 +24,7 @@
   <p>Este teste reproduz a comunicação do chat com o Cloudflare Worker e o Gemini. Não exibe nem solicita sua chave de API.</p>
   <div class="card">
     <p><strong>Origem detectada:</strong> <span id="origin"></span></p>
-    <p><strong>Worker:</strong> certinho-gemini.juliocpastore.workers.dev</p>
+    <p><strong>Worker:</strong> certinho-gemini.juliocrpastore.workers.dev</p>
     <button id="run">Iniciar teste completo</button>
   </div>
   <div class="card">
@@ -36,7 +36,7 @@
 
   <script>
   (() => {
-    const WORKER = "https://certinho-gemini.juliocpastore.workers.dev/";
+    const WORKER = "https://certinho-gemini.juliocrpastore.workers.dev/";
     const WORKER_BASE = WORKER.endsWith("/") ? WORKER.slice(0, -1) : WORKER;
     const origin = window.location.origin;
     const output = document.getElementById("status");
