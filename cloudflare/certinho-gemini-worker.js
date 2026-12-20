@@ -3,9 +3,11 @@
  * Deployment name: certinho-gemini
  * Required secret: GEMINI_API_KEY
  *
- * In-memory throttling is a best-effort first layer only. Cloudflare can run
- * multiple isolates and locations. Use a zone Rate Limiting rule or a
- * Rate Limiting binding / Durable Object for stronger shared enforcement.
+ * Gemini requests run in the documented Interactions background mode.
+ * This avoids holding the browser request open while the model is generating.
+ *
+ * The in-memory limiter is best-effort per Worker isolate. For strong,
+ * globally shared protection, configure Cloudflare Rate Limiting at the edge.
  */
 
 const ALLOWED_ORIGINS = new Set([
@@ -14,11 +16,14 @@ const ALLOWED_ORIGINS = new Set([
 ]);
 
 const MODEL = "gemini-3.8-flash";
-const GEMINI_ENDPOINT =
-  "https://generativelanguage.googleapis.com/v1beta/interactions";
+const GEMINI_BASE = "https://generativelanguage.googleapis.com/v1beta/interactions";
+const API_REVISION = "2026-05-20";
 
 const RATE_WINDOW_MS = 60_000;
-const RATE_LIMIT_PER_IP = 10;
+const RATE_LIMITS = {
+  chat: 8,
+  status: 40
+};
 const requestWindows = new Map();
 
 const SYSTEM_INSTRUCTIONS = [
@@ -31,7 +36,8 @@ const SYSTEM_INSTRUCTIONS = [
   "Quando não encontrar algo no catálogo, diga isso com transparência.",
   "Nunca prometa que um preço ou promoção continuará disponível.",
   "Não crie links de compra. O site apresenta os links afiliados reais.",
-  "Seja útil, sem pressionar o visitante a comprar."
+  "Seja útil, sem pressionar o visitante a comprar.",
+  "Responda de forma breve quando a pergunta for simples."
 ].join("\n");
 
 function jsonResponse(data, status, origin, extraHeaders = {}) {
@@ -51,13 +57,13 @@ function jsonResponse(data, status, origin, extraHeaders = {}) {
   });
 }
 
-function checkLocalRateLimit(ip, now = Date.now()) {
-  const key = ip || "unknown-client";
+function checkLocalRateLimit(ip, bucket, limit, now = Date.now()) {
+  const key = (ip || "unknown-client") + ":" + bucket;
   const cutoff = now - RATE_WINDOW_MS;
   const timestamps = (requestWindows.get(key) || [])
     .filter(timestamp => timestamp > cutoff);
 
-  if (timestamps.length >= RATE_LIMIT_PER_IP) {
+  if (timestamps.length >= limit) {
     requestWindows.set(key, timestamps);
     return {
       allowed: false,
@@ -98,11 +104,29 @@ function extractText(result) {
     .trim();
 }
 
+async function readJsonResponse(response) {
+  const raw = await response.text();
+  if (!raw) return { data: null, raw: "" };
+
+  try {
+    return { data: JSON.parse(raw), raw };
+  } catch {
+    return { data: null, raw };
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    const pathname = new URL(request.url).pathname;
 
-    // Aceita o caminho raiz do workers.dev (compatível com o teste HTTP do painel).
+    if (pathname !== "/" && pathname !== "/status") {
+      return new Response("Rota não encontrada.", {
+        status: 404,
+        headers: { "Cache-Control": "no-store" }
+      });
+    }
+
     if (!ALLOWED_ORIGINS.has(origin)) {
       return new Response("Origem não autorizada.", {
         status: 403,
@@ -135,24 +159,29 @@ export default {
       );
     }
 
-    const clientIp = request.headers.get("CF-Connecting-IP") || "";
-    const rate = checkLocalRateLimit(clientIp);
-
-    if (!rate.allowed) {
-      return jsonResponse(
-        { error: "Muitas mensagens em pouco tempo. Aguarde um instante e tente novamente." },
-        429,
-        origin,
-        { "Retry-After": String(rate.retryAfter) }
-      );
-    }
-
     if (!env.GEMINI_API_KEY) {
       console.error("Segredo GEMINI_API_KEY não configurado.");
       return jsonResponse(
         { error: "A configuração do assistente está incompleta." },
         500,
         origin
+      );
+    }
+
+    const isStatusRequest = pathname === "/status";
+    const bucket = isStatusRequest ? "status" : "chat";
+    const rate = checkLocalRateLimit(
+      request.headers.get("CF-Connecting-IP") || "",
+      bucket,
+      RATE_LIMITS[bucket]
+    );
+
+    if (!rate.allowed) {
+      return jsonResponse(
+        { error: "Muitas solicitações em pouco tempo. Aguarde um instante e tente novamente." },
+        429,
+        origin,
+        { "Retry-After": String(rate.retryAfter) }
       );
     }
 
@@ -182,6 +211,102 @@ export default {
         return jsonResponse(
           { error: "O conteúdo enviado não é um JSON válido." },
           400,
+          origin
+        );
+      }
+
+      if (isStatusRequest) {
+        const interactionId = typeof body?.interaction_id === "string"
+          ? body.interaction_id.trim()
+          : "";
+
+        if (!/^v1_[A-Za-z0-9_-]{8,200}$/.test(interactionId)) {
+          return jsonResponse(
+            { error: "Identificador de interação inválido." },
+            400,
+            origin
+          );
+        }
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 12_000);
+        let providerResponse;
+
+        try {
+          providerResponse = await fetch(
+            GEMINI_BASE + "/" + encodeURIComponent(interactionId),
+            {
+              method: "GET",
+              headers: {
+                "x-goog-api-key": env.GEMINI_API_KEY,
+                "Api-Revision": API_REVISION
+              },
+              signal: controller.signal
+            }
+          );
+        } finally {
+          clearTimeout(timeout);
+        }
+
+        const { data, raw } = await readJsonResponse(providerResponse);
+
+        if (!providerResponse.ok) {
+          console.error("Falha ao consultar interação Gemini:", {
+            status: providerResponse.status,
+            body: (data?.error?.message || raw).slice(0, 700)
+          });
+
+          return jsonResponse(
+            {
+              error: "Não foi possível consultar o andamento da resposta.",
+              provider_status: providerResponse.status
+            },
+            502,
+            origin
+          );
+        }
+
+        if (!data) {
+          return jsonResponse(
+            { error: "O Gemini retornou uma resposta de status inválida." },
+            502,
+            origin
+          );
+        }
+
+        if (data.status === "completed") {
+          const reply = extractText(data);
+          if (!reply) {
+            return jsonResponse(
+              { error: "O Gemini concluiu, mas não retornou texto." },
+              502,
+              origin
+            );
+          }
+
+          return jsonResponse(
+            { success: true, status: "completed", reply },
+            200,
+            origin
+          );
+        }
+
+        if (data.status === "failed" || data.status === "cancelled") {
+          console.error("Interação Gemini terminou sem sucesso:", {
+            status: data.status,
+            errors: data.errors
+          });
+
+          return jsonResponse(
+            { success: false, status: data.status, error: "O Gemini não conseguiu concluir a resposta." },
+            502,
+            origin
+          );
+        }
+
+        return jsonResponse(
+          { success: true, status: data.status || "in_progress" },
+          200,
           origin
         );
       }
@@ -226,11 +351,11 @@ export default {
       ].join("\n");
 
       const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 25_000);
+      const timeout = setTimeout(() => controller.abort(), 15_000);
+      let providerResponse;
 
-      let geminiResponse;
       try {
-        geminiResponse = await fetch(GEMINI_ENDPOINT, {
+        providerResponse = await fetch(GEMINI_BASE, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -243,7 +368,8 @@ export default {
             generation_config: {
               thinking_level: "low"
             },
-            store: false
+            background: true,
+            store: true
           }),
           signal: controller.signal
         });
@@ -251,78 +377,67 @@ export default {
         clearTimeout(timeout);
       }
 
-      const rawResponse = await geminiResponse.text();
-      let result = null;
+      const { data, raw } = await readJsonResponse(providerResponse);
 
-      if (rawResponse.trim()) {
-        try {
-          result = JSON.parse(rawResponse);
-        } catch {
-          console.error("Resposta não JSON do Gemini:", {
-            status: geminiResponse.status,
-            contentType: geminiResponse.headers.get("content-type"),
-            body: rawResponse.slice(0, 1200)
-          });
-
-          return jsonResponse(
-            {
-              error: "A API Gemini retornou uma resposta inválida.",
-              provider_status: geminiResponse.status
-            },
-            502,
-            origin
-          );
-        }
-      }
-
-      if (!geminiResponse.ok) {
-        const details = result?.error?.message ||
-          result?.message ||
-          rawResponse.slice(0, 800) ||
+      if (!providerResponse.ok) {
+        const details = data?.error?.message ||
+          raw.slice(0, 800) ||
           "A API Gemini não informou detalhes.";
 
-        console.error("Erro retornado pelo Gemini:", {
-          status: geminiResponse.status,
+        console.error("Erro ao iniciar interação Gemini:", {
+          status: providerResponse.status,
           details
         });
 
         return jsonResponse(
           {
-            error: "Não foi possível consultar o Gemini agora.",
-            provider_status: geminiResponse.status
+            error: "Não foi possível iniciar a resposta do Gemini.",
+            provider_status: providerResponse.status
           },
           502,
           origin
         );
       }
 
-      if (!result) {
-        console.error("Gemini retornou corpo vazio.", {
-          status: geminiResponse.status,
-          contentType: geminiResponse.headers.get("content-type")
-        });
-
+      if (!data) {
         return jsonResponse(
-          { error: "O Gemini retornou uma resposta vazia." },
+          { error: "O Gemini não retornou um identificador de interação válido." },
           502,
           origin
         );
       }
 
-      const reply = extractText(result);
-
-      if (!reply) {
-        console.error("Gemini sem texto de saída:", result);
+      // Some interactions may finish before the initial response is returned.
+      const immediateReply = extractText(data);
+      if (data.status === "completed" && immediateReply) {
         return jsonResponse(
-          { error: "O Gemini não retornou uma resposta em texto." },
+          { success: true, status: "completed", reply: immediateReply },
+          200,
+          origin
+        );
+      }
+
+      if (typeof data.id !== "string" || !/^v1_[A-Za-z0-9_-]{8,200}$/.test(data.id)) {
+        console.error("Resposta Gemini sem ID válido:", {
+          status: data.status,
+          body: raw.slice(0, 800)
+        });
+
+        return jsonResponse(
+          { error: "O Gemini não retornou um identificador de interação válido." },
           502,
           origin
         );
       }
 
       return jsonResponse(
-        { success: true, reply },
-        200,
+        {
+          success: true,
+          status: data.status || "in_progress",
+          pending: true,
+          interaction_id: data.id
+        },
+        202,
         origin
       );
 
@@ -333,7 +448,7 @@ export default {
       return jsonResponse(
         {
           error: timedOut
-            ? "O Gemini demorou para responder. Tente novamente."
+            ? "O Gemini demorou para aceitar a solicitação. Tente novamente."
             : "Ocorreu um erro ao processar sua mensagem."
         },
         timedOut ? 504 : 500,
