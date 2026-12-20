@@ -46,7 +46,7 @@ function jsonResponse(data, status, origin, extraHeaders = {}) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": origin,
-      "Access-Control-Allow-Methods": "POST, OPTIONS",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
       "Access-Control-Max-Age": "86400",
       "Vary": "Origin",
@@ -168,6 +168,8 @@ export default {
       return new Response("Origem não autorizada.", {
         status: 403,
         headers: {
+          "Access-Control-Allow-Origin": origin,
+          "Vary": "Origin",
           "Cache-Control": "no-store",
           "X-Content-Type-Options": "nosniff"
         }
@@ -179,7 +181,7 @@ export default {
         status: 204,
         headers: {
           "Access-Control-Allow-Origin": origin,
-          "Access-Control-Allow-Methods": "POST, OPTIONS",
+          "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
           "Access-Control-Allow-Headers": "Content-Type",
           "Access-Control-Max-Age": "86400",
           "Vary": "Origin"
@@ -187,12 +189,124 @@ export default {
       });
     }
 
+
+    // Polling status uses a simple GET, so browsers do not need a CORS preflight.
+    if (pathname === "/status" && request.method === "GET") {
+      const rate = checkLocalRateLimit(
+        request.headers.get("CF-Connecting-IP") || "",
+        "status",
+        RATE_LIMITS.status
+      );
+
+      if (!rate.allowed) {
+        return jsonResponse(
+          { error: "Muitas consultas em pouco tempo. Aguarde um instante e tente novamente." },
+          429,
+          origin,
+          { "Retry-After": String(rate.retryAfter) }
+        );
+      }
+
+      const interactionId = new URL(request.url).searchParams.get("id") || "";
+      if (!/^v1_[A-Za-z0-9_-]{8,200}$/.test(interactionId)) {
+        return jsonResponse(
+          { error: "Identificador de interação inválido." },
+          400,
+          origin
+        );
+      }
+
+      const providerResponse = await fetchWithBackoff(
+        GEMINI_BASE + "/" + encodeURIComponent(interactionId),
+        {
+          method: "GET",
+          headers: {
+            "x-goog-api-key": env.GEMINI_API_KEY,
+            "Api-Revision": API_REVISION
+          }
+        },
+        2
+      );
+
+      const { data, raw } = await readJsonResponse(providerResponse);
+
+      if (!providerResponse.ok) {
+        console.error("Falha ao consultar interação Gemini via GET:", {
+          status: providerResponse.status,
+          body: (data?.error?.message || raw).slice(0, 700)
+        });
+
+        return jsonResponse(
+          {
+            error: "Não foi possível consultar o andamento da resposta.",
+            provider_status: providerResponse.status
+          },
+          502,
+          origin
+        );
+      }
+
+      if (!data) {
+        return jsonResponse(
+          { error: "O Gemini retornou uma resposta de status inválida." },
+          502,
+          origin
+        );
+      }
+
+      if (data.status === "completed") {
+        const reply = extractText(data);
+        if (!reply) {
+          return jsonResponse(
+            { error: "O Gemini concluiu, mas não retornou texto." },
+            502,
+            origin
+          );
+        }
+
+        return jsonResponse(
+          { success: true, status: "completed", reply },
+          200,
+          origin
+        );
+      }
+
+      if (data.status === "failed" || data.status === "cancelled") {
+        const providerErrors = Array.isArray(data.errors)
+          ? data.errors.map(item => String(item?.message || item?.code || item)).join("; ").slice(0, 700)
+          : "";
+
+        console.error("Interação Gemini terminou sem sucesso:", {
+          status: data.status,
+          errors: providerErrors || data.errors
+        });
+
+        return jsonResponse(
+          {
+            success: false,
+            status: data.status,
+            error: providerErrors
+              ? "O Gemini não concluiu a solicitação: " + providerErrors
+              : "O Gemini não conseguiu concluir a resposta."
+          },
+          502,
+          origin
+        );
+      }
+
+      return jsonResponse(
+        { success: true, status: data.status || "in_progress" },
+        200,
+        origin
+      );
+    }
+
     if (request.method !== "POST") {
       return jsonResponse(
         { error: "Método não permitido." },
         405,
         origin,
-        { "Allow": "POST, OPTIONS" }
+        { "Allow": "GET, POST, OPTIONS" }
       );
     }
 
