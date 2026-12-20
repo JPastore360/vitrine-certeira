@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Diagnóstico do Certinho — Vitrine Certeira</title>
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#111;color:#eee}
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px;max-width:780px;margin-inline:auto}
+    h1{font-size:1.5rem;margin:0 0 8px}
+    p{color:#bbb;line-height:1.5}
+    .card{background:#1c1c1f;border:1px solid #38383b;border-radius:14px;padding:18px;margin:16px 0}
+    button{background:#ff9c24;color:#17120b;border:0;border-radius:10px;padding:13px 18px;font-weight:800;font-size:1rem;cursor:pointer}
+    button:disabled{opacity:.5;cursor:wait}
+    #status{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,SFMono-Regular,monospace;background:#0a0a0b;border-radius:10px;padding:14px;min-height:180px}
+    .ok{color:#83e4a3}.bad{color:#ff8585}.muted{color:#999}
+    a{color:#ffbd65}
+  </style>
+</head>
+<body>
+  <h1>Diagnóstico do Certinho</h1>
+  <p>Este teste reproduz a comunicação do chat com o Cloudflare Worker e o Gemini. Não exibe nem solicita sua chave de API.</p>
+  <div class="card">
+    <p><strong>Origem detectada:</strong> <span id="origin"></span></p>
+    <p><strong>Worker:</strong> certinho-gemini.juliocpastore.workers.dev</p>
+    <button id="run">Iniciar teste completo</button>
+  </div>
+  <div class="card">
+    <strong>Resultado por etapa</strong>
+    <pre id="status" aria-live="polite">Aguardando o início do teste.</pre>
+  </div>
+  <p class="muted">Ao terminar, envie uma captura desta página. Depois que resolvermos, removeremos esta página de diagnóstico.</p>
+  <p><a href="/">Voltar para a Vitrine Certeira</a></p>
+
+  <script>
+  (() => {
+    const WORKER = "https://certinho-gemini.juliocpastore.workers.dev/";
+    const origin = window.location.origin;
+    const output = document.getElementById("status");
+    const button = document.getElementById("run");
+    document.getElementById("origin").textContent = origin;
+
+    function log(message, cls) {
+      const line = document.createElement("div");
+      if (cls) line.className = cls;
+      line.textContent = message;
+      output.appendChild(line);
+    }
+
+    function parseJson(text) {
+      try { return JSON.parse(text); } catch { return null; }
+    }
+
+    async function run() {
+      button.disabled = true;
+      output.textContent = "";
+      let phase = "POST inicial";
+      try {
+        log("1/3 — Enviando mensagem ao Worker…");
+        const start = await fetch(WORKER, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=UTF-8" },
+          body: JSON.stringify({
+            message: "Olá, Certinho! Responda brevemente em português brasileiro.",
+            products: []
+          }),
+          cache: "no-store"
+        });
+
+        const startText = await start.text();
+        const startData = parseJson(startText);
+        log("POST respondeu HTTP " + start.status, start.ok ? "ok" : "bad");
+        log(startText.slice(0, 1800));
+
+        if (!start.ok || !startData || !startData.success) {
+          throw new Error("O POST inicial não foi aceito pelo Worker.");
+        }
+
+        if (typeof startData.reply === "string") {
+          log("SUCESSO — resposta imediata: " + startData.reply, "ok");
+          return;
+        }
+
+        if (!startData.interaction_id) {
+          throw new Error("O Worker não retornou interaction_id.");
+        }
+
+        phase = "GET /status";
+        const id = startData.interaction_id;
+        log("2/3 — Solicitação aceita. ID: " + id, "ok");
+        log("3/3 — Consultando a resposta automaticamente…");
+
+        for (let attempt = 0; attempt < 36; attempt++) {
+          await new Promise(resolve => setTimeout(resolve, 2500));
+          const url = WORKER.replace(/\/$/, "") +
+            "/status?id=" + encodeURIComponent(id) +
+            "&attempt=" + attempt;
+
+          const controller = new AbortController();
+          const timeout = setTimeout(() => controller.abort(), 12000);
+          let response;
+          try {
+            response = await fetch(url, {
+              method: "GET",
+              cache: "no-store",
+              signal: controller.signal
+            });
+          } finally {
+            clearTimeout(timeout);
+          }
+
+          const text = await response.text();
+          const data = parseJson(text);
+          log("Consulta " + (attempt + 1) + " — HTTP " + response.status +
+            (data && data.status ? " — " + data.status : ""),
+            response.ok ? "ok" : "bad");
+          if (!response.ok || !data || !data.success) {
+            log(text.slice(0, 1800), "bad");
+            throw new Error("A consulta GET /status falhou.");
+          }
+          if (data.status === "completed" && typeof data.reply === "string") {
+            log("SUCESSO — resposta final do Gemini:", "ok");
+            log(data.reply, "ok");
+            return;
+          }
+          if (data.status === "failed" || data.status === "cancelled") {
+            log(text.slice(0, 1800), "bad");
+            throw new Error("O Gemini encerrou a interação sem resposta.");
+          }
+        }
+        throw new Error("O Gemini ainda não concluiu após 90 segundos.");
+      } catch (error) {
+        log("FALHA NA ETAPA: " + phase, "bad");
+        log("Tipo: " + (error && error.name ? error.name : "Error"), "bad");
+        log("Detalhe: " + (error && error.message ? error.message : String(error)), "bad");
+      } finally {
+        button.disabled = false;
+      }
+    }
+
+    button.addEventListener("click", run);
+  })();
+  </script>
+</body>
+</html>
