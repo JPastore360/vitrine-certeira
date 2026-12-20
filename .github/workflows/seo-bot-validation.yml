@@ -8,6 +8,7 @@ on:
       - ".github/workflows/**"
       - "data/shopee-products.json"
       - "index.html"
+      - "certinho-motion.js"
       - "sitemap.xml"
       - "robots.txt"
       - "achados/**"
@@ -32,6 +33,11 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - name: Verificar sintaxe JavaScript do Certinho
+        run: |
+          node --check certinho-motion.js
+          node --check cloudflare/certinho-gemini-worker.js
 
       - name: Verificar sintaxe Python
         run: |
