@@ -37,6 +37,7 @@
   <script>
   (() => {
     const WORKER = "https://certinho-gemini.juliocpastore.workers.dev/";
+    const WORKER_BASE = WORKER.endsWith("/") ? WORKER.slice(0, -1) : WORKER;
     const origin = window.location.origin;
     const output = document.getElementById("status");
     const button = document.getElementById("run");
@@ -60,7 +61,7 @@
       try {
         log("1/4 — Verificando conectividade e CORS do Worker com GET…");
         const probe = await fetch(
-          WORKER.replace(/\\/$/, "") + "/status?id=invalid-cors-probe",
+          WORKER_BASE + "/status?id=invalid-cors-probe",
           { method: "GET", cache: "no-store" }
         );
         const probeText = await probe.text();
@@ -112,7 +113,7 @@
 
         for (let attempt = 0; attempt < 36; attempt++) {
           await new Promise(resolve => setTimeout(resolve, 2500));
-          const url = WORKER.replace(/\/$/, "") +
+          const url = WORKER_BASE +
             "/status?id=" + encodeURIComponent(id) +
             "&attempt=" + attempt;
 
