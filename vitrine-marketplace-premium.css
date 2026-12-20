@@ -1,0 +1,158 @@
+/* Vitrine Certeira — camada Marketplace Premium */
+:root {
+  --vc-premium-orange: #ff9226;
+  --vc-premium-amber: #ffc06a;
+  --vc-premium-border: rgba(255,255,255,.09);
+}
+#productGrid.grid { align-items: stretch; }
+#productGrid .card {
+  min-width: 0;
+  border: 1px solid var(--vc-premium-border);
+  border-radius: 17px;
+  background: linear-gradient(155deg, #1d1f24 0%, #14161a 100%);
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+#productGrid .card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255,146,38,.48);
+  box-shadow: 0 14px 30px rgba(0,0,0,.25);
+}
+#productGrid .photo {
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: radial-gradient(circle at 50% 35%, #30333a 0%, #191b20 72%);
+}
+#productGrid .photo img { padding: 10px; }
+#productGrid .tag {
+  max-width: calc(100% - 18px);
+  font-size: 9px;
+  line-height: 1.25;
+}
+#productGrid .cardbody {
+  min-height: 0;
+  padding: 14px;
+  gap: 0;
+}
+#productGrid .catlabel {
+  color: var(--vc-premium-amber);
+  font-size: 10px;
+  letter-spacing: .7px;
+}
+#productGrid .card h3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  min-height: 0;
+  margin: 7px 0 8px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+#productGrid .desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  min-height: 0;
+  font-size: 11px;
+  line-height: 1.45;
+}
+#productGrid .card-proof { min-height: 0; margin: 9px 0 2px; }
+#productGrid .card-proof span { font-size: 10px; }
+#productGrid .price {
+  width: fit-content;
+  max-width: 100%;
+  margin: auto 0 11px;
+  padding-top: 14px;
+  color: #ffbd68;
+  font-size: 19px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+#productGrid .offer {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px;
+  border-radius: 11px;
+  background: linear-gradient(110deg, #ffc06a, #ff8612);
+  color: #171717;
+  font-size: 11px;
+  font-weight: 900;
+}
+#productGrid .offer:focus-visible,
+.vc-page-button:focus-visible,
+.vc-page-number:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.vc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 26px 0 8px;
+}
+.vc-page-button, .vc-page-number {
+  min-width: 40px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #393b42;
+  border-radius: 11px;
+  background: #1a1c21;
+  color: #eee;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vc-page-number[aria-current="page"] {
+  border-color: #ff9226;
+  background: linear-gradient(120deg, #ffc06a, #ff8612);
+  color: #171717;
+}
+.vc-page-button:disabled { opacity: .38; cursor: not-allowed; }
+.vc-page-status {
+  flex-basis: 100%;
+  margin-top: 5px;
+  color: #999da6;
+  text-align: center;
+  font-size: 11px;
+}
+.vc-header-search { display: none; }
+@media (max-width: 900px) {
+  .topbar .vc-header-search {
+    display: flex;
+    width: min(100% - 30px, 1240px);
+    max-width: 1240px;
+    margin: 0 auto 12px;
+    min-height: 44px;
+  }
+  .topbar .nav { flex-wrap: wrap; }
+  .topbar .nav .brand { min-width: 0; }
+  .topbar .nav .navcta { white-space: nowrap; }
+}
+@media (max-width: 620px) {
+  #productGrid.grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 10px !important; }
+  #productGrid .photo { aspect-ratio: 1 / 1; }
+  #productGrid .cardbody { padding: 10px; }
+  #productGrid .card h3 { font-size: 12px; line-height: 1.35; }
+  #productGrid .desc { font-size: 10px; }
+  #productGrid .price { font-size: 16px; padding-top: 10px; }
+  #productGrid .offer { min-height: 38px; font-size: 10px; }
+  .vc-pagination { gap: 5px; margin-top: 20px; }
+  .vc-page-button, .vc-page-number { min-width: 36px; min-height: 38px; padding: 7px 9px; }
+}
+@media (max-width: 380px) {
+  #productGrid.grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+  #productGrid .cardbody { padding: 8px; }
+  #productGrid .tag { left: 6px; top: 6px; font-size: 7px; }
+  #productGrid .card h3 { font-size: 11px; }
+  #productGrid .price { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #productGrid .card { transition: none; }
+}
