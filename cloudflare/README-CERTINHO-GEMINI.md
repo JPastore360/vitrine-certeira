@@ -20,6 +20,7 @@ Nunca coloque a chave no site, no JavaScript público ou neste repositório.
 - Até 8 produtos por chamada, sem enviar links de afiliado ao modelo.
 - Nível de pensamento `low` no Gemini 3.8 Flash para reduzir latência de respostas de atendimento simples.
 - O Gemini é iniciado com `background: true` e `store: true`; o navegador consulta `/status` até a interação concluir.
+- O Worker repete automaticamente até duas vezes chamadas que retornem erros transitórios (408/429/5xx), com espera exponencial e respeito a `Retry-After`.
 - O Worker limita a chamada inicial a 15 segundos e cada consulta de status a 12 segundos, sem manter a conexão original aberta durante toda a geração.
 - Limitação inicial local por IP: 8 inícios de conversa e 40 consultas de status por minuto, com resposta HTTP 429 e Retry-After.
 
