@@ -101,15 +101,8 @@ function extractText(result) {
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
-    const requestPath = new URL(request.url).pathname;
 
-    if (requestPath !== "/chat") {
-      return new Response("Rota não encontrada.", {
-        status: 404,
-        headers: { "Cache-Control": "no-store" }
-      });
-    }
-
+    // Aceita o caminho raiz do workers.dev (compatível com o teste HTTP do painel).
     if (!ALLOWED_ORIGINS.has(origin)) {
       return new Response("Origem não autorizada.", {
         status: 403,
