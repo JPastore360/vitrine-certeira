@@ -1,10 +1,10 @@
 {
   "date": "2026-12-20",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 2,
+  "remainingTarget": 98,
   "mode": "daily",
-  "added": 2,
+  "added": 0,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -16,15 +16,15 @@
     {
       "keyword": "celular smartphone",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "carregador usb c",
@@ -36,8 +36,9 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera wifi",
@@ -49,15 +50,15 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores casa",
@@ -76,9 +77,8 @@
     {
       "keyword": "limpeza",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "ferramentas eletricas",
@@ -111,16 +111,14 @@
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "protetor solar facial",
@@ -146,14 +144,16 @@
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "irrigacao jardim",
@@ -186,15 +186,15 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -213,15 +213,15 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
@@ -247,15 +247,15 @@
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular",
@@ -288,9 +288,8 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "headset gamer",
@@ -309,9 +308,8 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "pulverizador manual",
@@ -323,38 +321,20 @@
     {
       "keyword": "colchonete exercicios",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     }
   ],
-  "selected": [
-    {
-      "itemId": "43860401299",
-      "name": "Ácido Salicílico Acne Creme Remover Cravo Controle De Óleo Anti-Tratamento Reparação Espinha Cicatriz Clareamento Facial",
-      "sales": 1051,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 90.83,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58254403996",
-      "name": "Kit de 5 Faixas de Resistência Mini Band para Aquecimento, Pilates e Treino de Mobilidade em Casa e na Academia",
-      "sales": 220,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 87.07,
-      "category": "Academia & Fitness"
-    }
-  ],
+  "selected": [],
   "rejected": {
-    "duplicate": 1643,
-    "not_enough_sales": 224,
-    "rating_below_4_5_or_missing": 31
+    "duplicate": 1625,
+    "not_enough_sales": 204,
+    "rating_below_4_5_or_missing": 21
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 9,
-  "candidatePool": 2,
+  "searchErrors": 10,
+  "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -363,5 +343,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-20T12:18:54.311423-03:00"
+  "updatedAt": "2026-12-20T13:25:34.383476-03:00"
 }
