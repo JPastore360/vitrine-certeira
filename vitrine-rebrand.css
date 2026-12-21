@@ -349,3 +349,102 @@ body{background:#f4f4f5!important;color:#202127!important}
  .heroVisual .visualTiles{grid-column:1!important;grid-row:5!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:0!important}
  .heroVisual .visualTile{padding:9px!important;min-height:56px!important}
 }
+
+
+/* VITRINE CERTEIRA — tema oficial PRETO + LARANJA (sem superfícies brancas) */
+:root{
+ --bg:#0c0c0d!important;--surface:#171719!important;--surface2:#202022!important;
+ --text:#f5f5f5!important;--muted:#a5a5aa!important;--orange:#ff8a18!important;
+ --orange2:#ffb34d!important;--line:#303035!important;
+}
+html,body{background:#0c0c0d!important;color:#f5f5f5!important}
+body{background:radial-gradient(ellipse at 78% 5%,#ff8a1816,transparent 34%),#0c0c0d!important}
+main{background:transparent!important}
+.topbar,header.topbar{background:rgba(12,12,13,.96)!important;border-color:#29292e!important}
+.market-hero-main,.market-hero-side{
+ background:radial-gradient(circle at 78% 18%,#ff8a1828,transparent 42%),linear-gradient(145deg,#202022,#111113)!important;
+ border-color:#40301f!important;color:#f5f5f5!important;
+}
+.market-hero-main h1,.market-hero-side strong{color:#f5f5f5!important}
+.market-hero-main p,.market-hero-side small{color:#b8b8be!important}
+.market-hero-cta,.market-section-head>a{background:#ff8a18!important;color:#171717!important}
+.market-categories{
+ background:#171719!important;border-color:#303035!important;
+ box-shadow:0 8px 28px #0006!important;
+}
+.market-categories a{background:#171719!important;color:#eee!important;border-color:#303035!important}
+.market-categories a:hover{background:#24180f!important;color:#ffb34d!important}
+.market-categories a span{background:#202022!important;border-color:#3b332a!important}
+.market-flash{
+ background:#151517!important;border-color:#303035!important;
+ box-shadow:0 8px 30px #0007!important;
+}
+.market-section-head{border-color:#ff8a18!important}
+.market-section-head h2{color:#f5f5f5!important}
+.market-section-head p{color:#a5a5aa!important}
+.market-flash-grid .product-card,
+#productGrid>.product-card{
+ background:linear-gradient(145deg,#1b1b1e,#141416)!important;
+ border-color:#343439!important;color:#f5f5f5!important;
+ box-shadow:0 5px 18px #0006!important;
+}
+.market-flash-grid .product-card:hover,#productGrid>.product-card:hover{
+ border-color:#8a4a17!important;box-shadow:0 10px 24px #0008!important
+}
+.market-flash-grid .product-photo,#productGrid .product-photo{
+ background:#202023!important;border-bottom:1px solid #303035!important;
+}
+.market-flash-grid .product-photo img,#productGrid .product-photo img,
+#productGrid img.product-image{background:#202023!important}
+.market-flash-grid .product-body h2,#productGrid .product-body h2{color:#f1f1f2!important}
+.market-flash-grid .product-price,#productGrid .product-price{
+ color:#ffad42!important;background:#2a1c10!important;
+}
+#productGrid .product-description{color:#aaa!important}
+#productGrid .product-category{color:#ffad42!important}
+#productGrid .card-proof span{
+ background:#24201b!important;border-color:#55402b!important;color:#ddd!important
+}
+#productGrid .product-button{background:#ff8a18!important;color:#171717!important}
+#achados{background:transparent!important;color:#f5f5f5!important}
+#achados .sectionhead h2,#achados h2{color:#f5f5f5!important}
+#achados .sectionhead p{color:#a5a5aa!important}
+#achados .search,.market-search{
+ background:#171719!important;border-color:#39393f!important;color:#aaa!important
+}
+#achados .search input,.market-search input{color:#f5f5f5!important}
+.market-search input::placeholder{color:#929299!important}
+#achados .filter{
+ background:#1b1b1e!important;border-color:#39393f!important;color:#d0d0d4!important
+}
+#achados .filter.active,#achados .filter:hover{
+ background:#302010!important;border-color:#ff8a18!important;color:#ffb34d!important
+}
+.editorial,.step,.faq article,.about{
+ background:linear-gradient(145deg,#1b1b1e,#121214)!important;
+ color:#f5f5f5!important;border-color:#343439!important;
+}
+.editorial h2,.step h3,.faq h3,.about h2{color:#f5f5f5!important}
+.editorial p,.step p,.faq p,.about p{color:#aaa!important}
+.stat{background:#111113!important;border-color:#393025!important}
+.footer{background:#0a0a0b!important;color:#a5a5aa!important;border-color:#2d2d32!important}
+.footer .footbrand{color:#f5f5f5!important}
+.ai-panel{background:#141416!important}
+.ai-head{background:linear-gradient(110deg,#271a0d,#171719)!important}
+.ai-welcome,.ai-suggestions{background:#141416!important}
+.ai-suggestions button{background:#202023!important;color:#eee!important;border-color:#414148!important}
+.ai-form{background:#141416!important;border-color:#303035!important}
+.ai-form input{background:#0d0d0f!important;color:#f5f5f5!important;border-color:#414148!important}
+.ai-msg.bot{background:#242427!important;color:#f5f5f5!important}
+.vc-enhancements .vc-toolrow,.vc-enhancements .vc-favs,
+.vc-enhancements .vc-feature{
+ background:linear-gradient(145deg,#1b1b1e,#121214)!important;
+ color:#f5f5f5!important;border-color:#343439!important;
+}
+.vc-enhancements .vc-favs p,.vc-enhancements .vc-feature p{color:#aaa!important}
+.no-photo-art,.ai-result-image{background:#202023!important}
+.daily-promo{background:linear-gradient(115deg,#26180e,#171719 68%)!important;border-color:#49311b!important}
+a{accent-color:#ff8a18}
+@media(prefers-reduced-motion:reduce){
+ .market-hero-side img,.market-hero-main:after{animation:none!important}
+}
