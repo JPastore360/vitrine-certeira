@@ -297,6 +297,17 @@ body{background:radial-gradient(ellipse at 50% -18%,#27313b 0,transparent 43%),v
 @media(max-width:620px){.heroVisual{min-height:unset;grid-template-columns:minmax(0,1fr) 120px;padding:20px;column-gap:4px}.heroVisual .visualHeadline{font-size:23px}.visualMascot{width:120px;height:205px;transform:scale(.68);transform-origin:top left;margin-left:4px}.heroVisual .visualTiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.heroVisual .visualTile{grid-template-columns:22px minmax(0,1fr);padding:9px;min-height:68px}.heroVisual .visualTile .emoji{font-size:17px}}
 @media(max-width:390px){.heroVisual{grid-template-columns:1fr}.heroVisual .visualHeadline{grid-column:1;grid-row:2}.visualMascot{grid-column:1;grid-row:3;width:100%;height:180px;transform:scale(.62);transform-origin:top center;justify-self:center;margin:0}.heroVisual .visualTiles{grid-row:4}}
 
+
+/* FIX definitivo de composição do painel hero: áreas independentes */
+.heroVisual{display:grid!important;grid-template-columns:minmax(0,1fr) 205px!important;grid-template-rows:auto auto auto!important;align-items:start!important;align-content:start!important;column-gap:22px!important;row-gap:14px!important;min-height:410px!important;padding:26px 26px 24px!important;overflow:hidden!important}
+.heroVisual .visualBadge{grid-column:1/-1!important;grid-row:1!important}
+.heroVisual .visualHeadline{grid-column:1!important;grid-row:2!important;width:100%!important;max-width:300px!important;min-width:0!important;font-size:clamp(25px,2.5vw,30px)!important;line-height:1.18!important;position:relative!important;z-index:1!important}
+.heroVisual .visualMascot{grid-column:2!important;grid-row:2!important;width:180px!important;height:260px!important;max-width:100%!important;margin:0 auto!important;justify-self:center!important;align-self:start!important;transform:none!important;position:relative!important;z-index:0!important}
+.heroVisual .visualTiles{grid-column:1/-1!important;grid-row:3!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin:0!important;width:100%!important;position:relative!important;z-index:1!important}
+.heroVisual .visualTile{min-width:0!important;min-height:70px!important}
+@media(max-width:760px){.heroVisual{grid-template-columns:minmax(0,1fr) 150px!important;column-gap:10px!important;min-height:390px!important}.heroVisual .visualHeadline{font-size:24px!important;max-width:100%!important}.heroVisual .visualMascot{transform:scale(.78)!important;transform-origin:top center!important;width:180px!important;height:210px!important}}
+@media(max-width:520px){.heroVisual{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto auto!important;min-height:unset!important}.heroVisual .visualBadge{grid-row:1!important}.heroVisual .visualHeadline{grid-column:1!important;grid-row:2!important;max-width:100%!important}.heroVisual .visualMascot{grid-column:1!important;grid-row:3!important;width:180px!important;height:190px!important;transform:scale(.72)!important;transform-origin:top center!important;justify-self:center!important;margin:0!important}.heroVisual .visualTiles{grid-column:1!important;grid-row:4!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
 </style>
 <!-- Google Analytics 4 - Vitrine Certeira -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
