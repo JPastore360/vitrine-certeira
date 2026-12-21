@@ -904,7 +904,7 @@ if(!window.__vcAffiliateTrackingBound){
     });
   });
 }
-// VC:AFFILIATE_TRACKING_END
+// VC:AFFILIATE_TRACKING_END"""
     close_script = home.rfind("\n});\n</script>")
     if close_script < home.find("const products = ["):
         raise RuntimeError("Não encontrei o fechamento do script principal para instalar o rastreamento GA4.")
