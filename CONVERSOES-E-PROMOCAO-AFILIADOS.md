@@ -100,3 +100,32 @@ Até que isso seja conectado, não existe autorização técnica para publicar e
 - O ranking por conversão e comissão é atualizado quando novos relatórios oficiais são importados. O workflow diário de catálogo não consegue ler arquivos privados ignorados pelo Git; portanto, não existe ainda atualização automática do ranking com vendas reais sem um canal seguro de importação.
 - O fluxo do Mercado Livre usa etiquetas do portal; não presume liberação de API de afiliados.
 - Este painel é local/privado e não é incorporado ao site público.
+
+
+## Shopee Sub_id — implantação gradual na Vitrine Certeira
+
+A Shopee confirma que Sub_id deve ser preenchido no momento em que o link de afiliado é convertido, pelo app (Conta → Link de Conversão) ou pelo Portal do Afiliado (Oferta → Link personalizado). O relatório de cliques permite filtrar e exportar por Sub_id.
+
+**Não acrescente parâmetros manualmente aos links curtos existentes.** Gere o link novamente pela ferramenta oficial e teste se ele abre o produto correto antes de substituir o link no catálogo.
+
+### Padrão inicial recomendado
+
+Use nomes curtos, sem espaços ou acentos:
+
+- `VC_SITE` — origem geral do site.
+- `VC_HOME` — links gerados para a página inicial.
+- `VC_CATEGORIA` — links de páginas de categoria.
+- `VC_GUIA` — links em guias de compra.
+- `VC_CERTINHO` — recomendações feitas pelo assistente.
+
+A Shopee informa que os Sub_ids preenchidos em uma conversão são aplicados a todos os links convertidos naquela mesma operação. Portanto, faça lotes separados por origem/posicionamento; não misture links da home e de categorias na mesma conversão se quiser comparar esses locais.
+
+### Implantação sem risco
+
+1. Não regenere em massa os 1.888 links atuais.
+2. Comece pelos produtos que já tiveram pedidos confirmados, depois de identificar os respectivos produtos/IDs exatos no catálogo.
+3. Converta esses links individualmente ou em pequenos lotes homogêneos, usando `VC_SITE` e a etiqueta de posicionamento adequada.
+4. Teste cada link novo e substitua somente o link correspondente no feed oficial.
+5. Compare cliques e pedidos por Sub_id no relatório da Shopee. Mantenha os links antigos até validar a atribuição dos novos.
+
+O evento GA4 `affiliate_click` complementa esse controle: mede cliques de saída e agora inclui ID, categoria, posição e local do clique no site. Ele não confirma compras; a confirmação de pedidos continua sendo feita no Portal do Afiliado.
