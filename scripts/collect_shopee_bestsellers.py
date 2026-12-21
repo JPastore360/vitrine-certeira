@@ -156,8 +156,8 @@ def is_duplicate_selected(candidate, selected_names):
         sequence = difflib.SequenceMatcher(
             None, candidate_normalized, normalize(name)
         ).ratio()
-        # Prevent duplicate listings of the same item even when seller/title suffixes differ.
-        if sequence >= 0.78 or (overlap >= 0.82 and len(candidate_tokens & existing_tokens) >= 4):
+        # Keep distinct models/variants while catching reordered or seller-suffixed titles.
+        if sequence >= 0.93 or (overlap >= 0.90 and len(candidate_tokens & existing_tokens) >= 4):
             return True
     return False
 
@@ -455,15 +455,39 @@ def main():
     if today in feed["dailyBatches"] and ALLOW_SUPPLEMENTAL:
         print(f"Modo de lote extra habilitado para {today}; a coleta pode acrescentar novos produtos sem repetir os já existentes.")
 
-    existing_names, existing_links, existing_ids = extract_existing_html_products()
-    feed_names = [p.get("name", "") for p in feed["products"]]
-    feed_links = {p.get("affiliateUrl") for p in feed["products"] if p.get("affiliateUrl")}
-    feed_ids = {str(p.get("itemId") or "") for p in feed["products"] if p.get("itemId")}
+    existing_names, existing_links, existing_ids, existing_product_links, html_image_pairs = extract_existing_html_products()
+    feed_names = [p.get("name", "") for p in feed["products"] if p.get("name")]
+    feed_links = {
+        normalize_url(p.get("affiliateUrl")) for p in feed["products"] if p.get("affiliateUrl")
+    }
+    feed_product_links = {
+        normalize_url(p.get("productLink")) for p in feed["products"] if p.get("productLink")
+    }
+    feed_ids = {
+        str(p.get("itemId") or re.sub(r"^shopee-", "", str(p.get("id") or "")))
+        for p in feed["products"]
+        if p.get("itemId") or p.get("id")
+    }
     all_names = existing_names + feed_names
     all_links = existing_links | feed_links
+    all_product_links = existing_product_links | feed_product_links
     all_ids = existing_ids | feed_ids
+    all_image_names = {}
+    for product in feed["products"]:
+        image_key = normalize_url(product.get("image"))
+        product_name = str(product.get("name") or "").strip()
+        if image_key and product_name:
+            all_image_names.setdefault(image_key, []).append(product_name)
+    for image_url, product_name in html_image_pairs:
+        image_key = normalize_url(image_url)
+        if image_key and product_name:
+            all_image_names.setdefault(image_key, []).append(product_name)
 
     candidates = {}
+    candidate_names = []
+    candidate_links = set()
+    candidate_product_links = set()
+    candidate_image_names = {}
     search_errors = 0
     for category, category_name, keyword in SEARCHES:
         print(f"Buscando mais vendidos: {keyword} (ordenação por quantidade vendida)")
@@ -481,6 +505,9 @@ def main():
                 name = str(item.get("productName") or "").strip()
                 link = str(item.get("offerLink") or "").strip()
                 image = str(item.get("imageUrl") or "").strip()
+                product_link = str(item.get("productLink") or "").strip()
+                link_key = normalize_url(link)
+                product_link_key = normalize_url(product_link)
                 price = price_for(item)
                 sales = int(to_number(item.get("sales")))
                 rating = to_number(item.get("ratingStar"))
@@ -501,7 +528,24 @@ def main():
                 if commission < MIN_COMMISSION:
                     report["rejected"]["no_affiliate_commission"] = report["rejected"].get("no_affiliate_commission", 0) + 1
                     continue
-                if link in all_links or item_id in all_ids or is_duplicate_name(name, all_names):
+                # A repeated API result for the same item should not create a second candidate.
+                if item_id in candidates:
+                    report["rejected"]["duplicate_api_result"] = report["rejected"].get("duplicate_api_result", 0) + 1
+                    continue
+
+                duplicate = (
+                    link_key in all_links
+                    or link_key in candidate_links
+                    or item_id in all_ids
+                    or (product_link_key and (
+                        product_link_key in all_product_links
+                        or product_link_key in candidate_product_links
+                    ))
+                    or is_duplicate_name(name, all_names + candidate_names)
+                    or is_duplicate_image_name(name, image, all_image_names)
+                    or is_duplicate_image_name(name, image, candidate_image_names)
+                )
+                if duplicate:
                     report["rejected"]["duplicate"] = report["rejected"].get("duplicate", 0) + 1
                     continue
 
@@ -512,7 +556,7 @@ def main():
                 candidate = {
                     "itemId": item_id,
                     "name": name,
-                    "productLink": str(item.get("productLink") or ""),
+                    "productLink": product_link,
                     "affiliateUrl": link,
                     "image": image,
                     "price": price,
@@ -525,9 +569,14 @@ def main():
                     "categoryName": resolved_category_name,
                     "keyword": keyword,
                 }
-                current = candidates.get(item_id)
-                if current is None or candidate["sales"] > current["sales"]:
-                    candidates[item_id] = candidate
+                candidates[item_id] = candidate
+                candidate_names.append(name)
+                candidate_links.add(link_key)
+                if product_link_key:
+                    candidate_product_links.add(product_link_key)
+                image_key = normalize_url(image)
+                if image_key:
+                    candidate_image_names.setdefault(image_key, []).append(name)
         except Exception as exc:
             search_errors += 1
             report["searches"].append({
@@ -604,8 +653,14 @@ def main():
             "category": candidate["categoryName"],
         })
         all_names.append(candidate["name"])
-        all_links.add(candidate["affiliateUrl"])
+        all_links.add(normalize_url(candidate["affiliateUrl"]))
         all_ids.add(candidate["itemId"])
+        product_link_key = normalize_url(candidate.get("productLink"))
+        if product_link_key:
+            all_product_links.add(product_link_key)
+        image_key = normalize_url(candidate.get("image"))
+        if image_key:
+            all_image_names.setdefault(image_key, []).append(candidate["name"])
 
     report["added"] = len(selected)
     report["searchErrors"] = search_errors
