@@ -1,5 +1,8 @@
 name: SEO - páginas individuais de produtos
 on:
+  push:
+    paths:
+      - ".github/workflows/seo-product-pages.yml"
   workflow_dispatch:
   schedule:
     - cron: "30 10 * * *"
