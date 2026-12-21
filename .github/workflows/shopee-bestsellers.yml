@@ -8,6 +8,7 @@ on:
       - "scripts/build_catalog_pages.py"
       - "scripts/seo_bot_quality_gate.py"
       - "scripts/google_growth_bot.py"
+      - "tests/test_shopee_deduplication.py"
       - ".github/workflows/shopee-bestsellers.yml"
   # Three daily windows provide automatic retries if GitHub delays or drops a scheduled event.
   # Times are UTC: 08:45, 14:45 and 20:45 in America/Sao_Paulo.
