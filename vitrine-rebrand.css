@@ -39,3 +39,109 @@ body{background:radial-gradient(ellipse at 80% 8%,#ff841311,transparent 36%),#0b
 @keyframes vcMascotBlink{0%,94%,100%{transform:scaleY(1)}96%{transform:scaleY(.85)}}
 @media(max-width:620px){.heroVisual:before{right:1%;top:3%;width:38%;opacity:.9}.ai-launch .robot-face{width:48px!important;height:48px!important}.ai-panel{border-radius:20px!important}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+/* Certinho final visual fix — single mascot, independent text and centered avatars */
+.heroVisual{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 180px!important;
+  grid-template-rows:auto auto auto auto!important;
+  column-gap:18px!important;
+  row-gap:12px!important;
+  align-content:start!important;
+  min-height:350px!important;
+  padding:24px!important;
+  overflow:hidden!important;
+}
+.heroVisual .visualBadge{grid-column:1/-1!important;grid-row:1!important}
+.heroVisual .visualHeadline{
+  grid-column:1!important;grid-row:2!important;
+  width:100%!important;max-width:320px!important;
+  margin:0!important;padding:0!important;
+  position:relative!important;z-index:2!important;
+  overflow-wrap:normal!important;word-break:normal!important;
+}
+.heroVisual .visualDescription{
+  grid-column:1!important;grid-row:3!important;
+  width:100%!important;max-width:320px!important;
+  margin:0!important;position:relative!important;z-index:2!important;
+  line-height:1.55!important;
+}
+.heroVisual .visualMascot{display:none!important}
+.heroVisual:before{
+  content:""!important;
+  position:absolute!important;
+  display:block!important;
+  right:22px!important;top:58px!important;
+  width:180px!important;height:220px!important;
+  aspect-ratio:auto!important;
+  background:url('/certinho.svg') center/contain no-repeat!important;
+  filter:drop-shadow(0 10px 18px #ff8a1833)!important;
+  pointer-events:none!important;
+  z-index:1!important;
+  animation:vcMascotFloat 4s ease-in-out infinite!important;
+}
+.heroVisual .visualTiles{
+  grid-column:1/-1!important;grid-row:4!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;margin:8px 0 0!important;
+  width:100%!important;position:relative!important;z-index:2!important;
+}
+.heroVisual .visualTile{min-width:0!important;min-height:52px!important}
+.ai-launch .robot-face,
+.ai-panel .ai-avatar{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 54px!important;
+  width:54px!important;height:54px!important;
+  min-width:54px!important;min-height:54px!important;
+  overflow:hidden!important;
+  border-radius:16px!important;
+  background:transparent!important;
+  font-size:0!important;
+}
+.ai-panel .ai-avatar{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+.ai-launch .robot-face:before,.ai-panel .ai-avatar:before,
+.ai-launch .robot-face .mascot-eyes,.ai-launch .robot-face .mascot-mouth,
+.ai-panel .ai-avatar .mascot-eyes,.ai-panel .ai-avatar .mascot-mouth{display:none!important}
+.ai-launch .robot-face:after,.ai-panel .ai-avatar:after{
+  content:""!important;
+  position:absolute!important;display:block!important;
+  inset:0!important;left:0!important;top:0!important;
+  width:100%!important;height:100%!important;
+  transform:none!important;
+  background-image:url('/certinho.svg')!important;
+  background-position:center!important;
+  background-repeat:no-repeat!important;
+  background-size:contain!important;
+  animation:vcMascotFloat 3.4s ease-in-out infinite!important;
+}
+.ai-launch{align-items:center!important;gap:10px!important;min-height:74px!important;padding:9px 16px 9px 10px!important}
+.ai-launch .launch-text{min-width:0!important}
+.ai-launch .launch-text b,.ai-launch .launch-text small{white-space:normal!important}
+.ai-panel .ai-head{align-items:center!important}
+@media(max-width:760px){
+  .heroVisual{grid-template-columns:minmax(0,1fr) 145px!important;min-height:330px!important;column-gap:10px!important}
+  .heroVisual:before{right:12px!important;top:62px!important;width:145px!important;height:190px!important}
+  .heroVisual .visualHeadline,.heroVisual .visualDescription{max-width:100%!important;padding-right:0!important}
+}
+@media(max-width:620px){
+  .heroVisual{
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-template-rows:auto auto auto auto auto!important;
+    min-height:unset!important;padding:18px!important;row-gap:10px!important;
+  }
+  .heroVisual .visualBadge{grid-column:1!important;grid-row:1!important}
+  .heroVisual .visualHeadline{grid-column:1!important;grid-row:2!important;max-width:100%!important}
+  .heroVisual .visualDescription{grid-column:1!important;grid-row:3!important;max-width:100%!important}
+  .heroVisual:before{
+    position:relative!important;grid-column:1!important;grid-row:4!important;
+    right:auto!important;top:auto!important;
+    justify-self:center!important;align-self:center!important;
+    width:145px!important;height:145px!important;margin:0!important;
+  }
+  .heroVisual .visualTiles{grid-column:1!important;grid-row:5!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;margin-top:2px!important}
+  .ai-launch{right:12px!important;bottom:14px!important;min-height:66px!important;padding:7px 12px 7px 8px!important}
+  .ai-launch .robot-face{flex-basis:48px!important;width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important}
+}
