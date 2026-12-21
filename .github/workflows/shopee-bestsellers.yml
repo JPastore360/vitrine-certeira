@@ -33,7 +33,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: shopee-daily-bestsellers
+  group: vitrine-main-publisher
   cancel-in-progress: false
 
 jobs:
@@ -44,6 +44,7 @@ jobs:
       - name: Checkout do catálogo
         uses: actions/checkout@v4
         with:
+          fetch-depth: 0
           persist-credentials: true
 
       - name: Configurar Python
@@ -99,17 +100,35 @@ jobs:
       - name: Preparar URLs HTML alteradas para IndexNow
         run: python scripts/submit_indexnow.py --prepare "$RUNNER_TEMP/indexnow-urls.json"
 
-      - name: Salvar catálogo e relatório diário
+      - name: Salvar catálogo e relatório diário com proteção contra publicação concorrente
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/shopee-products.json data/shopee-bestsellers-report.json data/google-growth-report.json index.html sitemap.xml achados/ guias/
           if git diff --cached --quiet; then
             echo "Nenhum produto novo ou alteração no relatório."
-          else
-            git commit -m "Atualiza catálogo Shopee diariamente [daily-100]"
-            git push
+            exit 0
           fi
+
+          git commit -m "Atualiza catálogo Shopee diariamente [daily-100]"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Catálogo e relatórios publicados."
+              exit 0
+            fi
+            echo "Publicação concorrente detectada; sincronizando main (tentativa ${attempt}/4)."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "::error::Conflito ao integrar alterações remotas; interrompendo para não sobrescrever dados."
+              git rebase --abort || true
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "::error::Não foi possível publicar após quatro tentativas."
+          exit 1
 
       - name: Notificar URLs alteradas ao IndexNow
         if: success()
