@@ -217,7 +217,7 @@ def is_duplicate_image_name(candidate_name, candidate_image, known_image_names):
         return False
     for known_name in known_image_names.get(image_key, []):
         jaccard, common, sequence = title_similarity(candidate_name, known_name)
-        if common >= 3 and (jaccard >= 0.55 or sequence >= 0.82):
+        if common >= 5 and (jaccard >= 0.35 or sequence >= 0.78):
             return True
     return False
 
