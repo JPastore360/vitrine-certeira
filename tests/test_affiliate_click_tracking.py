@@ -30,6 +30,17 @@ class AffiliateClickTrackingMarkupTests(unittest.TestCase):
         self.assertIn('class="product-photo"', markup)
         self.assertIn('class="product-button"', markup)
 
+    def test_homepage_tracking_uses_product_metadata_and_placement(self):
+        source = (ROOT / "scripts" / "build_catalog_pages.py").read_text(encoding="utf-8")
+
+        self.assertIn("card?.dataset?.vcProductId", source)
+        self.assertIn("card?.dataset?.vcProductSales", source)
+        self.assertIn("card?.dataset?.vcProductRating", source)
+        self.assertIn("link_placement:placement", source)
+        self.assertIn("product_position:position", source)
+        self.assertIn("link.dataset.vcTracked==='1'", source)
+        self.assertIn("affiliate_network:marketplace", source)
+
 
 if __name__ == "__main__":
     unittest.main()
