@@ -110,22 +110,19 @@ A Shopee confirma que Sub_id deve ser preenchido no momento em que o link de afi
 
 ### Padrão inicial recomendado
 
-Use nomes curtos, sem espaços ou acentos:
+- `VC_SITE` — origem geral: tráfego que sai da Vitrine Certeira.
+- Para campanhas externas, use etiquetas separadas, como `VC_INSTAGRAM` ou `VC_WHATSAPP`, apenas nos links gerados especificamente para esses canais.
 
-- `VC_SITE` — origem geral do site.
-- `VC_HOME` — links gerados para a página inicial.
-- `VC_CATEGORIA` — links de páginas de categoria.
-- `VC_GUIA` — links em guias de compra.
-- `VC_CERTINHO` — recomendações feitas pelo assistente.
-
-A Shopee informa que os Sub_ids preenchidos em uma conversão são aplicados a todos os links convertidos naquela mesma operação. Portanto, faça lotes separados por origem/posicionamento; não misture links da home e de categorias na mesma conversão se quiser comparar esses locais.
+A Shopee informa que os Sub_ids preenchidos em uma conversão são aplicados a todos os links convertidos naquela mesma operação. Converta em lotes homogêneos e use `VC_SITE` nos links que serão publicados no site.
 
 ### Implantação sem risco
 
 1. Não regenere em massa os 1.888 links atuais.
-2. Comece pelos produtos que já tiveram pedidos confirmados, depois de identificar os respectivos produtos/IDs exatos no catálogo.
-3. Converta esses links individualmente ou em pequenos lotes homogêneos, usando `VC_SITE` e a etiqueta de posicionamento adequada.
+2. Comece pelos produtos que já tiveram pedidos, depois de identificar os respectivos produtos/IDs exatos no catálogo.
+3. Gere os links desses produtos no Portal do Afiliado com o Sub_id `VC_SITE`.
 4. Teste cada link novo e substitua somente o link correspondente no feed oficial.
-5. Compare cliques e pedidos por Sub_id no relatório da Shopee. Mantenha os links antigos até validar a atribuição dos novos.
+5. Depois de validar a atribuição, avance em lotes pequenos para os demais produtos.
 
-O evento GA4 `affiliate_click` complementa esse controle: mede cliques de saída e agora inclui ID, categoria, posição e local do clique no site. Ele não confirma compras; a confirmação de pedidos continua sendo feita no Portal do Afiliado.
+O evento GA4 `affiliate_click` complementa esse controle: mede cliques de saída e identifica produto, categoria, posição e local do clique no site (imagem, botão ou recomendação do Certinho). Como o mesmo link pode aparecer em várias áreas do site, o GA4 é a fonte para comparar esses posicionamentos; o Sub_id `VC_SITE` identifica a origem geral do tráfego na Shopee.
+
+**Limite:** GA4 não confirma compras. A confirmação de pedidos e comissões continua sendo feita no Portal do Afiliado.
