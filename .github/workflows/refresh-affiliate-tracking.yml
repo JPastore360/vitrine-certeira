@@ -13,7 +13,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: refresh-affiliate-click-tracking
+  group: vitrine-main-publisher
   cancel-in-progress: false
 
 jobs:
