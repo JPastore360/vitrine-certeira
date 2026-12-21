@@ -36,13 +36,22 @@ document.addEventListener('click',function(event){
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   });
 });
@@ -58,7 +67,7 @@ document.addEventListener('click',function(event){
 <li>Leia avaliações e verifique fotos de compradores.</li>
 <li>Considere frete, prazo e facilidade de devolução.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/casa-utilidades.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>48 itens com imagem e link de oferta</p></div><div class="products">
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23199132850" data-vc-product-category="util" data-vc-product-name="Kit 7 Saquinhos Maternidade Organizador Mala Bebê 27 x 33 MALA/VIAGEM/ROUPA MOLHADA e SECA" data-vc-product-sales="6698" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWRkm01N0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 7 Saquinhos Maternidade Organizador Mala Bebê 27 x 33 MALA/VIAGEM/ROUPA MOLHADA e SECA na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mra9nhri7tolf6" alt="Kit 7 Saquinhos Maternidade Organizador Mala Bebê 27 x 33 MALA/VIAGEM/ROUPA MOLHADA e SECA" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -73,7 +82,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21299367155" data-vc-product-category="util" data-vc-product-name="Conjunto 2/3/5/10 Potes 370/640/640ml Vidro Hermético Mantimentos Marmita Fitness Micro-ondas Freezer Forno Organização" data-vc-product-sales="5877" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gD1YT0ehz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Conjunto 2/3/5/10 Potes 370/640/640ml Vidro Hermético Mantimentos Marmita Fitness Micro-ondas Freezer Forno Organização na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mucaft9u86bmd5" alt="Conjunto 2/3/5/10 Potes 370/640/640ml Vidro Hermético Mantimentos Marmita Fitness Micro-ondas Freezer Forno Organização" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -88,7 +97,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22397353238" data-vc-product-category="util" data-vc-product-name="Kit 5 Suporte Organizador de Vassoura Rodo Mop Utensílios de Parede Gancho Multiuso Adesivo Cozinha" data-vc-product-sales="3426" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8AXy6ZfiYY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 Suporte Organizador de Vassoura Rodo Mop Utensílios de Parede Gancho Multiuso Adesivo Cozinha na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ao-mtvyz2337if8c6" alt="Kit 5 Suporte Organizador de Vassoura Rodo Mop Utensílios de Parede Gancho Multiuso Adesivo Cozinha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -103,7 +112,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23394744769" data-vc-product-category="util" data-vc-product-name="kit com 7 Saco Envelope Impermeável com Zíper para roupa suja molhada Maternidade" data-vc-product-sales="2732" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9fMltKa0Vx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit com 7 Saco Envelope Impermeável com Zíper para roupa suja molhada Maternidade na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-migce3t06o7aea" alt="kit com 7 Saco Envelope Impermeável com Zíper para roupa suja molhada Maternidade" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -118,7 +127,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22198344930" data-vc-product-category="util" data-vc-product-name="Necessaire Bolsa masculino feminina de Viagem Organizador de Objetos de Higiene Pessoal Com Divisória 002" data-vc-product-sales="4933" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5qAQORSgIu" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Necessaire Bolsa masculino feminina de Viagem Organizador de Objetos de Higiene Pessoal Com Divisória 002 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd5d-m7czzczu0cmu08" alt="Necessaire Bolsa masculino feminina de Viagem Organizador de Objetos de Higiene Pessoal Com Divisória 002" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -133,7 +142,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23298244757" data-vc-product-category="util" data-vc-product-name="Kit 5 ou 10 Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa De Cama com bomba elétrica Grande 110x70" data-vc-product-sales="4714" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7VIHJLiFuE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 ou 10 Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa De Cama com bomba elétrica Grande 110x70 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mnnpvyw0dji8b5" alt="Kit 5 ou 10 Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa De Cama com bomba elétrica Grande 110x70" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -148,7 +157,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252152185" data-vc-product-category="util" data-vc-product-name="Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza linhas" data-vc-product-sales="5807" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VPk7Vm3vs" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza linhas na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81zwr-mieih5tm8i6b73" alt="Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza linhas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -163,7 +172,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19698719773" data-vc-product-category="util" data-vc-product-name="Necessaire Bolsa De Maquiagem Em Couro Armazenamento De Cosméticos Saco De Viagem Organizador De Bagagem De Beleza yobel" data-vc-product-sales="8687" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3B9I9Nykh2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Necessaire Bolsa De Maquiagem Em Couro Armazenamento De Cosméticos Saco De Viagem Organizador De Bagagem De Beleza yobel na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdx7-lzqwk9yllpreef" alt="Necessaire Bolsa De Maquiagem Em Couro Armazenamento De Cosméticos Saco De Viagem Organizador De Bagagem De Beleza yobel" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -178,7 +187,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216221817" data-vc-product-category="util" data-vc-product-name="Clipes De Cabide Antiderrapante Multicolor, Ganchos Economia De Espaço Para Organização De Guarda-Roupa" data-vc-product-sales="7680" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LSiLgy7M3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Clipes De Cabide Antiderrapante Multicolor, Ganchos Economia De Espaço Para Organização De Guarda-Roupa na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ak-mrvpcsbuacjl61" alt="Clipes De Cabide Antiderrapante Multicolor, Ganchos Economia De Espaço Para Organização De Guarda-Roupa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -193,7 +202,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="41234837860" data-vc-product-category="util" data-vc-product-name="Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira" data-vc-product-sales="4235" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/5LDmjMqVIl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mtoomzh1ksu9b7" alt="Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -208,7 +217,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22098082869" data-vc-product-category="util" data-vc-product-name="Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande" data-vc-product-sales="3869" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8pnetndBCc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mnxmb48q96o1d1" alt="Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -223,7 +232,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23997248551" data-vc-product-category="util" data-vc-product-name="50 Adesivos no Vinil Transparente para Potes Organizadores Temperos Mantimentos Organizador 5x3cm" data-vc-product-sales="2553" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gRxAn8GmI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 50 Adesivos no Vinil Transparente para Potes Organizadores Temperos Mantimentos Organizador 5x3cm na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mg6u1umn632ff3" alt="50 Adesivos no Vinil Transparente para Potes Organizadores Temperos Mantimentos Organizador 5x3cm" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -238,7 +247,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20398530036" data-vc-product-category="util" data-vc-product-name="1/2/3 Pcs Prendedor De Cortina Magnética Organizador Enfeite A Pronta Entrega" data-vc-product-sales="2439" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/114nZP706K" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/3 Pcs Prendedor De Cortina Magnética Organizador Enfeite A Pronta Entrega na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258t-mvmtt13whssq6a" alt="1/2/3 Pcs Prendedor De Cortina Magnética Organizador Enfeite A Pronta Entrega" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -253,7 +262,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23397982095" data-vc-product-category="util" data-vc-product-name="Expositor de Perfumes Cosméticos 3 Andares Multiuso Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza" data-vc-product-sales="3369" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/80EXuGgLtX" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Expositor de Perfumes Cosméticos 3 Andares Multiuso Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m1qfaspn0ejuf9" alt="Expositor de Perfumes Cosméticos 3 Andares Multiuso Organizador Prateleira Diamante Acrílico Porta Maquiagem Beleza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -268,7 +277,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49117890730" data-vc-product-category="util" data-vc-product-name="KIT 3/5/10 Saco a Vácuo com ou sem Bomba Manual para Roupas Organização Mala Viagem Guarda Roupas" data-vc-product-sales="5166" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/60TTWanxwp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT 3/5/10 Saco a Vácuo com ou sem Bomba Manual para Roupas Organização Mala Viagem Guarda Roupas na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mt56zwbyjeve83" alt="KIT 3/5/10 Saco a Vácuo com ou sem Bomba Manual para Roupas Organização Mala Viagem Guarda Roupas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -283,7 +292,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23398776792" data-vc-product-category="util" data-vc-product-name="Pote Porta Temperos Porta Condimentos com 4 conchas. Organizador com 4 divisórias" data-vc-product-sales="2905" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AUvssrWpp2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pote Porta Temperos Porta Condimentos com 4 conchas. Organizador com 4 divisórias na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcwe3of1dedd78" alt="Pote Porta Temperos Porta Condimentos com 4 conchas. Organizador com 4 divisórias" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -298,7 +307,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23397767557" data-vc-product-category="util" data-vc-product-name="Cabide Acrílico Kit Cabides Para Roupas Transparente Adulto Reforçado Organizador" data-vc-product-sales="3628" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8fUEhUdoXb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cabide Acrílico Kit Cabides Para Roupas Transparente Adulto Reforçado Organizador na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l5-mtuxbky2nugz67" alt="Cabide Acrílico Kit Cabides Para Roupas Transparente Adulto Reforçado Organizador" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -313,7 +322,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19771589018" data-vc-product-category="util" data-vc-product-name="Mancebo Cabideiro Chão Roupas 12 Ganchos Organizador Casaco Chapéu" data-vc-product-sales="2994" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/LpTqL9Y5n" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mancebo Cabideiro Chão Roupas 12 Ganchos Organizador Casaco Chapéu na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m728cmxjrhbbc0" alt="Mancebo Cabideiro Chão Roupas 12 Ganchos Organizador Casaco Chapéu" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -328,7 +337,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23599455006" data-vc-product-category="util" data-vc-product-name="Kit de Sacos a Vácuo com Bomba Elétrica Bivolt para Organização de Roupas" data-vc-product-sales="3194" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/80EuyQgMXU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit de Sacos a Vácuo com Bomba Elétrica Bivolt para Organização de Roupas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mqr9k42i5ukh19" alt="Kit de Sacos a Vácuo com Bomba Elétrica Bivolt para Organização de Roupas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -343,7 +352,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23398444154" data-vc-product-category="util" data-vc-product-name="Kit 2 Mesas de Cabeceira Max com Nicho Porta-Celular e Pés Retrô em PVC" data-vc-product-sales="3218" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6fjAJolQb9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Mesas de Cabeceira Max com Nicho Porta-Celular e Pés Retrô em PVC na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjx9uwzge39d4b" alt="Kit 2 Mesas de Cabeceira Max com Nicho Porta-Celular e Pés Retrô em PVC" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -358,7 +367,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20798293895" data-vc-product-category="util" data-vc-product-name="kit com 2 Mesas de Cabeceira MAX com porta celular – Compacta, Moderna e Funcional ( a mais vendida do Brasil" data-vc-product-sales="3024" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaYE11w2F" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit com 2 Mesas de Cabeceira MAX com porta celular – Compacta, Moderna e Funcional ( a mais vendida do Brasil na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lw-msb6sdykp2bq93" alt="kit com 2 Mesas de Cabeceira MAX com porta celular – Compacta, Moderna e Funcional ( a mais vendida do Brasil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -373,7 +382,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22894650386" data-vc-product-category="util" data-vc-product-name="Cabides Veludo Para Roupas Antideslizante Com Gancho Giratório 360º Adulto Resistente Organizadores" data-vc-product-sales="2521" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VBBZLeSWd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cabides Veludo Para Roupas Antideslizante Com Gancho Giratório 360º Adulto Resistente Organizadores na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lq-mnkfu6cjre9se9" alt="Cabides Veludo Para Roupas Antideslizante Com Gancho Giratório 360º Adulto Resistente Organizadores" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -388,7 +397,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23892138482" data-vc-product-category="util" data-vc-product-name="Porta-Jóias Duplo Mini Portátil de Couro | Organizador Multifuncional para Bijuterias" data-vc-product-sales="2852" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qeHd63q3C" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Porta-Jóias Duplo Mini Portátil de Couro | Organizador Multifuncional para Bijuterias na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98r-lmdgyq1jvbcn9b" alt="Porta-Jóias Duplo Mini Portátil de Couro | Organizador Multifuncional para Bijuterias" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -403,7 +412,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18997458735" data-vc-product-category="util" data-vc-product-name="Necessaire Organizador Cosmético Maquiagem Feminino Para Viagem Em Alto Qualidade 884/774/885/886" data-vc-product-sales="4069" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7AfQujjWaC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Necessaire Organizador Cosmético Maquiagem Feminino Para Viagem Em Alto Qualidade 884/774/885/886 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rbla-lnahroe7sn1sc0" alt="Necessaire Organizador Cosmético Maquiagem Feminino Para Viagem Em Alto Qualidade 884/774/885/886" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -418,7 +427,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58200266623" data-vc-product-category="util" data-vc-product-name="Necessaire de Viagem Grande Capacidade Organização Multi-Níveis" data-vc-product-sales="3534" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8KrOIsf5DZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Necessaire de Viagem Grande Capacidade Organização Multi-Níveis na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m7-mrk8yepb9edida" alt="Necessaire de Viagem Grande Capacidade Organização Multi-Níveis" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -433,7 +442,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23498554140" data-vc-product-category="util" data-vc-product-name="Kit De 2/3/4/5 Suportes Porta Shampoo Organizador De Metal Para Banheiro Cozinha Prateleira Com Adesivos" data-vc-product-sales="3640" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9AQVIPbuWe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit De 2/3/4/5 Suportes Porta Shampoo Organizador De Metal Para Banheiro Cozinha Prateleira Com Adesivos na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825zp-mk8gfy21tssg7b" alt="Kit De 2/3/4/5 Suportes Porta Shampoo Organizador De Metal Para Banheiro Cozinha Prateleira Com Adesivos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -448,7 +457,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22092880647" data-vc-product-category="util" data-vc-product-name="Organizador De Cosmético Maquiagem Acrílico Giratório 360º" data-vc-product-sales="3848" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/907566cXrd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Organizador De Cosmético Maquiagem Acrílico Giratório 360º na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258l-mut5rgicqz2839" alt="Organizador De Cosmético Maquiagem Acrílico Giratório 360º" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -463,7 +472,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23793480878" data-vc-product-category="util" data-vc-product-name="Prateleira Estante Armario Organizador multiuso Para Quarto Cozinha Sapateira Organizadora Livros" data-vc-product-sales="2900" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9pgC5dZNAy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Prateleira Estante Armario Organizador multiuso Para Quarto Cozinha Sapateira Organizadora Livros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m1r5yhrslu6g08" alt="Prateleira Estante Armario Organizador multiuso Para Quarto Cozinha Sapateira Organizadora Livros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -478,7 +487,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58204627141" data-vc-product-category="util" data-vc-product-name="Suporte Shampoo Banheiro 1/2/3 Peças Prateleira Organizadora Plástico Preto Sem Furo Adesivo Resistente" data-vc-product-sales="3447" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8VAoVBeRsa" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Shampoo Banheiro 1/2/3 Peças Prateleira Organizadora Plástico Preto Sem Furo Adesivo Resistente na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mvw06b25r94y9e" alt="Suporte Shampoo Banheiro 1/2/3 Peças Prateleira Organizadora Plástico Preto Sem Furo Adesivo Resistente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -493,7 +502,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58251822307" data-vc-product-category="util" data-vc-product-name="KIT 20-40-60 Caixa De Joias Portátil Organizador Expositor De Jóias Viagem Caixas Botão Armazenamento Em Couro Com Zíper" data-vc-product-sales="2535" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9KjvUibHBv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT 20-40-60 Caixa De Joias Portátil Organizador Expositor De Jóias Viagem Caixas Botão Armazenamento Em Couro Com Zíper na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mi4qk0zh2o7690" alt="KIT 20-40-60 Caixa De Joias Portátil Organizador Expositor De Jóias Viagem Caixas Botão Armazenamento Em Couro Com Zíper" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -508,7 +517,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58251133312" data-vc-product-category="util" data-vc-product-name="Porta Talheres Escorredor Organizador Aço Inox Vazado Pia Cozinha Portatil Suporte Talheres" data-vc-product-sales="2934" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50bJOurmcV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Porta Talheres Escorredor Organizador Aço Inox Vazado Pia Cozinha Portatil Suporte Talheres na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258d-mwhjpah88r9o55" alt="Porta Talheres Escorredor Organizador Aço Inox Vazado Pia Cozinha Portatil Suporte Talheres" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -523,7 +532,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21897759650" data-vc-product-category="util" data-vc-product-name="Organizador De Cosméticos Multiuso Porta Algodão Cotonete Duplo Com Tampa Dourada Acrílico Resistente" data-vc-product-sales="2968" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9zzcHwYjpz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Organizador De Cosméticos Multiuso Porta Algodão Cotonete Duplo Com Tampa Dourada Acrílico Resistente na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdvd-ly40yl76fd7147" alt="Organizador De Cosméticos Multiuso Porta Algodão Cotonete Duplo Com Tampa Dourada Acrílico Resistente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -538,7 +547,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252060868" data-vc-product-category="util" data-vc-product-name="Escorredor De Louça Duplo Para Cozinha Organizador De Pia Plástico Resistente Prático Porta Talheres" data-vc-product-sales="3341" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6q2aW7knGA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Escorredor De Louça Duplo Para Cozinha Organizador De Pia Plástico Resistente Prático Porta Talheres na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lq-mpcdwai2yk1yf7" alt="Escorredor De Louça Duplo Para Cozinha Organizador De Pia Plástico Resistente Prático Porta Talheres" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -553,7 +562,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22998865188" data-vc-product-category="util" data-vc-product-name="￼Sapateira Multiuso Para Calçados 9-3 Andares Organizador Desmontável  organizador de sapatos tênis" data-vc-product-sales="2303" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W1HehnNvW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver ￼Sapateira Multiuso Para Calçados 9-3 Andares Organizador Desmontável  organizador de sapatos tênis na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81zum-mktwbclnopvldf" alt="￼Sapateira Multiuso Para Calçados 9-3 Andares Organizador Desmontável  organizador de sapatos tênis" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -568,7 +577,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22396710686" data-vc-product-category="util" data-vc-product-name="Carrinho Organizador Móvel Facil Montar 4 andares Multiuso - Prateleira Carrinho 4 camadas P, M, G" data-vc-product-sales="3076" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AAJ2UFY6V0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carrinho Organizador Móvel Facil Montar 4 andares Multiuso - Prateleira Carrinho 4 camadas P, M, G na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m7ntzxcbzyxg63" alt="Carrinho Organizador Móvel Facil Montar 4 andares Multiuso - Prateleira Carrinho 4 camadas P, M, G" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -583,7 +592,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23993410084" data-vc-product-category="util" data-vc-product-name="Estante Prateleira Modular Multiuso Organizadora Plástico Com 3 Prateleiras Reforçado - COM PEZINHOS" data-vc-product-sales="2533" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9Kk7h72rAq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Estante Prateleira Modular Multiuso Organizadora Plástico Com 3 Prateleiras Reforçado - COM PEZINHOS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjinm7fudhj784" alt="Estante Prateleira Modular Multiuso Organizadora Plástico Com 3 Prateleiras Reforçado - COM PEZINHOS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -598,7 +607,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58254037362" data-vc-product-category="util" data-vc-product-name="Porta-Jóias Mini Estojo Porta Joia Brincos Anéis De Bolsa para Viagem Bijuterias Organizador Colar Armazenamento Caixa" data-vc-product-sales="2597" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AKcSgYXTA1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Porta-Jóias Mini Estojo Porta Joia Brincos Anéis De Bolsa para Viagem Bijuterias Organizador Colar Armazenamento Caixa na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mes9c3amyj9f5c" alt="Porta-Jóias Mini Estojo Porta Joia Brincos Anéis De Bolsa para Viagem Bijuterias Organizador Colar Armazenamento Caixa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -613,7 +622,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23699007677" data-vc-product-category="util" data-vc-product-name="36 Etiquetas Adesivas Temperos Condimentos Mantimentos Resistente à Água Cozinha Organização Pantry 3,8x3,8" data-vc-product-sales="2688" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7Kyr72itFD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 36 Etiquetas Adesivas Temperos Condimentos Mantimentos Resistente à Água Cozinha Organização Pantry 3,8x3,8 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhxekoxsvz7n79" alt="36 Etiquetas Adesivas Temperos Condimentos Mantimentos Resistente à Água Cozinha Organização Pantry 3,8x3,8" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -628,7 +637,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23993275214" data-vc-product-category="util" data-vc-product-name="Estante 6 OU 5 Prateleiras Cozinha de Aço Multiuso Panelas Casa Sala Quarto Organizador" data-vc-product-sales="2555" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/9V3Lh1adqw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Estante 6 OU 5 Prateleiras Cozinha de Aço Multiuso Panelas Casa Sala Quarto Organizador na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfyartcdant3ce" alt="Estante 6 OU 5 Prateleiras Cozinha de Aço Multiuso Panelas Casa Sala Quarto Organizador" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -643,7 +652,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23393815502" data-vc-product-category="util" data-vc-product-name="Cômoda para Quarto 10 Gavetas Caribe" data-vc-product-sales="2374" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/7pv7hxgzEG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cômoda para Quarto 10 Gavetas Caribe na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd5s-m79aoor1zy0g4f" alt="Cômoda para Quarto 10 Gavetas Caribe" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -658,7 +667,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22698641056" data-vc-product-category="util" data-vc-product-name="1 Desentupidor Pia Sanfonado Reforçado Utilidades Domésticas Borracha Com Cabo Cozinha Banheiro" data-vc-product-sales="147" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7fbsPvNLzG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1 Desentupidor Pia Sanfonado Reforçado Utilidades Domésticas Borracha Com Cabo Cozinha Banheiro na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mlsb4cvbu6mf89" alt="1 Desentupidor Pia Sanfonado Reforçado Utilidades Domésticas Borracha Com Cabo Cozinha Banheiro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -673,7 +682,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21697992463" data-vc-product-category="util" data-vc-product-name="Kits Espátula mais Colher de Silicone Antiaderente Utilidade Domestica" data-vc-product-sales="217" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5qA8pNypgC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kits Espátula mais Colher de Silicone Antiaderente Utilidade Domestica na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-moszbbb2o9hfdb" alt="Kits Espátula mais Colher de Silicone Antiaderente Utilidade Domestica" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -688,7 +697,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18199771852" data-vc-product-category="util" data-vc-product-name="Kit 24 Unidades Forma Pão de Mel Nº 1 Aço Flandres Forminha Doce Recheado Marília Utilidades Domésticas" data-vc-product-sales="315" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6AmzDzxZ0E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 24 Unidades Forma Pão de Mel Nº 1 Aço Flandres Forminha Doce Recheado Marília Utilidades Domésticas na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rfh3-m9j2whkm1td3e9" alt="Kit 24 Unidades Forma Pão de Mel Nº 1 Aço Flandres Forminha Doce Recheado Marília Utilidades Domésticas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -703,7 +712,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58219947846" data-vc-product-category="util" data-vc-product-name="SUPORTE PARA BOTIJÃO DE GÁS MULTIUSO REFORÇADO COM RODINHAS PLANTAS VASOS JARDINAGEM UTILIDADE DOMÉSTICA" data-vc-product-sales="287" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/60TZ1gyCLD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver SUPORTE PARA BOTIJÃO DE GÁS MULTIUSO REFORÇADO COM RODINHAS PLANTAS VASOS JARDINAGEM UTILIDADE DOMÉSTICA na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8257s-mu0yzonvj18j81" alt="SUPORTE PARA BOTIJÃO DE GÁS MULTIUSO REFORÇADO COM RODINHAS PLANTAS VASOS JARDINAGEM UTILIDADE DOMÉSTICA" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -718,7 +727,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21397265990" data-vc-product-category="util" data-vc-product-name="Jogo de Facas 6 Pecas Aco Inoxidavel Alta Resistencia Kit Faca Colorido Cores Pasteis Utilidades Domesticas Cozinha" data-vc-product-sales="105" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9V3pPk3kZG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Jogo de Facas 6 Pecas Aco Inoxidavel Alta Resistencia Kit Faca Colorido Cores Pasteis Utilidades Domesticas Cozinha na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lv1wtyilciw9e1" alt="Jogo de Facas 6 Pecas Aco Inoxidavel Alta Resistencia Kit Faca Colorido Cores Pasteis Utilidades Domesticas Cozinha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -733,7 +742,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58269962348" data-vc-product-category="util" data-vc-product-name="RESISTÊNCIA PARA CHUVEIRO ADVANCED 220V 7500W COMPATÍVEL LORENZETTI BANHEIRO UTILIDADE DOMÉSTICA" data-vc-product-sales="108" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7VISDcNzKD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver RESISTÊNCIA PARA CHUVEIRO ADVANCED 220V 7500W COMPATÍVEL LORENZETTI BANHEIRO UTILIDADE DOMÉSTICA na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ae-mu1048jxsxz503" alt="RESISTÊNCIA PARA CHUVEIRO ADVANCED 220V 7500W COMPATÍVEL LORENZETTI BANHEIRO UTILIDADE DOMÉSTICA" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -748,7 +757,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58213743388" data-vc-product-category="util" data-vc-product-name="Cuscuzeira porção única Baby 400 ml -DF utilidades domesticas (grafite)" data-vc-product-sales="113" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1W1ZEdHLkd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cuscuzeira porção única Baby 400 ml -DF utilidades domesticas (grafite) na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820lz-mvi5s08mfj0jef" alt="Cuscuzeira porção única Baby 400 ml -DF utilidades domesticas (grafite)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -763,7 +772,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21797732419" data-vc-product-category="util" data-vc-product-name="Rodinho de Pia Kit com 03 / 06 / 12 unidades para Cozinha Utilidade doméstica" data-vc-product-sales="112" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/LpaUtceA5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Rodinho de Pia Kit com 03 / 06 / 12 unidades para Cozinha Utilidade doméstica na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lxyt8yplc6lyf6" alt="Rodinho de Pia Kit com 03 / 06 / 12 unidades para Cozinha Utilidade doméstica" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>

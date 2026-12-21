@@ -36,13 +36,22 @@ document.addEventListener('click',function(event){
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   });
 });
@@ -58,7 +67,7 @@ document.addEventListener('click',function(event){
 <li>Verifique tensão elétrica, bateria e compatibilidade dos componentes.</li>
 <li>Use os equipamentos de proteção indicados e siga o manual do fabricante.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/ferramentas.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>139 itens com imagem e link de oferta</p></div><div class="products">
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19798129665" data-vc-product-category="tools" data-vc-product-name="Fita Selante De Pvc À Prova D &#x27;Água Para Cozinha / Banheiro / Banheira" data-vc-product-sales="19002" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7fbiHTc6OO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fita Selante De Pvc À Prova D &#x27;Água Para Cozinha / Banheiro / Banheira na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7reom-m8urr8l8bo2x62" alt="Fita Selante De Pvc À Prova D &#x27;Água Para Cozinha / Banheiro / Banheira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -73,7 +82,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252352902" data-vc-product-category="tools" data-vc-product-name="Kit 6 Ponta Bits Magnéticas K5 Ph2 Philips Alta Dureza e RImpactos Para Chaves Elétricas" data-vc-product-sales="11906" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3VmE32504U" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 6 Ponta Bits Magnéticas K5 Ph2 Philips Alta Dureza e RImpactos Para Chaves Elétricas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-ml7mqp1vun7q8b" alt="Kit 6 Ponta Bits Magnéticas K5 Ph2 Philips Alta Dureza e RImpactos Para Chaves Elétricas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -88,7 +97,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58217601055" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta" data-vc-product-sales="6844" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qPIQEH2Gq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mv3iib53t4owb4" alt="Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -103,7 +112,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21899049199" data-vc-product-category="tools" data-vc-product-name="1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta" data-vc-product-sales="15375" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7pv8TmbT3R" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lyy34vwbez394d" alt="1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -118,7 +127,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23399276688" data-vc-product-category="tools" data-vc-product-name="Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional" data-vc-product-sales="9547" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/70M1UFedkK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjhdq12qdslf4d" alt="Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -133,7 +142,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18297619389" data-vc-product-category="tools" data-vc-product-name="Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil" data-vc-product-sales="11896" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1gKRUyW9sD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lr68nerol2joe0" alt="Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -148,7 +157,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58202377499" data-vc-product-category="tools" data-vc-product-name="Kit 6 Pontas Phillips PH2 Pontas Impacto Anti Derrapante Encaixe Preciso Anti choque (25-150mm)" data-vc-product-sales="5399" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6AmuUihoRH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 6 Pontas Phillips PH2 Pontas Impacto Anti Derrapante Encaixe Preciso Anti choque (25-150mm) na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mipa7vseswzne6" alt="Kit 6 Pontas Phillips PH2 Pontas Impacto Anti Derrapante Encaixe Preciso Anti choque (25-150mm)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -163,7 +172,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23794696993" data-vc-product-category="tools" data-vc-product-name="Fio Elétrico Cabo Flexível 2,5mm Fio Selo certificado 20 METROS 50 METROS ROLO 100 METROS" data-vc-product-sales="5025" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlKVRZKZ8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fio Elétrico Cabo Flexível 2,5mm Fio Selo certificado 20 METROS 50 METROS ROLO 100 METROS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhnf77mmfb41f1" alt="Fio Elétrico Cabo Flexível 2,5mm Fio Selo certificado 20 METROS 50 METROS ROLO 100 METROS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -178,7 +187,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="52768536168" data-vc-product-category="tools" data-vc-product-name="Parafusadeira e Furadeira a Bateria 12V 25Nm WF 12K3.2 com Maleta e Acessórios WAP" data-vc-product-sales="5360" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3VmS1cIIwo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira e Furadeira a Bateria 12V 25Nm WF 12K3.2 com Maleta e Acessórios WAP na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82582-mto6hokrg4xv56" alt="Parafusadeira e Furadeira a Bateria 12V 25Nm WF 12K3.2 com Maleta e Acessórios WAP" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -193,7 +202,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21799836330" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo" data-vc-product-sales="8073" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gDL25LTdb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823oc-moipjw1uysr064" alt="Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -208,7 +217,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23492619475" data-vc-product-category="tools" data-vc-product-name="Kit Ferramenta Chave Magnética Precisão 24 Peças Pequenos Reparos Iphone Android Pc" data-vc-product-sales="6692" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/7AfRgYe0PN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Ferramenta Chave Magnética Precisão 24 Peças Pequenos Reparos Iphone Android Pc na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lnt2v53wp64n47" alt="Kit Ferramenta Chave Magnética Precisão 24 Peças Pequenos Reparos Iphone Android Pc" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -223,7 +232,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23297548342" data-vc-product-category="tools" data-vc-product-name="Haste Eixo Suporte Adaptador Universal Disco De Corte Desbaste Rebolo Lixa Furadeira Parafusadeira Furo 16 - 20 - 22mm" data-vc-product-sales="6670" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1W11IfWnDC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Haste Eixo Suporte Adaptador Universal Disco De Corte Desbaste Rebolo Lixa Furadeira Parafusadeira Furo 16 - 20 - 22mm na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcgef84g78jlc0" alt="Haste Eixo Suporte Adaptador Universal Disco De Corte Desbaste Rebolo Lixa Furadeira Parafusadeira Furo 16 - 20 - 22mm" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -238,7 +247,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19999249755" data-vc-product-category="tools" data-vc-product-name="Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias" data-vc-product-sales="4439" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AKcTSNRwzA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd73-lv3eggtotyveb0" alt="Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -253,7 +262,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20705549413" data-vc-product-category="tools" data-vc-product-name="Pistola Elétrica Para Pintura Pulverizador de Tinta com Bico de Metal e Compressor 450w - TSSAPER" data-vc-product-sales="4740" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOAu3Y3tA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pistola Elétrica Para Pintura Pulverizador de Tinta com Bico de Metal e Compressor 450w - TSSAPER na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lzgqwrjdffad33" alt="Pistola Elétrica Para Pintura Pulverizador de Tinta com Bico de Metal e Compressor 450w - TSSAPER" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -268,7 +277,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19498596268" data-vc-product-category="tools" data-vc-product-name="Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção" data-vc-product-sales="2716" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7fc4Zdhfvw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mwju1z1s0fsyb3" alt="Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -283,7 +292,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49969743245" data-vc-product-category="tools" data-vc-product-name="Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha" data-vc-product-sales="2744" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/W8XkJ3Nwj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-mum8kqu9zu2p2a" alt="Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -298,7 +307,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="11622193353" data-vc-product-category="tools" data-vc-product-name="Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira" data-vc-product-sales="2709" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1Lhejq0DFm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m177yl1suudqbd" alt="Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -313,7 +322,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22898987217" data-vc-product-category="tools" data-vc-product-name="Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente" data-vc-product-sales="3370" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BVdiDbrv4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfklij1431tz7b" alt="Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -328,7 +337,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20597664676" data-vc-product-category="tools" data-vc-product-name="Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Reversível Com Maleta Jogo De Ferramentas Completo" data-vc-product-sales="5735" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/LpkZjLzJd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Reversível Com Maleta Jogo De Ferramentas Completo na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd4d-ltzo0tubjqx355" alt="Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Reversível Com Maleta Jogo De Ferramentas Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -343,7 +352,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23198100568" data-vc-product-category="tools" data-vc-product-name="Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico" data-vc-product-sales="2817" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlO8v27Gl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259j-msztw80565u06a" alt="Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -358,7 +367,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21698201803" data-vc-product-category="tools" data-vc-product-name="Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto" data-vc-product-sales="2514" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/6VQ7BUzJdY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mt9tl7map7gi8a" alt="Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -373,7 +382,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23499526455" data-vc-product-category="tools" data-vc-product-name="Kit 24 cores Pixel Beads, 2.6mm Com 14000pcs, Perler Berads, Hama Beads DIY Presentes para crianças Com Ferramentas" data-vc-product-sales="4853" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VPktKgXlJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 24 cores Pixel Beads, 2.6mm Com 14000pcs, Perler Berads, Hama Beads DIY Presentes para crianças Com Ferramentas na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825a3-mqdh4mwm7h1p15" alt="Kit 24 cores Pixel Beads, 2.6mm Com 14000pcs, Perler Berads, Hama Beads DIY Presentes para crianças Com Ferramentas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -388,7 +397,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23495589062" data-vc-product-category="tools" data-vc-product-name="Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex" data-vc-product-sales="2914" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4LLCfsM0Sz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhm0n8ly9qf51b" alt="Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -403,7 +412,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22198813710" data-vc-product-category="tools" data-vc-product-name="Kit Parafusadeira Elétrica/Furadeira 48 Peças À Bateria Sem Fio Carregador Usb Portátil Leve" data-vc-product-sales="3685" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/W8U6pabF6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Parafusadeira Elétrica/Furadeira 48 Peças À Bateria Sem Fio Carregador Usb Portátil Leve na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-md1js8nzgjr517" alt="Kit Parafusadeira Elétrica/Furadeira 48 Peças À Bateria Sem Fio Carregador Usb Portátil Leve" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -418,7 +427,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58256795019" data-vc-product-category="tools" data-vc-product-name="Bomba de Encher Balões Inflador Eletrico Maquina de Encher 2 Bexigas Rapido Festa Decoracão110V/220v" data-vc-product-sales="3334" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/40iMHGNH8x" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba de Encher Balões Inflador Eletrico Maquina de Encher 2 Bexigas Rapido Festa Decoracão110V/220v na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8262i-mlqfzp4yox6t61" alt="Bomba de Encher Balões Inflador Eletrico Maquina de Encher 2 Bexigas Rapido Festa Decoracão110V/220v" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -433,7 +442,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="57863165599" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios" data-vc-product-sales="3001" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/80EuykTx9D" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mq4gc0bwb1flde" alt="Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -448,7 +457,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22694069772" data-vc-product-category="tools" data-vc-product-name="Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha" data-vc-product-sales="2284" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/3LSfU2PoUt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdx6-mdl9t8sxuafp32" alt="Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -463,7 +472,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22997988210" data-vc-product-category="tools" data-vc-product-name="Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros" data-vc-product-sales="4358" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/907iteozjW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ly-moe79ldixfr7eb" alt="Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -478,7 +487,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294375033" data-vc-product-category="tools" data-vc-product-name="Kit Peças Fita Dupla Face Extra Forte Transparente NanoGel Silicone Mágica Adesiva Cola na Parede Móvel Porta" data-vc-product-sales="3465" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9075rvX1h2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Peças Fita Dupla Face Extra Forte Transparente NanoGel Silicone Mágica Adesiva Cola na Parede Móvel Porta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-me00pzi5xkow75" alt="Kit Peças Fita Dupla Face Extra Forte Transparente NanoGel Silicone Mágica Adesiva Cola na Parede Móvel Porta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -493,7 +502,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58265207293" data-vc-product-category="tools" data-vc-product-name="Kit Ferramentas de Cabelo | Opções 3/5/10/11 peças: pente, borrifador, ferramenta trança, clipes e scrunchies" data-vc-product-sales="4296" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5qA466j57F" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Ferramentas de Cabelo | Opções 3/5/10/11 peças: pente, borrifador, ferramenta trança, clipes e scrunchies na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mulygq6ied4yaa" alt="Kit Ferramentas de Cabelo | Opções 3/5/10/11 peças: pente, borrifador, ferramenta trança, clipes e scrunchies" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -508,7 +517,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23194215980" data-vc-product-category="tools" data-vc-product-name="Kit de Pincel Rolo de Pintura Easy Glide de 6 Polegadas para Pintura de Paredes + 72 cm cabo" data-vc-product-sales="3491" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/9pgCrSTr09" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit de Pincel Rolo de Pintura Easy Glide de 6 Polegadas para Pintura de Paredes + 72 cm cabo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdcppmaow64h6f" alt="Kit de Pincel Rolo de Pintura Easy Glide de 6 Polegadas para Pintura de Paredes + 72 cm cabo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -523,7 +532,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18399729464" data-vc-product-category="tools" data-vc-product-name="5/3/1 Discos Diamantado Para Corte De Vidro Porcelanato Piso e Cerâmica 100mm X 20mm" data-vc-product-sales="2982" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4qHTGnK6S2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 5/3/1 Discos Diamantado Para Corte De Vidro Porcelanato Piso e Cerâmica 100mm X 20mm na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ap-mvh4mklc60hz3f" alt="5/3/1 Discos Diamantado Para Corte De Vidro Porcelanato Piso e Cerâmica 100mm X 20mm" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -538,7 +547,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58211578706" data-vc-product-category="tools" data-vc-product-name="Kit 10 Pcs Pentes e Ferramentas para Penteados, Escovas + Clipe Bico de Pato + Ferramenta de Trança" data-vc-product-sales="3918" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9zzd3lTDf8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Pcs Pentes e Ferramentas para Penteados, Escovas + Clipe Bico de Pato + Ferramenta de Trança na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-mosjfvni36yt07" alt="Kit 10 Pcs Pentes e Ferramentas para Penteados, Escovas + Clipe Bico de Pato + Ferramenta de Trança" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -553,7 +562,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22310437916" data-vc-product-category="tools" data-vc-product-name="Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil  Lixa Elimina Calo Portátil Usb Pilha" data-vc-product-sales="4875" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2VuF9h9Kaz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil  Lixa Elimina Calo Portátil Usb Pilha na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lyykh3jwy4k58d" alt="Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil  Lixa Elimina Calo Portátil Usb Pilha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -568,7 +577,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21998266150" data-vc-product-category="tools" data-vc-product-name="Kit 5 Bits Ponteiras Phillips PH2 Magnéticas de Impacto Aço Reforçado 50 a 150mm" data-vc-product-sales="3502" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8pnffcXf23" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 Bits Ponteiras Phillips PH2 Magnéticas de Impacto Aço Reforçado 50 a 150mm na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdyh-mcthtiqadnbo85" alt="Kit 5 Bits Ponteiras Phillips PH2 Magnéticas de Impacto Aço Reforçado 50 a 150mm" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -583,7 +592,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22094298412" data-vc-product-category="tools" data-vc-product-name="Bomba Elétrica Pneumática Para Inflar E Esvaziar Colchão Boias E Piscinas，Bivolt" data-vc-product-sales="2510" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/30pp5QR5Ar" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba Elétrica Pneumática Para Inflar E Esvaziar Colchão Boias E Piscinas，Bivolt na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcrg2l3qnsox11" alt="Bomba Elétrica Pneumática Para Inflar E Esvaziar Colchão Boias E Piscinas，Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -598,7 +607,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58221004721" data-vc-product-category="tools" data-vc-product-name="Kit Hama Beads 2,6mm 11000/18000 Peças 24/48 Cores Miçangas De Fusão Pixel Arte DIY Ferramentas Pinças Brinquedos" data-vc-product-sales="3562" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2Vtc7yvlsv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Hama Beads 2,6mm 11000/18000 Peças 24/48 Cores Miçangas De Fusão Pixel Arte DIY Ferramentas Pinças Brinquedos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-muks5q9ye0huc2" alt="Kit Hama Beads 2,6mm 11000/18000 Peças 24/48 Cores Miçangas De Fusão Pixel Arte DIY Ferramentas Pinças Brinquedos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -613,7 +622,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48456298850" data-vc-product-category="tools" data-vc-product-name="Seringa Insulina 1ml Agulha Fixa 8x0,30mm Venper - Kit 10 / 30 / 50" data-vc-product-sales="3162" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9V3il0ntXq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Seringa Insulina 1ml Agulha Fixa 8x0,30mm Venper - Kit 10 / 30 / 50 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-ms5qaszueps46b" alt="Seringa Insulina 1ml Agulha Fixa 8x0,30mm Venper - Kit 10 / 30 / 50" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -628,7 +637,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23098428261" data-vc-product-category="tools" data-vc-product-name="Kit 1/3/5/8 Discos Diamantado 100mm p/ Cerâmica/Vidro/Porcelanato Areia 15mm c/ Anel 20mm" data-vc-product-sales="2968" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2BGljMx2Yt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 1/3/5/8 Discos Diamantado 100mm p/ Cerâmica/Vidro/Porcelanato Areia 15mm c/ Anel 20mm na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8260n-mliqcuxma1hg70" alt="Kit 1/3/5/8 Discos Diamantado 100mm p/ Cerâmica/Vidro/Porcelanato Areia 15mm c/ Anel 20mm" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -643,7 +652,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201165889" data-vc-product-category="tools" data-vc-product-name="Rolo Modelador De Cabelo De Silicone Cachos Perfeitos" data-vc-product-sales="1846" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gSAf8I6Aj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Rolo Modelador De Cabelo De Silicone Cachos Perfeitos na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82585-muxd59q8hlopa1" alt="Rolo Modelador De Cabelo De Silicone Cachos Perfeitos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -658,7 +667,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20399608340" data-vc-product-category="tools" data-vc-product-name="Kit 9 Pincéis Para Arte De Unhas Conjunto De Ferramentas Desenho De Polimento De Gel" data-vc-product-sales="3382" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3VmVbzAjjH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 9 Pincéis Para Arte De Unhas Conjunto De Ferramentas Desenho De Polimento De Gel na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rces-m6h5qiz35q4y13" alt="Kit 9 Pincéis Para Arte De Unhas Conjunto De Ferramentas Desenho De Polimento De Gel" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -673,7 +682,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="57106975868" data-vc-product-category="tools" data-vc-product-name="kit de Alicate Aplicador Para Botao De Metal De Pressao Roupa Bebe C/ 150 botões de roupas" data-vc-product-sales="2379" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BVhLh4ech" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit de Alicate Aplicador Para Botao De Metal De Pressao Roupa Bebe C/ 150 botões de roupas na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-msggqlnaa29t9b" alt="kit de Alicate Aplicador Para Botao De Metal De Pressao Roupa Bebe C/ 150 botões de roupas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -688,7 +697,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="41857265827" data-vc-product-category="tools" data-vc-product-name="Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em" data-vc-product-sales="2491" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/2gDVH7dpsQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134211-820l4-mwl7dm8ll4p0f6" alt="Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -703,7 +712,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23594648168" data-vc-product-category="tools" data-vc-product-name="Kit Conjunto Porcelanato Riscador Cortador Manual Para Cortar Vidro Cerâmica Porcelanato Telha" data-vc-product-sales="3689" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9AQW4EWOM5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Conjunto Porcelanato Riscador Cortador Manual Para Cortar Vidro Cerâmica Porcelanato Telha na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ax-mq2qojcdi8ej49" alt="Kit Conjunto Porcelanato Riscador Cortador Manual Para Cortar Vidro Cerâmica Porcelanato Telha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -718,7 +727,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23297979513" data-vc-product-category="tools" data-vc-product-name="Kit 3/5 Pincéis 7/9/11/15/25mm De Arte De Unhas UV Para Pintura Em Gel Pincel Manicure" data-vc-product-sales="3236" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/20xLX3xftq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3/5 Pincéis 7/9/11/15/25mm De Arte De Unhas UV Para Pintura Em Gel Pincel Manicure na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mi4upd3j1ipte6" alt="Kit 3/5 Pincéis 7/9/11/15/25mm De Arte De Unhas UV Para Pintura Em Gel Pincel Manicure" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -733,7 +742,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58256789778" data-vc-product-category="tools" data-vc-product-name="Bomba Inflador Elétrico De Encher Balões Bexigas 110V 600W Enche 2 Bexigas Rápido Festa Decoração" data-vc-product-sales="2252" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7fbee09Jhp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba Inflador Elétrico De Encher Balões Bexigas 110V 600W Enche 2 Bexigas Rápido Festa Decoração na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82601-mlqfzoznp4w1ea" alt="Bomba Inflador Elétrico De Encher Balões Bexigas 110V 600W Enche 2 Bexigas Rápido Festa Decoração" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -748,7 +757,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22898073151" data-vc-product-category="tools" data-vc-product-name="Escova De Limpeza Ajustável  9 Em1 Recarregavél Elétrica Giratória Com Cabo Alongador Ferramenta" data-vc-product-sales="3182" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50atT6JT73" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Escova De Limpeza Ajustável  9 Em1 Recarregavél Elétrica Giratória Com Cabo Alongador Ferramenta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdnnrqywdoepf5" alt="Escova De Limpeza Ajustável  9 Em1 Recarregavél Elétrica Giratória Com Cabo Alongador Ferramenta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -763,7 +772,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58270813462" data-vc-product-category="tools" data-vc-product-name="Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS" data-vc-product-sales="1289" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5VXi087DXv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mw5fsb52ups381" alt="Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -778,7 +787,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23197416358" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira de Impacto Sem Fio 21V Bivolt 110/220V Kit Maleta com 2 Baterias 28 Peças" data-vc-product-sales="2037" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5AuNIslcTh" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira de Impacto Sem Fio 21V Bivolt 110/220V Kit Maleta com 2 Baterias 28 Peças na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mlczxisdlt6sf6" alt="Parafusadeira Furadeira de Impacto Sem Fio 21V Bivolt 110/220V Kit Maleta com 2 Baterias 28 Peças" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -793,7 +802,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23497989247" data-vc-product-category="tools" data-vc-product-name="Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros , Cadeiras De Escritório , Vinil" data-vc-product-sales="3055" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1W14w8zZup" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros , Cadeiras De Escritório , Vinil na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7reoq-m1tfxr4nbb2729" alt="Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros , Cadeiras De Escritório , Vinil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -808,7 +817,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216757516" data-vc-product-category="tools" data-vc-product-name="Jogo Chaves De Fenda Precisão Com 115 peças 1 Kit Ferramentas P/ Manutenção Celular Notebook Tablet Reparação" data-vc-product-sales="3098" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gKV8RywZo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Jogo Chaves De Fenda Precisão Com 115 peças 1 Kit Ferramentas P/ Manutenção Celular Notebook Tablet Reparação na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8257t-ms7c4j0v7gueac" alt="Jogo Chaves De Fenda Precisão Com 115 peças 1 Kit Ferramentas P/ Manutenção Celular Notebook Tablet Reparação" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -823,7 +832,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22298086738" data-vc-product-category="tools" data-vc-product-name="Motor / Lixadeira Elétrica - Profissional - Bivolt - Porquinho Unhas Lixa Manicure Pedicure" data-vc-product-sales="3077" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4fy34UKjn1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Motor / Lixadeira Elétrica - Profissional - Bivolt - Porquinho Unhas Lixa Manicure Pedicure na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-ms4jcidlps7997" alt="Motor / Lixadeira Elétrica - Profissional - Bivolt - Porquinho Unhas Lixa Manicure Pedicure" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -838,7 +847,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19498037391" data-vc-product-category="tools" data-vc-product-name="1/2/3 Caneta Rejunte Reparadora Permanente Pinta Rejunte Anti-Mofo Branca A Prova Agua/Preenchedores Banheiro" data-vc-product-sales="4950" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/5fqdtnjiSC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/3 Caneta Rejunte Reparadora Permanente Pinta Rejunte Anti-Mofo Branca A Prova Agua/Preenchedores Banheiro na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rcet-m6mnzz3soohedc" alt="1/2/3 Caneta Rejunte Reparadora Permanente Pinta Rejunte Anti-Mofo Branca A Prova Agua/Preenchedores Banheiro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -853,7 +862,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23028611454" data-vc-product-category="tools" data-vc-product-name="Multímetro digital MD-180L fundo iluminado com BIPE e bateria e pontas" data-vc-product-sales="3042" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qOw4xNuTw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Multímetro digital MD-180L fundo iluminado com BIPE e bateria e pontas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-23030-7z2rw0w086nv16" alt="Multímetro digital MD-180L fundo iluminado com BIPE e bateria e pontas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -868,7 +877,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23493401178" data-vc-product-category="tools" data-vc-product-name="Kit 3 em1 Bico Esguicho De Alta Pressão Para Torneira Mangueira Lavagem De Carros Moto Rega Jardim" data-vc-product-sales="2067" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/gRxwc2kbi" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 em1 Bico Esguicho De Alta Pressão Para Torneira Mangueira Lavagem De Carros Moto Rega Jardim na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mtjlhwainxmq17" alt="Kit 3 em1 Bico Esguicho De Alta Pressão Para Torneira Mangueira Lavagem De Carros Moto Rega Jardim" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -883,7 +892,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23697565475" data-vc-product-category="tools" data-vc-product-name="Removedor De Cutículas E Lixa Eletrônica Portátil Lixadeira Unha Elétrica Profissional" data-vc-product-sales="3781" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/gRuJ8Zxu7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Removedor De Cutículas E Lixa Eletrônica Portátil Lixadeira Unha Elétrica Profissional na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lvt2e8sm1r1o8c" alt="Removedor De Cutículas E Lixa Eletrônica Portátil Lixadeira Unha Elétrica Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -898,7 +907,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="51103990330" data-vc-product-category="tools" data-vc-product-name="6 Pcs K5  De Bits De Chave De Fenda Magnética -Antiderrapantes Resistentes A Impactos Para Chaves Elétricas" data-vc-product-sales="1486" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5fqid0wkga" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 6 Pcs K5  De Bits De Chave De Fenda Magnética -Antiderrapantes Resistentes A Impactos Para Chaves Elétricas na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258u-muiz0b5y58g579" alt="6 Pcs K5  De Bits De Chave De Fenda Magnética -Antiderrapantes Resistentes A Impactos Para Chaves Elétricas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -913,7 +922,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22298458546" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira impacto 3 funções 21V ou 48V Sem Fio 2 Baterias Acessórios Completo Maleta" data-vc-product-sales="2818" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4fyT0ctlzQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira impacto 3 funções 21V ou 48V Sem Fio 2 Baterias Acessórios Completo Maleta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mpe8d5j0bmrq3d" alt="Parafusadeira Furadeira impacto 3 funções 21V ou 48V Sem Fio 2 Baterias Acessórios Completo Maleta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -928,7 +937,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22603758374" data-vc-product-category="tools" data-vc-product-name="Kit 04 Brocas Cerâmica Acabamento Unha Nail Gel Manicure Barato Aleatório Lucky" data-vc-product-sales="2801" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOEXX0qan" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 04 Brocas Cerâmica Acabamento Unha Nail Gel Manicure Barato Aleatório Lucky na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-22110-m8faiy30dgjv3e" alt="Kit 04 Brocas Cerâmica Acabamento Unha Nail Gel Manicure Barato Aleatório Lucky" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -943,7 +952,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22393646180" data-vc-product-category="tools" data-vc-product-name="Kit Jogo 46 Peças Chaves Soquetes Catraca Bits 1/4 Ferramenta Profissional Multiuso Com Maleta" data-vc-product-sales="3118" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9V3MSqV7g7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Jogo 46 Peças Chaves Soquetes Catraca Bits 1/4 Ferramenta Profissional Multiuso Com Maleta na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7ra3l-m50klgsa7rlg5e" alt="Kit Jogo 46 Peças Chaves Soquetes Catraca Bits 1/4 Ferramenta Profissional Multiuso Com Maleta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -958,7 +967,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58255328746" data-vc-product-category="tools" data-vc-product-name="Kit Flange 20mm e Porca para Esmerilhadeira M14 Adaptador Disco Esmerilhadeira Ferramentas Elétricas" data-vc-product-sales="1683" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1LhdxvYYMD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Flange 20mm e Porca para Esmerilhadeira M14 Adaptador Disco Esmerilhadeira Ferramentas Elétricas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-muc7er454dtu0c" alt="Kit Flange 20mm e Porca para Esmerilhadeira M14 Adaptador Disco Esmerilhadeira Ferramentas Elétricas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -973,7 +982,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40458451294" data-vc-product-category="tools" data-vc-product-name="Kit Serra Adaptador de Serra Tico-Tico Elétrica para Furadeira e Parafusadeira, Ferramenta de Corte p/ Madeira" data-vc-product-sales="2747" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/5AuJfPIpm4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Serra Adaptador de Serra Tico-Tico Elétrica para Furadeira e Parafusadeira, Ferramenta de Corte p/ Madeira na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdys-md72ygcyvkfw38" alt="Kit Serra Adaptador de Serra Tico-Tico Elétrica para Furadeira e Parafusadeira, Ferramenta de Corte p/ Madeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -988,7 +997,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58250045324" data-vc-product-category="tools" data-vc-product-name="Fio 1,5mm Cabo Flexível Rolo 100m Metros 750v Cabos Elétrico 1 5 Flexivel Anti Chama" data-vc-product-sales="1497" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9AQUTjmell" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fio 1,5mm Cabo Flexível Rolo 100m Metros 750v Cabos Elétrico 1 5 Flexivel Anti Chama na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mgab9qktv11cf5" alt="Fio 1,5mm Cabo Flexível Rolo 100m Metros 750v Cabos Elétrico 1 5 Flexivel Anti Chama" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1003,7 +1012,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23097538559" data-vc-product-category="tools" data-vc-product-name="Suporte Para Telefone Celular De Motocicleta Com Capacete Pequeno E Navegação Elétrica De Bicicleta À Prova D&#x27;água" data-vc-product-sales="2615" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3g5VseOXov" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Para Telefone Celular De Motocicleta Com Capacete Pequeno E Navegação Elétrica De Bicicleta À Prova D&#x27;água na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mb9klv511evj5a" alt="Suporte Para Telefone Celular De Motocicleta Com Capacete Pequeno E Navegação Elétrica De Bicicleta À Prova D&#x27;água" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1018,7 +1027,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22194554063" data-vc-product-category="tools" data-vc-product-name="1/2/3 Cola Transparente Para Reparo De Sapatos – Adesivo À Prova D&#x27;água Fixação De Solas , Saltos E Bolsas (60ml)" data-vc-product-sales="2865" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1CH9O5Hxe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/3 Cola Transparente Para Reparo De Sapatos – Adesivo À Prova D&#x27;água Fixação De Solas , Saltos E Bolsas (60ml) na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825bb-mfvjlgilwbnv28" alt="1/2/3 Cola Transparente Para Reparo De Sapatos – Adesivo À Prova D&#x27;água Fixação De Solas , Saltos E Bolsas (60ml)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1033,7 +1042,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="46013185900" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Com 48V Bateria 2 Velocidades Uso Doméstico Com Baterias Duplas E Caixa De Ferramentas" data-vc-product-sales="2531" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2BH821q9z8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Com 48V Bateria 2 Velocidades Uso Doméstico Com Baterias Duplas E Caixa De Ferramentas na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mq4jhpqk46xbda" alt="Parafusadeira Furadeira Com 48V Bateria 2 Velocidades Uso Doméstico Com Baterias Duplas E Caixa De Ferramentas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1048,7 +1057,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19097375500" data-vc-product-category="tools" data-vc-product-name="Kit Porta de Correr até 80cm Natural Roldana Concava 4 Rodas" data-vc-product-sales="2527" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BW3drNQTu" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Porta de Correr até 80cm Natural Roldana Concava 4 Rodas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mtijs120otmqdf" alt="Kit Porta de Correr até 80cm Natural Roldana Concava 4 Rodas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1063,7 +1072,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23197089131" data-vc-product-category="tools" data-vc-product-name="Multímetro Digital DT-830 com bateria e ponta de teste (SEM BIPE)" data-vc-product-sales="2498" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3B9FHjQRps" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Multímetro Digital DT-830 com bateria e ponta de teste (SEM BIPE) na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lnhii9d1joh506" alt="Multímetro Digital DT-830 com bateria e ponta de teste (SEM BIPE)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1078,7 +1087,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22198852865" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Elétrica Sem Fio USB Recarregável com Maleta Kit Ferramentas Uso Doméstico" data-vc-product-sales="2798" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4VecsBLN80" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Elétrica Sem Fio USB Recarregável com Maleta Kit Ferramentas Uso Doméstico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdwu-mdmxnzloetx812" alt="Parafusadeira Elétrica Sem Fio USB Recarregável com Maleta Kit Ferramentas Uso Doméstico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1093,7 +1102,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22998865164" data-vc-product-category="tools" data-vc-product-name="Fita Adesiva de Vedação PVC 5M Impermeável Multiuso para Cozinha e Banheiro" data-vc-product-sales="2548" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/6L6rOJ3Uo3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fita Adesiva de Vedação PVC 5M Impermeável Multiuso para Cozinha e Banheiro na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824hn-me7zdrm7dfr84e" alt="Fita Adesiva de Vedação PVC 5M Impermeável Multiuso para Cozinha e Banheiro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1108,7 +1117,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22894857888" data-vc-product-category="tools" data-vc-product-name="Fita Dupla Face 3M Original Adesiva Fixação Forte Para Quadro Painel Artesanato Parede Objetos" data-vc-product-sales="2761" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/Lp7Y041Hg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fita Dupla Face 3M Original Adesiva Fixação Forte Para Quadro Painel Artesanato Parede Objetos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-ml1b9zegc07750" alt="Fita Dupla Face 3M Original Adesiva Fixação Forte Para Quadro Painel Artesanato Parede Objetos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1123,7 +1132,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="41724460599" data-vc-product-category="tools" data-vc-product-name="Pistola de Pintura Elétrica Grande, Pistola de Pintura Recarregável Doméstica, 1200W, Pulverizador de Tinta Látex Dedica" data-vc-product-sales="1216" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1Lhd9LGTfC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pistola de Pintura Elétrica Grande, Pistola de Pintura Recarregável Doméstica, 1200W, Pulverizador de Tinta Látex Dedica na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mprd3a3j2gox3a" alt="Pistola de Pintura Elétrica Grande, Pistola de Pintura Recarregável Doméstica, 1200W, Pulverizador de Tinta Látex Dedica" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1138,7 +1147,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23299140143" data-vc-product-category="tools" data-vc-product-name="Kit Polygel + Lixadeira Caneta + Cabine Sun Mini + Polygel + Molde F1" data-vc-product-sales="3062" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8fUFTJYIN0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Polygel + Lixadeira Caneta + Cabine Sun Mini + Polygel + Molde F1 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztq-mkwiu10bx24i12" alt="Kit Polygel + Lixadeira Caneta + Cabine Sun Mini + Polygel + Molde F1" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1153,7 +1162,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="17262537890" data-vc-product-category="tools" data-vc-product-name="Kit Alongamento Poligel Polygel + Molde F1 + Lixa + Mini Cabine De Unha" data-vc-product-sales="3393" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/5VXDhUkLnD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Alongamento Poligel Polygel + Molde F1 + Lixa + Mini Cabine De Unha na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-mnfw5eamc5c433" alt="Kit Alongamento Poligel Polygel + Molde F1 + Lixa + Mini Cabine De Unha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1168,7 +1177,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="13284361519" data-vc-product-category="tools" data-vc-product-name="Dispositivo de Massagem Elétrica Massageador Facial Vibração Afina Rosto Bastão Mágico Anti-olheira" data-vc-product-sales="1794" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8fUDsooYmg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Dispositivo de Massagem Elétrica Massageador Facial Vibração Afina Rosto Bastão Mágico Anti-olheira na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lqyqpb9xvoro73" alt="Dispositivo de Massagem Elétrica Massageador Facial Vibração Afina Rosto Bastão Mágico Anti-olheira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1183,7 +1192,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201958222" data-vc-product-category="tools" data-vc-product-name="Kit 2/4/8/12 Removedor de Pelos Mágico Reutilizável de Máquina de Lavar Bolas Lavanderia Ferramentas Limpeza" data-vc-product-sales="2897" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/114oLE1Tvk" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2/4/8/12 Removedor de Pelos Mágico Reutilizável de Máquina de Lavar Bolas Lavanderia Ferramentas Limpeza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820mc-mqyk5vinw2knf5" alt="Kit 2/4/8/12 Removedor de Pelos Mágico Reutilizável de Máquina de Lavar Bolas Lavanderia Ferramentas Limpeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1198,7 +1207,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252834152" data-vc-product-category="tools" data-vc-product-name="Lavadora de Alta Pressão Kit Completo com Maleta e Bateria Recarregável para Carros e Uso Doméstico" data-vc-product-sales="2665" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/40imCu8piI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lavadora de Alta Pressão Kit Completo com Maleta e Bateria Recarregável para Carros e Uso Doméstico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82586-mrb9x5c4h6o4e7" alt="Lavadora de Alta Pressão Kit Completo com Maleta e Bateria Recarregável para Carros e Uso Doméstico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1213,7 +1222,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19197735852" data-vc-product-category="tools" data-vc-product-name="Jogo de Soquetes 46 Peças com Chave Catraca Bits e Maleta Kit de Ferramentas" data-vc-product-sales="2761" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/qm1AeK5Ig" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Jogo de Soquetes 46 Peças com Chave Catraca Bits e Maleta Kit de Ferramentas na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259q-mvlx6ejdfu9z2a" alt="Jogo de Soquetes 46 Peças com Chave Catraca Bits e Maleta Kit de Ferramentas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1228,7 +1237,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261528984" data-vc-product-category="tools" data-vc-product-name="Afilador de Brocas Elétrico,Ferramenta De Moagem Multiuso Para Todos Os Bits Guia Ajustável" data-vc-product-sales="1673" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/20xJwZDwJG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Afilador de Brocas Elétrico,Ferramenta De Moagem Multiuso Para Todos Os Bits Guia Ajustável na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-mqh33oqzcs1saf" alt="Afilador de Brocas Elétrico,Ferramenta De Moagem Multiuso Para Todos Os Bits Guia Ajustável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1243,7 +1252,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23694318183" data-vc-product-category="tools" data-vc-product-name="Kit Unha Gel Construtor Unhas Profissional – Molde F1 + Lixa + Mini Cabine UV/LED – Nail Completo" data-vc-product-sales="3018" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/9fMmf9UUL6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Unha Gel Construtor Unhas Profissional – Molde F1 + Lixa + Mini Cabine UV/LED – Nail Completo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mkcu68fxgd8i8e" alt="Kit Unha Gel Construtor Unhas Profissional – Molde F1 + Lixa + Mini Cabine UV/LED – Nail Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1258,7 +1267,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="50506030654" data-vc-product-category="tools" data-vc-product-name="Kit Jogo 50 Brocas Aço Rapido 1mm, 1,5mm, 2mm, 2,5mm E 3mm" data-vc-product-sales="2974" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/1qdvKkyJEr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Jogo 50 Brocas Aço Rapido 1mm, 1,5mm, 2mm, 2,5mm E 3mm na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82600-mkj1mrhw9lab7b" alt="Kit Jogo 50 Brocas Aço Rapido 1mm, 1,5mm, 2mm, 2,5mm E 3mm" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1273,7 +1282,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58264199595" data-vc-product-category="tools" data-vc-product-name="KINETX Chave De Impacto Parafusadeira Furadeira Elétrica 3200RPM Profissional Bivolt com 2 Baterias e Kit Maleta" data-vc-product-sales="1461" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qeJlrvzz2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KINETX Chave De Impacto Parafusadeira Furadeira Elétrica 3200RPM Profissional Bivolt com 2 Baterias e Kit Maleta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-msthg0st16h027" alt="KINETX Chave De Impacto Parafusadeira Furadeira Elétrica 3200RPM Profissional Bivolt com 2 Baterias e Kit Maleta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1288,7 +1297,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22098563874" data-vc-product-category="tools" data-vc-product-name="Kit 15 Pincéis + 10 Boleadores Em 5 Pincéis Manicure Desenho" data-vc-product-sales="1996" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50ax6ZmFoe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 15 Pincéis + 10 Boleadores Em 5 Pincéis Manicure Desenho na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rauw-ma8xiie8ismffa" alt="Kit 15 Pincéis + 10 Boleadores Em 5 Pincéis Manicure Desenho" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1303,7 +1312,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294301084" data-vc-product-category="tools" data-vc-product-name="Bebedouro Bomba Elétrica Para Galão Água Bomba Recarregável Facil Instalar Para Galão De 5L/10L/20L" data-vc-product-sales="1771" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/1gKTXxFCzE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bebedouro Bomba Elétrica Para Galão Água Bomba Recarregável Facil Instalar Para Galão De 5L/10L/20L na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdvc-md0lrxw9l64c3a" alt="Bebedouro Bomba Elétrica Para Galão Água Bomba Recarregável Facil Instalar Para Galão De 5L/10L/20L" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1318,7 +1327,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23322280665" data-vc-product-category="tools" data-vc-product-name="Cabo paralelo polarizado externo 2 vias 2,5mm ou 1,5mm 5 /10 /15 / 20 / 25 ou 30 metros" data-vc-product-sales="1685" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9074HQnI6i" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cabo paralelo polarizado externo 2 vias 2,5mm ou 1,5mm 5 /10 /15 / 20 / 25 ou 30 metros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lq-mmbxtrgqixhge6" alt="Cabo paralelo polarizado externo 2 vias 2,5mm ou 1,5mm 5 /10 /15 / 20 / 25 ou 30 metros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1333,7 +1342,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23999166202" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Impacto Brushless 48v 10mm 2 Baterias Sem Fio" data-vc-product-sales="1943" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaaMmu5y5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Impacto Brushless 48v 10mm 2 Baterias Sem Fio na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mv19xhum54hsdb" alt="Parafusadeira Furadeira Impacto Brushless 48v 10mm 2 Baterias Sem Fio" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1348,7 +1357,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23991969328" data-vc-product-category="tools" data-vc-product-name="Caneta Detectora de Tensão AC 90-1000V – Testador Elétrico sem Contato" data-vc-product-sales="2175" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7pv4qJ8gMq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Caneta Detectora de Tensão AC 90-1000V – Testador Elétrico sem Contato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-muzsm5tcml1c02" alt="Caneta Detectora de Tensão AC 90-1000V – Testador Elétrico sem Contato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1363,7 +1372,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58269881419" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira De Impacto 12V Sem Fio Epsilon EPS-8572 com 2 Baterias ou 1 Bateria Portátil" data-vc-product-sales="1891" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/qlma1zo0w" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira De Impacto 12V Sem Fio Epsilon EPS-8572 com 2 Baterias ou 1 Bateria Portátil na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mtzmhlromk8x2a" alt="Parafusadeira Furadeira De Impacto 12V Sem Fio Epsilon EPS-8572 com 2 Baterias ou 1 Bateria Portátil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1378,7 +1387,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="13389075634" data-vc-product-category="tools" data-vc-product-name="Lixadeira Caneta Motor Bivolts  Profissional Bloco Motor Unha Lixa Elétrica" data-vc-product-sales="2334" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2qWOt7RiVq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixadeira Caneta Motor Bivolts  Profissional Bloco Motor Unha Lixa Elétrica na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m5m0k9g3hbci86" alt="Lixadeira Caneta Motor Bivolts  Profissional Bloco Motor Unha Lixa Elétrica" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1393,7 +1402,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22193983396" data-vc-product-category="tools" data-vc-product-name="Bomba Elétrica Recarregável para Galão com Torneira – Portátil, Silenciosa, com Carregamento via USB" data-vc-product-sales="2053" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7AfO35BDim" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba Elétrica Recarregável para Galão com Torneira – Portátil, Silenciosa, com Carregamento via USB na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mnowsizi1m2q17" alt="Bomba Elétrica Recarregável para Galão com Torneira – Portátil, Silenciosa, com Carregamento via USB" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1408,7 +1417,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22894887307" data-vc-product-category="tools" data-vc-product-name="Pistola de Pintura Elétrica 500W com Fio Pulverizador 1L TecForce 220V" data-vc-product-sales="1662" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2VtaXUC2IL" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pistola de Pintura Elétrica 500W com Fio Pulverizador 1L TecForce 220V na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-msmtpite7dvq8c" alt="Pistola de Pintura Elétrica 500W com Fio Pulverizador 1L TecForce 220V" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1423,7 +1432,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22521617642" data-vc-product-category="tools" data-vc-product-name="Kit Unha Gel Completo Cabine Sun 5  ou Sun one 48W Lixadeira Caneta Pedicure e Manicure Extensão Unhas Porcelana Acrigel" data-vc-product-sales="1846" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1W1ZEZjE6E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Unha Gel Completo Cabine Sun 5  ou Sun one 48W Lixadeira Caneta Pedicure e Manicure Extensão Unhas Porcelana Acrigel na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-mn37jqlmve9we0" alt="Kit Unha Gel Completo Cabine Sun 5  ou Sun one 48W Lixadeira Caneta Pedicure e Manicure Extensão Unhas Porcelana Acrigel" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1438,7 +1447,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58204620137" data-vc-product-category="tools" data-vc-product-name="kit Parafusadeira elétrica/furadeira 48 Pçs À Bateria Carregador Usb com maleta Leve Portátil" data-vc-product-sales="1821" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/Lp5xVKHgq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit Parafusadeira elétrica/furadeira 48 Pçs À Bateria Carregador Usb com maleta Leve Portátil na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8260d-mkanejiogf0o50" alt="kit Parafusadeira elétrica/furadeira 48 Pçs À Bateria Carregador Usb com maleta Leve Portátil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1453,7 +1462,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="42352440292" data-vc-product-category="tools" data-vc-product-name="Multimetro Digital Auto Ranging De Alta Precisão RMS 620A com 6000 Contagens" data-vc-product-sales="1141" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LTFomAv6B" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Multimetro Digital Auto Ranging De Alta Precisão RMS 620A com 6000 Contagens na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-7ras8-mab32jdhy6dz44" alt="Multimetro Digital Auto Ranging De Alta Precisão RMS 620A com 6000 Contagens" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1468,7 +1477,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294538322" data-vc-product-category="tools" data-vc-product-name="3/6/9/18/30 Haste De Solda Baixa Temperatura Solda Cobre, Ferro,alumínio, Reparo, Kit De Agente Fusível, Solda" data-vc-product-sales="2188" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/2gCygoSLqp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 3/6/9/18/30 Haste De Solda Baixa Temperatura Solda Cobre, Ferro,alumínio, Reparo, Kit De Agente Fusível, Solda na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfp7fv8nkpa8c9" alt="3/6/9/18/30 Haste De Solda Baixa Temperatura Solda Cobre, Ferro,alumínio, Reparo, Kit De Agente Fusível, Solda" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1483,7 +1492,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19499303395" data-vc-product-category="tools" data-vc-product-name="Lixadeira Lixa Motor De Unha Elétrica Profissional Mercedes 2000-envio imediato" data-vc-product-sales="1750" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/BViuwOR0r" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixadeira Lixa Motor De Unha Elétrica Profissional Mercedes 2000-envio imediato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lxdasu2y6awvf5" alt="Lixadeira Lixa Motor De Unha Elétrica Profissional Mercedes 2000-envio imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1498,7 +1507,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="5780107079" data-vc-product-category="tools" data-vc-product-name="Esterilizador Estufa Manicure Micro Esferas Elétrico 250°" data-vc-product-sales="1477" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaB9lUkKV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Esterilizador Estufa Manicure Micro Esferas Elétrico 250° na loja">
     <img src="https://cf.shopee.com.br/file/c9738dff9634d977dad377907f838240" alt="Esterilizador Estufa Manicure Micro Esferas Elétrico 250°" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1513,7 +1522,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="45716461227" data-vc-product-category="tools" data-vc-product-name="Bosch Furadeira Parafusadeira 48V GSB 6-115 Com 2 Baterias ComAcessórios e Caixas Profissional" data-vc-product-sales="828" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3g5xxEp1Gj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bosch Furadeira Parafusadeira 48V GSB 6-115 Com 2 Baterias ComAcessórios e Caixas Profissional na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-must2vagifphdb" alt="Bosch Furadeira Parafusadeira 48V GSB 6-115 Com 2 Baterias ComAcessórios e Caixas Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1528,7 +1537,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47208059451" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 48V Sem Fio com 2 OU 1 Bateria, Acessórios Completos e Maleta de Transporte OU caixa de papelão" data-vc-product-sales="812" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4qHvLNkZtq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 48V Sem Fio com 2 OU 1 Bateria, Acessórios Completos e Maleta de Transporte OU caixa de papelão na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mpuoa8cwcwld46" alt="Parafusadeira Furadeira 48V Sem Fio com 2 OU 1 Bateria, Acessórios Completos e Maleta de Transporte OU caixa de papelão" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1543,7 +1552,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19228084598" data-vc-product-category="tools" data-vc-product-name="Esmerilhadeira Lixadeira Angular 820w 115mm 4.1/2 11000rpm Tssaper modelo TSEA" data-vc-product-sales="1187" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2VtbM4U6zW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Esmerilhadeira Lixadeira Angular 820w 115mm 4.1/2 11000rpm Tssaper modelo TSEA na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-22110-7gfp5enij2jv2a" alt="Esmerilhadeira Lixadeira Angular 820w 115mm 4.1/2 11000rpm Tssaper modelo TSEA" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1558,7 +1567,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58218071734" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira de Impacto 48V 55 Nm Sem Fio 2 Baterias 3 Funções com Maleta e Acessórios Kit" data-vc-product-sales="1170" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/30qHA0rYcf" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira de Impacto 48V 55 Nm Sem Fio 2 Baterias 3 Funções com Maleta e Acessórios Kit na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820le-mt3ncpayc64mce" alt="Parafusadeira Furadeira de Impacto 48V 55 Nm Sem Fio 2 Baterias 3 Funções com Maleta e Acessórios Kit" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1573,7 +1582,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23539584002" data-vc-product-category="tools" data-vc-product-name="Kit Unhas de Gel Cabine Sun 5 UV 48w Digital Lixadeira Elétrica Caneta 20.000 RPM  Molde Lixa Broca Presilha" data-vc-product-sales="1404" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1qdtkGEZeH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Unhas de Gel Cabine Sun 5 UV 48w Digital Lixadeira Elétrica Caneta 20.000 RPM  Molde Lixa Broca Presilha na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lv-mnfw5eallgjlf9" alt="Kit Unhas de Gel Cabine Sun 5 UV 48w Digital Lixadeira Elétrica Caneta 20.000 RPM  Molde Lixa Broca Presilha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1588,7 +1597,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22492696579" data-vc-product-category="tools" data-vc-product-name="Kit Polygel Cabine Mini G 48W LED UV Unhas Poligel Lixadeira Elétrica Caneta 20.000RPM Manicure Profissional Completo" data-vc-product-sales="1574" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2BGk8sDIyJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Polygel Cabine Mini G 48W LED UV Unhas Poligel Lixadeira Elétrica Caneta 20.000RPM Manicure Profissional Completo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mty6a0m0hg5c10" alt="Kit Polygel Cabine Mini G 48W LED UV Unhas Poligel Lixadeira Elétrica Caneta 20.000RPM Manicure Profissional Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1603,7 +1612,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22694955766" data-vc-product-category="tools" data-vc-product-name="Carregador 21v  / Ferramentas 1ah  Bateria 48V para lava jato Roçadeira Sobrador Parafusadeira.." data-vc-product-sales="931" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4fyV94lDEp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador 21v  / Ferramentas 1ah  Bateria 48V para lava jato Roçadeira Sobrador Parafusadeira.. na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820nb-mnb8d1bisjk8ea" alt="Carregador 21v  / Ferramentas 1ah  Bateria 48V para lava jato Roçadeira Sobrador Parafusadeira.." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1618,7 +1627,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263241685" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Sem Fio 48V｜Dupla Função: Bateria Única (Caixa) / Duas Baterias+Maleta, acessórios inclusos" data-vc-product-sales="1212" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOcydyXKy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Sem Fio 48V｜Dupla Função: Bateria Única (Caixa) / Duas Baterias+Maleta, acessórios inclusos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-mpxaliwwcnwgc3" alt="Parafusadeira Furadeira Sem Fio 48V｜Dupla Função: Bateria Única (Caixa) / Duas Baterias+Maleta, acessórios inclusos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1633,7 +1642,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58213469366" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Sem Fio 48V | Modo Duplo Dupla Bateria | Versão com Caixa de Ferramentas" data-vc-product-sales="1209" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/20xjyAvMe3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Sem Fio 48V | Modo Duplo Dupla Bateria | Versão com Caixa de Ferramentas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mq4ht0uhnoci25" alt="Parafusadeira Furadeira Sem Fio 48V | Modo Duplo Dupla Bateria | Versão com Caixa de Ferramentas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1648,7 +1657,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58266394015" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Sem Fio 48V Kit Completo 2 Baterias com Maleta, para Reparos e Montagens" data-vc-product-sales="1167" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/LpVz71i1t" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Sem Fio 48V Kit Completo 2 Baterias com Maleta, para Reparos e Montagens na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l4-ms0wac8jf0nb10" alt="Parafusadeira Furadeira Sem Fio 48V Kit Completo 2 Baterias com Maleta, para Reparos e Montagens" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1663,7 +1672,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58203254207" data-vc-product-category="tools" data-vc-product-name="Kit Parafusadeira/furadeira 48 pçs Portátil carregador Usb Leve Forte Desmontar e montar" data-vc-product-sales="910" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/1W1TNFxGf0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Parafusadeira/furadeira 48 pçs Portátil carregador Usb Leve Forte Desmontar e montar na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjgn4186mjup7b" alt="Kit Parafusadeira/furadeira 48 pçs Portátil carregador Usb Leve Forte Desmontar e montar" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1678,7 +1687,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22918266809" data-vc-product-category="tools" data-vc-product-name="Lixadeira Elétrica de Unhas 5 em 1 Portátil – Sem Fio/ Recarregável/ Manicure e Pedicure Profissional" data-vc-product-sales="1569" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/AUwNx6kdQP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixadeira Elétrica de Unhas 5 em 1 Portátil – Sem Fio/ Recarregável/ Manicure e Pedicure Profissional na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m7-mlr7wfqmubk00b" alt="Lixadeira Elétrica de Unhas 5 em 1 Portátil – Sem Fio/ Recarregável/ Manicure e Pedicure Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1693,7 +1702,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216570677" data-vc-product-category="tools" data-vc-product-name="parafusadeira furadeira de impacto sem escova 3 funções 2 Baterias Com Maleta e Acessórios 28pcs" data-vc-product-sales="757" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/40ioLqnkal" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver parafusadeira furadeira de impacto sem escova 3 funções 2 Baterias Com Maleta e Acessórios 28pcs na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258c-ms3ja4ehga2v8d" alt="parafusadeira furadeira de impacto sem escova 3 funções 2 Baterias Com Maleta e Acessórios 28pcs" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1708,7 +1717,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="50050794690" data-vc-product-category="tools" data-vc-product-name="Esmerilhadeira e Lixadeira Angular Elétrica 900w - 8000rpm 115mm Multifunções 6 Velocidades" data-vc-product-sales="1101" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3VmPDe6qMT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Esmerilhadeira e Lixadeira Angular Elétrica 900w - 8000rpm 115mm Multifunções 6 Velocidades na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mo0zutkeqscm0e" alt="Esmerilhadeira e Lixadeira Angular Elétrica 900w - 8000rpm 115mm Multifunções 6 Velocidades" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1723,7 +1732,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="7078067637" data-vc-product-category="tools" data-vc-product-name="Limpador Facial Elétrico Recarregável USB com 6 Pontas de Limpeza" data-vc-product-sales="1380" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/1gKUMXXHgJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Limpador Facial Elétrico Recarregável USB com 6 Pontas de Limpeza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820la-mqxj19y78gefc9" alt="Limpador Facial Elétrico Recarregável USB com 6 Pontas de Limpeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1738,7 +1747,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22193358156" data-vc-product-category="tools" data-vc-product-name="Chave De Impacto Parafusadeira Reforçada Portátil 1/2&quot; 21v  Carregador Bivolt" data-vc-product-sales="538" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/50bLXgjwYr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave De Impacto Parafusadeira Reforçada Portátil 1/2&quot; 21v  Carregador Bivolt na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mgc0vsihk2rp03" alt="Chave De Impacto Parafusadeira Reforçada Portátil 1/2&quot; 21v  Carregador Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1753,7 +1762,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23298110004" data-vc-product-category="tools" data-vc-product-name="Bateria Recarregável 48v 96v Carregador Pistola Lava Jato Lavadora Parafusadeira Chave de Impacto" data-vc-product-sales="860" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/115CmKzAfx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bateria Recarregável 48v 96v Carregador Pistola Lava Jato Lavadora Parafusadeira Chave de Impacto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m4oju8qdmqt1d4" alt="Bateria Recarregável 48v 96v Carregador Pistola Lava Jato Lavadora Parafusadeira Chave de Impacto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1768,7 +1777,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58269547182" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Sem Fio 48V 2 Baterias Lítio Kit Maleta Acessórios 2 Velocidades Luz LED Uso Doméstico" data-vc-product-sales="632" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50bQ3cGtzt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Sem Fio 48V 2 Baterias Lítio Kit Maleta Acessórios 2 Velocidades Luz LED Uso Doméstico na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mtshymidohkz21" alt="Parafusadeira Furadeira Sem Fio 48V 2 Baterias Lítio Kit Maleta Acessórios 2 Velocidades Luz LED Uso Doméstico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1783,7 +1792,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263468707" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira Sem Fio 48V | Caixa com Baterias Duplas | Modo Duplo: Aparafusar e Furar" data-vc-product-sales="873" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/907Yoy1ft3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira Sem Fio 48V | Caixa com Baterias Duplas | Modo Duplo: Aparafusar e Furar na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mq4jxkxal6v4cb" alt="Parafusadeira Furadeira Sem Fio 48V | Caixa com Baterias Duplas | Modo Duplo: Aparafusar e Furar" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1798,7 +1807,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22092889705" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 12V 2 Baterias Sem Fio Com Maleta Bivolt 110V/220V 2 Velocidades" data-vc-product-sales="606" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gDQlOspId" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 12V 2 Baterias Sem Fio Com Maleta Bivolt 110V/220V 2 Velocidades na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mg-mpc84tmfm0p23f" alt="Parafusadeira Furadeira 12V 2 Baterias Sem Fio Com Maleta Bivolt 110V/220V 2 Velocidades" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1813,7 +1822,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216027283" data-vc-product-category="tools" data-vc-product-name="NOVO - Chave De Impacto A Bateria*2 Brushless 880Nm 1/2 Bivolt Parafusadeira E Furadeira + 68Vf Profissional KINETX" data-vc-product-sales="678" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/BW5mo2LMs" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver NOVO - Chave De Impacto A Bateria*2 Brushless 880Nm 1/2 Bivolt Parafusadeira E Furadeira + 68Vf Profissional KINETX na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mtqfrr4c4veo06" alt="NOVO - Chave De Impacto A Bateria*2 Brushless 880Nm 1/2 Bivolt Parafusadeira E Furadeira + 68Vf Profissional KINETX" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1828,7 +1837,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22993484089" data-vc-product-category="tools" data-vc-product-name="Furadeira e Parafusadeira de Impacto 48v 2 Baterias Elétrica 10mm Mandril Broca Potente Resistente" data-vc-product-sales="342" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1Co84Va2k" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Furadeira e Parafusadeira de Impacto 48v 2 Baterias Elétrica 10mm Mandril Broca Potente Resistente na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7repu-m2le5hglr0u1d4" alt="Furadeira e Parafusadeira de Impacto 48v 2 Baterias Elétrica 10mm Mandril Broca Potente Resistente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1843,7 +1852,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268143808" data-vc-product-category="tools" data-vc-product-name="Parafusadeira e Furadeira de Impacto KINETX 3200RPM 48VF 3em1 Sem Fio com 2 Baterias e Maleta Bivolt" data-vc-product-sales="508" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4LLekSmTun" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira e Furadeira de Impacto KINETX 3200RPM 48VF 3em1 Sem Fio com 2 Baterias e Maleta Bivolt na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mh-mt7nio3zfkef97" alt="Parafusadeira e Furadeira de Impacto KINETX 3200RPM 48VF 3em1 Sem Fio com 2 Baterias e Maleta Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1858,7 +1867,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23594959395" data-vc-product-category="tools" data-vc-product-name="Furadeira Parafusadeira de Impacto Bosch 48V – 2 Baterias Inclusas | Ferramenta Elétrica" data-vc-product-sales="399" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3B9hMJqvHg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Furadeira Parafusadeira de Impacto Bosch 48V – 2 Baterias Inclusas | Ferramenta Elétrica na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mo9dpk20zg1w51" alt="Furadeira Parafusadeira de Impacto Bosch 48V – 2 Baterias Inclusas | Ferramenta Elétrica" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1873,7 +1882,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43009467956" data-vc-product-category="tools" data-vc-product-name="Furadeira Parafusadeira Elétrica Profissional E Amadora Com 2 Baterias Sem Fio Bivolt Linha Premium" data-vc-product-sales="696" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8fUiQM2wZ1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Furadeira Parafusadeira Elétrica Profissional E Amadora Com 2 Baterias Sem Fio Bivolt Linha Premium na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mh-mw78zv5240770c" alt="Furadeira Parafusadeira Elétrica Profissional E Amadora Com 2 Baterias Sem Fio Bivolt Linha Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1888,7 +1897,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23497457821" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira A Bateria 12V Bivolt PFV 120 Vonder" data-vc-product-sales="533" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AKcwPPwbBR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira A Bateria 12V Bivolt PFV 120 Vonder na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m8oqsawj6ykxad" alt="Parafusadeira Furadeira A Bateria 12V Bivolt PFV 120 Vonder" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1903,7 +1912,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23398190322" data-vc-product-category="tools" data-vc-product-name="Chave De Impacto Parafusadeira Furadeira Portátil 1/2&quot; com 2 Baterias 48v" data-vc-product-sales="631" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/A0060nxrrP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave De Impacto Parafusadeira Furadeira Portátil 1/2&quot; com 2 Baterias 48v na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m66lyuw73v029d" alt="Chave De Impacto Parafusadeira Furadeira Portátil 1/2&quot; com 2 Baterias 48v" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1918,7 +1927,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23994175021" data-vc-product-category="tools" data-vc-product-name="Lixadeira de Unhas Elétrica com Broca e Motor Bivolt para Manicure e Pedicure  USB" data-vc-product-sales="558" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4fyb0O6qFn" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixadeira de Unhas Elétrica com Broca e Motor Bivolt para Manicure e Pedicure  USB na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7ra31-mbilq658rzpp8c" alt="Lixadeira de Unhas Elétrica com Broca e Motor Bivolt para Manicure e Pedicure  USB" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1933,7 +1942,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="27493417129" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 48V 2 Baterias Com Maleta e Acessórios Completo Black Friday" data-vc-product-sales="280" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/40iwcIR1oZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 48V 2 Baterias Com Maleta e Acessórios Completo Black Friday na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mrnci7lb3sw6c9" alt="Parafusadeira Furadeira 48V 2 Baterias Com Maleta e Acessórios Completo Black Friday" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1948,7 +1957,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49905733336" data-vc-product-category="tools" data-vc-product-name="Furadeira parafusadeira 48V furadeira de impacto 2 Baterias Bosch Original GSB 6-115 elétrica" data-vc-product-sales="255" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/50bTo8NDmn" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Furadeira parafusadeira 48V furadeira de impacto 2 Baterias Bosch Original GSB 6-115 elétrica na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-msgne2ylk93956" alt="Furadeira parafusadeira 48V furadeira de impacto 2 Baterias Bosch Original GSB 6-115 elétrica" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1963,7 +1972,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252528657" data-vc-product-category="tools" data-vc-product-name="【Hanabi】Parafusadeira Furadeira de Impacto Brushless 80NM Hanabi sem Fio com 21V Profissional LJ-2005" data-vc-product-sales="277" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/70MYoMIWWP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 【Hanabi】Parafusadeira Furadeira de Impacto Brushless 80NM Hanabi sem Fio com 21V Profissional LJ-2005 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81ztd-miv0z1nm2bcw6b" alt="【Hanabi】Parafusadeira Furadeira de Impacto Brushless 80NM Hanabi sem Fio com 21V Profissional LJ-2005" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1978,7 +1987,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58250998069" data-vc-product-category="tools" data-vc-product-name="48V Parafusadeira Furadeira 2 Baterias Com Maleta e Acessorios 24 peças" data-vc-product-sales="273" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOhUZVUmp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 48V Parafusadeira Furadeira 2 Baterias Com Maleta e Acessorios 24 peças na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-mp4pwn7dxlhh19" alt="48V Parafusadeira Furadeira 2 Baterias Com Maleta e Acessorios 24 peças" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1993,7 +2002,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="28378843660" data-vc-product-category="tools" data-vc-product-name="Chave De Impacto Parafusadeira 2 Bateria 21v  Brushless 300N Arstheco" data-vc-product-sales="489" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/7pvbQp67Fg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave De Impacto Parafusadeira 2 Bateria 21v  Brushless 300N Arstheco na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mra0hoxwgu0y35" alt="Chave De Impacto Parafusadeira 2 Bateria 21v  Brushless 300N Arstheco" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2008,7 +2017,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268895973" data-vc-product-category="tools" data-vc-product-name="KINETX Chave De Impacto A Baterias*2 68VF 880Nm Parafusadeira Motor Brushless Sem Escova Profissional Bivolt" data-vc-product-sales="262" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlr5xWlSj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KINETX Chave De Impacto A Baterias*2 68VF 880Nm Parafusadeira Motor Brushless Sem Escova Profissional Bivolt na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-mthscq7plbsxb9" alt="KINETX Chave De Impacto A Baterias*2 68VF 880Nm Parafusadeira Motor Brushless Sem Escova Profissional Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2023,7 +2032,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21799580953" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira e Chave De Impacto com 2 Baterias Sem Fio Soquetes com Maleta Profissional" data-vc-product-sales="266" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8AYRpR4qZy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira e Chave De Impacto com 2 Baterias Sem Fio Soquetes com Maleta Profissional na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mepqszb9pgch02" alt="Parafusadeira Furadeira e Chave De Impacto com 2 Baterias Sem Fio Soquetes com Maleta Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2038,7 +2047,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23699515294" data-vc-product-category="tools" data-vc-product-name="Furadeira Parafusadeira de Impacto 48V/18V Sem Fio 2 Baterias Kit 24 Peças Maleta Plástica Doméstico" data-vc-product-sales="382" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/50bRPD97ZF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Furadeira Parafusadeira de Impacto 48V/18V Sem Fio 2 Baterias Kit 24 Peças Maleta Plástica Doméstico na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lw-mqyd7t7ezbph30" alt="Furadeira Parafusadeira de Impacto 48V/18V Sem Fio 2 Baterias Kit 24 Peças Maleta Plástica Doméstico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2053,7 +2062,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="29493872865" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 48V 2 Baterias Com Maleta e 26 Bits Acessórios Completo" data-vc-product-sales="219" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWxpxTu51" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 48V 2 Baterias Com Maleta e 26 Bits Acessórios Completo na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81zw1-min1lii8ie4g4e" alt="Parafusadeira Furadeira 48V 2 Baterias Com Maleta e 26 Bits Acessórios Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2068,7 +2077,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58260934079" data-vc-product-category="tools" data-vc-product-name="Chave De Impacto 880Nm Kinetx Motor Brushless Sem Fio Parafusadeira Furadeira Profissional 2 Baterias 68Vf Kit Acessório" data-vc-product-sales="236" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/qlsRYOz1a" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave De Impacto 880Nm Kinetx Motor Brushless Sem Fio Parafusadeira Furadeira Profissional 2 Baterias 68Vf Kit Acessório na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mq7frk3bsc8y0f" alt="Chave De Impacto 880Nm Kinetx Motor Brushless Sem Fio Parafusadeira Furadeira Profissional 2 Baterias 68Vf Kit Acessório" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2083,7 +2092,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19699761943" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira profissinal com 2 Baterias Maleta Completa Acessórios Kit Potente Torque MAX" data-vc-product-sales="185" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5AuxPGvrQC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira profissinal com 2 Baterias Maleta Completa Acessórios Kit Potente Torque MAX na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mrbri7lhi6110c" alt="Parafusadeira Furadeira profissinal com 2 Baterias Maleta Completa Acessórios Kit Potente Torque MAX" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2098,7 +2107,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47018478720" data-vc-product-category="tools" data-vc-product-name="Kit Parafusadeira Furadeira de Impacto 21V Sem Fio 2 Baterias 3 Funções com Maleta e 32 Acessórios Mello Tools" data-vc-product-sales="200" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/115IdrOLgb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Parafusadeira Furadeira de Impacto 21V Sem Fio 2 Baterias 3 Funções com Maleta e 32 Acessórios Mello Tools na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mvm02k0mzpxd17" alt="Kit Parafusadeira Furadeira de Impacto 21V Sem Fio 2 Baterias 3 Funções com Maleta e 32 Acessórios Mello Tools" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2113,7 +2122,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23393523173" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira de Elétrica Sem Fio Impacto 48V Bateria 3 funções Kit Completo Acessórios" data-vc-product-sales="127" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5Auu0RMaRo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira de Elétrica Sem Fio Impacto 48V Bateria 3 funções Kit Completo Acessórios na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjs8puof74zm63" alt="Parafusadeira Furadeira de Elétrica Sem Fio Impacto 48V Bateria 3 funções Kit Completo Acessórios" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2128,7 +2137,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58210727777" data-vc-product-category="tools" data-vc-product-name="Chave de Impacto 48V Eletrica 450NM Parafusadeira Furadeira Brushless Com Maleta 2 Baterias 48V kit ferramentas completo" data-vc-product-sales="151" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/gSSFFPcMZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave de Impacto 48V Eletrica 450NM Parafusadeira Furadeira Brushless Com Maleta 2 Baterias 48V kit ferramentas completo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mrcobfvqo1l024" alt="Chave de Impacto 48V Eletrica 450NM Parafusadeira Furadeira Brushless Com Maleta 2 Baterias 48V kit ferramentas completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>

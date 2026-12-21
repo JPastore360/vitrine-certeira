@@ -36,13 +36,22 @@ document.addEventListener('click',function(event){
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   });
 });
@@ -58,7 +67,7 @@ document.addEventListener('click',function(event){
 <li>Verifique procedência, lacre, vendedor e política de devolução.</li>
 <li>Considere que a percepção e a duração da fragrância variam conforme pele, clima e uso.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/perfumes.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>104 itens com imagem e link de oferta</p></div><div class="products">
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23994387054" data-vc-product-category="perfume" data-vc-product-name="Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa" data-vc-product-sales="10461" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2VtbM6pIoH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mv7qrwedl8n5f6" alt="Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -73,7 +82,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22094238842" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL" data-vc-product-sales="6240" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/70LxqmyBQT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mukoqlfdn280c5" alt="BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -88,7 +97,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="25046330542" data-vc-product-category="perfume" data-vc-product-name="Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml" data-vc-product-sales="5269" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/5fqd7vdFOD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a4-mr9pzqvf632f09" alt="Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -103,7 +112,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="29776165755" data-vc-product-category="perfume" data-vc-product-name="CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml" data-vc-product-sales="2605" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/5LE9nQfKIY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ba-mvr04p8rtyq2c4" alt="CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -118,7 +127,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="27620799823" data-vc-product-category="perfume" data-vc-product-name="[OFFICIAL] Numbuzin No.9 NAD+ Bio Lifting-sil Essence 50ml / 30ml" data-vc-product-sales="3081" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/40imCykP0B" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] Numbuzin No.9 NAD+ Bio Lifting-sil Essence 50ml / 30ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259c-mwatfyn54lqca3" alt="[OFFICIAL] Numbuzin No.9 NAD+ Bio Lifting-sil Essence 50ml / 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -133,7 +142,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="25155478447" data-vc-product-category="perfume" data-vc-product-name="MEDICUBE zero pore pad 2.0,zero pore pad mild 3types(original pad/refill)" data-vc-product-sales="3035" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/5fr0C2e3ca" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver MEDICUBE zero pore pad 2.0,zero pore pad mild 3types(original pad/refill) na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-7rdxs-mcudbphhjtqme1" alt="MEDICUBE zero pore pad 2.0,zero pore pad mild 3types(original pad/refill)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -148,7 +157,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58267102713" data-vc-product-category="perfume" data-vc-product-name="Trio Perfume Masculino 300ml | 211 For Men + Gold Milion + Selvage 100ml Cada" data-vc-product-sales="8641" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6L6dOsb6Zx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Trio Perfume Masculino 300ml | 211 For Men + Gold Milion + Selvage 100ml Cada na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mseg92p4be2s92" alt="Trio Perfume Masculino 300ml | 211 For Men + Gold Milion + Selvage 100ml Cada" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -163,7 +172,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18297829933" data-vc-product-category="perfume" data-vc-product-name="Perfume Grace Midnight Feminino Frasco Antigo Hinode 100ml" data-vc-product-sales="2699" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/80Ebm2XwkF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Grace Midnight Feminino Frasco Antigo Hinode 100ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mg-mspjvyi96xhh07" alt="Perfume Grace Midnight Feminino Frasco Antigo Hinode 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -178,7 +187,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="52311303643" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH MASCULINO VIBRATION 200ML - PRIMACIAL PERFUME CÍTRICO" data-vc-product-sales="5122" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/60Tn0GcNFv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH MASCULINO VIBRATION 200ML - PRIMACIAL PERFUME CÍTRICO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mukmdt0ea1hec7" alt="BODY SPLASH MASCULINO VIBRATION 200ML - PRIMACIAL PERFUME CÍTRICO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -193,7 +202,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58265242344" data-vc-product-category="perfume" data-vc-product-name="Principia kit com 2 Protetores solares com cor PS-05-escolha seu tom" data-vc-product-sales="4130" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7pv7huUzzo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia kit com 2 Protetores solares com cor PS-05-escolha seu tom na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mr916ovqrsp164" alt="Principia kit com 2 Protetores solares com cor PS-05-escolha seu tom" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -208,7 +217,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19299247231" data-vc-product-category="perfume" data-vc-product-name="Clareador de Manchas para Virilha, Axilas e Melasma 60g - Creme Clareador - Cicatribem" data-vc-product-sales="3750" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/30prx1nOnx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Clareador de Manchas para Virilha, Axilas e Melasma 60g - Creme Clareador - Cicatribem na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mt9j3qlxvif741" alt="Clareador de Manchas para Virilha, Axilas e Melasma 60g - Creme Clareador - Cicatribem" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -223,7 +232,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22397462666" data-vc-product-category="perfume" data-vc-product-name="Acnezil Gel 20g" data-vc-product-sales="6168" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AKcSgVLTv3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Acnezil Gel 20g na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd4j-lu6etr7t63jl80" alt="Acnezil Gel 20g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -238,7 +247,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="55957404904" data-vc-product-category="perfume" data-vc-product-name="Perfume Deo Colônia Lescent N2 DELICATE LONDRES  Feminino" data-vc-product-sales="2222" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5LDjrj4WoJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Deo Colônia Lescent N2 DELICATE LONDRES  Feminino na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820ln-mr7eqciov3lz66" alt="Perfume Deo Colônia Lescent N2 DELICATE LONDRES  Feminino" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -253,7 +262,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58210724935" data-vc-product-category="perfume" data-vc-product-name="LANBENA Máscara Peel Off de Carvão de Bambu para Remoção de Cravos Nasais de Limpeza Profunda+60 unidades de papel" data-vc-product-sales="3221" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/80EuyKVAtK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver LANBENA Máscara Peel Off de Carvão de Bambu para Remoção de Cravos Nasais de Limpeza Profunda+60 unidades de papel na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m2-mo9i5td7tt6r02" alt="LANBENA Máscara Peel Off de Carvão de Bambu para Remoção de Cravos Nasais de Limpeza Profunda+60 unidades de papel" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -268,7 +277,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="56751860116" data-vc-product-category="perfume" data-vc-product-name="Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool" data-vc-product-sales="9000" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6VPk7Sa4hQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-821ga-mhbcnolwii2y9f" alt="Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -283,7 +292,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23898574979" data-vc-product-category="perfume" data-vc-product-name="Sabonete Granado Enxofre 90G" data-vc-product-sales="3690" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7VIbOeJ4jI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sabonete Granado Enxofre 90G na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-ms1cw9ameccn0e" alt="Sabonete Granado Enxofre 90G" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -298,7 +307,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22697502615" data-vc-product-category="perfume" data-vc-product-name="Perfume Masculino Lattitude Brave Hinode 100ml" data-vc-product-sales="967" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qPM18e47v" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Masculino Lattitude Brave Hinode 100ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mspkcyvxh8uc6a" alt="Perfume Masculino Lattitude Brave Hinode 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -313,7 +322,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23298210857" data-vc-product-category="perfume" data-vc-product-name="Perfume Touti Vip Fit Lux Todas Fragrancias Masculino Feminino Luxo Alta Fixacao" data-vc-product-sales="2681" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5VXA423tTK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Touti Vip Fit Lux Todas Fragrancias Masculino Feminino Luxo Alta Fixacao na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m6dzgmcihqvb27" alt="Perfume Touti Vip Fit Lux Todas Fragrancias Masculino Feminino Luxo Alta Fixacao" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -328,7 +337,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22798783041" data-vc-product-category="perfume" data-vc-product-name="Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty" data-vc-product-sales="3683" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/70M0iNYAgb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mt40v57k2mtia8" alt="Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -343,7 +352,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22598401117" data-vc-product-category="perfume" data-vc-product-name="Kit 3 cutelaria profissional Alicate+espatula+Palito de inox. Unha, esmalte, gel, cetim, skin care" data-vc-product-sales="6300" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8pnetkRBxe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 cutelaria profissional Alicate+espatula+Palito de inox. Unha, esmalte, gel, cetim, skin care na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825a3-mt2p15yglwjp88" alt="Kit 3 cutelaria profissional Alicate+espatula+Palito de inox. Unha, esmalte, gel, cetim, skin care" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -358,7 +367,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22194238759" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH FEMININO ARABE AMBER ROYALE 100ML - PRIMACIAL PERFUME ORIENTAL" data-vc-product-sales="1092" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5AuLiOSHZ2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH FEMININO ARABE AMBER ROYALE 100ML - PRIMACIAL PERFUME ORIENTAL na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mukoqlfbx98j53" alt="BODY SPLASH FEMININO ARABE AMBER ROYALE 100ML - PRIMACIAL PERFUME ORIENTAL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -373,7 +382,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22894246754" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO" data-vc-product-sales="2796" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/115Advoqs6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mukmdt0eigw203" alt="BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -388,7 +397,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22298665204" data-vc-product-category="perfume" data-vc-product-name="Perfume Touti VIP Masculino Feminino 50ml Alta Fixação Fragrâncias Mais Vendidas" data-vc-product-sales="1350" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5VXC70R0t4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Touti VIP Masculino Feminino 50ml Alta Fixação Fragrâncias Mais Vendidas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mb0530cqv855a5" alt="Perfume Touti VIP Masculino Feminino 50ml Alta Fixação Fragrâncias Mais Vendidas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -403,7 +412,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49111011372" data-vc-product-category="perfume" data-vc-product-name="Cartela de Adesivos Para Espinhas Autocolante Formatos" data-vc-product-sales="3608" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qeEeEeeDm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cartela de Adesivos Para Espinhas Autocolante Formatos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mokdrz63zls3c2" alt="Cartela de Adesivos Para Espinhas Autocolante Formatos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -418,7 +427,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23694158325" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH FEMININO SUCCÈS VERT 200ML - PRIMACIAL PERFUME FLORAL CITRICO" data-vc-product-sales="1071" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWQw6bAIo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH FEMININO SUCCÈS VERT 200ML - PRIMACIAL PERFUME FLORAL CITRICO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-muj69bwld5vkd8" alt="BODY SPLASH FEMININO SUCCÈS VERT 200ML - PRIMACIAL PERFUME FLORAL CITRICO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -433,7 +442,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201983884" data-vc-product-category="perfume" data-vc-product-name="Clareador De Axilas e Virilhas Melanina PhálleBeauty PH0809" data-vc-product-sales="5195" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5qA3KEcc3E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Clareador De Axilas e Virilhas Melanina PhálleBeauty PH0809 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-822zp-miamsgti4cug82" alt="Clareador De Axilas e Virilhas Melanina PhálleBeauty PH0809" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -448,7 +457,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49463815651" data-vc-product-category="perfume" data-vc-product-name="Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo" data-vc-product-sales="2479" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/BW3dvyzn5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mqi5cfbuigw3a1" alt="Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -463,7 +472,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22895058213" data-vc-product-category="perfume" data-vc-product-name="Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados" data-vc-product-sales="2679" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6AmqrG1M7O" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m3-mpnvskafmdc004" alt="Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -478,7 +487,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22693206550" data-vc-product-category="perfume" data-vc-product-name="Soro Fisiologico Sorimax 0,9% 500ml" data-vc-product-sales="4333" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AAJ4pMKkta" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Soro Fisiologico Sorimax 0,9% 500ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdwk-lyjuhi1pd0cn32" alt="Soro Fisiologico Sorimax 0,9% 500ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -493,7 +502,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58211442575" data-vc-product-category="perfume" data-vc-product-name="Deo Colônia Kaiak Miniatura Masculino 25ml" data-vc-product-sales="1528" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/1qeSesgG0W" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Deo Colônia Kaiak Miniatura Masculino 25ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823pk-mopv3g8qnk7h17" alt="Deo Colônia Kaiak Miniatura Masculino 25ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -508,7 +517,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48309779813" data-vc-product-category="perfume" data-vc-product-name="Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante" data-vc-product-sales="1704" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gS12Yzrd6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l6-mts7h1wkj4znbe" alt="Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -523,7 +532,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58251807217" data-vc-product-category="perfume" data-vc-product-name="Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite" data-vc-product-sales="1588" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5fqcJJQNY5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mts5mch6xtz64f" alt="Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -538,7 +547,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23794156083" data-vc-product-category="perfume" data-vc-product-name="Kit 10 Máscara Adesivo Removedor de Cravos a Base de Carvão de Bambu Limpeza Profunda dos Poros Nose Pore ORIGINAL" data-vc-product-sales="2618" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/907SAARMrQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Máscara Adesivo Removedor de Cravos a Base de Carvão de Bambu Limpeza Profunda dos Poros Nose Pore ORIGINAL na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258i-mq5tjcs6rua5b4" alt="Kit 10 Máscara Adesivo Removedor de Cravos a Base de Carvão de Bambu Limpeza Profunda dos Poros Nose Pore ORIGINAL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -553,7 +562,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268023974" data-vc-product-category="perfume" data-vc-product-name="KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL" data-vc-product-sales="1465" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7fc4aBPTLm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259n-mt1pbyd2hm2t5d" alt="KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -568,7 +577,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22694295490" data-vc-product-category="perfume" data-vc-product-name="Creme Natyflora Cosméticos original 50g TM 1 unidade" data-vc-product-sales="2704" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6L6gzGbWGe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Creme Natyflora Cosméticos original 50g TM 1 unidade na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjjxn96j2ole8b" alt="Creme Natyflora Cosméticos original 50g TM 1 unidade" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -583,7 +592,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21897981294" data-vc-product-category="perfume" data-vc-product-name="Attracione Men (Perfume Masculino com Feromônios Ativados)" data-vc-product-sales="3764" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6AnDCZbjuw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Attracione Men (Perfume Masculino com Feromônios Ativados) na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7repr-m2v3wdwedwcb1f" alt="Attracione Men (Perfume Masculino com Feromônios Ativados)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -598,7 +607,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22598544943" data-vc-product-category="perfume" data-vc-product-name="Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp" data-vc-product-sales="2444" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6q2XeTyolS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-ma5yywimmow1b5" alt="Perfume Feminino ÁRABES Sabah 100ML Eau de Parfum Edp" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -613,7 +622,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23698422814" data-vc-product-category="perfume" data-vc-product-name="ANA1108 KIT 30/60/90/150unidades máscaras faciais comprimidas para tratamento de beleza conveniente" data-vc-product-sales="3274" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/80EgvN49D8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver ANA1108 KIT 30/60/90/150unidades máscaras faciais comprimidas para tratamento de beleza conveniente na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820mf-mqy8li1mzchw7b" alt="ANA1108 KIT 30/60/90/150unidades máscaras faciais comprimidas para tratamento de beleza conveniente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -628,7 +637,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43603374213" data-vc-product-category="perfume" data-vc-product-name="Le Parfum AUDACITY masculino 75ml" data-vc-product-sales="1383" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWopIhs9l" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Le Parfum AUDACITY masculino 75ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mang7plvys9b61" alt="Le Parfum AUDACITY masculino 75ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -643,7 +652,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21599887999" data-vc-product-category="perfume" data-vc-product-name="kit 1/2/3/4 Pomada Micosan Creme 50g Original - Tratamento Auxiliar  Micoses e Clareador de Manchas" data-vc-product-sales="2563" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlkR9wSR9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit 1/2/3/4 Pomada Micosan Creme 50g Original - Tratamento Auxiliar  Micoses e Clareador de Manchas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meugpnu4ga9s3f" alt="kit 1/2/3/4 Pomada Micosan Creme 50g Original - Tratamento Auxiliar  Micoses e Clareador de Manchas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -658,7 +667,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58206192037" data-vc-product-category="perfume" data-vc-product-name="Kit 5 Bodysplash Masculinos Famosos Perfumes Arabes Spray 60ml" data-vc-product-sales="1924" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/1CdS5setw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 Bodysplash Masculinos Famosos Perfumes Arabes Spray 60ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mto8p1jbhptsec" alt="Kit 5 Bodysplash Masculinos Famosos Perfumes Arabes Spray 60ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -673,7 +682,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22694181207" data-vc-product-category="perfume" data-vc-product-name="Perfume Árabe Masculino Intense Men Eau de Parfum 100ml" data-vc-product-sales="1548" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/W8u30qkt5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Árabe Masculino Intense Men Eau de Parfum 100ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mj5z1khce5mu54" alt="Perfume Árabe Masculino Intense Men Eau de Parfum 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -688,7 +697,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58209674396" data-vc-product-category="perfume" data-vc-product-name="Deo Colônia Luna Feminino 75ml" data-vc-product-sales="1038" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1Lhmz72iTq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Deo Colônia Luna Feminino 75ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820lb-mnk64xcf87pgfe" alt="Deo Colônia Luna Feminino 75ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -703,7 +712,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23498303242" data-vc-product-category="perfume" data-vc-product-name="KIT 04 Body Splash ARABE SOUL 200ml FEMININO - Desodorante Perfume Corporal Alta Fixação Noite e Dia" data-vc-product-sales="2756" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/60TQex1zSN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT 04 Body Splash ARABE SOUL 200ml FEMININO - Desodorante Perfume Corporal Alta Fixação Noite e Dia na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-moimwija68064c" alt="KIT 04 Body Splash ARABE SOUL 200ml FEMININO - Desodorante Perfume Corporal Alta Fixação Noite e Dia" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -718,7 +727,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23498738268" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH MASCULINO MIDTOWN 200ML - PRIMACIAL PERFUME FRESCO AMADEIRADO" data-vc-product-sales="1051" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9zzzMTGacS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH MASCULINO MIDTOWN 200ML - PRIMACIAL PERFUME FRESCO AMADEIRADO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-mujgl30uuhvk54" alt="BODY SPLASH MASCULINO MIDTOWN 200ML - PRIMACIAL PERFUME FRESCO AMADEIRADO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -733,7 +742,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="52364763614" data-vc-product-category="perfume" data-vc-product-name="Body Splash Natura Tododia Noz Pecã e Cacau Feminino 200ml" data-vc-product-sales="922" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gD0jnbndn" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Natura Tododia Noz Pecã e Cacau Feminino 200ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258s-mr1n0pofx6v9fa" alt="Body Splash Natura Tododia Noz Pecã e Cacau Feminino 200ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -748,7 +757,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19399264804" data-vc-product-category="perfume" data-vc-product-name="Rebeca Abravanel Colônia Feminina 25ml - Jequiti" data-vc-product-sales="701" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4B1tCzmXX7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Rebeca Abravanel Colônia Feminina 25ml - Jequiti na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rasj-maenzai3fsk100" alt="Rebeca Abravanel Colônia Feminina 25ml - Jequiti" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -763,7 +772,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58260480601" data-vc-product-category="perfume" data-vc-product-name="Body Splash Yara Rosé 200ml Perfume Feminino Doce Sofisticado Longa Duração" data-vc-product-sales="1143" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4LLEirVSFx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Yara Rosé 200ml Perfume Feminino Doce Sofisticado Longa Duração na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-mpil4qzqap6o49" alt="Body Splash Yara Rosé 200ml Perfume Feminino Doce Sofisticado Longa Duração" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -778,7 +787,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23098851500" data-vc-product-category="perfume" data-vc-product-name="Kit Body Splash Dolce + Florata Red 200ml Feminino." data-vc-product-sales="1275" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6AmsuEOTX8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Body Splash Dolce + Florata Red 200ml Feminino. na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mtdyn13q445cbb" alt="Kit Body Splash Dolce + Florata Red 200ml Feminino." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -793,7 +802,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58219444966" data-vc-product-category="perfume" data-vc-product-name="Perfumes Body Splash Masculinos 200ml Importados Fixação Longa Duração Deo Colônia NeoNoble" data-vc-product-sales="1483" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2gDOcziVUi" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfumes Body Splash Masculinos 200ml Importados Fixação Longa Duração Deo Colônia NeoNoble na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82587-mtr5yp21s6bue0" alt="Perfumes Body Splash Masculinos 200ml Importados Fixação Longa Duração Deo Colônia NeoNoble" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -808,7 +817,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="53465088216" data-vc-product-category="perfume" data-vc-product-name="Body Splash Feminino Morango 180ml Perfume Corporal Cheiroso Fixação Longa Fragrância Doce Gourmand Blow Girl" data-vc-product-sales="752" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/30pvoqqytm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Feminino Morango 180ml Perfume Corporal Cheiroso Fixação Longa Fragrância Doce Gourmand Blow Girl na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-ms04rppd24g74d" alt="Body Splash Feminino Morango 180ml Perfume Corporal Cheiroso Fixação Longa Fragrância Doce Gourmand Blow Girl" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -823,7 +832,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263365924" data-vc-product-category="perfume" data-vc-product-name="Perfume Capilar Feminino Cabelo Perfumado Anti Frizz Proteção UV Brilho Intenso Body Splash Premium Fragrância Luxo" data-vc-product-sales="1221" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4qHVJmTYF0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Capilar Feminino Cabelo Perfumado Anti Frizz Proteção UV Brilho Intenso Body Splash Premium Fragrância Luxo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mseeikjxfxfr4e" alt="Perfume Capilar Feminino Cabelo Perfumado Anti Frizz Proteção UV Brilho Intenso Body Splash Premium Fragrância Luxo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -838,7 +847,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58269829865" data-vc-product-category="perfume" data-vc-product-name="Body Splash Feminino 200ml – Colônia Perfumada Refrescante VLOWER" data-vc-product-sales="819" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/Lp5xVkgNZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Feminino 200ml – Colônia Perfumada Refrescante VLOWER na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lf-mtyx19nni9kx70" alt="Body Splash Feminino 200ml – Colônia Perfumada Refrescante VLOWER" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -853,7 +862,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48162338874" data-vc-product-category="perfume" data-vc-product-name="Nautica Voyage Masculino Eau de Toilette 100ml" data-vc-product-sales="1124" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/LpTqhrOE2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Nautica Voyage Masculino Eau de Toilette 100ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mr8qys36l62u79" alt="Nautica Voyage Masculino Eau de Toilette 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -868,7 +877,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49266898969" data-vc-product-category="perfume" data-vc-product-name="Intense Men Perfume Masculino 100ml - Beleza Que Só" data-vc-product-sales="1006" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1BOaqEoDX9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Intense Men Perfume Masculino 100ml - Beleza Que Só na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mseowmvxb9xgfa" alt="Intense Men Perfume Masculino 100ml - Beleza Que Só" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -883,7 +892,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48518033982" data-vc-product-category="perfume" data-vc-product-name="KIT 2 BODY SPLASH MASCULINO ZAHAD + NUIT ABSOLUE CÍTRICO AMADEIRADO ESPECIADO" data-vc-product-sales="1077" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7KzEBZQk1g" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT 2 BODY SPLASH MASCULINO ZAHAD + NUIT ABSOLUE CÍTRICO AMADEIRADO ESPECIADO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mukmdt0ecuma8b" alt="KIT 2 BODY SPLASH MASCULINO ZAHAD + NUIT ABSOLUE CÍTRICO AMADEIRADO ESPECIADO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -898,7 +907,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23294955985" data-vc-product-category="perfume" data-vc-product-name="🔥  Perfume Importado e Árabe Masculino e Feminino de 15 ml - ALTA FIXAÇÃO - Inspirações da Nagoia" data-vc-product-sales="1075" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3Vm7jKYcws" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 🔥  Perfume Importado e Árabe Masculino e Feminino de 15 ml - ALTA FIXAÇÃO - Inspirações da Nagoia na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mvp5y2mm3fnmc2" alt="🔥  Perfume Importado e Árabe Masculino e Feminino de 15 ml - ALTA FIXAÇÃO - Inspirações da Nagoia" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -913,7 +922,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58254764131" data-vc-product-category="perfume" data-vc-product-name="Kit 02 Perfumes Masculinos Árabes 100ml" data-vc-product-sales="1026" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3B9fDugbTr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 02 Perfumes Masculinos Árabes 100ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mkds4vbr4a9s4e" alt="Kit 02 Perfumes Masculinos Árabes 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -928,7 +937,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="56867593189" data-vc-product-category="perfume" data-vc-product-name="Queridinhos Brand collection Lançamento Barato Feminino Masculino Original Barato 25 ML" data-vc-product-sales="1313" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5LDluhReE3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Queridinhos Brand collection Lançamento Barato Feminino Masculino Original Barato 25 ML na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-msvpdmxtz4sne3" alt="Queridinhos Brand collection Lançamento Barato Feminino Masculino Original Barato 25 ML" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -943,7 +952,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="55156662944" data-vc-product-category="perfume" data-vc-product-name="Perfumes Importados Brand Collection 25 ml Miniaturas  Luxo Feminino e Masculino Envio Imediato" data-vc-product-sales="1279" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4VeevAUouy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfumes Importados Brand Collection 25 ml Miniaturas  Luxo Feminino e Masculino Envio Imediato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mt72axezhipw1f" alt="Perfumes Importados Brand Collection 25 ml Miniaturas  Luxo Feminino e Masculino Envio Imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -958,7 +967,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23994304314" data-vc-product-category="perfume" data-vc-product-name="Perfume Importados Feminino E Masculino 30ML" data-vc-product-sales="1798" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6VPjIqNCrA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Importados Feminino E Masculino 30ML na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mddb35uq4rnl31" alt="Perfume Importados Feminino E Masculino 30ML" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -973,7 +982,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262884933" data-vc-product-category="perfume" data-vc-product-name="Kit 5 Perfumes Masculinos 100ml | Fragrâncias Variadas de Alta Fixação | Ideal para Present" data-vc-product-sales="877" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/60Tqb7VojY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 Perfumes Masculinos 100ml | Fragrâncias Variadas de Alta Fixação | Ideal para Present na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-mppt57q4o3k078" alt="Kit 5 Perfumes Masculinos 100ml | Fragrâncias Variadas de Alta Fixação | Ideal para Present" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -988,7 +997,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58265061170" data-vc-product-category="perfume" data-vc-product-name="Perfume Masculino 100ml Fragrância Amadeirada Marcante" data-vc-product-sales="984" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/40imDRdQmq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Masculino 100ml Fragrância Amadeirada Marcante na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mw0us7t61p8j4f" alt="Perfume Masculino 100ml Fragrância Amadeirada Marcante" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1003,7 +1012,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22798465103" data-vc-product-category="perfume" data-vc-product-name="Perfume Attracione Feminino by Attracione Woman Mulher" data-vc-product-sales="1744" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6fj9V9MZWB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Attracione Feminino by Attracione Woman Mulher na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m9g8de45a3w911" alt="Perfume Attracione Feminino by Attracione Woman Mulher" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1018,7 +1027,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58213648255" data-vc-product-category="perfume" data-vc-product-name="Perfume Árabe Sabah Al Ward Feminino Embalagem Vidro" data-vc-product-sales="1553" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/60TShvP6s7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Árabe Sabah Al Ward Feminino Embalagem Vidro na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l8-mq7w8n3mxgjm7c" alt="Perfume Árabe Sabah Al Ward Feminino Embalagem Vidro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1033,7 +1042,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22499513376" data-vc-product-category="perfume" data-vc-product-name="KIT COM 2 BODY SPLASH MASCULINO VIBRATION + BLUNN 200ML - PRIMACIAL CÍTRICO FRESCO" data-vc-product-sales="851" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/70MNmxS0hi" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT COM 2 BODY SPLASH MASCULINO VIBRATION + BLUNN 200ML - PRIMACIAL CÍTRICO FRESCO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l8-mukmdt0ebg1u7c" alt="KIT COM 2 BODY SPLASH MASCULINO VIBRATION + BLUNN 200ML - PRIMACIAL CÍTRICO FRESCO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1048,7 +1057,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23493006524" data-vc-product-category="perfume" data-vc-product-name="Perfume Brand Collection Femininos e Masculino - 25ml" data-vc-product-sales="680" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qe3a20oSv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Brand Collection Femininos e Masculino - 25ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lvelfqi2cg8745" alt="Perfume Brand Collection Femininos e Masculino - 25ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1063,7 +1072,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20498269899" data-vc-product-category="perfume" data-vc-product-name="1 Kit feminino Body Splash Florat Red com gliter 200Ml + 1 Hidratante Corporal Florat Red 200ML" data-vc-product-sales="1066" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4B1oWYW5aw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1 Kit feminino Body Splash Florat Red com gliter 200Ml + 1 Hidratante Corporal Florat Red 200ML na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mmf69ukpd53431" alt="1 Kit feminino Body Splash Florat Red com gliter 200Ml + 1 Hidratante Corporal Florat Red 200ML" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1078,7 +1087,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="53315975900" data-vc-product-category="perfume" data-vc-product-name="Body Splash Feminino Árabe Ayr 200ml Perfumes Fragrância Floral e Gourmand Orquídea e Tangerina" data-vc-product-sales="1035" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/3LShX1ZGHr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Feminino Árabe Ayr 200ml Perfumes Fragrância Floral e Gourmand Orquídea e Tangerina na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82595-mruqi320mio451" alt="Body Splash Feminino Árabe Ayr 200ml Perfumes Fragrância Floral e Gourmand Orquídea e Tangerina" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1093,7 +1102,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40336326149" data-vc-product-category="perfume" data-vc-product-name="Kit 7 Body Splash Feminino Shakan 60ml Perfume Feminino Fragrâncias Doces Florais Kit Presente Beleza Perfumaria" data-vc-product-sales="883" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/30pr8PaWxp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 7 Body Splash Feminino Shakan 60ml Perfume Feminino Fragrâncias Doces Florais Kit Presente Beleza Perfumaria na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-muxlqm6vdqte47" alt="Kit 7 Body Splash Feminino Shakan 60ml Perfume Feminino Fragrâncias Doces Florais Kit Presente Beleza Perfumaria" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1108,7 +1117,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58206936831" data-vc-product-category="perfume" data-vc-product-name="Perfume 100 Ml Men Masculino 100ml Aroma Amadeirado Sofisticado Longa Duração" data-vc-product-sales="1587" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/gSKFJq7Y0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume 100 Ml Men Masculino 100ml Aroma Amadeirado Sofisticado Longa Duração na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mwftmm6prhtt1b" alt="Perfume 100 Ml Men Masculino 100ml Aroma Amadeirado Sofisticado Longa Duração" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1123,7 +1132,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58259652698" data-vc-product-category="perfume" data-vc-product-name="Perfume Importados Masculino 30ML VL3006-2" data-vc-product-sales="1350" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8VBIE4pz3S" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Importados Masculino 30ML VL3006-2 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mh-mnk0vaab629ted" alt="Perfume Importados Masculino 30ML VL3006-2" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1138,7 +1147,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23193261357" data-vc-product-category="perfume" data-vc-product-name="Perfume Sedutor Masculino Intense Men 100ml" data-vc-product-sales="692" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5VXa0CXikX" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Sedutor Masculino Intense Men 100ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meywbha2u96u79" alt="Perfume Sedutor Masculino Intense Men 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1153,7 +1162,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262141857" data-vc-product-category="perfume" data-vc-product-name="Perfumes Brand Collection 25ml - Fragrâncias femininas" data-vc-product-sales="1153" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3g5XvdXzbt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfumes Brand Collection 25ml - Fragrâncias femininas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mp8hcrfrghkx45" alt="Perfumes Brand Collection 25ml - Fragrâncias femininas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1168,7 +1177,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58215428507" data-vc-product-category="perfume" data-vc-product-name="Kit com 3 Body Splash Masculino 200ml Premium" data-vc-product-sales="1839" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/AKcpl5FJwY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit com 3 Body Splash Masculino 200ml Premium na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mrd2674d3abq1a" alt="Kit com 3 Body Splash Masculino 200ml Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1183,7 +1192,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58258338349" data-vc-product-category="perfume" data-vc-product-name="Barbie Sunshine Desodorante Colônia Feminina 25ml - Jequiti" data-vc-product-sales="1228" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/50avW5Suu1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Barbie Sunshine Desodorante Colônia Feminina 25ml - Jequiti na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820ly-mqyuxvz1girp31" alt="Barbie Sunshine Desodorante Colônia Feminina 25ml - Jequiti" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1198,7 +1207,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58260732637" data-vc-product-category="perfume" data-vc-product-name="Kit Masculino 4 Body Splash Kayrox + Essencia + Madeira + Arabe 60ml" data-vc-product-sales="1542" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6fjXOLTHNc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Masculino 4 Body Splash Kayrox + Essencia + Madeira + Arabe 60ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825av-mtfbhihhqsjlab" alt="Kit Masculino 4 Body Splash Kayrox + Essencia + Madeira + Arabe 60ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1213,7 +1222,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21699716896" data-vc-product-category="perfume" data-vc-product-name="Kit 4 Perfumes Masculinos 100ml Aromas Sofisticados Amadeirados Marcante Intenso Uso Diario" data-vc-product-sales="856" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6AnGnQVBOb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 4 Perfumes Masculinos 100ml Aromas Sofisticados Amadeirados Marcante Intenso Uso Diario na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mg-mp9degen5qf786" alt="Kit 4 Perfumes Masculinos 100ml Aromas Sofisticados Amadeirados Marcante Intenso Uso Diario" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1228,7 +1237,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58259339979" data-vc-product-category="perfume" data-vc-product-name="Kit 5 Bodysplash Masculinos de Grife Perfumes Famosos 60ml" data-vc-product-sales="1475" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/4Vf2oMbWlz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 Bodysplash Masculinos de Grife Perfumes Famosos 60ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258i-mtefm655hzpkbd" alt="Kit 5 Bodysplash Masculinos de Grife Perfumes Famosos 60ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1243,7 +1252,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58207262735" data-vc-product-category="perfume" data-vc-product-name="Body Splash Feminino 200ml Melive Pós Banho Doce, Floral e Suave Para o Dia a Dia" data-vc-product-sales="569" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1BOMmo3Loj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Feminino 200ml Melive Pós Banho Doce, Floral e Suave Para o Dia a Dia na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-mu2rzj2x9w5da5" alt="Body Splash Feminino 200ml Melive Pós Banho Doce, Floral e Suave Para o Dia a Dia" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1258,7 +1267,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22899518755" data-vc-product-category="perfume" data-vc-product-name="Perfume Importado Nyc Scents Brao Hero  30ml - Masculino Nyc No008 Dourado Amadeirado" data-vc-product-sales="1001" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4LLcc3cA6w" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Importado Nyc Scents Brao Hero  30ml - Masculino Nyc No008 Dourado Amadeirado na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824j2-mpnzljnm1e6nd3" alt="Perfume Importado Nyc Scents Brao Hero  30ml - Masculino Nyc No008 Dourado Amadeirado" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1273,7 +1282,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58256213399" data-vc-product-category="perfume" data-vc-product-name="Kit 03 Body Splash Arabe Feminino e Masculino Face Beautiful 200ml" data-vc-product-sales="1112" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3qOy7wXMGu" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 03 Body Splash Arabe Feminino e Masculino Face Beautiful 200ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mlf726kpx5omd1" alt="Kit 03 Body Splash Arabe Feminino e Masculino Face Beautiful 200ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1288,7 +1297,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23594826061" data-vc-product-category="perfume" data-vc-product-name="Kit 2 perfumes masculino 100ml cada" data-vc-product-sales="1523" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/4B2CPkcnRt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 perfumes masculino 100ml cada na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mk8g5qsi6uww3d" alt="Kit 2 perfumes masculino 100ml cada" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1303,7 +1312,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22594956433" data-vc-product-category="perfume" data-vc-product-name="kIT 5 PERFUMES MASCULINO IMPORTADO 100ML" data-vc-product-sales="582" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5fr0CVX5Pa" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kIT 5 PERFUMES MASCULINO IMPORTADO 100ML na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820l5-mnn4nysqku851d" alt="kIT 5 PERFUMES MASCULINO IMPORTADO 100ML" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1318,7 +1327,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261784784" data-vc-product-category="perfume" data-vc-product-name="Perfume Árabe Feminino From By Sabah Arabic Collection 25 ml Alta Fixação Eau de Parfum Intenso Oriental" data-vc-product-sales="904" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3B9HKiZtcq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Árabe Feminino From By Sabah Arabic Collection 25 ml Alta Fixação Eau de Parfum Intenso Oriental na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-mrc9jlbohzwk96" alt="Perfume Árabe Feminino From By Sabah Arabic Collection 25 ml Alta Fixação Eau de Parfum Intenso Oriental" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1333,7 +1342,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22698707921" data-vc-product-category="perfume" data-vc-product-name="Kit com 4 Perfumes Árabes Masculinos 100ml Cada Alta Fixação Importados" data-vc-product-sales="1224" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/6q2xaeSe2f" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit com 4 Perfumes Árabes Masculinos 100ml Cada Alta Fixação Importados na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-mr1s244nilfr94" alt="Kit com 4 Perfumes Árabes Masculinos 100ml Cada Alta Fixação Importados" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1348,7 +1357,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22698962192" data-vc-product-category="perfume" data-vc-product-name="Perfume De Cabelo Feminino Fragrância Luxuosa Xo Frizz Protetor Térmico" data-vc-product-sales="739" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4fy9nukdWG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume De Cabelo Feminino Fragrância Luxuosa Xo Frizz Protetor Térmico na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mnlu93gvyvpee7" alt="Perfume De Cabelo Feminino Fragrância Luxuosa Xo Frizz Protetor Térmico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1363,7 +1372,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47367852291" data-vc-product-category="perfume" data-vc-product-name="Body Splash Masculino Shakan 60ml Sedução Fragrância Marcante Perfume Corporal para o Dia a Dia e Presente Masculino" data-vc-product-sales="544" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/7AfnzGRNMl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Masculino Shakan 60ml Sedução Fragrância Marcante Perfume Corporal para o Dia a Dia e Presente Masculino na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m6-mvg1uz8vrnr738" alt="Body Splash Masculino Shakan 60ml Sedução Fragrância Marcante Perfume Corporal para o Dia a Dia e Presente Masculino" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1378,7 +1387,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49018633752" data-vc-product-category="perfume" data-vc-product-name="Presente inspiração Lilli – Perfume + Hidratante + Body Splash | Toque Fino e Feminino" data-vc-product-sales="628" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3qP2oNnoD1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Presente inspiração Lilli – Perfume + Hidratante + Body Splash | Toque Fino e Feminino na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-mtr4cio5wtts95" alt="Presente inspiração Lilli – Perfume + Hidratante + Body Splash | Toque Fino e Feminino" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1393,7 +1402,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48366309337" data-vc-product-category="perfume" data-vc-product-name="Kit 2 Perfumes Candy Land Pipoca Doce Jequiti 25ml Original – Fragrância Feminina Gourmand Doce com Notas de Caramelo e" data-vc-product-sales="888" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2BGk8sdhek" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Perfumes Candy Land Pipoca Doce Jequiti 25ml Original – Fragrância Feminina Gourmand Doce com Notas de Caramelo e na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mu0uty13l88w36" alt="Kit 2 Perfumes Candy Land Pipoca Doce Jequiti 25ml Original – Fragrância Feminina Gourmand Doce com Notas de Caramelo e" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1408,7 +1417,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="51016486272" data-vc-product-category="perfume" data-vc-product-name="Kit Body Splash Similar Feminino Virgínia VF Golden Liberté Obsessed Água de Colônia pós banho" data-vc-product-sales="547" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/4LLJPIluCA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Body Splash Similar Feminino Virgínia VF Golden Liberté Obsessed Água de Colônia pós banho na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820li-ms7d3g0o5uys3c" alt="Kit Body Splash Similar Feminino Virgínia VF Golden Liberté Obsessed Água de Colônia pós banho" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1423,7 +1432,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23598855204" data-vc-product-category="perfume" data-vc-product-name="Perfume Touti VIP - Masculino e Feminino - Eua Parfum - 50ml" data-vc-product-sales="753" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3VmCPlp4sv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Touti VIP - Masculino e Feminino - Eua Parfum - 50ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825aj-muvahaae8b2i12" alt="Perfume Touti VIP - Masculino e Feminino - Eua Parfum - 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1438,7 +1447,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20197977086" data-vc-product-category="perfume" data-vc-product-name="Body Splash SOUL TRADICIONAL FEMININO 200ml - Perfume Colonia Desodorante Corporal - Alta Fixação" data-vc-product-sales="836" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/20xJwZeKzj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash SOUL TRADICIONAL FEMININO 200ml - Perfume Colonia Desodorante Corporal - Alta Fixação na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-moo4mk5ujxts9d" alt="Body Splash SOUL TRADICIONAL FEMININO 200ml - Perfume Colonia Desodorante Corporal - Alta Fixação" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1453,7 +1462,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216299080" data-vc-product-category="perfume" data-vc-product-name="Perfume Masculino 100ml Fragrância Marcante Amadeirada Sofisticada Longa Duração" data-vc-product-sales="440" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/AUwV08d2bj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Masculino 100ml Fragrância Marcante Amadeirada Sofisticada Longa Duração na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258w-mrxluvn77mdg62" alt="Perfume Masculino 100ml Fragrância Marcante Amadeirada Sofisticada Longa Duração" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1468,7 +1477,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58217959767" data-vc-product-category="perfume" data-vc-product-name="Perfume Feminino Brand Collection EDP 25 ml – Fragrâncias Variadas | Original | Envio Rápido | A partir de R$ 39.99" data-vc-product-sales="646" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gS6Bt5Fpe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Feminino Brand Collection EDP 25 ml – Fragrâncias Variadas | Original | Envio Rápido | A partir de R$ 39.99 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lq-mu2bbfcisjk3a4" alt="Perfume Feminino Brand Collection EDP 25 ml – Fragrâncias Variadas | Original | Envio Rápido | A partir de R$ 39.99" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1483,7 +1492,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="46917900216" data-vc-product-category="perfume" data-vc-product-name="Dupla Body Splash Feminino Dream + Deleite 100ml Infantil" data-vc-product-sales="819" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2LaALBd4Jl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Dupla Body Splash Feminino Dream + Deleite 100ml Infantil na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mt5rutqxefphee" alt="Dupla Body Splash Feminino Dream + Deleite 100ml Infantil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1498,7 +1507,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58258076775" data-vc-product-category="perfume" data-vc-product-name="Perfume Masculino  SAUVOO tampa magnetica cheiro de presença homem cheiroso presente de natal  100ml Fixação Forte" data-vc-product-sales="333" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9KkIZFJ7yO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume Masculino  SAUVOO tampa magnetica cheiro de presença homem cheiroso presente de natal  100ml Fixação Forte na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mvvvw21ga3gj3b" alt="Perfume Masculino  SAUVOO tampa magnetica cheiro de presença homem cheiroso presente de natal  100ml Fixação Forte" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1513,7 +1522,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58253921897" data-vc-product-category="perfume" data-vc-product-name="Body Splash Árabe Soul Feminino 200ml - Perfume Corporal Refrescante Leve Sensual Desodorante Diario" data-vc-product-sales="673" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWzDuB8Bb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Árabe Soul Feminino 200ml - Perfume Corporal Refrescante Leve Sensual Desodorante Diario na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ly-msk3hj2diepyc5" alt="Body Splash Árabe Soul Feminino 200ml - Perfume Corporal Refrescante Leve Sensual Desodorante Diario" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1528,7 +1537,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23599161674" data-vc-product-category="perfume" data-vc-product-name="Perfume 212 Vip Men Black Masculino Eau de Parfum 100ml.XHL_ELETRONICOS" data-vc-product-sales="797" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/LpaV4L4d8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume 212 Vip Men Black Masculino Eau de Parfum 100ml.XHL_ELETRONICOS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mgtd42rm835s84" alt="Perfume 212 Vip Men Black Masculino Eau de Parfum 100ml.XHL_ELETRONICOS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1543,7 +1552,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22495192165" data-vc-product-category="perfume" data-vc-product-name="Kit de 2 Até 3 Body Splash Masculino Malbeck Essencialle Magnata Árabe 200ml Longa Duração Cheiroso" data-vc-product-sales="880" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/7KzKpvuQQ9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit de 2 Até 3 Body Splash Masculino Malbeck Essencialle Magnata Árabe 200ml Longa Duração Cheiroso na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-msdndfc0jv2f05" alt="Kit de 2 Até 3 Body Splash Masculino Malbeck Essencialle Magnata Árabe 200ml Longa Duração Cheiroso" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1558,7 +1567,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58256934097" data-vc-product-category="perfume" data-vc-product-name="Perfume 100 ml Masculino Forman Perfume Masculino com Feromônios Ativados Envio Imediato" data-vc-product-sales="580" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7AfvzD9Gga" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Perfume 100 ml Masculino Forman Perfume Masculino com Feromônios Ativados Envio Imediato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mwghc1mez66a06" alt="Perfume 100 ml Masculino Forman Perfume Masculino com Feromônios Ativados Envio Imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1573,7 +1582,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58205176859" data-vc-product-category="perfume" data-vc-product-name="Body Splash moda Feminina com Brilho 200ml Pós Banho | Fragrância Suave | Kit 1, 2 ou 3 Unidades bruma corporal" data-vc-product-sales="621" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/4fyBRCzkcH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash moda Feminina com Brilho 200ml Pós Banho | Fragrância Suave | Kit 1, 2 ou 3 Unidades bruma corporal na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-ms4krd59evic17" alt="Body Splash moda Feminina com Brilho 200ml Pós Banho | Fragrância Suave | Kit 1, 2 ou 3 Unidades bruma corporal" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1588,7 +1597,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261277448" data-vc-product-category="perfume" data-vc-product-name="01 Ou 02 Perfumes Femininos Liillly Luxo Elegância Feminina Atração e Poder Pronta Entrega" data-vc-product-sales="607" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/3g5cc4oRXy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 01 Ou 02 Perfumes Femininos Liillly Luxo Elegância Feminina Atração e Poder Pronta Entrega na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823qo-molt4vlm2j9o54" alt="01 Ou 02 Perfumes Femininos Liillly Luxo Elegância Feminina Atração e Poder Pronta Entrega" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1603,7 +1612,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263436700" data-vc-product-category="perfume" data-vc-product-name="PERFUMES MASCULINOS IMPORTADO PREMIUM DURADOURO ENVIO RAPIDO" data-vc-product-sales="603" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/9KkPDbmoMj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver PERFUMES MASCULINOS IMPORTADO PREMIUM DURADOURO ENVIO RAPIDO na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825b4-mq3p7kyp94i64e" alt="PERFUMES MASCULINOS IMPORTADO PREMIUM DURADOURO ENVIO RAPIDO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>

@@ -36,13 +36,22 @@ document.addEventListener('click',function(event){
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   });
 });
@@ -58,7 +67,7 @@ document.addEventListener('click',function(event){
 <li>Confira bateria, peças de reposição e facilidade de manutenção.</li>
 <li>Para produtos de aplicação, siga o rótulo e as orientações técnicas do fabricante.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/guia-produtos-rurais.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>123 itens com imagem e link de oferta</p></div><div class="products">
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20098032388" data-vc-product-category="agro" data-vc-product-name="Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas" data-vc-product-sales="6017" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7pv4qKhPJV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-msvlad4hbuh2ad" alt="Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -73,7 +82,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22319639419" data-vc-product-category="agro" data-vc-product-name="Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água" data-vc-product-sales="5473" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7KyoFPjJKQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-23010-d9jrkqt7hlmv40" alt="Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -88,7 +97,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23094819028" data-vc-product-category="agro" data-vc-product-name="Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES" data-vc-product-sales="2171" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VPhFsmU1N" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES na loja">
     <img src="https://cf.shopee.com.br/file/br-11134211-81zu8-mko49067g6iqb6" alt="Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -103,7 +112,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58218239398" data-vc-product-category="agro" data-vc-product-name="Fixador de Tubo para Irrigação Grampo para Mangueira em PLA Rega em Vasos Hortas Jardins e Canteiros" data-vc-product-sales="4547" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/20xKlDqOjt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fixador de Tubo para Irrigação Grampo para Mangueira em PLA Rega em Vasos Hortas Jardins e Canteiros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-mt720jxg0vlz0e" alt="Fixador de Tubo para Irrigação Grampo para Mangueira em PLA Rega em Vasos Hortas Jardins e Canteiros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -118,7 +127,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23894093222" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim Anti Torção Não Dobra Reforçada 5 a 50 Metros" data-vc-product-sales="5039" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7VIERiifzT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim Anti Torção Não Dobra Reforçada 5 a 50 Metros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mk1d3qtagjcxdc" alt="Mangueira Jardim Anti Torção Não Dobra Reforçada 5 a 50 Metros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -133,7 +142,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23797173395" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim Reforçada Trançada Completa 05/10/15/20/25/30/35/50 Metros" data-vc-product-sales="4794" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2VtbM8oUj0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim Reforçada Trançada Completa 05/10/15/20/25/30/35/50 Metros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mldkkkytkpona7" alt="Mangueira Jardim Reforçada Trançada Completa 05/10/15/20/25/30/35/50 Metros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -148,7 +157,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58257048718" data-vc-product-category="agro" data-vc-product-name="Jardim Weeder Ancinho Ferramentas Manual Erva Daninha Grama Enraizamento Pá Metal Afrouxamento Escavação Do Solo Ferrame" data-vc-product-sales="2223" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4Veqe5n52l" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Jardim Weeder Ancinho Ferramentas Manual Erva Daninha Grama Enraizamento Pá Metal Afrouxamento Escavação Do Solo Ferrame na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mm7burf1nax208" alt="Jardim Weeder Ancinho Ferramentas Manual Erva Daninha Grama Enraizamento Pá Metal Afrouxamento Escavação Do Solo Ferrame" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -163,7 +172,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58255730048" data-vc-product-category="agro" data-vc-product-name="Snow Foam Pressão Manual 2l Profissional Pulverizador Preto Lavagem Lavar Carro Horta" data-vc-product-sales="1647" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/BVhLkh2WS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Pressão Manual 2l Profissional Pulverizador Preto Lavagem Lavar Carro Horta na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825zo-ml3sqisreosk78" alt="Snow Foam Pressão Manual 2l Profissional Pulverizador Preto Lavagem Lavar Carro Horta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -178,7 +187,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23697904032" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim Trançada Reforçada Flexível Antidobra 5 a 50 Metros Quintal Carro Calçada" data-vc-product-sales="2221" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/6L6H3Zn7MK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim Trançada Reforçada Flexível Antidobra 5 a 50 Metros Quintal Carro Calçada na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mh80m7imxb0k62" alt="Mangueira de Jardim Trançada Reforçada Flexível Antidobra 5 a 50 Metros Quintal Carro Calçada" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -193,7 +202,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="13239354529" data-vc-product-category="agro" data-vc-product-name="Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime" data-vc-product-sales="870" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/70M1UJH1fD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820li-mujpqrbogf0jf7" alt="Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -208,7 +217,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23193503682" data-vc-product-category="agro" data-vc-product-name="Pulverizador Manual Pressão 1 Lt Jardinagem Multiuso" data-vc-product-sales="2354" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5VXA42qI39" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Manual Pressão 1 Lt Jardinagem Multiuso na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-muxumv5bycqq65" alt="Pulverizador Manual Pressão 1 Lt Jardinagem Multiuso" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -223,7 +232,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19597686178" data-vc-product-category="agro" data-vc-product-name="Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros" data-vc-product-sales="1627" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1CH9RhfrR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-mutlge8e0ao054" alt="Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -238,7 +247,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21397996993" data-vc-product-category="agro" data-vc-product-name="Pulverizador Agrícola Lateral Manual 5 Litros Borrifador Com Compressão Prévia Profissional Branco" data-vc-product-sales="1398" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4qHWuKPH3Q" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Agrícola Lateral Manual 5 Litros Borrifador Com Compressão Prévia Profissional Branco na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf4ehhcbo0lh32" alt="Pulverizador Agrícola Lateral Manual 5 Litros Borrifador Com Compressão Prévia Profissional Branco" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -253,7 +262,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="29931024626" data-vc-product-category="agro" data-vc-product-name="1800W Mini Motosserra Poda Jardinagem 2 Baterias 4 Polegadas" data-vc-product-sales="1801" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2BGk8t8V7v" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1800W Mini Motosserra Poda Jardinagem 2 Baterias 4 Polegadas na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mu4jlc7wyayp32" alt="1800W Mini Motosserra Poda Jardinagem 2 Baterias 4 Polegadas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -268,7 +277,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23098130556" data-vc-product-category="agro" data-vc-product-name="Snow Foam Pulverizador Manual Borrifador Alta Pressão 2 Litros Espuma Automotivo Lavagem Carro Moto" data-vc-product-sales="1268" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3g5vosHd07" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Pulverizador Manual Borrifador Alta Pressão 2 Litros Espuma Automotivo Lavagem Carro Moto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mvc33eku9fcz29" alt="Snow Foam Pulverizador Manual Borrifador Alta Pressão 2 Litros Espuma Automotivo Lavagem Carro Moto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -283,7 +292,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="26829651693" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim Trançada Reforçada 5 10 15 20 25 30 50 Metros Completa Esguicho Antitorção Verde" data-vc-product-sales="1807" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/W8W9pEqVd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim Trançada Reforçada 5 10 15 20 25 30 50 Metros Completa Esguicho Antitorção Verde na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mg2g1m13noqt9a" alt="Mangueira Jardim Trançada Reforçada 5 10 15 20 25 30 50 Metros Completa Esguicho Antitorção Verde" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -298,7 +307,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58256560745" data-vc-product-category="agro" data-vc-product-name="Mangueira Magica 15M/30M Com Gatilho 7 Tipos Jatos" data-vc-product-sales="3089" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5fqaGLpei8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Magica 15M/30M Com Gatilho 7 Tipos Jatos na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81ztv-mmjqb5n246iu06" alt="Mangueira Magica 15M/30M Com Gatilho 7 Tipos Jatos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -313,7 +322,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216466145" data-vc-product-category="agro" data-vc-product-name="Kit 4 Ferramentas de Jardinagem Para Vasos Horta Jardim Plantas Flores Aço Carbono Cabo Madeira kit 4" data-vc-product-sales="1259" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4VegViQXjS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 4 Ferramentas de Jardinagem Para Vasos Horta Jardim Plantas Flores Aço Carbono Cabo Madeira kit 4 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-ms1q51emry87e9" alt="Kit 4 Ferramentas de Jardinagem Para Vasos Horta Jardim Plantas Flores Aço Carbono Cabo Madeira kit 4" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -328,7 +337,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58208063237" data-vc-product-category="agro" data-vc-product-name="1 ou 2 Pulverizador de Pressão 1,5L Borrifador Manual Jardim Limpeza" data-vc-product-sales="1113" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LT5QGItg1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1 ou 2 Pulverizador de Pressão 1,5L Borrifador Manual Jardim Limpeza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mmj8ss6dczk694" alt="1 ou 2 Pulverizador de Pressão 1,5L Borrifador Manual Jardim Limpeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -343,7 +352,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="57253373766" data-vc-product-category="agro" data-vc-product-name="Mangueira De Jardim AcquaSlim Anti Torção Chata Preta Dupla Camada - 05 a 40 Metros" data-vc-product-sales="2385" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/5qA0Sep1NB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira De Jardim AcquaSlim Anti Torção Chata Preta Dupla Camada - 05 a 40 Metros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lf-mvi0k8wtul8hcf" alt="Mangueira De Jardim AcquaSlim Anti Torção Chata Preta Dupla Camada - 05 a 40 Metros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -358,7 +367,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="46708139953" data-vc-product-category="agro" data-vc-product-name="Bomba Costal Pulverizador Veneno Agrícola Manual 20 Litros Speedmax Resistente Com Alça" data-vc-product-sales="980" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/80EwYqsW3B" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba Costal Pulverizador Veneno Agrícola Manual 20 Litros Speedmax Resistente Com Alça na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mok3duqjd1j9bd" alt="Bomba Costal Pulverizador Veneno Agrícola Manual 20 Litros Speedmax Resistente Com Alça" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -373,7 +382,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58207052294" data-vc-product-category="agro" data-vc-product-name="Snow Foam Pulverizador Manual Alta Pressão Borrifador Espuma 2 Litros Lavagem Automotiva" data-vc-product-sales="836" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1W1gHcS18Z" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Pulverizador Manual Alta Pressão Borrifador Espuma 2 Litros Lavagem Automotiva na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8262o-mlxh94sjdi4v0f" alt="Snow Foam Pulverizador Manual Alta Pressão Borrifador Espuma 2 Litros Lavagem Automotiva" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -388,7 +397,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43725204228" data-vc-product-category="agro" data-vc-product-name="Mangueira Antitorção Jardim Reforçada com Esguicho Pistola Não Dobra" data-vc-product-sales="2559" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5LDjrjqvO6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Antitorção Jardim Reforçada com Esguicho Pistola Não Dobra na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mg2kp89ficqtb3" alt="Mangueira Antitorção Jardim Reforçada com Esguicho Pistola Não Dobra" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -403,7 +412,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23998275186" data-vc-product-category="agro" data-vc-product-name="Mangueira Antitorção Resistente e Reforçada Preta para Jardim" data-vc-product-sales="2481" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/9pg9E0ZnG5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Antitorção Resistente e Reforçada Preta para Jardim na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m71artsdtzs7dc" alt="Mangueira Antitorção Resistente e Reforçada Preta para Jardim" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -418,7 +427,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23397127285" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim Trançada Grafite 7/16 (Kit Completo) - 10m à 50m Reforçada Trançada Resistente" data-vc-product-sales="776" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/40iP8timgT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim Trançada Grafite 7/16 (Kit Completo) - 10m à 50m Reforçada Trançada Resistente na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mpbhgbss6ps3db" alt="Mangueira de Jardim Trançada Grafite 7/16 (Kit Completo) - 10m à 50m Reforçada Trançada Resistente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -433,7 +442,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19899558340" data-vc-product-category="agro" data-vc-product-name="Pulverizador Agrícola Lateral Manual 5 Litros De Compressão Prévia Borrifador Jato Regulável Stuart" data-vc-product-sales="1165" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7VII5EF7eC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Agrícola Lateral Manual 5 Litros De Compressão Prévia Borrifador Jato Regulável Stuart na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf4ehhcbo0lh32" alt="Pulverizador Agrícola Lateral Manual 5 Litros De Compressão Prévia Borrifador Jato Regulável Stuart" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -448,7 +457,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21199206425" data-vc-product-category="agro" data-vc-product-name="Pulverizador Manual 5 Litros Bomba Mangueira Aspersor Jardinagem Hortas Gramas" data-vc-product-sales="1316" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3g5ZWBTiQN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Manual 5 Litros Bomba Mangueira Aspersor Jardinagem Hortas Gramas na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-821fu-mh6frilkgzke8d" alt="Pulverizador Manual 5 Litros Bomba Mangueira Aspersor Jardinagem Hortas Gramas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -463,7 +472,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58221274992" data-vc-product-category="agro" data-vc-product-name="Mangueira Mágica 15M 30M 45M Flexível 7 funções Jato Irrigação para Jardim Lavagem de Carro" data-vc-product-sales="1883" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2gD1YRnrO5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Mágica 15M 30M 45M Flexível 7 funções Jato Irrigação para Jardim Lavagem de Carro na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l4-muxl6szwjz0gd9" alt="Mangueira Mágica 15M 30M 45M Flexível 7 funções Jato Irrigação para Jardim Lavagem de Carro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -478,7 +487,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23593193885" data-vc-product-category="agro" data-vc-product-name="Esguicho Bocal De Mangueira Jardim Pistola Spray Água Alta Pressão Bico Limpeza Quintal Pistola Pulverização Ajustável" data-vc-product-sales="1975" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWRkknE36" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Esguicho Bocal De Mangueira Jardim Pistola Spray Água Alta Pressão Bico Limpeza Quintal Pistola Pulverização Ajustável na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825az-mrvym9c1lxxkfa" alt="Esguicho Bocal De Mangueira Jardim Pistola Spray Água Alta Pressão Bico Limpeza Quintal Pistola Pulverização Ajustável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -493,7 +502,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252524509" data-vc-product-category="agro" data-vc-product-name="Mangueira De Jardim Trançada Tripla-Camada" data-vc-product-sales="1968" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/1CFYuGkWY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira De Jardim Trançada Tripla-Camada na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-miuwu2rkbymb23" alt="Mangueira De Jardim Trançada Tripla-Camada" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -508,7 +517,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23394846845" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim Siliconada 50 Metros Laranja Kit Completo Reforçada Resistente Anti Torção" data-vc-product-sales="1948" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/1Lhejtcb9Z" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim Siliconada 50 Metros Laranja Kit Completo Reforçada Resistente Anti Torção na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82593-mr1stfgsb66e07" alt="Mangueira de Jardim Siliconada 50 Metros Laranja Kit Completo Reforçada Resistente Anti Torção" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -523,7 +532,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="27017371894" data-vc-product-category="agro" data-vc-product-name="Serra Dobrável Profissional , Para Jardinagem , Camping , Poda De Galhos" data-vc-product-sales="1169" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/50ax6dOdiV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Serra Dobrável Profissional , Para Jardinagem , Camping , Poda De Galhos na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-7ras8-m5bb3el1383aa2" alt="Serra Dobrável Profissional , Para Jardinagem , Camping , Poda De Galhos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -538,7 +547,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22994866417" data-vc-product-category="agro" data-vc-product-name="Mangueira Retrátil Ajustável 15m / 30m – Compacta e Fácil de Guardar" data-vc-product-sales="1628" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/W8XkMflqY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Retrátil Ajustável 15m / 30m – Compacta e Fácil de Guardar na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m031t1xjx6jt66" alt="Mangueira Retrátil Ajustável 15m / 30m – Compacta e Fácil de Guardar" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -553,7 +562,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22593830465" data-vc-product-category="agro" data-vc-product-name="Mangueira  Jardim 10 a 50 Metros Flexivel Anti-Torção e Anti-Dobras." data-vc-product-sales="2127" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/6AmqrGnkhL" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira  Jardim 10 a 50 Metros Flexivel Anti-Torção e Anti-Dobras. na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mn4b1jspusckc3" alt="Mangueira  Jardim 10 a 50 Metros Flexivel Anti-Torção e Anti-Dobras." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -568,7 +577,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23497845423" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim 50 Metros Lisa Reforçada 5 a 50m 15 20 30 Metros Kit Engate Conector Esguicho" data-vc-product-sales="946" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3qOziUT55O" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim 50 Metros Lisa Reforçada 5 a 50m 15 20 30 Metros Kit Engate Conector Esguicho na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mg2g1m13i2h1c1" alt="Mangueira de Jardim 50 Metros Lisa Reforçada 5 a 50m 15 20 30 Metros Kit Engate Conector Esguicho" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -583,7 +592,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262590034" data-vc-product-category="agro" data-vc-product-name="Bico de Mangueira de Compressão 1/2 + Conector Esguicho – Para Limpeza e Irrigação de Jardim" data-vc-product-sales="1616" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3B9I9MlxNC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bico de Mangueira de Compressão 1/2 + Conector Esguicho – Para Limpeza e Irrigação de Jardim na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824hi-mpjemzqtu4n55c" alt="Bico de Mangueira de Compressão 1/2 + Conector Esguicho – Para Limpeza e Irrigação de Jardim" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -598,7 +607,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201114683" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim 50/30/20/15/10/5 Metros Reforçada Lisa Flexivel Mangueiras Para Quintal Borracha" data-vc-product-sales="1509" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/114oLHdrpb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim 50/30/20/15/10/5 Metros Reforçada Lisa Flexivel Mangueiras Para Quintal Borracha na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhjs53pltzwma4" alt="Mangueira de Jardim 50/30/20/15/10/5 Metros Reforçada Lisa Flexivel Mangueiras Para Quintal Borracha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -613,7 +622,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23197474031" data-vc-product-category="agro" data-vc-product-name="Kit Mini Ferramentas P/jardinagem Vasos 21cm Madeira 169101" data-vc-product-sales="1062" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7KyrsvFkzB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mini Ferramentas P/jardinagem Vasos 21cm Madeira 169101 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-muwhgejr2sjl9e" alt="Kit Mini Ferramentas P/jardinagem Vasos 21cm Madeira 169101" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -628,7 +637,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22598814936" data-vc-product-category="agro" data-vc-product-name="Kit Pulverizador gatilho Borrifador pra Garrafa Pet Reforçado" data-vc-product-sales="1181" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4LLGJPRB4R" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Pulverizador gatilho Borrifador pra Garrafa Pet Reforçado na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdd911hgxd0y95" alt="Kit Pulverizador gatilho Borrifador pra Garrafa Pet Reforçado" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -643,7 +652,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48618401947" data-vc-product-category="agro" data-vc-product-name="Borrifador Pulverizador Manual Multiuso Pratico 25x 8cm Transparente Casa Dona" data-vc-product-sales="507" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gDOd2LR1x" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Borrifador Pulverizador Manual Multiuso Pratico 25x 8cm Transparente Casa Dona na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258x-mtigvvdptwqt8e" alt="Borrifador Pulverizador Manual Multiuso Pratico 25x 8cm Transparente Casa Dona" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -658,7 +667,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="52905088183" data-vc-product-category="agro" data-vc-product-name="Pulverizador Costal Manual Vonder 20L com Alças" data-vc-product-sales="1148" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W1F4ZyV8P" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Costal Manual Vonder 20L com Alças na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825zz-mjshqi8xrdvk21" alt="Pulverizador Costal Manual Vonder 20L com Alças" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -673,7 +682,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21997634046" data-vc-product-category="agro" data-vc-product-name="Pulverizador Borrifador Manual  Pressão Acumulada Inseticida Pesticida 2 litros" data-vc-product-sales="806" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6q2bI0Hf08" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Borrifador Manual  Pressão Acumulada Inseticida Pesticida 2 litros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mo6wu3pgr1fo7a" alt="Pulverizador Borrifador Manual  Pressão Acumulada Inseticida Pesticida 2 litros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -688,7 +697,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22012688887" data-vc-product-category="agro" data-vc-product-name="Pulverizador Para Garrafa Pet Manual Borrifador" data-vc-product-sales="892" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7Ag3226ReA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Para Garrafa Pet Manual Borrifador na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-22120-b209dtjoralv6b" alt="Pulverizador Para Garrafa Pet Manual Borrifador" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -703,7 +712,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22397344432" data-vc-product-category="agro" data-vc-product-name="Kit 2 Prs Luva De Latex Amarela Multiuso Forrada Antiderrapante Impermeável Para Limpeza Louça Faxina Jardinagem Volk" data-vc-product-sales="629" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LSkgoJpUt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Prs Luva De Latex Amarela Multiuso Forrada Antiderrapante Impermeável Para Limpeza Louça Faxina Jardinagem Volk na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rcdb-lrqiod34ujxq6c" alt="Kit 2 Prs Luva De Latex Amarela Multiuso Forrada Antiderrapante Impermeável Para Limpeza Louça Faxina Jardinagem Volk" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -718,7 +727,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263968484" data-vc-product-category="agro" data-vc-product-name="Snow Foam Manual Pulverizador Automotivo Borrifador de Espuma 2 Litros para Lavar Carro e Moto" data-vc-product-sales="1229" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/20xwsXQ77a" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Manual Pulverizador Automotivo Borrifador de Espuma 2 Litros para Lavar Carro e Moto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-mt6uu841aznrd6" alt="Snow Foam Manual Pulverizador Automotivo Borrifador de Espuma 2 Litros para Lavar Carro e Moto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -733,7 +742,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23598916372" data-vc-product-category="agro" data-vc-product-name="Mangueira Mágica 10M/20M Extensível Elástica Flexível 7 funções Jato Jardim Lavagem de Carro" data-vc-product-sales="754" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1gKWhkQAsb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Mágica 10M/20M Extensível Elástica Flexível 7 funções Jato Jardim Lavagem de Carro na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mev9ubutekg234" alt="Mangueira Mágica 10M/20M Extensível Elástica Flexível 7 funções Jato Jardim Lavagem de Carro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -748,7 +757,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22298850633" data-vc-product-category="agro" data-vc-product-name="Pulverizador de Pressão Manual 1,5L Multiuso – Jardim, Limpeza e Automotivo" data-vc-product-sales="1084" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2qWopLKngy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador de Pressão Manual 1,5L Multiuso – Jardim, Limpeza e Automotivo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdovogds2xtl85" alt="Pulverizador de Pressão Manual 1,5L Multiuso – Jardim, Limpeza e Automotivo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -763,7 +772,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261375508" data-vc-product-category="agro" data-vc-product-name="Pulverizador de Espuma de Pressão Manual, 2 Bicos para Lavar Carro e Jardinagem" data-vc-product-sales="762" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/A000wWktzd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador de Espuma de Pressão Manual, 2 Bicos para Lavar Carro e Jardinagem na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-muu9xpbh222q62" alt="Pulverizador de Espuma de Pressão Manual, 2 Bicos para Lavar Carro e Jardinagem" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -778,7 +787,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22298792264" data-vc-product-category="agro" data-vc-product-name="Suporte de Mangueira para Jardim e Lava Jato Plasbohn Até 35m Porta Mangueira Parede com Parafusos" data-vc-product-sales="650" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/70M6DW3Fd3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte de Mangueira para Jardim e Lava Jato Plasbohn Até 35m Porta Mangueira Parede com Parafusos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mvcvs9vm12bn56" alt="Suporte de Mangueira para Jardim e Lava Jato Plasbohn Até 35m Porta Mangueira Parede com Parafusos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -793,7 +802,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="25195366917" data-vc-product-category="agro" data-vc-product-name="Bico Pulverizador De Pesticidas De Alta Pressão Portátil , Irrigação Ajustável , Suprimentos Para Jardim Agrícola" data-vc-product-sales="841" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3Vm8XykghI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bico Pulverizador De Pesticidas De Alta Pressão Portátil , Irrigação Ajustável , Suprimentos Para Jardim Agrícola na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7ravn-madh3rwqf1tf35" alt="Bico Pulverizador De Pesticidas De Alta Pressão Portátil , Irrigação Ajustável , Suprimentos Para Jardim Agrícola" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -808,7 +817,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="53620936931" data-vc-product-category="agro" data-vc-product-name="Snow Foam Pulverizador Manual 2L Alta Pressão com 2 Bicos para Espuma Automotiva Carro Moto Preto" data-vc-product-sales="1016" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOcQIIWv4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Pulverizador Manual 2L Alta Pressão com 2 Bicos para Espuma Automotiva Carro Moto Preto na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825aw-muyvyf9tluroe7" alt="Snow Foam Pulverizador Manual 2L Alta Pressão com 2 Bicos para Espuma Automotiva Carro Moto Preto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -823,7 +832,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22398226733" data-vc-product-category="agro" data-vc-product-name="Afiador Profissional de Facas Aço Tungstênio Pedra Diamantada Lâminas Tesoura Jardinagem Cabo Antiderrapante" data-vc-product-sales="1255" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/30psixWFmJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Afiador Profissional de Facas Aço Tungstênio Pedra Diamantada Lâminas Tesoura Jardinagem Cabo Antiderrapante na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m6ka6g7dxidjdb" alt="Afiador Profissional de Facas Aço Tungstênio Pedra Diamantada Lâminas Tesoura Jardinagem Cabo Antiderrapante" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -838,7 +847,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58255909754" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim Anti Torção Não Dobra Reforçada 05/10/15/20/25/30/35 e 50 Metros Preta Laranja Azul" data-vc-product-sales="1368" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/1qeWka65a3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim Anti Torção Não Dobra Reforçada 05/10/15/20/25/30/35 e 50 Metros Preta Laranja Azul na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-ml6t5dnd49vqb5" alt="Mangueira Jardim Anti Torção Não Dobra Reforçada 05/10/15/20/25/30/35 e 50 Metros Preta Laranja Azul" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -853,7 +862,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23893066429" data-vc-product-category="agro" data-vc-product-name="Borrifador Pulverizador Frasco 500ml Esplendorosa Multiuso Jardinagem Cabelo" data-vc-product-sales="671" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VPktOIvgA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Borrifador Pulverizador Frasco 500ml Esplendorosa Multiuso Jardinagem Cabelo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-muxhg6solxc314" alt="Borrifador Pulverizador Frasco 500ml Esplendorosa Multiuso Jardinagem Cabelo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -868,7 +877,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58205272511" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim 50 Metros Azul Reforçada Lisa Flexível Conector Engate Bico" data-vc-product-sales="1124" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4B1q76RoPM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim 50 Metros Azul Reforçada Lisa Flexível Conector Engate Bico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825af-mr1thwsggjrg70" alt="Mangueira de Jardim 50 Metros Azul Reforçada Lisa Flexível Conector Engate Bico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -883,7 +892,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58218749328" data-vc-product-category="agro" data-vc-product-name="Aspersor de Irrigação 360° 12 Jatos de Plantas Jardim Grama Mangueira - Oferta" data-vc-product-sales="592" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/50awKjeyel" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Aspersor de Irrigação 360° 12 Jatos de Plantas Jardim Grama Mangueira - Oferta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mb-mtforwx4c2ki51" alt="Aspersor de Irrigação 360° 12 Jatos de Plantas Jardim Grama Mangueira - Oferta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -898,7 +907,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22893143878" data-vc-product-category="agro" data-vc-product-name="Snow Foam Pulverizador Espuma Manual 3 Em 1 , 2000ml Profissional Premium - BJB equipamentos" data-vc-product-sales="289" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gKt1DGcuN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Pulverizador Espuma Manual 3 Em 1 , 2000ml Profissional Premium - BJB equipamentos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l5-mvpyrd6cnytefb" alt="Snow Foam Pulverizador Espuma Manual 3 Em 1 , 2000ml Profissional Premium - BJB equipamentos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -913,7 +922,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23094411022" data-vc-product-category="agro" data-vc-product-name="Tesoura De Poda 17,5cm Cabo De Plástico Ponta De Metal Para Jardinagem Plantas 15694" data-vc-product-sales="876" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7fbiHXEUJH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Tesoura De Poda 17,5cm Cabo De Plástico Ponta De Metal Para Jardinagem Plantas 15694 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820m3-mqxwhnzx1m9wa0" alt="Tesoura De Poda 17,5cm Cabo De Plástico Ponta De Metal Para Jardinagem Plantas 15694" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -928,7 +937,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23897649440" data-vc-product-category="agro" data-vc-product-name="Serrote Podador De Galhos Altos 2em1 Poda E Serra" data-vc-product-sales="618" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/60TUITKph3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Serrote Podador De Galhos Altos 2em1 Poda E Serra na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mvoddrf79wjm83" alt="Serrote Podador De Galhos Altos 2em1 Poda E Serra" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -943,7 +952,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58205538623" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim Trançada Laranja 05 a 50 Metros  Mangueira Com Pronta para uso." data-vc-product-sales="1161" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/2qWSWeWt7E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim Trançada Laranja 05 a 50 Metros  Mangueira Com Pronta para uso. na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l4-mui8vfci4nwi44" alt="Mangueira Jardim Trançada Laranja 05 a 50 Metros  Mangueira Com Pronta para uso." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -958,7 +967,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294717914" data-vc-product-category="agro" data-vc-product-name="Mangueira Mágica 15 e 30 Metros Retrátil Flexível" data-vc-product-sales="1099" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3B9IvGVcRK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Mágica 15 e 30 Metros Retrátil Flexível na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mh8oscyzlqfb42" alt="Mangueira Mágica 15 e 30 Metros Retrátil Flexível" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -973,7 +982,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58218711124" data-vc-product-category="agro" data-vc-product-name="Temporizador de Irrigação Digital Programável Jardim Automático Controlador Válvula De Inteligência Timer - Oferta" data-vc-product-sales="645" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5LDmjLdhyr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Temporizador de Irrigação Digital Programável Jardim Automático Controlador Válvula De Inteligência Timer - Oferta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l4-mtfae8frafiab2" alt="Temporizador de Irrigação Digital Programável Jardim Automático Controlador Válvula De Inteligência Timer - Oferta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -988,7 +997,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="12420059455" data-vc-product-category="agro" data-vc-product-name="Irrigador de Jardim horta gramado água Giratório com 3 Jatos regador" data-vc-product-sales="455" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4VelEvUmNl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Irrigador de Jardim horta gramado água Giratório com 3 Jatos regador na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-moa21ms1qfwmda" alt="Irrigador de Jardim horta gramado água Giratório com 3 Jatos regador" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1003,7 +1012,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18199092866" data-vc-product-category="agro" data-vc-product-name="Pulverizador de Pressão Manual Agrícola 2 Litros e 1,5L Multiuso Limpeza Domestica e Automotiva" data-vc-product-sales="813" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W16VRQoDa" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador de Pressão Manual Agrícola 2 Litros e 1,5L Multiuso Limpeza Domestica e Automotiva na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mu2n3larrhfke7" alt="Pulverizador de Pressão Manual Agrícola 2 Litros e 1,5L Multiuso Limpeza Domestica e Automotiva" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1018,7 +1027,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268760805" data-vc-product-category="agro" data-vc-product-name="Aspersor de Irrigação 360° Giratório Automático De Água Jardim Gramado - Oferta" data-vc-product-sales="599" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5VXCved4ds" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Aspersor de Irrigação 360° Giratório Automático De Água Jardim Gramado - Oferta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m2-mtp8vblzquipea" alt="Aspersor de Irrigação 360° Giratório Automático De Água Jardim Gramado - Oferta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1033,7 +1042,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22593514865" data-vc-product-category="agro" data-vc-product-name="Mangueira Magica 30M Flexivel Irrigação E 7 Tipos De Jato" data-vc-product-sales="879" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4B1pLCi9LU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Magica 30M Flexivel Irrigação E 7 Tipos De Jato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m24d8eg4k6zj45" alt="Mangueira Magica 30M Flexivel Irrigação E 7 Tipos De Jato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1048,7 +1057,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20398090730" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim Reforçada Lisa Flexivel 50 30 25 20 15 10 7 Metros" data-vc-product-sales="693" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/1LiG9f7zau" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim Reforçada Lisa Flexivel 50 30 25 20 15 10 7 Metros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mqqmu0elpreq91" alt="Mangueira Jardim Reforçada Lisa Flexivel 50 30 25 20 15 10 7 Metros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1063,7 +1072,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20697673433" data-vc-product-category="agro" data-vc-product-name="Borrifador Manual Pulverizador Esplendorosa Gatilho Frasco 500ml Plástico" data-vc-product-sales="526" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3g62TDci1x" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Borrifador Manual Pulverizador Esplendorosa Gatilho Frasco 500ml Plástico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-822xg-mi4lga1hxrt38b" alt="Borrifador Manual Pulverizador Esplendorosa Gatilho Frasco 500ml Plástico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1078,7 +1087,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19397806714" data-vc-product-category="agro" data-vc-product-name="Regador Plástico Com Bico Chuveiro Removível Jardim Plantas Jardinagem Quintal Cores" data-vc-product-sales="743" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6AmuUmKCM4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Regador Plástico Com Bico Chuveiro Removível Jardim Plantas Jardinagem Quintal Cores na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m7atx5u8cxu209" alt="Regador Plástico Com Bico Chuveiro Removível Jardim Plantas Jardinagem Quintal Cores" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1093,7 +1102,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22192842145" data-vc-product-category="agro" data-vc-product-name="Pulverizador Spray Borrifador Compressão Manual Com Pressão Prévia - 1,5 Litros" data-vc-product-sales="581" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9fNAXumAff" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Spray Borrifador Compressão Manual Com Pressão Prévia - 1,5 Litros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-mofm8ooeeio6b4" alt="Pulverizador Spray Borrifador Compressão Manual Com Pressão Prévia - 1,5 Litros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1108,7 +1117,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21799712915" data-vc-product-category="agro" data-vc-product-name="Pulverizador Manual de Pressão – 2 Litros | Ideal para Jardinagem, lavar carro, Limpeza em geral." data-vc-product-sales="609" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2LaZoRE5YR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Manual de Pressão – 2 Litros | Ideal para Jardinagem, lavar carro, Limpeza em geral. na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m6-msbh7arae3np52" alt="Pulverizador Manual de Pressão – 2 Litros | Ideal para Jardinagem, lavar carro, Limpeza em geral." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1123,7 +1132,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48307451164" data-vc-product-category="agro" data-vc-product-name="Pulverizador Snow Foam Manual Lavadora Espuma 2 Litros Com 2 Bicos profissional" data-vc-product-sales="712" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6AnNRoTBxC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Snow Foam Manual Lavadora Espuma 2 Litros Com 2 Bicos profissional na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lq-mm7pjqrk83k693" alt="Pulverizador Snow Foam Manual Lavadora Espuma 2 Litros Com 2 Bicos profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1138,7 +1147,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18799602470" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim Siliconada 50 Metros Anti Torção 20 e 30 Metros Laranja Borracha Kit Esguicho" data-vc-product-sales="678" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/4qHW8Qfbzg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim Siliconada 50 Metros Anti Torção 20 e 30 Metros Laranja Borracha Kit Esguicho na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m8ex4mn8rxtd5a" alt="Mangueira de Jardim Siliconada 50 Metros Anti Torção 20 e 30 Metros Laranja Borracha Kit Esguicho" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1153,7 +1162,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20898258730" data-vc-product-category="agro" data-vc-product-name="Mangueira Tubo Polietileno Irrigação 1/2 Polegada Rolo Com 50m E 100m Metros Preta" data-vc-product-sales="792" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3LSj7ZUz6H" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Tubo Polietileno Irrigação 1/2 Polegada Rolo Com 50m E 100m Metros Preta na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mbmj2sac9l2a9c" alt="Mangueira Tubo Polietileno Irrigação 1/2 Polegada Rolo Com 50m E 100m Metros Preta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1168,7 +1177,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48157303663" data-vc-product-category="agro" data-vc-product-name="Kit até 24unid Gotejador Acoplável Em Garrafa Pet para Jardim Irrigador Dosador para Vaso e plantas" data-vc-product-sales="393" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4LLL2cVPii" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit até 24unid Gotejador Acoplável Em Garrafa Pet para Jardim Irrigador Dosador para Vaso e plantas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-mlwpy7mf7sp2f9" alt="Kit até 24unid Gotejador Acoplável Em Garrafa Pet para Jardim Irrigador Dosador para Vaso e plantas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1183,7 +1192,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21498037498" data-vc-product-category="agro" data-vc-product-name="kit 12/24/36/48 Gotejadores para Garrafa PET Jardim Vaso Em Garrafa" data-vc-product-sales="481" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/30pxSAaUQa" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit 12/24/36/48 Gotejadores para Garrafa PET Jardim Vaso Em Garrafa na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd5p-m6xu0egrkz5e3c" alt="kit 12/24/36/48 Gotejadores para Garrafa PET Jardim Vaso Em Garrafa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1198,7 +1207,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22797679987" data-vc-product-category="agro" data-vc-product-name="Luva Com Garras Cavar Terra Plantar Proteger Jardim" data-vc-product-sales="659" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7Kz08A1x2d" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luva Com Garras Cavar Terra Plantar Proteger Jardim na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-ly5a1lwph71z74" alt="Luva Com Garras Cavar Terra Plantar Proteger Jardim" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1213,7 +1222,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22598778073" data-vc-product-category="agro" data-vc-product-name="Bomba Pulverizadora Vonder Lateral 5 Litros Manual + Brindes" data-vc-product-sales="635" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VBIE6KJDQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba Pulverizadora Vonder Lateral 5 Litros Manual + Brindes na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mctvl9e4ggmq57" alt="Bomba Pulverizadora Vonder Lateral 5 Litros Manual + Brindes" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1228,7 +1237,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58253835497" data-vc-product-category="agro" data-vc-product-name="Kit 2 Pulverizador Spray Manual Adaptador para Garrafa PET - Jardinagem e Limpeza" data-vc-product-sales="678" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7pvbQsMqZM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Pulverizador Spray Manual Adaptador para Garrafa PET - Jardinagem e Limpeza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mqqrp3bo4ttt57" alt="Kit 2 Pulverizador Spray Manual Adaptador para Garrafa PET - Jardinagem e Limpeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1243,7 +1252,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22693698685" data-vc-product-category="agro" data-vc-product-name="MANGUEIRA JARDIM REFORÇADA PT AGUA 300 PSI 1/2 - 10 / 15 / 20 / 25 / 30 METROS ANTI TORÇÃO" data-vc-product-sales="732" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4Vefjogsfa" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver MANGUEIRA JARDIM REFORÇADA PT AGUA 300 PSI 1/2 - 10 / 15 / 20 / 25 / 30 METROS ANTI TORÇÃO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m5zuerkwqjd11a" alt="MANGUEIRA JARDIM REFORÇADA PT AGUA 300 PSI 1/2 - 10 / 15 / 20 / 25 / 30 METROS ANTI TORÇÃO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1258,7 +1267,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23198172056" data-vc-product-category="agro" data-vc-product-name="Chafariz Fonte Flutuante Energia Solar Jardim Marca Lorben" data-vc-product-sales="636" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5AuMX2eLJm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chafariz Fonte Flutuante Energia Solar Jardim Marca Lorben na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m5odp34m4gw5b2" alt="Chafariz Fonte Flutuante Energia Solar Jardim Marca Lorben" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1273,7 +1282,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20398035884" data-vc-product-category="agro" data-vc-product-name="Mangueira de jardim reforçada anti torção dupla camada pronta pra uso completa com esguicho e conector" data-vc-product-sales="716" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/6fjB5hIIL7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de jardim reforçada anti torção dupla camada pronta pra uso completa com esguicho e conector na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m6mk66cu51dzf5" alt="Mangueira de jardim reforçada anti torção dupla camada pronta pra uso completa com esguicho e conector" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1288,7 +1297,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="14773957175" data-vc-product-category="agro" data-vc-product-name="Kit Completo de Mangueira de Jardim Trançada Cristal com Suporte, Esguicho, União e Fixação" data-vc-product-sales="698" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/4fy5w7gFKf" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Completo de Mangueira de Jardim Trançada Cristal com Suporte, Esguicho, União e Fixação na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259r-mvnbadqbpfyf78" alt="Kit Completo de Mangueira de Jardim Trançada Cristal com Suporte, Esguicho, União e Fixação" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1303,7 +1312,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23399185118" data-vc-product-category="agro" data-vc-product-name="Kit 2 Pulverizador Borrifador Manual Adaptador Para Garrafa PET Spray de Jardim Irrigação Plantas" data-vc-product-sales="610" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5qA3KGbnxy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Pulverizador Borrifador Manual Adaptador Para Garrafa PET Spray de Jardim Irrigação Plantas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mtjvkcscf56r86" alt="Kit 2 Pulverizador Borrifador Manual Adaptador Para Garrafa PET Spray de Jardim Irrigação Plantas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1318,7 +1327,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252752878" data-vc-product-category="agro" data-vc-product-name="Gotejadores Acoplável Em Garrafa Pet  para Jardim Dosador gota a gota  para Vaso  e plantas" data-vc-product-sales="300" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qWXFrb7lb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gotejadores Acoplável Em Garrafa Pet  para Jardim Dosador gota a gota  para Vaso  e plantas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mlqt9vv5aznk9f" alt="Gotejadores Acoplável Em Garrafa Pet  para Jardim Dosador gota a gota  para Vaso  e plantas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1333,7 +1342,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268851263" data-vc-product-category="agro" data-vc-product-name="Afiador de Facas Profissional Aço Tungstênio para Tesoura Canivete Ferramentas de Jardinagem" data-vc-product-sales="842" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/7AfRgcGOKE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Afiador de Facas Profissional Aço Tungstênio para Tesoura Canivete Ferramentas de Jardinagem na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-mth3wchabcw33a" alt="Afiador de Facas Profissional Aço Tungstênio para Tesoura Canivete Ferramentas de Jardinagem" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1348,7 +1357,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22020138035" data-vc-product-category="agro" data-vc-product-name="Esguicho Para Mangueira Jardim 7 Jatos Bico" data-vc-product-sales="256" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gKZrifZ8S" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Esguicho Para Mangueira Jardim 7 Jatos Bico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7renq-m2bb61sbnap627" alt="Esguicho Para Mangueira Jardim 7 Jatos Bico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1363,7 +1372,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58214034179" data-vc-product-category="agro" data-vc-product-name="Kit 3 Pulverizador E Borrifador Para Garrafa Pet Manual Spray Para Jardinagem Adaptável Multiuso" data-vc-product-sales="576" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5qAX3CUSdA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 Pulverizador E Borrifador Para Garrafa Pet Manual Spray Para Jardinagem Adaptável Multiuso na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258c-mta76umffmrl6a" alt="Kit 3 Pulverizador E Borrifador Para Garrafa Pet Manual Spray Para Jardinagem Adaptável Multiuso" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1378,7 +1387,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22392991901" data-vc-product-category="agro" data-vc-product-name="Porta Mangueira Suporte Mangueira Jardim Piscina Quintal Interno Externo Plástico" data-vc-product-sales="572" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7fbqWm0gMf" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Porta Mangueira Suporte Mangueira Jardim Piscina Quintal Interno Externo Plástico na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mqdrmc32anlv87" alt="Porta Mangueira Suporte Mangueira Jardim Piscina Quintal Interno Externo Plástico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1393,7 +1402,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40369307184" data-vc-product-category="agro" data-vc-product-name="Kit Com 12/24 Gotejador Irrigador Acoplável Em Garrafa Pet Jardim Dosador Vaso Em Garrafa" data-vc-product-sales="455" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/60TZ1gP4L0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Com 12/24 Gotejador Irrigador Acoplável Em Garrafa Pet Jardim Dosador Vaso Em Garrafa na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-msanwtvmwzyf20" alt="Kit Com 12/24 Gotejador Irrigador Acoplável Em Garrafa Pet Jardim Dosador Vaso Em Garrafa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1408,7 +1417,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294375524" data-vc-product-category="agro" data-vc-product-name="Mangueira Trançada Resistente e Flexível para Jardim - Verde 10m/15m/20m/30m/50 Metros" data-vc-product-sales="615" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/4LLFXVhW0Z" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Trançada Resistente e Flexível para Jardim - Verde 10m/15m/20m/30m/50 Metros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mgcbqtbypo1ze8" alt="Mangueira Trançada Resistente e Flexível para Jardim - Verde 10m/15m/20m/30m/50 Metros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1423,7 +1432,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58200715158" data-vc-product-category="agro" data-vc-product-name="Vassoura Metálica para Grama e Jardim (22 Dentes)" data-vc-product-sales="688" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/1qdwu3PXXc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Vassoura Metálica para Grama e Jardim (22 Dentes) na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-81z1k-mh7u9jnoujus78" alt="Vassoura Metálica para Grama e Jardim (22 Dentes)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1438,7 +1447,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22598045722" data-vc-product-category="agro" data-vc-product-name="Pulverizador Manual C/ Compressao Previa 1,5 Litros Azul" data-vc-product-sales="317" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3VmcGudLMw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Manual C/ Compressao Previa 1,5 Litros Azul na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259m-mqdilm5y5d6p7b" alt="Pulverizador Manual C/ Compressao Previa 1,5 Litros Azul" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1453,7 +1462,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58220195587" data-vc-product-category="agro" data-vc-product-name="Kit 6 Aspersor de Impacto Giratório 360° Irrigação Rosca 1/2 Macho, Alcance 16-24m, para Jardim Horta Gramado" data-vc-product-sales="289" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VPv1m5NpE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 6 Aspersor de Impacto Giratório 360° Irrigação Rosca 1/2 Macho, Alcance 16-24m, para Jardim Horta Gramado na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-muubwdeiqjnmc1" alt="Kit 6 Aspersor de Impacto Giratório 360° Irrigação Rosca 1/2 Macho, Alcance 16-24m, para Jardim Horta Gramado" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1468,7 +1477,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="26544387988" data-vc-product-category="agro" data-vc-product-name="Kit  até 36 unid Gotejador para Plantas Irrigação Acoplável em Garrafa Pet Regador Automático Jardim Dosador" data-vc-product-sales="227" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/LpCHGkdqK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit  até 36 unid Gotejador para Plantas Irrigação Acoplável em Garrafa Pet Regador Automático Jardim Dosador na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8261q-mm6omhbghbeo4d" alt="Kit  até 36 unid Gotejador para Plantas Irrigação Acoplável em Garrafa Pet Regador Automático Jardim Dosador" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1483,7 +1492,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58270011641" data-vc-product-category="agro" data-vc-product-name="Mangueira Mágica Expansível Flexível 15m 30m Irrigação De Jardim Horta Plantas Com Esguicho Regulável Leve" data-vc-product-sales="458" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/6AmzDzOR03" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Mágica Expansível Flexível 15m 30m Irrigação De Jardim Horta Plantas Com Esguicho Regulável Leve na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825af-mtn8lapadu6gf8" alt="Mangueira Mágica Expansível Flexível 15m 30m Irrigação De Jardim Horta Plantas Com Esguicho Regulável Leve" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1498,7 +1507,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="17860490237" data-vc-product-category="agro" data-vc-product-name="Kit 3 Peças Para Jardinagem Conjunto Mini Madeira Jardim Vaso Planta Horta Cultivo com Ancinho e Pá" data-vc-product-sales="340" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/40isrckkO1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 Peças Para Jardinagem Conjunto Mini Madeira Jardim Vaso Planta Horta Cultivo com Ancinho e Pá na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lto7x1xejcanf3" alt="Kit 3 Peças Para Jardinagem Conjunto Mini Madeira Jardim Vaso Planta Horta Cultivo com Ancinho e Pá" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1513,7 +1522,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58267923037" data-vc-product-category="agro" data-vc-product-name="Bomba d&#x27;Água Periférica 650W 0,5 HP 1/2 CV 110V/127V/220V para Poço Caixa d&#x27;Água Jardim Irrigação Residencial" data-vc-product-sales="295" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/40iUe0WgOg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba d&#x27;Água Periférica 650W 0,5 HP 1/2 CV 110V/127V/220V para Poço Caixa d&#x27;Água Jardim Irrigação Residencial na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82599-msyxopjq1a81f0" alt="Bomba d&#x27;Água Periférica 650W 0,5 HP 1/2 CV 110V/127V/220V para Poço Caixa d&#x27;Água Jardim Irrigação Residencial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1528,7 +1537,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22493658451" data-vc-product-category="agro" data-vc-product-name="Kit 2 Engate Rápido + 2 Adaptador Rosca 3/4 x 1/2 Mangueira Torneira Tramontina" data-vc-product-sales="292" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qP4RhXJjp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Engate Rápido + 2 Adaptador Rosca 3/4 x 1/2 Mangueira Torneira Tramontina na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82584-mrqjifh855og82" alt="Kit 2 Engate Rápido + 2 Adaptador Rosca 3/4 x 1/2 Mangueira Torneira Tramontina" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1543,7 +1552,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22498842374" data-vc-product-category="agro" data-vc-product-name="Pulverizador Costal Bateria E Manual Kawashima 20l Pemp20 Bifásico" data-vc-product-sales="306" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VQDqQRvHE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Costal Bateria E Manual Kawashima 20l Pemp20 Bifásico na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdwj-mdqd2o64kklx4e" alt="Pulverizador Costal Bateria E Manual Kawashima 20l Pemp20 Bifásico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1558,7 +1567,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294174214" data-vc-product-category="agro" data-vc-product-name="Jogo de 2 Pulverizador Para Garrafa Pet Manual Borrifador Multiuso" data-vc-product-sales="400" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/9pghA7pqQ6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Jogo de 2 Pulverizador Para Garrafa Pet Manual Borrifador Multiuso na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82588-mta3pnfvsfep52" alt="Jogo de 2 Pulverizador Para Garrafa Pet Manual Borrifador Multiuso" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1573,7 +1582,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="28856476804" data-vc-product-category="agro" data-vc-product-name="1/3/5Pcs Aspersores De 4 Pontos De Giro-Bicos Rotativos De 360 Graus-Bocal Rotativo Automático-Para Jardim Verde-Sistema De Irrigação De Plantio-Pulverizador Agrícola" data-vc-product-sales="203" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1qe041evnV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/3/5Pcs Aspersores De 4 Pontos De Giro-Bicos Rotativos De 360 Graus-Bocal Rotativo Automático-Para Jardim Verde-Sistema De Irrigação De Plantio-Pulverizador Agrícola na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd5z-lwoaqkbgxwqw37" alt="1/3/5Pcs Aspersores De 4 Pontos De Giro-Bicos Rotativos De 360 Graus-Bocal Rotativo Automático-Para Jardim Verde-Sistema De Irrigação De Plantio-Pulverizador Agrícola" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1588,7 +1597,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268067009" data-vc-product-category="agro" data-vc-product-name="Kit com 3 Regadores Gotejadores para Plantas Irrigação Automática Passarinho Vaso Jardim para Vasos" data-vc-product-sales="247" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2BGqSddf7f" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit com 3 Regadores Gotejadores para Plantas Irrigação Automática Passarinho Vaso Jardim para Vasos na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ay-mt383csrho8y22" alt="Kit com 3 Regadores Gotejadores para Plantas Irrigação Automática Passarinho Vaso Jardim para Vasos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1603,7 +1612,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22899283095" data-vc-product-category="agro" data-vc-product-name="Pulverizador Canhão de Espuma Snow Foam 2 Litros Borrifador Manual" data-vc-product-sales="283" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5AuqFyWzz6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Canhão de Espuma Snow Foam 2 Litros Borrifador Manual na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-mvozy8p4g4qrad" alt="Pulverizador Canhão de Espuma Snow Foam 2 Litros Borrifador Manual" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1618,7 +1627,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58258402983" data-vc-product-category="agro" data-vc-product-name="Kit de sistema de nebulização para jardim com tubo de pulverização de 50 m para irrigação automática ajustável." data-vc-product-sales="217" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/20xQGKeISc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit de sistema de nebulização para jardim com tubo de pulverização de 50 m para irrigação automática ajustável. na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-msqn5cifbb47f0" alt="Kit de sistema de nebulização para jardim com tubo de pulverização de 50 m para irrigação automática ajustável." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1633,7 +1642,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22394347751" data-vc-product-category="agro" data-vc-product-name="Mangueira Jardim 3/4 2,5mm Siliconada Reforçada 10/15/20/25/30/35/50 Metros Sítio Roça Indústria" data-vc-product-sales="261" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LSnqmZDkk" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Jardim 3/4 2,5mm Siliconada Reforçada 10/15/20/25/30/35/50 Metros Sítio Roça Indústria na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mm0t3blnez2f79" alt="Mangueira Jardim 3/4 2,5mm Siliconada Reforçada 10/15/20/25/30/35/50 Metros Sítio Roça Indústria" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1648,7 +1657,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="29363444846" data-vc-product-category="agro" data-vc-product-name="Bocal Giratório Automático De 1/3/5 Unidades-Pulverizador De Irrigação Agrícola-Bicos Giratórios De 360 Graus-Sistema De Plantio-Aspersor De 4 Pontos-Para Gramado De Jardim Verde" data-vc-product-sales="290" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4fyBREU92s" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bocal Giratório Automático De 1/3/5 Unidades-Pulverizador De Irrigação Agrícola-Bicos Giratórios De 360 Graus-Sistema De Plantio-Aspersor De 4 Pontos-Para Gramado De Jardim Verde na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd4z-lwoaqpqiz2qt10" alt="Bocal Giratório Automático De 1/3/5 Unidades-Pulverizador De Irrigação Agrícola-Bicos Giratórios De 360 Graus-Sistema De Plantio-Aspersor De 4 Pontos-Para Gramado De Jardim Verde" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1663,7 +1672,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20699871126" data-vc-product-category="agro" data-vc-product-name="Mangueira Trançada Verde Reforçada Jardim Quintal Alta Pressão Flexível Durável Premium" data-vc-product-sales="336" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/4qHbdXTVhv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Trançada Verde Reforçada Jardim Quintal Alta Pressão Flexível Durável Premium na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824gg-mfrkpuiowpag25" alt="Mangueira Trançada Verde Reforçada Jardim Quintal Alta Pressão Flexível Durável Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1678,7 +1687,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201121373" data-vc-product-category="agro" data-vc-product-name="Pulverizador De Espuma Manual Automotivo 2l Alta Pressão Lavagem de moto Aplicador de espuma" data-vc-product-sales="317" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8po8ciJ2XS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador De Espuma Manual Automotivo 2l Alta Pressão Lavagem de moto Aplicador de espuma na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8227l-mhjzmkc78p3697" alt="Pulverizador De Espuma Manual Automotivo 2l Alta Pressão Lavagem de moto Aplicador de espuma" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1693,7 +1702,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="9712976116" data-vc-product-category="agro" data-vc-product-name="Mangueira Irrigação Micro Perfurada 15 Metros Horta Gramado Jardim - Santeno I Seguro" data-vc-product-sales="217" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W19fPgCTT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Irrigação Micro Perfurada 15 Metros Horta Gramado Jardim - Santeno I Seguro na loja">
     <img src="https://cf.shopee.com.br/file/f913cff53e1a2f4b017a604addc3524e" alt="Mangueira Irrigação Micro Perfurada 15 Metros Horta Gramado Jardim - Santeno I Seguro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1708,7 +1717,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19097749659" data-vc-product-category="agro" data-vc-product-name="Pulverizador Costal 2 em 1 Elétrico a Bateria e Manual Brudden SS-20B 20L - 9320195" data-vc-product-sales="223" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/20xvL6jANq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Costal 2 em 1 Elétrico a Bateria e Manual Brudden SS-20B 20L - 9320195 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258f-mum7u9yyt81w31" alt="Pulverizador Costal 2 em 1 Elétrico a Bateria e Manual Brudden SS-20B 20L - 9320195" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1723,7 +1732,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22899464670" data-vc-product-category="agro" data-vc-product-name="Kit Mangueira Engate Rápido 1/2 polegada Rayco | Irrigação de Jardim" data-vc-product-sales="276" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/1LhjT6gpoQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mangueira Engate Rápido 1/2 polegada Rayco | Irrigação de Jardim na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-moa4g2thx6h1af" alt="Kit Mangueira Engate Rápido 1/2 polegada Rayco | Irrigação de Jardim" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1738,7 +1747,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21798927438" data-vc-product-category="agro" data-vc-product-name="Pulverizador Elétrico 2 em 1 E Manual Ss20b 20 Litros Bomba De Veneno Costal Brudden Para Agricultura - Jardim" data-vc-product-sales="209" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9KkQZCrkQz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Elétrico 2 em 1 E Manual Ss20b 20 Litros Bomba De Veneno Costal Brudden Para Agricultura - Jardim na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mv7efsh5ojyb1a" alt="Pulverizador Elétrico 2 em 1 E Manual Ss20b 20 Litros Bomba De Veneno Costal Brudden Para Agricultura - Jardim" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1753,7 +1762,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49810397839" data-vc-product-category="agro" data-vc-product-name="Pulverizador Snow Foam 3 Bicos Borrifador Lavagem Espuma Estética Automotiva Manual 2L Profissional Pressão Shampoozeira" data-vc-product-sales="199" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6q34F2QebG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Snow Foam 3 Bicos Borrifador Lavagem Espuma Estética Automotiva Manual 2L Profissional Pressão Shampoozeira na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mb-mo5kllr7f3sx4b" alt="Pulverizador Snow Foam 3 Bicos Borrifador Lavagem Espuma Estética Automotiva Manual 2L Profissional Pressão Shampoozeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1768,7 +1777,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19097808615" data-vc-product-category="agro" data-vc-product-name="Mangueira Expansível Elástica Flexível 15m / 30m Metros Jardim Retrátil Multiuso" data-vc-product-sales="213" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/60U5iEqE88" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Expansível Elástica Flexível 15m / 30m Metros Jardim Retrátil Multiuso na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m031t1xk1e951c" alt="Mangueira Expansível Elástica Flexível 15m / 30m Metros Jardim Retrátil Multiuso" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1783,7 +1792,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18498298459" data-vc-product-category="agro" data-vc-product-name="Snow Foam Manual E Pulverizador Híbrido Estética Automotiva 2 Litros Snowfoam Shampoozeira" data-vc-product-sales="209" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/70MURLQ1GH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Foam Manual E Pulverizador Híbrido Estética Automotiva 2 Litros Snowfoam Shampoozeira na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdx9-mctk6wpxyrc6a1" alt="Snow Foam Manual E Pulverizador Híbrido Estética Automotiva 2 Litros Snowfoam Shampoozeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1798,7 +1807,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263872178" data-vc-product-category="agro" data-vc-product-name="Kit 2 Pulverizador para Garrafa Pet Spray Manual Multiuso" data-vc-product-sales="204" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1BOpt0THoX" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 Pulverizador para Garrafa Pet Spray Manual Multiuso na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-mqo76j93dla885" alt="Kit 2 Pulverizador para Garrafa Pet Spray Manual Multiuso" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1813,7 +1822,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58206200780" data-vc-product-category="agro" data-vc-product-name="Pulverizador Para Garrafa Pet Manual Borrifador Jato Jardim Umidificador Portátil" data-vc-product-sales="192" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7fcBEZNTuL" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Para Garrafa Pet Manual Borrifador Jato Jardim Umidificador Portátil na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-mn0jfpbo0sg123" alt="Pulverizador Para Garrafa Pet Manual Borrifador Jato Jardim Umidificador Portátil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1828,7 +1837,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22697174773" data-vc-product-category="agro" data-vc-product-name="Mangueira Expansível Elástica Flexível 15m Metros Jardim Retrátil Multiuso Aleatório Plantas Grama" data-vc-product-sales="196" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2VtgrFcORh" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Expansível Elástica Flexível 15m Metros Jardim Retrátil Multiuso Aleatório Plantas Grama na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rcda-lr5zaj91qkz619" alt="Mangueira Expansível Elástica Flexível 15m Metros Jardim Retrátil Multiuso Aleatório Plantas Grama" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1843,7 +1852,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216761901" data-vc-product-category="agro" data-vc-product-name="Pulverizador Borrifador de Espuma Manual 2L Alta Pressão Snow Foam Aplicador 2 Bicos Carro Moto" data-vc-product-sales="152" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/A007MQpD5B" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Borrifador de Espuma Manual 2L Alta Pressão Snow Foam Aplicador 2 Bicos Carro Moto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m2-ms7iuz3shz4486" alt="Pulverizador Borrifador de Espuma Manual 2L Alta Pressão Snow Foam Aplicador 2 Bicos Carro Moto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1858,7 +1867,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58214088871" data-vc-product-category="agro" data-vc-product-name="Pulverizador Manual de Compressão 2L para Jardim e Horta" data-vc-product-sales="151" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9fNGxoqTl5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador Manual de Compressão 2L para Jardim e Horta na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ag-mqjdvovw3xfxb0" alt="Pulverizador Manual de Compressão 2L para Jardim e Horta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1873,7 +1882,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47500332722" data-vc-product-category="agro" data-vc-product-name="Snow Pump 3 Em 1 Pulverizador Manual 2L Snow Foam Lavagem Automotiva Com Espuma Densa Uso Econômico Pressão Controlada" data-vc-product-sales="137" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5fr6qtV5y9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Snow Pump 3 Em 1 Pulverizador Manual 2L Snow Foam Lavagem Automotiva Com Espuma Densa Uso Econômico Pressão Controlada na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82587-munfrsg1gbnp0d" alt="Snow Pump 3 Em 1 Pulverizador Manual 2L Snow Foam Lavagem Automotiva Com Espuma Densa Uso Econômico Pressão Controlada" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1888,7 +1897,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18799600362" data-vc-product-category="agro" data-vc-product-name="Borrifador Pulverizador Snow Foam Lavadora Espuma Manual 2 Litros" data-vc-product-sales="109" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AAJXYjoZkC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Borrifador Pulverizador Snow Foam Lavadora Espuma Manual 2 Litros na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m503f6mqbvle5f" alt="Borrifador Pulverizador Snow Foam Lavadora Espuma Manual 2 Litros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>

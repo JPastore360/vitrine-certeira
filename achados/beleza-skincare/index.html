@@ -36,13 +36,22 @@ document.addEventListener('click',function(event){
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   });
 });
@@ -58,7 +67,7 @@ document.addEventListener('click',function(event){
 <li>Compare volume, quantidade por embalagem e preço por unidade ou mililitro.</li>
 <li>Confira procedência, vendedor, avaliações recentes, frete e política de devolução.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/guia-compra.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>126 itens com imagem e link de oferta</p></div><div class="products">
-<article class="product-card">
+<article class="product-card" data-vc-product-id="25293647491" data-vc-product-category="beauty" data-vc-product-name="Celimax The Vita A Retinal Shot Tightening Booster 15ml" data-vc-product-sales="16012" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/1LhdxxtkB0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Celimax The Vita A Retinal Shot Tightening Booster 15ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825ai-mr9pynhmd43k22" alt="Celimax The Vita A Retinal Shot Tightening Booster 15ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -73,7 +82,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="55865986117" data-vc-product-category="beauty" data-vc-product-name="JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea" data-vc-product-sales="35717" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/AUwH8PttcT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8258w-mrv26l1j53igaa" alt="JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -88,7 +97,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58214668571" data-vc-product-category="beauty" data-vc-product-name="Hidrabene Protetor Solar Clareador Facial 70 FPS" data-vc-product-sales="29686" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gKUMZsTV2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Hidrabene Protetor Solar Clareador Facial 70 FPS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mvp0dwbg6jgg0a" alt="Hidrabene Protetor Solar Clareador Facial 70 FPS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -103,7 +112,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21678240017" data-vc-product-category="beauty" data-vc-product-name="Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g" data-vc-product-sales="9115" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/20xKlBrCpC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mrvgs50iy8zr1f" alt="Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -118,7 +127,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43852360893" data-vc-product-category="beauty" data-vc-product-name="Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g" data-vc-product-sales="8756" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8KrOIpT5yT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-maa1iap089dl6d" alt="Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -133,7 +142,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262387632" data-vc-product-category="beauty" data-vc-product-name="Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi" data-vc-product-sales="11298" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1CTrvOlmq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mume7ufalreo72" alt="Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -148,7 +157,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22999553517" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g" data-vc-product-sales="8955" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VAoV8SSdU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l6-mpjgwmltkzy87b" alt="Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -163,7 +172,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58270243088" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g" data-vc-product-sales="16657" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qduYsrqA5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-mvp0dwbgkl4we0" alt="Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -178,7 +187,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22494941454" data-vc-product-category="beauty" data-vc-product-name="Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno" data-vc-product-sales="10469" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaB9npw9E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mqbygibr40sg7a" alt="Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -193,7 +202,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18866975811" data-vc-product-category="beauty" data-vc-product-name="beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]" data-vc-product-sales="5669" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9fMltHO1Gr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original] na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259u-mrqkxrp0z85if5" alt="beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -208,7 +217,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58209769278" data-vc-product-category="beauty" data-vc-product-name="Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa" data-vc-product-sales="7466" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gKoRvfHYl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mqby2sqnc54w5c" alt="Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -223,7 +232,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58264684239" data-vc-product-category="beauty" data-vc-product-name="Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete, Protetor 70 FPS e Sérum Multicorretivo" data-vc-product-sales="12700" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W14AGt6q3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete, Protetor 70 FPS e Sérum Multicorretivo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mvoyqqp7u5tt80" alt="Kit Hidrabene Clareador Skincare Clareador Facial: Sabonete, Protetor 70 FPS e Sérum Multicorretivo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -238,7 +247,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22995057755" data-vc-product-category="beauty" data-vc-product-name="Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g" data-vc-product-sales="3967" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4LLFXTiK6L" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mpmmalx2jda990" alt="Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -253,7 +262,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262787945" data-vc-product-category="beauty" data-vc-product-name="Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g" data-vc-product-sales="4075" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VAxWI2FCD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mrvvfk1zwtfqc8" alt="Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -268,7 +277,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="44074380649" data-vc-product-category="beauty" data-vc-product-name="Principia Gel de Limpeza Suave - GL-02 c/ 200g" data-vc-product-sales="6965" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7pv7hrjLDm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Gel de Limpeza Suave - GL-02 c/ 200g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfvjjhfmqcjp5b" alt="Principia Gel de Limpeza Suave - GL-02 c/ 200g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -283,7 +292,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49512792618" data-vc-product-category="beauty" data-vc-product-name="[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL" data-vc-product-sales="3432" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/5VXCvcdsjC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259f-mrid3qhecl502d" alt="[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -298,7 +307,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="54359629558" data-vc-product-category="beauty" data-vc-product-name="Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi" data-vc-product-sales="5054" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7Kyr6zWu0l" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m6-mrk8zl0quccnf3" alt="Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -313,7 +322,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22898980977" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60" data-vc-product-sales="5336" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9zzcHtMkb1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mm1wtgtq87408a" alt="Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -328,7 +337,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="42363772189" data-vc-product-category="beauty" data-vc-product-name="Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo" data-vc-product-sales="4419" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/6AmtiqbLNO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825ab-mr9l65fd66mkf6" alt="Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -343,7 +352,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23292858291" data-vc-product-category="beauty" data-vc-product-name="Principia Gel de Limpeza GL-02 350g" data-vc-product-sales="4269" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7AfQugXXLc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Gel de Limpeza GL-02 350g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-miaixmipe8ld15" alt="Principia Gel de Limpeza GL-02 350g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -358,7 +367,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23893966960" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70" data-vc-product-sales="4879" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9KjvUfPHwp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mseerrdpq0w615" alt="Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -373,7 +382,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22691297138" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml" data-vc-product-sales="3904" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/2qWRkio28w" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823qv-mp97g79bqk8w0d" alt="[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -388,7 +397,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40673390454" data-vc-product-category="beauty" data-vc-product-name="Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto" data-vc-product-sales="5312" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AAJ2UCM7G2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mqlbeqvetslf88" alt="Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -403,7 +412,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22097296846" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial PS-01 FPS 60 Principia" data-vc-product-sales="3507" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/60TVrhacLv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial PS-01 FPS 60 Principia na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mibo3qlzh3peb9" alt="Protetor Solar Facial PS-01 FPS 60 Principia" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -418,7 +427,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58208444702" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom" data-vc-product-sales="4223" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6L6Jv9ai2P" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mmt07g0rint06e" alt="Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -433,7 +442,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47050299220" data-vc-product-category="beauty" data-vc-product-name="CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options" data-vc-product-sales="2363" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/3LSiLdm887" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a6-mgdfmxypi619b0" alt="CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -448,7 +457,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40627735002" data-vc-product-category="beauty" data-vc-product-name="Principia Protetor Solar PS-05 Cor 2.0 c/ 14,5% Mix de Filtros UV + 5% Niacinamida FPS 70 - 30ml" data-vc-product-sales="4498" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/60TTWXbyiN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Protetor Solar PS-05 Cor 2.0 c/ 14,5% Mix de Filtros UV + 5% Niacinamida FPS 70 - 30ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mj22axqzf5dt68" alt="Principia Protetor Solar PS-05 Cor 2.0 c/ 14,5% Mix de Filtros UV + 5% Niacinamida FPS 70 - 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -463,7 +472,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20997654582" data-vc-product-category="beauty" data-vc-product-name="Hidratante Labial Carmed Crystal Pink Rose Gold Dentadura Beijo Banana Beijinho Rosa Glitter" data-vc-product-sales="8497" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8AXy6WTjJS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Hidratante Labial Carmed Crystal Pink Rose Gold Dentadura Beijo Banana Beijinho Rosa Glitter na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m0ejjwwjyv1c68" alt="Hidratante Labial Carmed Crystal Pink Rose Gold Dentadura Beijo Banana Beijinho Rosa Glitter" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -478,7 +487,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18599922423" data-vc-product-category="beauty" data-vc-product-name="Kit Skin Care Geleia de colágeno e olhos de gueixa kokeshi" data-vc-product-sales="2695" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2VtyQDq73Z" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Skin Care Geleia de colágeno e olhos de gueixa kokeshi na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-mna1ftruvb412d" alt="Kit Skin Care Geleia de colágeno e olhos de gueixa kokeshi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -493,7 +502,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58257901118" data-vc-product-category="beauty" data-vc-product-name="Kit Gota de Colágeno Pele de Porcelana Kokeshi Hidratação e Firmeza" data-vc-product-sales="3680" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4VefjmhglM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Gota de Colágeno Pele de Porcelana Kokeshi Hidratação e Firmeza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-mq7yn0qc2vib9e" alt="Kit Gota de Colágeno Pele de Porcelana Kokeshi Hidratação e Firmeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -508,7 +517,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="28895533623" data-vc-product-category="beauty" data-vc-product-name="Celimax Hydrating Calming Cica Serum Mask, 2 Options" data-vc-product-sales="1987" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9pgC5aNNvs" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Celimax Hydrating Calming Cica Serum Mask, 2 Options na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-82594-mrqwb62eccg1ff" alt="Celimax Hydrating Calming Cica Serum Mask, 2 Options" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -523,7 +532,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58209766348" data-vc-product-category="beauty" data-vc-product-name="Kit Skincare Kokeshi Cosméticos Completo 6 Itens Hidratação e Tratamento Facial" data-vc-product-sales="3543" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5VXZzjegxb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Skincare Kokeshi Cosméticos Completo 6 Itens Hidratação e Tratamento Facial na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mqbygibee3nm0d" alt="Kit Skincare Kokeshi Cosméticos Completo 6 Itens Hidratação e Tratamento Facial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -538,7 +547,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23099869803" data-vc-product-category="beauty" data-vc-product-name="Kit Clareador Facial Completo Hidrabene – Sabonete, Sérum Multicorretivo, Hidratante e Protetor Solar FPS 70" data-vc-product-sales="5874" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8AYaDZNvNC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Clareador Facial Completo Hidrabene – Sabonete, Sérum Multicorretivo, Hidratante e Protetor Solar FPS 70 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-mvw0hp87x98g67" alt="Kit Clareador Facial Completo Hidrabene – Sabonete, Sérum Multicorretivo, Hidratante e Protetor Solar FPS 70" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -553,7 +562,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23394690451" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60" data-vc-product-sales="4375" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6L6rRpgXra" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mh9d339f89af1c" alt="Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -568,7 +577,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22598549816" data-vc-product-category="beauty" data-vc-product-name="Gel Creme Hidratante Calmante Facial - Calming Cream - Creamy Skincare - 40g" data-vc-product-sales="8126" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/80EXuDUMeR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gel Creme Hidratante Calmante Facial - Calming Cream - Creamy Skincare - 40g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfbh51pwluyudd" alt="Gel Creme Hidratante Calmante Facial - Calming Cream - Creamy Skincare - 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -583,7 +592,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19598142136" data-vc-product-category="beauty" data-vc-product-name="Ollie Protetor Solar em Bastão Com Cor FPS 95" data-vc-product-sales="3387" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/6AnRFWhBCX" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ollie Protetor Solar em Bastão Com Cor FPS 95 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rfg0-m9517ntc6nc2e8" alt="Ollie Protetor Solar em Bastão Com Cor FPS 95" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -598,7 +607,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58215900502" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Essencial GL-02, VC-10, PS-01 FPS 60, CH-01" data-vc-product-sales="3904" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50bGQ3San5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Essencial GL-02, VC-10, PS-01 FPS 60, CH-01 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mrq0sd678d8kca" alt="Principia Kit Essencial GL-02, VC-10, PS-01 FPS 60, CH-01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -613,7 +622,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58214187685" data-vc-product-category="beauty" data-vc-product-name="Máscara Facial Preta Peel Off Carvão Ativado para Cravos, Poros e Oleosidade | Limpeza Facial Bluemoon" data-vc-product-sales="4890" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5LDmjJeW4B" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Máscara Facial Preta Peel Off Carvão Ativado para Cravos, Poros e Oleosidade | Limpeza Facial Bluemoon na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lv-mt8f4vbvn85d86" alt="Máscara Facial Preta Peel Off Carvão Ativado para Cravos, Poros e Oleosidade | Limpeza Facial Bluemoon" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -628,7 +637,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40229158245" data-vc-product-category="beauty" data-vc-product-name="[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções" data-vc-product-sales="2128" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/7VIopzg6ES" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8260f-mln2r38cofeqc4" alt="[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -643,7 +652,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="29564832567" data-vc-product-category="beauty" data-vc-product-name="Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml" data-vc-product-sales="2001" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/7pvfEbepYY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259g-mrfasnpryjus9a" alt="Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -658,7 +667,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="13432704835" data-vc-product-category="beauty" data-vc-product-name="NIVEA Creme Hidratante Lata 145g" data-vc-product-sales="6234" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9V3LgyOebq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver NIVEA Creme Hidratante Lata 145g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meeb6o4j241s19" alt="NIVEA Creme Hidratante Lata 145g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -673,7 +682,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23298979814" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Limpeza e Hidratação Dia a Dia c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01" data-vc-product-sales="3234" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9zzzM0NYpm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Limpeza e Hidratação Dia a Dia c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfio66cktblx93" alt="Principia Kit Limpeza e Hidratação Dia a Dia c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -688,7 +697,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262796052" data-vc-product-category="beauty" data-vc-product-name="Garnier Sérum de Limpeza Facial Iluminador com Vitamina C, Antimarcas, Pele normal a oleosa, Serumnete 100G" data-vc-product-sales="1611" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/4VfDGTrWKF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Garnier Sérum de Limpeza Facial Iluminador com Vitamina C, Antimarcas, Pele normal a oleosa, Serumnete 100G na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mpmmgt0xrapt6f" alt="Garnier Sérum de Limpeza Facial Iluminador com Vitamina C, Antimarcas, Pele normal a oleosa, Serumnete 100G" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -703,7 +712,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23398747829" data-vc-product-category="beauty" data-vc-product-name="Kit 50/40/30/20/10 Máscara Labial Pink Cristal Hidratante para Lábios | Cuidados Labiais" data-vc-product-sales="3827" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/2gD1YPofTv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 50/40/30/20/10 Máscara Labial Pink Cristal Hidratante para Lábios | Cuidados Labiais na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m7-mv89jqy32rr7c4" alt="Kit 50/40/30/20/10 Máscara Labial Pink Cristal Hidratante para Lábios | Cuidados Labiais" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -718,7 +727,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58264038982" data-vc-product-category="beauty" data-vc-product-name="Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow" data-vc-product-sales="5649" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AUvssoKqa4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8257z-mqhxl7ssw0svcb" alt="Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -733,7 +742,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="8786125317" data-vc-product-category="beauty" data-vc-product-name="NIVEA Creme Hidratante Lata 29g" data-vc-product-sales="6044" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOpsgSZ8h" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver NIVEA Creme Hidratante Lata 29g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mea2rye0piwz82" alt="NIVEA Creme Hidratante Lata 29g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -748,7 +757,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="8509877651" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia 10% Niacinamida + 1% Zinco Pca NC-10" data-vc-product-sales="2162" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6q382lidaO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia 10% Niacinamida + 1% Zinco Pca NC-10 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-miajsqf4sgsm59" alt="Sérum Principia 10% Niacinamida + 1% Zinco Pca NC-10" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -763,7 +772,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="55761873036" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] Dr.Reju-All Advanced PDRN Copper Peptide Serum 30ml" data-vc-product-sales="1524" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/3Vmg4dvKLp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] Dr.Reju-All Advanced PDRN Copper Peptide Serum 30ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a5-mq4cone5pwy6d9" alt="[OFFICIAL] Dr.Reju-All Advanced PDRN Copper Peptide Serum 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -778,7 +787,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58208432235" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Anti-Acne Essencial c/ Gel de Limpeza GL-01 + Hidratação GH-01 + Sérum Mix-01 + Protetor Solar PS-01 FPS60" data-vc-product-sales="2598" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4VfDGSnWaI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Anti-Acne Essencial c/ Gel de Limpeza GL-01 + Hidratação GH-01 + Sérum Mix-01 + Protetor Solar PS-01 FPS60 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mmsy97ne6q6c38" alt="Principia Kit Anti-Acne Essencial c/ Gel de Limpeza GL-01 + Hidratação GH-01 + Sérum Mix-01 + Protetor Solar PS-01 FPS60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -793,7 +802,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58205979239" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Limpa Hidrata e Protege c/ Gel de Limpeza GL-01 + Creme Hidratante CH-01 + Protetor Cor PS-05 FPS 70" data-vc-product-sales="2578" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AAJPYJMvUp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Limpa Hidrata e Protege c/ Gel de Limpeza GL-01 + Creme Hidratante CH-01 + Protetor Cor PS-05 FPS 70 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mli7ak1thedga0" alt="Principia Kit Limpa Hidrata e Protege c/ Gel de Limpeza GL-01 + Creme Hidratante CH-01 + Protetor Cor PS-05 FPS 70" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -808,7 +817,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23524387565" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] SKIN1004 madagascar tone brightening capsule ampoule 30ml,50ml,100ml" data-vc-product-sales="1507" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/2gDZ56yV2i" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] SKIN1004 madagascar tone brightening capsule ampoule 30ml,50ml,100ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823qx-mp98g129uwaob3" alt="[OFFICIAL] SKIN1004 madagascar tone brightening capsule ampoule 30ml,50ml,100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -823,7 +832,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43133292290" data-vc-product-category="beauty" data-vc-product-name="Celimax The Vita A Retinal Shot Tightening Dual Cream 50ml" data-vc-product-sales="1221" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/40iwfYtQL6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Celimax The Vita A Retinal Shot Tightening Dual Cream 50ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259g-mruwqdhh4d1j2a" alt="Celimax The Vita A Retinal Shot Tightening Dual Cream 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -838,7 +847,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58266177953" data-vc-product-category="beauty" data-vc-product-name="Hidrabene Sérum Facial GHK-Cu Peptídeo de Cobre – Firmeza e Densidade 700 Nano Peptídeos" data-vc-product-sales="3095" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7VIeNPX4u3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Hidrabene Sérum Facial GHK-Cu Peptídeo de Cobre – Firmeza e Densidade 700 Nano Peptídeos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-mul5tmdl5eyob2" alt="Hidrabene Sérum Facial GHK-Cu Peptídeo de Cobre – Firmeza e Densidade 700 Nano Peptídeos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -853,7 +862,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="25316598909" data-vc-product-category="beauty" data-vc-product-name="SKIN1004 Madagascar Centella Asiatica Ampoule Facial Serum 55ml, 100ml" data-vc-product-sales="1561" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/3g66Gwuh0s" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver SKIN1004 Madagascar Centella Asiatica Ampoule Facial Serum 55ml, 100ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a7-mrh1civb1l36ec" alt="SKIN1004 Madagascar Centella Asiatica Ampoule Facial Serum 55ml, 100ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -868,7 +877,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="26070464312" data-vc-product-category="beauty" data-vc-product-name="[NEW] JBSARA RETINOL REVIVE EYE CREAM 30 ml" data-vc-product-sales="830" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/5fqfT5bt1l" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [NEW] JBSARA RETINOL REVIVE EYE CREAM 30 ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825ah-mvod1lwahrltfc" alt="[NEW] JBSARA RETINOL REVIVE EYE CREAM 30 ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -883,7 +892,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="54916858731" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar em Bastão L&#x27;Oréal Paris Solar Expertise Cloud Skin FPS 50 12.2g" data-vc-product-sales="1071" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/1LiBUdza0v" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar em Bastão L&#x27;Oréal Paris Solar Expertise Cloud Skin FPS 50 12.2g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-mul7k3m7bojmb1" alt="Protetor Solar em Bastão L&#x27;Oréal Paris Solar Expertise Cloud Skin FPS 50 12.2g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -898,7 +907,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268233715" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g" data-vc-product-sales="3435" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/70MNmUYyuy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mt6s5eywqn7p9b" alt="Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -913,7 +922,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="42333046944" data-vc-product-category="beauty" data-vc-product-name="Simple Organic Ultra Sérum Niacinamida" data-vc-product-sales="1645" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/6fjhqSjGvN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Simple Organic Ultra Sérum Niacinamida na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-mraccemjjsw5e8" alt="Simple Organic Ultra Sérum Niacinamida" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -928,7 +937,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="10123516773" data-vc-product-category="beauty" data-vc-product-name="NIVEA Hidratante Labial Amora Shine 4,8g" data-vc-product-sales="3741" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/3Vm8XwlUn8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver NIVEA Hidratante Labial Amora Shine 4,8g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meeb6o4j6br49c" alt="NIVEA Hidratante Labial Amora Shine 4,8g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -943,7 +952,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23699524199" data-vc-product-category="beauty" data-vc-product-name="Sérum Mix-01：Reduz poros e oleosidade, clareia manchas" data-vc-product-sales="4362" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/40ijEDWOov" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Mix-01：Reduz poros e oleosidade, clareia manchas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mq2ga1jkrocgae" alt="Sérum Mix-01：Reduz poros e oleosidade, clareia manchas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -958,7 +967,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58250649334" data-vc-product-category="beauty" data-vc-product-name="Bepantol Derma Pink Mosqueta , Hidratante Multi-Restorer Hipoalergênico , 20g" data-vc-product-sales="3692" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qOywYkE7A" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bepantol Derma Pink Mosqueta , Hidratante Multi-Restorer Hipoalergênico , 20g na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824h2-mpo7575n54ap70" alt="Bepantol Derma Pink Mosqueta , Hidratante Multi-Restorer Hipoalergênico , 20g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -973,7 +982,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22099044944" data-vc-product-category="beauty" data-vc-product-name="LIMPADOR FACIAL ANTIOLEOSIDADE 300ML - CREAMY" data-vc-product-sales="3793" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3VmSdIYIps" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver LIMPADOR FACIAL ANTIOLEOSIDADE 300ML - CREAMY na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258u-mfu72aovqozzb6" alt="LIMPADOR FACIAL ANTIOLEOSIDADE 300ML - CREAMY" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -988,7 +997,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58203832002" data-vc-product-category="beauty" data-vc-product-name="Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde" data-vc-product-sales="1619" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5Auu3hoyyJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mt9ls90xgete65" alt="Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1003,7 +1012,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58200183117" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3" data-vc-product-sales="1704" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4B2Mrrsn09" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mmsy97ndvhmp77" alt="Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1018,7 +1027,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23598937960" data-vc-product-category="beauty" data-vc-product-name="Óleo Labial Rico SACE LADY Batom Ocheal Water-Light Dudu Hidratante E Sem Manchas" data-vc-product-sales="3408" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7fbhVbVdKn" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Óleo Labial Rico SACE LADY Batom Ocheal Water-Light Dudu Hidratante E Sem Manchas na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mv5gkgvk50xt62" alt="Óleo Labial Rico SACE LADY Batom Ocheal Water-Light Dudu Hidratante E Sem Manchas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1033,7 +1042,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58218169635" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g" data-vc-product-sales="1858" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4LLn49o9vH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m2-mt5m3hxuij9g5b" alt="Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1048,7 +1057,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58256247007" data-vc-product-category="beauty" data-vc-product-name="EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml" data-vc-product-sales="1645" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/4fydSlmtFN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-munlp5xh534020" alt="EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1063,7 +1072,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58215825145" data-vc-product-category="beauty" data-vc-product-name="Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml" data-vc-product-sales="1835" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7KzOdggjZR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8257x-mrm86g5vp05gc2" alt="Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1078,7 +1087,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58218259415" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade" data-vc-product-sales="1831" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gDZ55uVJ3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mt7a89romk91b1" alt="Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1093,7 +1102,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="56351528139" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] Arencia Vitamina C / Retinal / PDRN / NAD+ / Glycolic Acid / TXA / Azelaic Acid Booster Shot 10, 30ml" data-vc-product-sales="1000" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/BWE6W817V" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] Arencia Vitamina C / Retinal / PDRN / NAD+ / Glycolic Acid / TXA / Azelaic Acid Booster Shot 10, 30ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825b0-mv5hjdav6dc5e4" alt="[OFFICIAL] Arencia Vitamina C / Retinal / PDRN / NAD+ / Glycolic Acid / TXA / Azelaic Acid Booster Shot 10, 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1108,7 +1117,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58200486959" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Stick Tonalizante FPS 80" data-vc-product-sales="2396" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/4qI3f4mFuO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Stick Tonalizante FPS 80 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-821ff-mh0kxuqjsikv32" alt="Protetor Solar Stick Tonalizante FPS 80" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1123,7 +1132,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58212787670" data-vc-product-category="beauty" data-vc-product-name="Gel Creme Hidratante Facial Hialurônico Toque Seco com Ácido Hialurônico e Niacinamida, Peles Mistas e Oleosas, 85g" data-vc-product-sales="3250" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9KkIYmQ6Bi" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gel Creme Hidratante Facial Hialurônico Toque Seco com Ácido Hialurônico e Niacinamida, Peles Mistas e Oleosas, 85g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mrros4ns1zwlb4" alt="Gel Creme Hidratante Facial Hialurônico Toque Seco com Ácido Hialurônico e Niacinamida, Peles Mistas e Oleosas, 85g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1138,7 +1147,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58220641124" data-vc-product-category="beauty" data-vc-product-name="Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG" data-vc-product-sales="2251" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1gL1tFyJL1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mwikqorxmfb5f7" alt="Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1153,7 +1162,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="15449866381" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare" data-vc-product-sales="1214" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4LLn4As9fC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mvnbsfk3d5hfd2" alt="Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1168,7 +1177,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58212627183" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g" data-vc-product-sales="1178" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/115L620qh5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mpjsu9dzkiyo25" alt="Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1183,7 +1192,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="4993804853" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Vitamina C VC-10 30ml" data-vc-product-sales="1175" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gSUhR676W" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Vitamina C VC-10 30ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mibovvs629s2e2" alt="Sérum Principia Vitamina C VC-10 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1198,7 +1207,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="53961908887" data-vc-product-category="beauty" data-vc-product-name="Retinol Coreano Creme Para Os Olhos De Cuidados Faciais Hidratação Profunda Envelhecimento Seco Facial Hidratante Essênc" data-vc-product-sales="2676" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7VIHJIWGfm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Retinol Coreano Creme Para Os Olhos De Cuidados Faciais Hidratação Profunda Envelhecimento Seco Facial Hidratante Essênc na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823rl-mp0hnprni77m39" alt="Retinol Coreano Creme Para Os Olhos De Cuidados Faciais Hidratação Profunda Envelhecimento Seco Facial Hidratante Essênc" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1213,7 +1222,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20085741266" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea" data-vc-product-sales="801" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/gSUhQ27Mz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823r7-mp99hghiq1hc94" alt="[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1228,7 +1237,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58269629179" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g" data-vc-product-sales="1568" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/40j2142ZQq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mtty6ka8az2a45" alt="Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1243,7 +1252,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="16271693872" data-vc-product-category="beauty" data-vc-product-name="Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1" data-vc-product-sales="977" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/1qeS5Yxg02" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823rd-mp8ti5rbw9og98" alt="Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1258,7 +1267,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23393513882" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Episol Color Tom 2 Claro FPS70 40mL" data-vc-product-sales="1793" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/1BOlIL0DM6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Episol Color Tom 2 Claro FPS70 40mL na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8260v-mls7uf7a2igz7c" alt="Protetor Solar Facial Episol Color Tom 2 Claro FPS70 40mL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1273,7 +1282,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="3039379996" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)" data-vc-product-sales="1076" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/115L634qQc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico) na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-miag8jh1d2pud1" alt="Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1288,7 +1297,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263573164" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05" data-vc-product-sales="1314" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3Vmg4crKcG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mq6gwjyd5fr7d5" alt="Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1303,7 +1312,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262282624" data-vc-product-category="beauty" data-vc-product-name="Óleo Vegetal de Rosa Mosqueta Rubiginosa 100% Puro" data-vc-product-sales="3870" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/gSHG5j5ab" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Óleo Vegetal de Rosa Mosqueta Rubiginosa 100% Puro na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823rq-mpbfebffcbgh76" alt="Óleo Vegetal de Rosa Mosqueta Rubiginosa 100% Puro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1318,7 +1327,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58260342838" data-vc-product-category="beauty" data-vc-product-name="Kit Spa Facial 6 Peças Skincare Completo Limpeza e Massagem Relaxante Limpeza de Skincare Essencial" data-vc-product-sales="2942" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9V3il5PSql" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Spa Facial 6 Peças Skincare Completo Limpeza e Massagem Relaxante Limpeza de Skincare Essencial na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mnzurgdgyxvl98" alt="Kit Spa Facial 6 Peças Skincare Completo Limpeza e Massagem Relaxante Limpeza de Skincare Essencial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1333,7 +1342,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58267172910" data-vc-product-category="beauty" data-vc-product-name="Principia Serums Produtos perfeitos para o cuidado da pelePresente ideal" data-vc-product-sales="3642" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1gL1tH2J4w" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Serums Produtos perfeitos para o cuidado da pelePresente ideal na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l8-msfyv5vq11j983" alt="Principia Serums Produtos perfeitos para o cuidado da pelePresente ideal" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1348,7 +1357,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23093406328" data-vc-product-category="beauty" data-vc-product-name="Principia Kit 2 Protetores Solares Facial PS-01 FPS 60" data-vc-product-sales="1058" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/7VIuBUpFKj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit 2 Protetores Solares Facial PS-01 FPS 60 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m12tbtk56c2be4" alt="Principia Kit 2 Protetores Solares Facial PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1363,7 +1372,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="46465538834" data-vc-product-category="beauty" data-vc-product-name="[B : LAB] Tamanho Da Amostra Matcha Cleanser/CICA Barrier Apple Cera Cream/Yuja Spot Serum" data-vc-product-sales="1836" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/7AfyRNhMuU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [B : LAB] Tamanho Da Amostra Matcha Cleanser/CICA Barrier Apple Cera Cream/Yuja Spot Serum na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a3-mrjmp9omb8xta9" alt="[B : LAB] Tamanho Da Amostra Matcha Cleanser/CICA Barrier Apple Cera Cream/Yuja Spot Serum" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1378,7 +1387,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261587690" data-vc-product-category="beauty" data-vc-product-name="Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial" data-vc-product-sales="1103" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2qWzHPxrhl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mosqg5nsr6yt8c" alt="Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1393,7 +1402,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58266070880" data-vc-product-category="beauty" data-vc-product-name="Kit Linha Coreana Hidrabene K-Sérum Harmonizador Facial + Sérum GHK-Cu + Sérum PDRN Skincare" data-vc-product-sales="1538" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5qAaqvmRc6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Linha Coreana Hidrabene K-Sérum Harmonizador Facial + Sérum GHK-Cu + Sérum PDRN Skincare na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mtza8ww705q921" alt="Kit Linha Coreana Hidrabene K-Sérum Harmonizador Facial + Sérum GHK-Cu + Sérum PDRN Skincare" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1408,7 +1417,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22999526564" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g" data-vc-product-sales="914" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3B9pg0sbIA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mpjtq7vvdnnk3a" alt="Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1423,7 +1432,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="27496067131" data-vc-product-category="beauty" data-vc-product-name="[Oficial] Arencia NAD + E Vitamina C Booster Shot Sachet Duo (2 Unidades)" data-vc-product-sales="1304" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/2qX5YNWqQI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [Oficial] Arencia NAD + E Vitamina C Booster Shot Sachet Duo (2 Unidades) na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825ap-mwyyfgf1tk3ldf" alt="[Oficial] Arencia NAD + E Vitamina C Booster Shot Sachet Duo (2 Unidades)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1438,7 +1447,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23399025451" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Todo Dia c/ Gel de Limpeza GL-01 + Protetor Solar Facial PS-01 FPS 60" data-vc-product-sales="1111" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VQMzet3MR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Todo Dia c/ Gel de Limpeza GL-01 + Protetor Solar Facial PS-01 FPS 60 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mm0qtoz4d3pc05" alt="Principia Kit Todo Dia c/ Gel de Limpeza GL-01 + Protetor Solar Facial PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1453,7 +1462,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18499777394" data-vc-product-category="beauty" data-vc-product-name="Sérum Crescimento Cílios e Sobrancelha Niraj 8ml" data-vc-product-sales="2873" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8fUblYSdXO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Crescimento Cílios e Sobrancelha Niraj 8ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-makgsy9tuqyhbe" alt="Sérum Crescimento Cílios e Sobrancelha Niraj 8ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1468,7 +1477,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43810947698" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Dupla Diária Todo Tipo de Pele c/ Protetor Solar PS-01 FPS 60 + Creme Hidratante CH-01" data-vc-product-sales="965" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/LpeIo3O2t" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Dupla Diária Todo Tipo de Pele c/ Protetor Solar PS-01 FPS 60 + Creme Hidratante CH-01 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mctntoi8ovsxe6" alt="Principia Kit Dupla Diária Todo Tipo de Pele c/ Protetor Solar PS-01 FPS 60 + Creme Hidratante CH-01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1483,7 +1492,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23897437955" data-vc-product-category="beauty" data-vc-product-name="Sérum Clareador Clear 30ml Dermachem" data-vc-product-sales="1427" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50bTrOpcJG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Clareador Clear 30ml Dermachem na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mt9jxi3dyh35d9" alt="Sérum Clareador Clear 30ml Dermachem" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1498,7 +1507,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22193849980" data-vc-product-category="beauty" data-vc-product-name="Sérum Clareador de Manchas Facial - Hidratante 30ml" data-vc-product-sales="779" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1BOlIM4D5f" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Clareador de Manchas Facial - Hidratante 30ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mtd0czcsu8030c" alt="Sérum Clareador de Manchas Facial - Hidratante 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1513,7 +1522,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268769932" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g" data-vc-product-sales="1056" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/2Vu8smv8eE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mtfx86iam80155" alt="Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1528,7 +1537,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="53359444013" data-vc-product-category="beauty" data-vc-product-name="Australian Gold Protetor Solar Facial FPS 60 40g" data-vc-product-sales="1502" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5Auu3gkzEU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Australian Gold Protetor Solar Facial FPS 60 40g na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820n3-mng4a9y3sgzo68" alt="Australian Gold Protetor Solar Facial FPS 60 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1543,7 +1552,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48712278328" data-vc-product-category="beauty" data-vc-product-name="Sérum de Vitamina C Arencia com Glutationa e Niacinamida - Manchas Escuras e Antienvelhecimento, Cuidados Coreanos com a" data-vc-product-sales="1540" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qPWTFu3fv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum de Vitamina C Arencia com Glutationa e Niacinamida - Manchas Escuras e Antienvelhecimento, Cuidados Coreanos com a na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134301-8259z-mu1p9fe3meww2c" alt="Sérum de Vitamina C Arencia com Glutationa e Niacinamida - Manchas Escuras e Antienvelhecimento, Cuidados Coreanos com a" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1558,7 +1567,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19897499204" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial com Cor Toque Seco FPS 50 Alta Proteção Efeito Natural Sunless Envio Imediato" data-vc-product-sales="1629" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6VQHe8fuWd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial com Cor Toque Seco FPS 50 Alta Proteção Efeito Natural Sunless Envio Imediato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820le-mw1ld5yb82yo65" alt="Protetor Solar Facial com Cor Toque Seco FPS 50 Alta Proteção Efeito Natural Sunless Envio Imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1573,7 +1582,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23998851011" data-vc-product-category="beauty" data-vc-product-name="Kit Skin care Rosa Mosqueta Limpeza de Pele Completo" data-vc-product-sales="2466" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/115AdSvp68" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Skin care Rosa Mosqueta Limpeza de Pele Completo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-me4kcdjgfeo140" alt="Kit Skin care Rosa Mosqueta Limpeza de Pele Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1588,7 +1597,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58206254096" data-vc-product-category="beauty" data-vc-product-name="EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml" data-vc-product-sales="826" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/30qPThtEd9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-mtzchlarjrb517" alt="EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1603,7 +1612,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21399092679" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial com Base em Bastão FPS 50 Efeito Matte Sunless Stick Envio Imediato" data-vc-product-sales="1622" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2qWzHOtry4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial com Base em Bastão FPS 50 Efeito Matte Sunless Stick Envio Imediato na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meq1dyaduzgic1" alt="Protetor Solar Facial com Base em Bastão FPS 50 Efeito Matte Sunless Stick Envio Imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1618,7 +1627,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252642051" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Bastão Sallve Antimanchas com Cor Fps 90" data-vc-product-sales="1699" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/40iwfXpQbB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Bastão Sallve Antimanchas com Cor Fps 90 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81zv0-mj1glakhaqyo27" alt="Protetor Solar Bastão Sallve Antimanchas com Cor Fps 90" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1633,7 +1642,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="25858294722" data-vc-product-category="beauty" data-vc-product-name="SKIN1004 Madagascar Centella Probio-cica Intensive Ampoule 50ml/95ml" data-vc-product-sales="993" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/1CnuD8eSS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver SKIN1004 Madagascar Centella Probio-cica Intensive Ampoule 50ml/95ml na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a3-mriczgrdrs3me8" alt="SKIN1004 Madagascar Centella Probio-cica Intensive Ampoule 50ml/95ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1648,7 +1657,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263155891" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial FPS 70 Abelha Rainha Toque Seco Sem Cor &amp; Efeito Base Escolha Sua Cor" data-vc-product-sales="1218" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3qPWTEq3wM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial FPS 70 Abelha Rainha Toque Seco Sem Cor &amp; Efeito Base Escolha Sua Cor na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825af-mtfeppyqmlfp0d" alt="Protetor Solar Facial FPS 70 Abelha Rainha Toque Seco Sem Cor &amp; Efeito Base Escolha Sua Cor" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1663,7 +1672,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23495056014" data-vc-product-category="beauty" data-vc-product-name="Sérum Clareador Facial Hidrabene 30ml Antimanchas Niacinamida e Ácido Tranexâmico" data-vc-product-sales="977" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W1bgy2wPt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Clareador Facial Hidrabene 30ml Antimanchas Niacinamida e Ácido Tranexâmico na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mvou4v8akkqr9b" alt="Sérum Clareador Facial Hidrabene 30ml Antimanchas Niacinamida e Ácido Tranexâmico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1678,7 +1687,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216131698" data-vc-product-category="beauty" data-vc-product-name="Skincare Facial Dia e Noite | Vitamina C VC-10 e Sérum Retinol RN-0,3 para Cuidados Faciais" data-vc-product-sales="1405" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4qI3f5qFeD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Skincare Facial Dia e Noite | Vitamina C VC-10 e Sérum Retinol RN-0,3 para Cuidados Faciais na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259m-mrts3fipv11db4" alt="Skincare Facial Dia e Noite | Vitamina C VC-10 e Sérum Retinol RN-0,3 para Cuidados Faciais" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1693,7 +1702,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22294232103" data-vc-product-category="beauty" data-vc-product-name="Sérum Antioxidante Clareador - Vitamina C Gold -Creamy Skincare - 30ml" data-vc-product-sales="1406" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2BHIUC0P3x" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Antioxidante Clareador - Vitamina C Gold -Creamy Skincare - 30ml na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfbibko7bklhbf" alt="Sérum Antioxidante Clareador - Vitamina C Gold -Creamy Skincare - 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1708,7 +1717,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268411537" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Mix-02 5% Cafeína + Ácido Tranexâmico - Skincare Anti-Olheiras" data-vc-product-sales="904" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2Vu8snz8O3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Mix-02 5% Cafeína + Ácido Tranexâmico - Skincare Anti-Olheiras na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825as-mt9sww9wcu875d" alt="Sérum Principia Mix-02 5% Cafeína + Ácido Tranexâmico - Skincare Anti-Olheiras" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1723,7 +1732,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58254501035" data-vc-product-category="beauty" data-vc-product-name="Skincare Vitamina C Dermachem serum clareador sabonete esfoliante mousse de limpeza" data-vc-product-sales="1624" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LTFsKvxgm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Skincare Vitamina C Dermachem serum clareador sabonete esfoliante mousse de limpeza na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l6-mv7qspa4dd6re2" alt="Skincare Vitamina C Dermachem serum clareador sabonete esfoliante mousse de limpeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1738,7 +1747,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22094074235" data-vc-product-category="beauty" data-vc-product-name="Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz" data-vc-product-sales="663" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/LpgSW3Btb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcw92rakcfsxe0" alt="Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1753,7 +1762,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="53467837388" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar ANTISSINAIS FPS70 Dandas 150ml Toque Seco Imediato Uso DIARIO UVA UVB ROSTO/CORPO" data-vc-product-sales="1654" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/40iyBCFyA8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar ANTISSINAIS FPS70 Dandas 150ml Toque Seco Imediato Uso DIARIO UVA UVB ROSTO/CORPO na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-mt4j349cgf0ma7" alt="Protetor Solar ANTISSINAIS FPS70 Dandas 150ml Toque Seco Imediato Uso DIARIO UVA UVB ROSTO/CORPO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1768,7 +1777,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58270079905" data-vc-product-category="beauty" data-vc-product-name="KIT Sunless Protetor Solar FPS 70 200g + Protetor Solar Facial Sem Cor FPS 70 30g" data-vc-product-sales="1393" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9V3tDeUURk" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT Sunless Protetor Solar FPS 70 200g + Protetor Solar Facial Sem Cor FPS 70 30g na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82580-mu2m95awfbibbb" alt="KIT Sunless Protetor Solar FPS 70 200g + Protetor Solar Facial Sem Cor FPS 70 30g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1783,7 +1792,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21397796445" data-vc-product-category="beauty" data-vc-product-name="Promo Neutrogena Sun Fresh Facial SPF 70 40g + Purified Skin 60g" data-vc-product-sales="1283" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W1bgwywfw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Promo Neutrogena Sun Fresh Facial SPF 70 40g + Purified Skin 60g na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdy5-lzfakfzw3j7rd0" alt="Promo Neutrogena Sun Fresh Facial SPF 70 40g + Purified Skin 60g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1798,7 +1807,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23899444816" data-vc-product-category="beauty" data-vc-product-name="Kit Antioleosidade - Limpador Facial, Gel Creme Hidratante Facial Calming Cream, Protetor Solar FPS 60" data-vc-product-sales="1099" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BWE6V41No" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Antioleosidade - Limpador Facial, Gel Creme Hidratante Facial Calming Cream, Protetor Solar FPS 60 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mo5y2z9t1uyo11" alt="Kit Antioleosidade - Limpador Facial, Gel Creme Hidratante Facial Calming Cream, Protetor Solar FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1813,7 +1822,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43860401299" data-vc-product-category="beauty" data-vc-product-name="Ácido Salicílico Acne Creme Remover Cravo Controle De Óleo Anti-Tratamento Reparação Espinha Cicatriz Clareamento Facial" data-vc-product-sales="1051" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gL6TbQf7q" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ácido Salicílico Acne Creme Remover Cravo Controle De Óleo Anti-Tratamento Reparação Espinha Cicatriz Clareamento Facial na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134301-7rfhq-m9yegroaosnq36" alt="Ácido Salicílico Acne Creme Remover Cravo Controle De Óleo Anti-Tratamento Reparação Espinha Cicatriz Clareamento Facial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1828,7 +1837,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23797487584" data-vc-product-category="beauty" data-vc-product-name="Sérum Clareador Dermachem de Melasma Uniformiza Tom da Pele Clareia Manchas Antirrugas Niacinamida" data-vc-product-sales="1158" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/3B9pg1wb1r" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Clareador Dermachem de Melasma Uniformiza Tom da Pele Clareia Manchas Antirrugas Niacinamida na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mtfi9w0cy0oyd1" alt="Sérum Clareador Dermachem de Melasma Uniformiza Tom da Pele Clareia Manchas Antirrugas Niacinamida" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1843,7 +1852,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="49705333465" data-vc-product-category="beauty" data-vc-product-name="[amostra] SKIN1004 Madagascar Centella Ampoule (Brinde: 1 un. aleatória)" data-vc-product-sales="958" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/qlutk5TlZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [amostra] SKIN1004 Madagascar Centella Ampoule (Brinde: 1 un. aleatória) na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134207-82588-mtl7f7r1i58k76" alt="[amostra] SKIN1004 Madagascar Centella Ampoule (Brinde: 1 un. aleatória)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1858,7 +1867,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58203142791" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Rosto FPS 60 Dermachem -Validade 2027 Sem Cor Toque Seco  Rejuvenescedor 40g," data-vc-product-sales="711" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaigTvlzD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Rosto FPS 60 Dermachem -Validade 2027 Sem Cor Toque Seco  Rejuvenescedor 40g, na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8260k-mjehwyrrnbb7e3" alt="Protetor Solar Rosto FPS 60 Dermachem -Validade 2027 Sem Cor Toque Seco  Rejuvenescedor 40g," loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1873,7 +1882,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58265861335" data-vc-product-category="beauty" data-vc-product-name="Kits com 50 ou 100 Máscaras Facial Comprimida Pastilhas de Algodão para Sérum Skincare" data-vc-product-sales="875" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4fydSmqszA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kits com 50 ou 100 Máscaras Facial Comprimida Pastilhas de Algodão para Sérum Skincare na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mrool3qxea6df7" alt="Kits com 50 ou 100 Máscaras Facial Comprimida Pastilhas de Algodão para Sérum Skincare" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1888,7 +1897,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48113659736" data-vc-product-category="beauty" data-vc-product-name="ADVANCED PEPTIDE - 4 IN 1 TECNOLOGY" data-vc-product-sales="542" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9V3wGbwjwb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver ADVANCED PEPTIDE - 4 IN 1 TECNOLOGY na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-ms91lxfea8lgde" alt="ADVANCED PEPTIDE - 4 IN 1 TECNOLOGY" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1903,7 +1912,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="50815623138" data-vc-product-category="beauty" data-vc-product-name="Sunless Protetor Solar FPS 70 200g | Facial 30g | Kit FPS 70 | FPS 60 + Vitamina C | Escolha a Variação" data-vc-product-sales="720" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2BHIUAwPK8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sunless Protetor Solar FPS 70 200g | Facial 30g | Kit FPS 70 | FPS 60 + Vitamina C | Escolha a Variação na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ly-mrm1isre6juu61" alt="Sunless Protetor Solar FPS 70 200g | Facial 30g | Kit FPS 70 | FPS 60 + Vitamina C | Escolha a Variação" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1918,7 +1927,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20097806552" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial e Corporal FPS 70 Alta proteção 120ml Rosto e Corpo" data-vc-product-sales="782" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlutj1U20" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial e Corporal FPS 70 Alta proteção 120ml Rosto e Corpo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m1n3l3oopg414c" alt="Protetor Solar Facial e Corporal FPS 70 Alta proteção 120ml Rosto e Corpo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1933,7 +1942,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="50352584260" data-vc-product-category="beauty" data-vc-product-name="Chams Stick Multifuncional Com Cor FPS 50 e 80 12g Color Adapt" data-vc-product-sales="255" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/W94V72khu" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chams Stick Multifuncional Com Cor FPS 50 e 80 12g Color Adapt na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8226e-mhulr5blasjmcb" alt="Chams Stick Multifuncional Com Cor FPS 50 e 80 12g Color Adapt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>

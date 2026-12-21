@@ -36,13 +36,22 @@ document.addEventListener('click',function(event){
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   });
 });
@@ -58,7 +67,7 @@ document.addEventListener('click',function(event){
 <li>Considere ergonomia, peso, autonomia e conforto.</li>
 <li>Confira garantia e política de troca para periféricos.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/games.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>134 itens com imagem e link de oferta</p></div><div class="products">
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43050661409" data-vc-product-category="games" data-vc-product-name="Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion" data-vc-product-sales="1223" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9V3KsLuKCq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mvw6vvglcglc88" alt="Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -73,7 +82,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="46806231294" data-vc-product-category="games" data-vc-product-name="Fone KZ EDX Pro Profissional Intra-auricular Driver Dinâmico Magnético 10mm Original Gamer ou Case Protetora para Fone" data-vc-product-sales="1345" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VBBZh56Zw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone KZ EDX Pro Profissional Intra-auricular Driver Dinâmico Magnético 10mm Original Gamer ou Case Protetora para Fone na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lf-mwh962qwc2kia9" alt="Fone KZ EDX Pro Profissional Intra-auricular Driver Dinâmico Magnético 10mm Original Gamer ou Case Protetora para Fone" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -88,7 +97,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58215575965" data-vc-product-category="games" data-vc-product-name="Caixa de Som Gamer para PC Soundbar 6W RMS USB P2 Estéreo RGB Controle de Volume no Cabo" data-vc-product-sales="1280" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9Kjug2uxXp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Caixa de Som Gamer para PC Soundbar 6W RMS USB P2 Estéreo RGB Controle de Volume no Cabo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mrhfavs5g5c53e" alt="Caixa de Som Gamer para PC Soundbar 6W RMS USB P2 Estéreo RGB Controle de Volume no Cabo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -103,7 +112,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43831244046" data-vc-product-category="games" data-vc-product-name="Kit Mobilador Completo Gamer Teclado Mouse RGB Hub Usb Tipo C Free Fire Android OTG Tripé Flexível" data-vc-product-sales="2803" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9fMltGSLL8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mobilador Completo Gamer Teclado Mouse RGB Hub Usb Tipo C Free Fire Android OTG Tripé Flexível na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-moreilp0h4ao43" alt="Kit Mobilador Completo Gamer Teclado Mouse RGB Hub Usb Tipo C Free Fire Android OTG Tripé Flexível" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -118,7 +127,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58266647872" data-vc-product-category="games" data-vc-product-name="Fone de Ouvido Bluetooth Y69 PRO Ear Clip Borboleta 5.4 Sem Fio Gamer Baixa Latência Bateria 24H" data-vc-product-sales="1400" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/80FA1XDDu9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido Bluetooth Y69 PRO Ear Clip Borboleta 5.4 Sem Fio Gamer Baixa Latência Bateria 24H na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-ms5ieukbjimdab" alt="Fone de Ouvido Bluetooth Y69 PRO Ear Clip Borboleta 5.4 Sem Fio Gamer Baixa Latência Bateria 24H" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -133,7 +142,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="43078858558" data-vc-product-category="games" data-vc-product-name="Mobilador Gamer para Celular Free Fire Roblox com Teclado RGB Mouse Gamer Mouse Pad Hub USB-C para Jogos Android Mobile" data-vc-product-sales="2086" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9zzcHsR4fE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mobilador Gamer para Celular Free Fire Roblox com Teclado RGB Mouse Gamer Mouse Pad Hub USB-C para Jogos Android Mobile na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-moreilp0h4ao43" alt="Mobilador Gamer para Celular Free Fire Roblox com Teclado RGB Mouse Gamer Mouse Pad Hub USB-C para Jogos Android Mobile" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -148,7 +157,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22492844651" data-vc-product-category="games" data-vc-product-name="Fones de Ouvido gamer Bluetooth Com Microfone" data-vc-product-sales="2328" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8po398j9NY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fones de Ouvido gamer Bluetooth Com Microfone na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lripszu6ku907c" alt="Fones de Ouvido gamer Bluetooth Com Microfone" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -163,7 +172,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58254046357" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Semi-Mecânico USB Iluminação LED RGB Rainbow Anti-Ghosting Resistente a Agua ABNT2" data-vc-product-sales="1293" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4qI8FPF0jN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Semi-Mecânico USB Iluminação LED RGB Rainbow Anti-Ghosting Resistente a Agua ABNT2 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mp1n7p6463nq79" alt="Teclado Gamer Semi-Mecânico USB Iluminação LED RGB Rainbow Anti-Ghosting Resistente a Agua ABNT2" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -178,7 +187,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201950240" data-vc-product-category="games" data-vc-product-name="Fone De Ouvido Qkz Ak6 Ultra Gamer Músico Com Mic E Case FLUX" data-vc-product-sales="1862" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AUwFxMxUWO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone De Ouvido Qkz Ak6 Ultra Gamer Músico Com Mic E Case FLUX na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-822y5-mi9rn54ttoua15" alt="Fone De Ouvido Qkz Ak6 Ultra Gamer Músico Com Mic E Case FLUX" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -193,7 +202,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22798875695" data-vc-product-category="games" data-vc-product-name="Headset Gamer TGT Diver V2, Rainbow, Drivers 40mm, Preto, TGT-DVR-RGB02" data-vc-product-sales="1536" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/907SAc3CYz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer TGT Diver V2, Rainbow, Drivers 40mm, Preto, TGT-DVR-RGB02 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mf1f34sgcnwkd3" alt="Headset Gamer TGT Diver V2, Rainbow, Drivers 40mm, Preto, TGT-DVR-RGB02" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -208,7 +217,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="3743287858" data-vc-product-category="games" data-vc-product-name="Kit Gamer Teclado Semi Mecânico + Mouse 2400dpi Usb Rgb Iluminado Jogos Pc" data-vc-product-sales="1396" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AKcSgUPnzK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Gamer Teclado Semi Mecânico + Mouse 2400dpi Usb Rgb Iluminado Jogos Pc na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259c-muhwpxj6xclm6a" alt="Kit Gamer Teclado Semi Mecânico + Mouse 2400dpi Usb Rgb Iluminado Jogos Pc" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -223,7 +232,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58203263616" data-vc-product-category="games" data-vc-product-name="Headset Gamer 7.1 Surround Rgb Delta-f7140 Com Microfone Para Pc E Console" data-vc-product-sales="783" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9V3ilX1IYI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer 7.1 Surround Rgb Delta-f7140 Com Microfone Para Pc E Console na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-moa3sgm6molj9c" alt="Headset Gamer 7.1 Surround Rgb Delta-f7140 Com Microfone Para Pc E Console" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -238,7 +247,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23698065593" data-vc-product-category="games" data-vc-product-name="Headset Fone Gamer Led RGB com microfone USB e P2 Para PC Computador Headphone Videogame" data-vc-product-sales="1011" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8fUbm04TEx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Fone Gamer Led RGB com microfone USB e P2 Para PC Computador Headphone Videogame na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-mvx70jzixt6qd4" alt="Headset Fone Gamer Led RGB com microfone USB e P2 Para PC Computador Headphone Videogame" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -253,7 +262,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="9478115936" data-vc-product-category="games" data-vc-product-name="Suporte Porta Controle Videogame Gamer Para Ps4 Xbox Ps5" data-vc-product-sales="874" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5LEOqJiiqM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Porta Controle Videogame Gamer Para Ps4 Xbox Ps5 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-mqz526mtnlzb5f" alt="Suporte Porta Controle Videogame Gamer Para Ps4 Xbox Ps5" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -268,7 +277,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22098500509" data-vc-product-category="games" data-vc-product-name="Kit Mouse Gamer + Mouse Pad Led Kit Gamer LED Iluminado RGB Para Jogos 1200DPI" data-vc-product-sales="693" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1gKUMYwnZp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mouse Gamer + Mouse Pad Led Kit Gamer LED Iluminado RGB Para Jogos 1200DPI na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-moy8ifkag4cg98" alt="Kit Mouse Gamer + Mouse Pad Led Kit Gamer LED Iluminado RGB Para Jogos 1200DPI" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -283,7 +292,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58258418041" data-vc-product-category="games" data-vc-product-name="Fone P47 Bluetooth 5.0 Sem Fio | Estéreo Premium com Microfone para Celular, Escola e Gamer" data-vc-product-sales="1358" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AKcpl3y7rN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone P47 Bluetooth 5.0 Sem Fio | Estéreo Premium com Microfone para Celular, Escola e Gamer na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81zte-mmsw7pycy9duf8" alt="Fone P47 Bluetooth 5.0 Sem Fio | Estéreo Premium com Microfone para Celular, Escola e Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -298,7 +307,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58251117701" data-vc-product-category="games" data-vc-product-name="Fita De LED 5050 RGB 5M/10M/15M Com APP e Controle IR 24 Teclas Sincroniza Música Quarto Sala TV Gamer Bivolt" data-vc-product-sales="847" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8fUSBpwa3v" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fita De LED 5050 RGB 5M/10M/15M Com APP e Controle IR 24 Teclas Sincroniza Música Quarto Sala TV Gamer Bivolt na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m7-mw9hhrat0lxc95" alt="Fita De LED 5050 RGB 5M/10M/15M Com APP e Controle IR 24 Teclas Sincroniza Música Quarto Sala TV Gamer Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -313,7 +322,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23694320738" data-vc-product-category="games" data-vc-product-name="Kit Mobilador One Hand Gamer Completo Para Celular Com Teclado + Mouse Gamer Led RGB" data-vc-product-sales="1333" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AUvssnPAeN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mobilador One Hand Gamer Completo Para Celular Com Teclado + Mouse Gamer Led RGB na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mnwytrtobt389e" alt="Kit Mobilador One Hand Gamer Completo Para Celular Com Teclado + Mouse Gamer Led RGB" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -328,7 +337,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="20998666875" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Iluminado Led RGB 7 Botões Para Jogos 3200 Dpi" data-vc-product-sales="704" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1W14AFxQuo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Iluminado Led RGB 7 Botões Para Jogos 3200 Dpi na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-moo9fnuavcp279" alt="Mouse Gamer Iluminado Led RGB 7 Botões Para Jogos 3200 Dpi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -343,7 +352,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22497310912" data-vc-product-category="games" data-vc-product-name="Fone de Ouvido Bluetooth 5.0 Sem Fio Visor LED Digital Inteligente Som HD Estilo Gamer Esportivo Android iOS" data-vc-product-sales="453" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2qX3s2WtOe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido Bluetooth 5.0 Sem Fio Visor LED Digital Inteligente Som HD Estilo Gamer Esportivo Android iOS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lx1gdop1udvj8d" alt="Fone de Ouvido Bluetooth 5.0 Sem Fio Visor LED Digital Inteligente Som HD Estilo Gamer Esportivo Android iOS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -358,7 +367,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="42434453178" data-vc-product-category="games" data-vc-product-name="Mouse Pad Gamer Trabalho Antiderrapante Alta Precisão Grande Desk Pad Base Emborrachada para Teclado e Mouse Estudo" data-vc-product-sales="567" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2VtbM5tct2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Pad Gamer Trabalho Antiderrapante Alta Precisão Grande Desk Pad Base Emborrachada para Teclado e Mouse Estudo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820le-mspn2kobgtfqcf" alt="Mouse Pad Gamer Trabalho Antiderrapante Alta Precisão Grande Desk Pad Base Emborrachada para Teclado e Mouse Estudo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -373,7 +382,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23594179432" data-vc-product-category="games" data-vc-product-name="Suporte Gamer para Headset Universal de Mesa | Kits com Suporte para Controle Design Minimalista" data-vc-product-sales="511" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/6VPpcYfZ0d" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Gamer para Headset Universal de Mesa | Kits com Suporte para Controle Design Minimalista na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztu-ml52wy21ff9haa" alt="Suporte Gamer para Headset Universal de Mesa | Kits com Suporte para Controle Design Minimalista" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -388,7 +397,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268712668" data-vc-product-category="games" data-vc-product-name="Fone Q71 Bluetooth Sem Fio para Gamer e Esporte, Baixa Latência e Fixação Segura, Android e iOS." data-vc-product-sales="964" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gSKFIYvTe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone Q71 Bluetooth Sem Fio para Gamer e Esporte, Baixa Latência e Fixação Segura, Android e iOS. na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82580-mtf3ycawim1601" alt="Fone Q71 Bluetooth Sem Fio para Gamer e Esporte, Baixa Latência e Fixação Segura, Android e iOS." loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -403,7 +412,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="46212693380" data-vc-product-category="games" data-vc-product-name="Suporte Gamer GTA VI para Controle PS5 e Xbox | Organizador 3D" data-vc-product-sales="840" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/qlMYQRJnF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Gamer GTA VI para Controle PS5 e Xbox | Organizador 3D na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mptk1f3hik8wf6" alt="Suporte Gamer GTA VI para Controle PS5 e Xbox | Organizador 3D" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -418,7 +427,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22898911318" data-vc-product-category="games" data-vc-product-name="INOVA fone sem fio bluetooth original fone iphone e Android sem fio headset gamer earpods microfone" data-vc-product-sales="466" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2gDOcyRJQM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver INOVA fone sem fio bluetooth original fone iphone e Android sem fio headset gamer earpods microfone na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mgqecifsm0hx39" alt="INOVA fone sem fio bluetooth original fone iphone e Android sem fio headset gamer earpods microfone" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -433,7 +442,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23794962868" data-vc-product-category="games" data-vc-product-name="Fone de Ouvido Gamer Tipo-C Estéreo com Microfone Grave HD Controle ON-1002" data-vc-product-sales="1096" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/9fMl4etgrv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido Gamer Tipo-C Estéreo com Microfone Grave HD Controle ON-1002 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134211-820lm-mosp7ryhl7urad" alt="Fone de Ouvido Gamer Tipo-C Estéreo com Microfone Grave HD Controle ON-1002" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -448,7 +457,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58217142163" data-vc-product-category="games" data-vc-product-name="Headphone Gamer Onistek ON-FN635 Branco com RGB 50mm Microfone para PC e Notebook" data-vc-product-sales="654" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/20xhpkTqm2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headphone Gamer Onistek ON-FN635 Branco com RGB 50mm Microfone para PC e Notebook na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825al-msfn68zx40eg8b" alt="Headphone Gamer Onistek ON-FN635 Branco com RGB 50mm Microfone para PC e Notebook" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -463,7 +472,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23294307275" data-vc-product-category="games" data-vc-product-name="Fones de ouvido Headset Gamer com fio com microfone USB e P2 para PC computador headset videogames" data-vc-product-sales="811" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7pvbQq67lA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fones de ouvido Headset Gamer com fio com microfone USB e P2 para PC computador headset videogames na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdb20j8qodgy84" alt="Fones de ouvido Headset Gamer com fio com microfone USB e P2 para PC computador headset videogames" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -478,7 +487,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58266642553" data-vc-product-category="games" data-vc-product-name="Fone de Ouvido Gamer Bluetooth Fone TWS Gamer Com Redução de ruído original" data-vc-product-sales="792" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9fN8xq0fDJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido Gamer Bluetooth Fone TWS Gamer Com Redução de ruído original na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ao-ms57tqad6fb4bb" alt="Fone de Ouvido Gamer Bluetooth Fone TWS Gamer Com Redução de ruído original" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -493,7 +502,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58254652098" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Laser 3200dpi 1400dpi Led Rgb Usb 7 Botões Fio USB 7D Extreme 7 Cores Profissional Original" data-vc-product-sales="803" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VAoV7Wmi3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Laser 3200dpi 1400dpi Led Rgb Usb 7 Botões Fio USB 7D Extreme 7 Cores Profissional Original na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mnup6gzi2hok5c" alt="Mouse Gamer Laser 3200dpi 1400dpi Led Rgb Usb 7 Botões Fio USB 7D Extreme 7 Cores Profissional Original" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -508,7 +517,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58251855904" data-vc-product-category="games" data-vc-product-name="Controle Sem Fio Joystick Gamer para Switch E PC  Oled Lite Com Cabo Carregável" data-vc-product-sales="803" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/114mkjQgSI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Sem Fio Joystick Gamer para Switch E PC  Oled Lite Com Cabo Carregável na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-822zm-mi5ynu2jlbeu9c" alt="Controle Sem Fio Joystick Gamer para Switch E PC  Oled Lite Com Cabo Carregável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -523,7 +532,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58201629653" data-vc-product-category="games" data-vc-product-name="Teclado + Mouse Gamer ABNT2 Multimídia Lateral USB Teclas Destacadas Kit" data-vc-product-sales="398" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AKcYBc537T" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado + Mouse Gamer ABNT2 Multimídia Lateral USB Teclas Destacadas Kit na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhwfn80k4h6pa6" alt="Teclado + Mouse Gamer ABNT2 Multimídia Lateral USB Teclas Destacadas Kit" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -538,7 +547,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261537400" data-vc-product-category="games" data-vc-product-name="Headset Gamer HAVIT H2232d Fone De Ouvido Com Fio cabo 2 P2 3.5mm, Modo Gamer com IA Drivers 50mm 7.1 Surroun" data-vc-product-sales="519" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BW3eNapUd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer HAVIT H2232d Fone De Ouvido Com Fio cabo 2 P2 3.5mm, Modo Gamer com IA Drivers 50mm 7.1 Surroun na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mrshcewqmvpjc8" alt="Headset Gamer HAVIT H2232d Fone De Ouvido Com Fio cabo 2 P2 3.5mm, Modo Gamer com IA Drivers 50mm 7.1 Surroun" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -553,7 +562,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22194573774" data-vc-product-category="games" data-vc-product-name="Fita Neon LED RGB HiGooGoo Com APP Controle Remoto Sincroniza Música Luz Neon Flexível Para Quarto Gamer Decoração" data-vc-product-sales="451" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5qA8pKi6MZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fita Neon LED RGB HiGooGoo Com APP Controle Remoto Sincroniza Música Luz Neon Flexível Para Quarto Gamer Decoração na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820li-mrgqnrhdiz9gff" alt="Fita Neon LED RGB HiGooGoo Com APP Controle Remoto Sincroniza Música Luz Neon Flexível Para Quarto Gamer Decoração" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -568,7 +577,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22498712967" data-vc-product-category="games" data-vc-product-name="Headset Fone de Ouvido Gamer com Fio P2 3.5mm e Microfone Design Moderno Compatível com PC Notebook Som Premium" data-vc-product-sales="447" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3g5xxFjjda" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Fone de Ouvido Gamer com Fio P2 3.5mm e Microfone Design Moderno Compatível com PC Notebook Som Premium na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82584-mvetkgtbvnk7e8" alt="Headset Fone de Ouvido Gamer com Fio P2 3.5mm e Microfone Design Moderno Compatível com PC Notebook Som Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -583,7 +592,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="11126002016" data-vc-product-category="games" data-vc-product-name="Controle Xbox 360 Sem Fio Wireless para PC PS3 Android Joystick Gamer Ergonômico com Analógicos e Gatilhos de Precisão" data-vc-product-sales="987" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/gRwM7Rx8C" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Xbox 360 Sem Fio Wireless para PC PS3 Android Joystick Gamer Ergonômico com Analógicos e Gatilhos de Precisão na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdvq-mdnf0t4fv6fp2b" alt="Controle Xbox 360 Sem Fio Wireless para PC PS3 Android Joystick Gamer Ergonômico com Analógicos e Gatilhos de Precisão" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -598,7 +607,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58204629642" data-vc-product-category="games" data-vc-product-name="Teclado Mecânico Gamer Red Switch Rayder RGB 60% Compacto Profissional ABNT2 Original Ozzix" data-vc-product-sales="274" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8pnkOrAlAG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Mecânico Gamer Red Switch Rayder RGB 60% Compacto Profissional ABNT2 Original Ozzix na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mkb1enn2l6v54e" alt="Teclado Mecânico Gamer Red Switch Rayder RGB 60% Compacto Profissional ABNT2 Original Ozzix" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -613,7 +622,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18199595185" data-vc-product-category="games" data-vc-product-name="Headset Fone Gamer Free Fire Pubg Cod Microfone Surround P2" data-vc-product-sales="606" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9pgZA901sK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Fone Gamer Free Fire Pubg Cod Microfone Surround P2 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7renm-m1rcug7xr2a02f" alt="Headset Fone Gamer Free Fire Pubg Cod Microfone Surround P2" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -628,7 +637,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22498781114" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Semi-mecânico Rgb Anti-ghosting" data-vc-product-sales="829" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8AXy6VY3Nx" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Semi-mecânico Rgb Anti-ghosting na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcw6gui5vk1e01" alt="Teclado Gamer Semi-mecânico Rgb Anti-ghosting" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -643,7 +652,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22297445792" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Semi Mecânico Com Fio 104 Teclas LED Colorido À Prova D&#x27;água Gamer e Trabalho Preto/Rosa/Branco/Roxo/Azul" data-vc-product-sales="432" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9zzhn06JnN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Semi Mecânico Com Fio 104 Teclas LED Colorido À Prova D&#x27;água Gamer e Trabalho Preto/Rosa/Branco/Roxo/Azul na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mrfa4ynpzpc2c6" alt="Teclado Gamer Semi Mecânico Com Fio 104 Teclas LED Colorido À Prova D&#x27;água Gamer e Trabalho Preto/Rosa/Branco/Roxo/Azul" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -658,7 +667,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23101530006" data-vc-product-category="games" data-vc-product-name="Mouse gamer para jogo computador 3200dpi com LED laser X7 USB Botões Profissional" data-vc-product-sales="715" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qduYrwAEq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse gamer para jogo computador 3200dpi com LED laser X7 USB Botões Profissional na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-22100-uifwc3j1oxivcf" alt="Mouse gamer para jogo computador 3200dpi com LED laser X7 USB Botões Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -673,7 +682,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22893586618" data-vc-product-category="games" data-vc-product-name="Controle Bluetooth Sem Fio Gamer, Compatível com Console P4,PC e Android Vibração + Touchpad" data-vc-product-sales="684" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BVflCTr9B" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Bluetooth Sem Fio Gamer, Compatível com Console P4,PC e Android Vibração + Touchpad na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mg-mlza7ec32jus28" alt="Controle Bluetooth Sem Fio Gamer, Compatível com Console P4,PC e Android Vibração + Touchpad" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -688,7 +697,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58216251722" data-vc-product-category="games" data-vc-product-name="Headset Gamer Camuflado Com Fio Estéreo Microfone USB P2 50mm Para PC PS4 Xbox-Onistek" data-vc-product-sales="339" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOaqDX1Sj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer Camuflado Com Fio Estéreo Microfone USB P2 50mm Para PC PS4 Xbox-Onistek na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m3-mrvxqm20m9z828" alt="Headset Gamer Camuflado Com Fio Estéreo Microfone USB P2 50mm Para PC PS4 Xbox-Onistek" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -703,7 +712,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="41365763294" data-vc-product-category="games" data-vc-product-name="Teclado Mecânico Gamer Titorion 60% Teclado Preto Computador ABNT2 Hot Swap RGB Switch Red Brown USB LED Titorion" data-vc-product-sales="313" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9fMrOO7aTP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Mecânico Gamer Titorion 60% Teclado Preto Computador ABNT2 Hot Swap RGB Switch Red Brown USB LED Titorion na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mt6ul6vosop203" alt="Teclado Mecânico Gamer Titorion 60% Teclado Preto Computador ABNT2 Hot Swap RGB Switch Red Brown USB LED Titorion" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -718,7 +727,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22293104065" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Jogos Laser 3600dpi Usb Com Fio Led 7 Botões Iluminado" data-vc-product-sales="736" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9AQVILUFMF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Jogos Laser 3600dpi Usb Com Fio Led 7 Botões Iluminado na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lwoh850dygu797" alt="Mouse Gamer Jogos Laser 3600dpi Usb Com Fio Led 7 Botões Iluminado" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -733,7 +742,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22997611303" data-vc-product-category="games" data-vc-product-name="Teclado Mecanico Gamer TGT Sherman Compacto, Rainbow, ABNT2, Switch Azul, Preto, TGT-SHTKL-RBW01" data-vc-product-sales="602" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8pnetjVW29" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Mecanico Gamer TGT Sherman Compacto, Rainbow, ABNT2, Switch Azul, Preto, TGT-SHTKL-RBW01 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mb84nf9v9xu73e" alt="Teclado Mecanico Gamer TGT Sherman Compacto, Rainbow, ABNT2, Switch Azul, Preto, TGT-SHTKL-RBW01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -748,7 +757,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22899355117" data-vc-product-category="games" data-vc-product-name="Kit Gamer Para Celular Mobilador Teclado RGB Mouse Gamer Mouse Pad Hub USB Tipo C Tripé PUBG Android" data-vc-product-sales="702" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8KrOIoXQ30" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Gamer Para Celular Mobilador Teclado RGB Mouse Gamer Mouse Pad Hub USB Tipo C Tripé PUBG Android na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-morfy26i7cate5" alt="Kit Gamer Para Celular Mobilador Teclado RGB Mouse Gamer Mouse Pad Hub USB Tipo C Tripé PUBG Android" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -763,7 +772,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="52307248393" data-vc-product-category="games" data-vc-product-name="Suporte Gamer Porta Controle Videogame Para Ps4 Xbox Ps5 Fone de Ouvido Headset" data-vc-product-sales="991" data-vc-product-rating="4.5">
   <a class="product-photo" href="https://s.shopee.com.br/9pgBGxt3Ww" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Gamer Porta Controle Videogame Para Ps4 Xbox Ps5 Fone de Ouvido Headset na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mlveq5qwu39je0" alt="Suporte Gamer Porta Controle Videogame Para Ps4 Xbox Ps5 Fone de Ouvido Headset" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -778,7 +787,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58258815395" data-vc-product-category="games" data-vc-product-name="Controle Sem Fio para Smart Tv Pc Gamer e Ps4 Com Cabo Carregável Premium Quality" data-vc-product-sales="596" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOCx2Q37L" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Sem Fio para Smart Tv Pc Gamer e Ps4 Com Cabo Carregável Premium Quality na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-81ztt-mn1mk918qeis2b" alt="Controle Sem Fio para Smart Tv Pc Gamer e Ps4 Com Cabo Carregável Premium Quality" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -793,7 +802,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58262405915" data-vc-product-category="games" data-vc-product-name="Controle Sem Fio para Smart Tv Pc Gamer e PS4 Com Cabo Carregável-Tops" data-vc-product-sales="568" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4VfHqmltXo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Sem Fio para Smart Tv Pc Gamer e PS4 Com Cabo Carregável-Tops na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824hw-mpdulitn6haj85" alt="Controle Sem Fio para Smart Tv Pc Gamer e PS4 Com Cabo Carregável-Tops" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -808,7 +817,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58214858899" data-vc-product-category="games" data-vc-product-name="Kit 3 Quadros Gamer Neon Azul Controle Headset Decoração Quarto Gamer" data-vc-product-sales="342" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AUvyNuQKtX" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 Quadros Gamer Neon Azul Controle Headset Decoração Quarto Gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mr0ft96uhix1d2" alt="Kit 3 Quadros Gamer Neon Azul Controle Headset Decoração Quarto Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -823,7 +832,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268550998" data-vc-product-category="games" data-vc-product-name="Suporte Controle PS5 Xbox Gamer Porta Controle Organizador de Mesa para Setup e Decoração Gamer" data-vc-product-sales="543" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2BGk8sMF5d" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Controle PS5 Xbox Gamer Porta Controle Organizador de Mesa para Setup e Decoração Gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mtcoi34oufwgda" alt="Suporte Controle PS5 Xbox Gamer Porta Controle Organizador de Mesa para Setup e Decoração Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -838,7 +847,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22595007763" data-vc-product-category="games" data-vc-product-name="Suporte Duplo para Controle PS5 PS4 Organização Setup Gamer Mesa Preto Branco" data-vc-product-sales="535" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5fqid1ijhW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Duplo para Controle PS5 PS4 Organização Setup Gamer Mesa Preto Branco na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-msuoo31d00lg58" alt="Suporte Duplo para Controle PS5 PS4 Organização Setup Gamer Mesa Preto Branco" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -853,7 +862,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58257875190" data-vc-product-category="games" data-vc-product-name="INOVA fone de ouvido bluetooth sem fio Headset Gamer Microfone P2 3.5mm TF Universal KV-6709" data-vc-product-sales="325" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/4fyi3PPug5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver INOVA fone de ouvido bluetooth sem fio Headset Gamer Microfone P2 3.5mm TF Universal KV-6709 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mmfi5s15le6e4a" alt="INOVA fone de ouvido bluetooth sem fio Headset Gamer Microfone P2 3.5mm TF Universal KV-6709" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -868,7 +877,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22599426812" data-vc-product-category="games" data-vc-product-name="Camiseta Infantil Com Estampa De Game controle,Camiseta Gamer, Video Game, Camise jogo" data-vc-product-sales="289" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9pgHagSsFT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Camiseta Infantil Com Estampa De Game controle,Camiseta Gamer, Video Game, Camise jogo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lw-mrlndx0cjv2e2d" alt="Camiseta Infantil Com Estampa De Game controle,Camiseta Gamer, Video Game, Camise jogo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -883,7 +892,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23894203014" data-vc-product-category="games" data-vc-product-name="Fone Bluetooth i13 TWS Sem Fio Air Pro 3 Bluetooth 5.0 Com Microfone Android iPhone Gamer Esportivo" data-vc-product-sales="634" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/7VIl2E7OR8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone Bluetooth i13 TWS Sem Fio Air Pro 3 Bluetooth 5.0 Com Microfone Android iPhone Gamer Esportivo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-moomhmv1p5aeaf" alt="Fone Bluetooth i13 TWS Sem Fio Air Pro 3 Bluetooth 5.0 Com Microfone Android iPhone Gamer Esportivo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -898,7 +907,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23098327618" data-vc-product-category="games" data-vc-product-name="Controle PS2 Sem Fio Joystick Analógico Playstation 2 Ergonomico Wireless Plug Play Gamer" data-vc-product-sales="300" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9fMrONTVaQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle PS2 Sem Fio Joystick Analógico Playstation 2 Ergonomico Wireless Plug Play Gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ll-mm7v8e6ojy84ca" alt="Controle PS2 Sem Fio Joystick Analógico Playstation 2 Ergonomico Wireless Plug Play Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -913,7 +922,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23098424962" data-vc-product-category="games" data-vc-product-name="Manguito Gamer Speed Control Mangote Alta Performance Deslize Braço E-Sports FPS Valorant Cod Nexus" data-vc-product-sales="283" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/907Ab9W2wM" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Manguito Gamer Speed Control Mangote Alta Performance Deslize Braço E-Sports FPS Valorant Cod Nexus na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mco2z5cp0rhud6" alt="Manguito Gamer Speed Control Mangote Alta Performance Deslize Braço E-Sports FPS Valorant Cod Nexus" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -928,7 +937,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22692818490" data-vc-product-category="games" data-vc-product-name="Kit Teclado Gamer para Celular - Compatível com Vários Modelos, Completo (Com Todos Acessórios) e com Entrega Rápida" data-vc-product-sales="408" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/AAJ7zJ5gSO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Teclado Gamer para Celular - Compatível com Vários Modelos, Completo (Com Todos Acessórios) e com Entrega Rápida na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lqyyycdntgjxb2" alt="Kit Teclado Gamer para Celular - Compatível com Vários Modelos, Completo (Com Todos Acessórios) e com Entrega Rápida" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -943,7 +952,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22395055369" data-vc-product-category="games" data-vc-product-name="Suporte de Parede para Headset Fone de Ouvido Gamer Organizador Autoadesivo Porta Headphone Universal" data-vc-product-sales="429" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/4fyZf1IBBr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte de Parede para Headset Fone de Ouvido Gamer Organizador Autoadesivo Porta Headphone Universal na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lv-mqnfics4bocga0" alt="Suporte de Parede para Headset Fone de Ouvido Gamer Organizador Autoadesivo Porta Headphone Universal" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -958,7 +967,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58266013072" data-vc-product-category="games" data-vc-product-name="Fones de Ouvido Q71 Bluetooth Sem Fio - Gamer e Esportivo, Compatível com Android/iOS" data-vc-product-sales="316" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/6q34F09vn4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fones de Ouvido Q71 Bluetooth Sem Fio - Gamer e Esportivo, Compatível com Android/iOS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-msa3mkw8nhfp32" alt="Fones de Ouvido Q71 Bluetooth Sem Fio - Gamer e Esportivo, Compatível com Android/iOS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -973,7 +982,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="40680860232" data-vc-product-category="games" data-vc-product-name="Kit Mobilador Gamer Completo Teclado Uma Mao Mouse Gamer Mousepad 30x90cm Hub Tipo C Tripé Full" data-vc-product-sales="539" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/907562UshC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mobilador Gamer Completo Teclado Uma Mao Mouse Gamer Mousepad 30x90cm Hub Tipo C Tripé Full na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mq7rygguheyo48" alt="Kit Mobilador Gamer Completo Teclado Uma Mao Mouse Gamer Mousepad 30x90cm Hub Tipo C Tripé Full" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -988,7 +997,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58267789647" data-vc-product-category="games" data-vc-product-name="Fone De Ouvido ONEX USB-C Tipo-C Com Fio Intra-Auricular Gamer, Microfone, Controle E Gancho Auricular" data-vc-product-sales="539" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/7VIgVjNHVd" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone De Ouvido ONEX USB-C Tipo-C Com Fio Intra-Auricular Gamer, Microfone, Controle E Gancho Auricular na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259y-mswor6a3ubd614" alt="Fone De Ouvido ONEX USB-C Tipo-C Com Fio Intra-Auricular Gamer, Microfone, Controle E Gancho Auricular" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1003,7 +1012,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23298950489" data-vc-product-category="games" data-vc-product-name="Fone Headset Gamer RGB PRO Iluminação LED, Microfone Ajustável, Ideal para Jogos Online" data-vc-product-sales="474" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/70MURJ9IS5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone Headset Gamer RGB PRO Iluminação LED, Microfone Ajustável, Ideal para Jogos Online na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfczkewm85j991" alt="Fone Headset Gamer RGB PRO Iluminação LED, Microfone Ajustável, Ideal para Jogos Online" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1018,7 +1027,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58215765255" data-vc-product-category="games" data-vc-product-name="Kit 3 quadros decorativos modernos infantil personalizado com seu nome criança menino gamer controle fone coloridos MDF" data-vc-product-sales="235" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/20xQGHwh96" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 quadros decorativos modernos infantil personalizado com seu nome criança menino gamer controle fone coloridos MDF na loja">
     <img src="https://cf.shopee.com.br/file/br-11134201-820lo-mtgw2mfia4n58b" alt="Kit 3 quadros decorativos modernos infantil personalizado com seu nome criança menino gamer controle fone coloridos MDF" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1033,7 +1042,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="42129562791" data-vc-product-category="games" data-vc-product-name="Caixa de Som para PC Gamer 6W RMS Alto Falante Estéreo com Iluminação RGB Conexão USB e P2 Controle de Volume Plug Play" data-vc-product-sales="332" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9V3RC4U8vN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Caixa de Som para PC Gamer 6W RMS Alto Falante Estéreo com Iluminação RGB Conexão USB e P2 Controle de Volume Plug Play na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mvunfvsvkwebf0" alt="Caixa de Som para PC Gamer 6W RMS Alto Falante Estéreo com Iluminação RGB Conexão USB e P2 Controle de Volume Plug Play" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1048,7 +1057,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47562407991" data-vc-product-category="games" data-vc-product-name="Suporte para Controle Xbox One Series S X 360 Organizador Gamer" data-vc-product-sales="308" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9AQanSVPbP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte para Controle Xbox One Series S X 360 Organizador Gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-mpla0a4uuuir63" alt="Suporte para Controle Xbox One Series S X 360 Organizador Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1063,7 +1072,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="47864368491" data-vc-product-category="games" data-vc-product-name="VOKRU fone de ouvido bluetooth sem fio fone sem fio bluetooth 5.3 headset gamer" data-vc-product-sales="257" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1qeYODYaC3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver VOKRU fone de ouvido bluetooth sem fio fone sem fio bluetooth 5.3 headset gamer na loja">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-musvjzniz66dbc" alt="VOKRU fone de ouvido bluetooth sem fio fone sem fio bluetooth 5.3 headset gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1078,7 +1087,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58260597282" data-vc-product-category="games" data-vc-product-name="Fone De Ouvido Bluetooth Sem Fio Orelha De Gato LED Gamer Dobrável Som HD Microfone PC" data-vc-product-sales="299" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8fUqolAgYD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone De Ouvido Bluetooth Sem Fio Orelha De Gato LED Gamer Dobrável Som HD Microfone PC na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258b-msorhiz9q1op2d" alt="Fone De Ouvido Bluetooth Sem Fio Orelha De Gato LED Gamer Dobrável Som HD Microfone PC" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1093,7 +1102,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58257783976" data-vc-product-category="games" data-vc-product-name="Controle Bluetooth Gamer Sem Fio para Celular Android iPhone PC Switch PS3 Recarregável Baixa Latência com Suporte" data-vc-product-sales="419" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AAJ7zIRbZR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Bluetooth Gamer Sem Fio para Celular Android iPhone PC Switch PS3 Recarregável Baixa Latência com Suporte na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mrk5um4i4kqt1c" alt="Controle Bluetooth Gamer Sem Fio para Celular Android iPhone PC Switch PS3 Recarregável Baixa Latência com Suporte" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1108,7 +1117,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22591649689" data-vc-product-category="games" data-vc-product-name="Mouse Gamer iluminação RGB design ergonômico confortável 4800 DPI" data-vc-product-sales="379" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9Kk0zm8r9J" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer iluminação RGB design ergonômico confortável 4800 DPI na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98p-llp00ht75kbv82" alt="Mouse Gamer iluminação RGB design ergonômico confortável 4800 DPI" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1123,7 +1132,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58265034314" data-vc-product-category="games" data-vc-product-name="Mouse Pad Gamer Anime Minimalista 80x30cm Antiderrapante Tapete de Mesa XL para Teclado e Mouse com Borda Costurada" data-vc-product-sales="205" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2VtgrDYs1D" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Pad Gamer Anime Minimalista 80x30cm Antiderrapante Tapete de Mesa XL para Teclado e Mouse com Borda Costurada na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-msb32rjbghl172" alt="Mouse Pad Gamer Anime Minimalista 80x30cm Antiderrapante Tapete de Mesa XL para Teclado e Mouse com Borda Costurada" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1138,7 +1147,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18099668275" data-vc-product-category="games" data-vc-product-name="GameStick Retrô M15 PRO 4K 64GB Com 20 Mil Jogos Clássicos 2 Controles Sem Fio HDMI Plug Play Console Retro Gamer" data-vc-product-sales="470" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/5LDsEPk0NQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver GameStick Retrô M15 PRO 4K 64GB Com 20 Mil Jogos Clássicos 2 Controles Sem Fio HDMI Plug Play Console Retro Gamer na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82611-mlf2srinmx38f8" alt="GameStick Retrô M15 PRO 4K 64GB Com 20 Mil Jogos Clássicos 2 Controles Sem Fio HDMI Plug Play Console Retro Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1153,7 +1162,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22694224490" data-vc-product-category="games" data-vc-product-name="Controle Compativel Xbox One Series S X Sem Fio PC Gamer Manete Joystick Controller Alta Precisão" data-vc-product-sales="328" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8fUKCXXJcG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Compativel Xbox One Series S X Sem Fio PC Gamer Manete Joystick Controller Alta Precisão na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meatbj9mu60x2a" alt="Controle Compativel Xbox One Series S X Sem Fio PC Gamer Manete Joystick Controller Alta Precisão" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1168,7 +1177,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="8746135572" data-vc-product-category="games" data-vc-product-name="Mouse Gamer 3200 dpi Com Fio USB 7D Extreme 7 Cores MS-G260 EXBOM" data-vc-product-sales="182" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W19fNcg33" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer 3200 dpi Com Fio USB 7D Extreme 7 Cores MS-G260 EXBOM na loja">
     <img src="https://cf.shopee.com.br/file/6caa296cd8a7902b4f52aae00944f8a7" alt="Mouse Gamer 3200 dpi Com Fio USB 7D Extreme 7 Cores MS-G260 EXBOM" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1183,7 +1192,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23098941956" data-vc-product-category="games" data-vc-product-name="Fone Bluetooth M90 Pro Sem Fio – Touch, Hifi Stereo, Gamer e Esportivo com Case" data-vc-product-sales="398" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/4Vf9SiIoWq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone Bluetooth M90 Pro Sem Fio – Touch, Hifi Stereo, Gamer e Esportivo com Case na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824gk-mf5rbwia3evef2" alt="Fone Bluetooth M90 Pro Sem Fio – Touch, Hifi Stereo, Gamer e Esportivo com Case" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1198,7 +1207,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58204627431" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Wireless com Conexão 2.4GHz Estável" data-vc-product-sales="397" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/5fqid2MoaV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Wireless com Conexão 2.4GHz Estável na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mkb1itv9v5s1c9" alt="Mouse Gamer Wireless com Conexão 2.4GHz Estável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1213,7 +1222,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19399076220" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Com Fio USB 4D Fighter 7 Cores LED RGB MS-62" data-vc-product-sales="175" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/50b9p6S8c7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Com Fio USB 4D Fighter 7 Cores LED RGB MS-62 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8260y-mjesiigyvzlsb2" alt="Mouse Gamer Com Fio USB 4D Fighter 7 Cores LED RGB MS-62" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1228,7 +1237,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23997408775" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Ergonômico RGB Até 7200dpi Com fio 1.5M Keedi MOU903" data-vc-product-sales="195" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/114t4Sea42" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Ergonômico RGB Até 7200dpi Com fio 1.5M Keedi MOU903 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134211-7r98o-m7s9b22qhl0476" alt="Mouse Gamer Ergonômico RGB Até 7200dpi Com fio 1.5M Keedi MOU903" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1243,7 +1252,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19699241170" data-vc-product-category="games" data-vc-product-name="Fone Headset Gamer 7.1 Microfone Controle P3 Profissional Jogo Pc Note Celular Ps4" data-vc-product-sales="388" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9zzhmzSEuO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone Headset Gamer 7.1 Microfone Controle P3 Profissional Jogo Pc Note Celular Ps4 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lue42y0i5q3pc8" alt="Fone Headset Gamer 7.1 Microfone Controle P3 Profissional Jogo Pc Note Celular Ps4" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1258,7 +1267,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19498787017" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Semi Mecânico Com Led Rgb Usb Português/BR Pc Ps4" data-vc-product-sales="202" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1gKZrgc2i6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Semi Mecânico Com Led Rgb Usb Português/BR Pc Ps4 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mtqprcwx0d8j32" alt="Teclado Gamer Semi Mecânico Com Led Rgb Usb Português/BR Pc Ps4" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1273,7 +1282,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23093825328" data-vc-product-category="games" data-vc-product-name="Kit Gamer RGB Teclado Semi Mecanico Mouse RGB Mousepad LED Headphone Fone Gamer Setup PC Completo" data-vc-product-sales="201" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1qe03zbPN9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Gamer RGB Teclado Semi Mecanico Mouse RGB Mousepad LED Headphone Fone Gamer Setup PC Completo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mm7sz7luyfb81a" alt="Kit Gamer RGB Teclado Semi Mecanico Mouse RGB Mousepad LED Headphone Fone Gamer Setup PC Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1288,7 +1297,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22698868214" data-vc-product-category="games" data-vc-product-name="Mouse Sem Fio Gamer Portátil 2.4G 1600 DPI Wiresless Alta Precisão Ergonômico Escritório Notebook PC" data-vc-product-sales="375" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9V3RC58DoK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Sem Fio Gamer Portátil 2.4G 1600 DPI Wiresless Alta Precisão Ergonômico Escritório Notebook PC na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-me6g3307hszm20" alt="Mouse Sem Fio Gamer Portátil 2.4G 1600 DPI Wiresless Alta Precisão Ergonômico Escritório Notebook PC" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1303,7 +1312,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263483075" data-vc-product-category="games" data-vc-product-name="Controle Sem Fio Manete Gamepad Joystick Compativel Ps4 Pc Gamer Notebook Tv Smart Celular Bluetooth" data-vc-product-sales="303" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/80EdPJZqyC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Sem Fio Manete Gamepad Joystick Compativel Ps4 Pc Gamer Notebook Tv Smart Celular Bluetooth na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mtjlawpjkfsw90" alt="Controle Sem Fio Manete Gamepad Joystick Compativel Ps4 Pc Gamer Notebook Tv Smart Celular Bluetooth" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1318,7 +1327,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58254351289" data-vc-product-category="games" data-vc-product-name="Controle Gamer Mancer RCW99 PRO, Hall Effect, Nintendo Switch, PC, PS3, Android, MCR-RCW99P-W01" data-vc-product-sales="302" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaGetvQTC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Gamer Mancer RCW99 PRO, Hall Effect, Nintendo Switch, PC, PS3, Android, MCR-RCW99P-W01 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82624-mk3teb8ivf2ea8" alt="Controle Gamer Mancer RCW99 PRO, Hall Effect, Nintendo Switch, PC, PS3, Android, MCR-RCW99P-W01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1333,7 +1342,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21135940174" data-vc-product-category="games" data-vc-product-name="Fone de ouvido Headset Gamer para Jogos Xbox One Ps4 Celular Pc com Microfone LC-862" data-vc-product-sales="300" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3g62TBLzDV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de ouvido Headset Gamer para Jogos Xbox One Ps4 Celular Pc com Microfone LC-862 na loja">
     <img src="https://cf.shopee.com.br/file/bd9c7cc4a4f13e10b38af3025e8f4b27" alt="Fone de ouvido Headset Gamer para Jogos Xbox One Ps4 Celular Pc com Microfone LC-862" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1348,7 +1357,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22198979880" data-vc-product-category="games" data-vc-product-name="Headset Gamer RGB Sem Fio Wireless 2.4GHz Bluetooth 5.3 Wired USB -C Microfone Para PS5 PC e Celular" data-vc-product-sales="306" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5AuqFwGHAu" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer RGB Sem Fio Wireless 2.4GHz Bluetooth 5.3 Wired USB -C Microfone Para PS5 PC e Celular na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mffmahz1aebk5c" alt="Headset Gamer RGB Sem Fio Wireless 2.4GHz Bluetooth 5.3 Wired USB -C Microfone Para PS5 PC e Celular" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1363,7 +1372,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58200940619" data-vc-product-category="games" data-vc-product-name="Headset Gamer Mancer Twilight, Rainbow, Drivers 50mm, Branco, MCR-TLT-WH01" data-vc-product-sales="281" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gSQtfXPJD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer Mancer Twilight, Rainbow, Drivers 50mm, Branco, MCR-TLT-WH01 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8224y-mhg6kdts2t4we3" alt="Headset Gamer Mancer Twilight, Rainbow, Drivers 50mm, Branco, MCR-TLT-WH01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1378,7 +1387,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22792891516" data-vc-product-category="games" data-vc-product-name="Kit Mobilador Gamer Celular Completo Tipo C / Tipo V8" data-vc-product-sales="203" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8fUKCYBOVF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Mobilador Gamer Celular Completo Tipo C / Tipo V8 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rcbs-lsuafko7y1l2c2" alt="Kit Mobilador Gamer Celular Completo Tipo C / Tipo V8" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1393,7 +1402,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="19599863349" data-vc-product-category="games" data-vc-product-name="Mouse Gamer com Fio RGB Estilo Cyberpunk 16000 DPI 7 Botõe" data-vc-product-sales="196" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2BGqSba8h7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer com Fio RGB Estilo Cyberpunk 16000 DPI 7 Botõe na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdxg-mdl2zjrdhowl72" alt="Mouse Gamer com Fio RGB Estilo Cyberpunk 16000 DPI 7 Botõe" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1408,7 +1417,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22194289172" data-vc-product-category="games" data-vc-product-name="Headset Fone De Ouvido Gamer Led Rgb Com Microfone Ps3 USB PC PS4 Xbox Computador Note Headphone" data-vc-product-sales="327" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/A009lL4CA2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Fone De Ouvido Gamer Led Rgb Com Microfone Ps3 USB PC PS4 Xbox Computador Note Headphone na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mor64lb0q7et23" alt="Headset Fone De Ouvido Gamer Led Rgb Com Microfone Ps3 USB PC PS4 Xbox Computador Note Headphone" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1423,7 +1432,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21699672982" data-vc-product-category="games" data-vc-product-name="Teclado e Mouse Kit Gamer semi mecanico RGB LED USB ABNT2 Profissional para PC Notebook" data-vc-product-sales="252" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VAu0FC1qI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado e Mouse Kit Gamer semi mecanico RGB LED USB ABNT2 Profissional para PC Notebook na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mb-mrbmz3bfho91f3" alt="Teclado e Mouse Kit Gamer semi mecanico RGB LED USB ABNT2 Profissional para PC Notebook" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1438,7 +1447,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261589123" data-vc-product-category="games" data-vc-product-name="Kit 3 Ventoinhas ARGB 120MM 1200 RPM ±10% com Baixo Ruído com Controle Remoto e Hub para Setup Gamer" data-vc-product-sales="288" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/AKcYBbQyEU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 Ventoinhas ARGB 120MM 1200 RPM ±10% com Baixo Ruído com Controle Remoto e Hub para Setup Gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m3-mosn8tdwvyf423" alt="Kit 3 Ventoinhas ARGB 120MM 1200 RPM ±10% com Baixo Ruído com Controle Remoto e Hub para Setup Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1453,7 +1462,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22698451598" data-vc-product-category="games" data-vc-product-name="Kit Gamer: Teclado Semi Mecânico RGB + Mouse RGB Óptico + Mouse Pad  Profissional, PC, Not, Xbox,Ps5" data-vc-product-sales="152" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3Vmj7Y2n4V" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Gamer: Teclado Semi Mecânico RGB + Mouse RGB Óptico + Mouse Pad  Profissional, PC, Not, Xbox,Ps5 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mk2o4off22gy2e" alt="Kit Gamer: Teclado Semi Mecânico RGB + Mouse RGB Óptico + Mouse Pad  Profissional, PC, Not, Xbox,Ps5" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1468,7 +1477,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="54807278996" data-vc-product-category="games" data-vc-product-name="Controle Gamer Wireless RGB Compatível Nintendo Switch, PC e Android – Bluetooth Recarregável" data-vc-product-sales="282" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8pnkOqWgHJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Gamer Wireless RGB Compatível Nintendo Switch, PC e Android – Bluetooth Recarregável na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-mt3sux00lon9ce" alt="Controle Gamer Wireless RGB Compatível Nintendo Switch, PC e Android – Bluetooth Recarregável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1483,7 +1492,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58215941936" data-vc-product-category="games" data-vc-product-name="Suporte Base Controle PS5 GTA 6 GTA VI DualSense Gamer e PlayStation 5 Premium" data-vc-product-sales="199" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1W19fMybA5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Base Controle PS5 GTA 6 GTA VI DualSense Gamer e PlayStation 5 Premium na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l5-mruf4xc9lx5327" alt="Suporte Base Controle PS5 GTA 6 GTA VI DualSense Gamer e PlayStation 5 Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1498,7 +1507,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22195292270" data-vc-product-category="games" data-vc-product-name="Suporte Gamer Headset  Universal Mesa Premium + Kit Com Suporte Controle Universal" data-vc-product-sales="317" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8KrTnvYaII" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Gamer Headset  Universal Mesa Premium + Kit Com Suporte Controle Universal na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l9-mthh904ts1ky5b" alt="Suporte Gamer Headset  Universal Mesa Premium + Kit Com Suporte Controle Universal" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1513,7 +1522,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="44425460391" data-vc-product-category="games" data-vc-product-name="BETTDOW Teclado Mecânico Gamer 68 Teclas em Português RGB, Switch Vermelho, USB-C, Anti-Ghosting para PC e Notebook" data-vc-product-sales="150" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8fUPbiBtET" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BETTDOW Teclado Mecânico Gamer 68 Teclas em Português RGB, Switch Vermelho, USB-C, Anti-Ghosting para PC e Notebook na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ld-mtbv2bh8mcci49" alt="BETTDOW Teclado Mecânico Gamer 68 Teclas em Português RGB, Switch Vermelho, USB-C, Anti-Ghosting para PC e Notebook" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1528,7 +1537,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22794147257" data-vc-product-category="games" data-vc-product-name="Headset Fone De Ouvido Gamer Com Microfone P2 Para PC Computador Headphone Videogame Celular" data-vc-product-sales="349" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/3LTC4ZNFtT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Fone De Ouvido Gamer Com Microfone P2 Para PC Computador Headphone Videogame Celular na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mor2am0hvj7k35" alt="Headset Fone De Ouvido Gamer Com Microfone P2 Para PC Computador Headphone Videogame Celular" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1543,7 +1552,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22798914047" data-vc-product-category="games" data-vc-product-name="Mouse Gamer TGT GM75, Rainbow, 3600DPI, 6 Botoes, Preto, TGT-GM75-BL01" data-vc-product-sales="255" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8AY3bdDIWC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer TGT GM75, Rainbow, 3600DPI, 6 Botoes, Preto, TGT-GM75-BL01 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mesje2nwsu831a" alt="Mouse Gamer TGT GM75, Rainbow, 3600DPI, 6 Botoes, Preto, TGT-GM75-BL01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1558,7 +1567,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58213543192" data-vc-product-category="games" data-vc-product-name="BML A500 Fone de Ouvido Bluetooth ANC Híbrido Fone Sem Fio Headset Gamer com Cancelamento de Ruído 69H Bateria Hi-Res" data-vc-product-sales="204" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3LTKSxUzNh" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BML A500 Fone de Ouvido Bluetooth ANC Híbrido Fone Sem Fio Headset Gamer com Cancelamento de Ruído 69H Bateria Hi-Res na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mq5wuvotw9a903" alt="BML A500 Fone de Ouvido Bluetooth ANC Híbrido Fone Sem Fio Headset Gamer com Cancelamento de Ruído 69H Bateria Hi-Res" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1573,7 +1582,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21798030664" data-vc-product-category="games" data-vc-product-name="Teclado Gamer/ Escritório Com Fio RGB LED Iluminado  Com 68 Teclados Mecânicos" data-vc-product-sales="297" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/AUvyNv4PmU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer/ Escritório Com Fio RGB LED Iluminado  Com 68 Teclados Mecânicos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcmbtqmuebcx87" alt="Teclado Gamer/ Escritório Com Fio RGB LED Iluminado  Com 68 Teclados Mecânicos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1588,7 +1597,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23898666482" data-vc-product-category="games" data-vc-product-name="Mouse Wireless Recarregavel Profissional led gamer usb portatil bluetooth Com Bateria Sem fio 2,4 Ghz RGB - NUVEM" data-vc-product-sales="246" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9pgHah6x8Q" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Wireless Recarregavel Profissional led gamer usb portatil bluetooth Com Bateria Sem fio 2,4 Ghz RGB - NUVEM na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdyn-mcs4wijv0aww75" alt="Mouse Wireless Recarregavel Profissional led gamer usb portatil bluetooth Com Bateria Sem fio 2,4 Ghz RGB - NUVEM" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1603,7 +1612,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="21999897032" data-vc-product-category="games" data-vc-product-name="Kit Teclado Mecânico Gamer Switch Blue RGB + Mouse 3200DPI Anti-Ghosting PC - ESCOLHA POR MODELO" data-vc-product-sales="155" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9Kk6Ow9Lsf" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Teclado Mecânico Gamer Switch Blue RGB + Mouse 3200DPI Anti-Ghosting PC - ESCOLHA POR MODELO na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824ga-mfmztjda8e8c69" alt="Kit Teclado Mecânico Gamer Switch Blue RGB + Mouse 3200DPI Anti-Ghosting PC - ESCOLHA POR MODELO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1618,7 +1627,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23199259364" data-vc-product-category="games" data-vc-product-name="Controle Gamepad Bluetooth Gamer Celular Android iOS PC S/ Fio" data-vc-product-sales="120" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5qAEEUZw4A" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Gamepad Bluetooth Gamer Celular Android iOS PC S/ Fio na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mutbeqbvmyo3bc" alt="Controle Gamepad Bluetooth Gamer Celular Android iOS PC S/ Fio" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1633,7 +1642,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261240063" data-vc-product-category="games" data-vc-product-name="Fone De Ouvido Bluetooth5.3  M25 TWS Sem Fio Gamer Com Tela LED Som Surround Case Carregador Portátil Preto" data-vc-product-sales="326" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/AUwMbjvyLQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone De Ouvido Bluetooth5.3  M25 TWS Sem Fio Gamer Com Tela LED Som Surround Case Carregador Portátil Preto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l5-motyagba1nnk38" alt="Fone De Ouvido Bluetooth5.3  M25 TWS Sem Fio Gamer Com Tela LED Som Surround Case Carregador Portátil Preto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1648,7 +1657,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="2937163940" data-vc-product-category="games" data-vc-product-name="Lustre Infantil Pendente Xbox Preto Video Game preto console controle decoração gamer jogo video" data-vc-product-sales="136" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/7fcDaaeNTr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lustre Infantil Pendente Xbox Preto Video Game preto console controle decoração gamer jogo video na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lt2vs0szv0aj64" alt="Lustre Infantil Pendente Xbox Preto Video Game preto console controle decoração gamer jogo video" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1663,7 +1672,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58211871574" data-vc-product-category="games" data-vc-product-name="Headset Gamer LED com Microfone para PC PS3 PS4 PS5 Xbox One Kapbom/ALTOMEX Original" data-vc-product-sales="300" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/2gDVHLPnFP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Gamer LED com Microfone para PC PS3 PS4 PS5 Xbox One Kapbom/ALTOMEX Original na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823ql-mp09b430s8wddc" alt="Headset Gamer LED com Microfone para PC PS3 PS4 PS5 Xbox One Kapbom/ALTOMEX Original" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1678,7 +1687,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="48018404560" data-vc-product-category="games" data-vc-product-name="Suporte Duplo para Controle Gamer Xbox One Series S Porta Joystick" data-vc-product-sales="188" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlSs918W1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Duplo para Controle Gamer Xbox One Series S Porta Joystick na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259i-mtiuvl4e6f42ab" alt="Suporte Duplo para Controle Gamer Xbox One Series S Porta Joystick" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1693,7 +1702,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58257000086" data-vc-product-category="games" data-vc-product-name="Fone ouvido Xiaomi Redmi Airdots 2 /S TWS Preto sem Fio Bluetooth 5.0 Gamer" data-vc-product-sales="160" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/8AYaDqCaZA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone ouvido Xiaomi Redmi Airdots 2 /S TWS Preto sem Fio Bluetooth 5.0 Gamer na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8261u-mlvgcn6aiwp173" alt="Fone ouvido Xiaomi Redmi Airdots 2 /S TWS Preto sem Fio Bluetooth 5.0 Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1708,7 +1717,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22393952999" data-vc-product-category="games" data-vc-product-name="Gamepad Bluetooth Sem Fio para Celular com Suporte Integrado Controle Gamer para Jogos" data-vc-product-sales="265" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8AY3bcZDdF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gamepad Bluetooth Sem Fio para Celular com Suporte Integrado Controle Gamer para Jogos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mrzx9m9e2k1yf3" alt="Gamepad Bluetooth Sem Fio para Celular com Suporte Integrado Controle Gamer para Jogos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1723,7 +1732,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58202540406" data-vc-product-category="games" data-vc-product-name="Fone de Ouvido Gm2 Pro Original Bluetooth 5.3 Música e Gamer" data-vc-product-sales="232" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/LpaV3YfzB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido Gm2 Pro Original Bluetooth 5.3 Música e Gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mixb37vz1ce981" alt="Fone de Ouvido Gm2 Pro Original Bluetooth 5.3 Música e Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1738,7 +1747,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58203947006" data-vc-product-category="games" data-vc-product-name="Mouse Gamer 4800 DPI Óptico RGB Chroma 7 Botões USB Alta Precisão para PC Notebook Jogos FPS" data-vc-product-sales="215" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/BVm4vhkkv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer 4800 DPI Óptico RGB Chroma 7 Botões USB Alta Precisão para PC Notebook Jogos FPS na loja">
     <img src="https://cf.shopee.com.br/file/br-11134211-820le-mseb04u0sv0n8e" alt="Mouse Gamer 4800 DPI Óptico RGB Chroma 7 Botões USB Alta Precisão para PC Notebook Jogos FPS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1753,7 +1762,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58264071800" data-vc-product-category="games" data-vc-product-name="Suporte Controle GTA Headset Ps5 Xbox Gamer Mesa Fone De Ouvido" data-vc-product-sales="165" data-vc-product-rating="5.0">
   <a class="product-photo" href="https://s.shopee.com.br/9pgMzqKhwo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Controle GTA Headset Ps5 Xbox Gamer Mesa Fone De Ouvido na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m7-mt0yhiquza4k8f" alt="Suporte Controle GTA Headset Ps5 Xbox Gamer Mesa Fone De Ouvido" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1768,7 +1777,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23894091776" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Mecânico 60% Switch Azul Profissional Cabo Removível USB Portugues ABNT2 Branco" data-vc-product-sales="154" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/8VAzPPCWZO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Mecânico 60% Switch Azul Profissional Cabo Removível USB Portugues ABNT2 Branco na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mk9s454j1o8y54" alt="Teclado Gamer Mecânico 60% Switch Azul Profissional Cabo Removível USB Portugues ABNT2 Branco" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1783,7 +1792,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="18399302282" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Com Fio Semi-mecânico RGB LED retroiluminado Computador Pc" data-vc-product-sales="226" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/qlSs9fDOz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Com Fio Semi-mecânico RGB LED retroiluminado Computador Pc na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lx17h6koiy5y69" alt="Teclado Gamer Com Fio Semi-mecânico RGB LED retroiluminado Computador Pc" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1798,7 +1807,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58261515847" data-vc-product-category="games" data-vc-product-name="Mobilador Gamer Completo Celular Kit Teclado Mouse RGB Hub Usb C Pad Gamer Free Fire Android OTG" data-vc-product-sales="220" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/1LhjT4dJO0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mobilador Gamer Completo Celular Kit Teclado Mouse RGB Hub Usb C Pad Gamer Free Fire Android OTG na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-moreilp04h6od2" alt="Mobilador Gamer Completo Celular Kit Teclado Mouse RGB Hub Usb C Pad Gamer Free Fire Android OTG" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1813,7 +1822,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22399569930" data-vc-product-category="games" data-vc-product-name="Suporte para controle Xbox Headset  fone de ouvido decoração Quarto e Mesa gamer" data-vc-product-sales="193" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/gS2fq1lqy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte para controle Xbox Headset  fone de ouvido decoração Quarto e Mesa gamer na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mui4bmno4a2qca" alt="Suporte para controle Xbox Headset  fone de ouvido decoração Quarto e Mesa gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1828,7 +1837,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22193688649" data-vc-product-category="games" data-vc-product-name="Teclado Gamer Fortrek Fearless 65 Compact Rgb Edition" data-vc-product-sales="188" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/3B9tPN25Qg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer Fortrek Fearless 65 Compact Rgb Edition na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rbmc-m5j2220hrphc8f" alt="Teclado Gamer Fortrek Fearless 65 Compact Rgb Edition" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1843,7 +1852,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23194325495" data-vc-product-category="games" data-vc-product-name="Kit Gamer Mobilador com Teclado Mouse e Pad Estampado Speed Tripe Completo" data-vc-product-sales="208" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/20xQGIam24" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Gamer Mobilador com Teclado Mouse e Pad Estampado Speed Tripe Completo na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lw-mnzyvxmggx6qe7" alt="Kit Gamer Mobilador com Teclado Mouse e Pad Estampado Speed Tripe Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1858,7 +1867,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58208880142" data-vc-product-category="games" data-vc-product-name="Cadeira Gamer Reclinável RGB LED com Controle, Ergonômica, Giratória, Suporta 150kg, Estofado PU  Reclinável Estofado" data-vc-product-sales="179" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9V3WbELyci" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cadeira Gamer Reclinável RGB LED com Controle, Ergonômica, Giratória, Suporta 150kg, Estofado PU  Reclinável Estofado na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m7-mu7enzvuabr526" alt="Cadeira Gamer Reclinável RGB LED com Controle, Ergonômica, Giratória, Suporta 150kg, Estofado PU  Reclinável Estofado" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1873,7 +1882,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58263340905" data-vc-product-category="games" data-vc-product-name="Kit 10 Chaveiros Controle Ps4 Gamer Borracha Lembrancinha Preto" data-vc-product-sales="176" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5LDxdZbq53" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Chaveiros Controle Ps4 Gamer Borracha Lembrancinha Preto na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824j3-mq0p56h6ujghd4" alt="Kit 10 Chaveiros Controle Ps4 Gamer Borracha Lembrancinha Preto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1888,7 +1897,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="22593238320" data-vc-product-category="games" data-vc-product-name="Mouse Gamer Optico Led Rgb Chroma 4800 Dpi Usb 7 Botões Knup" data-vc-product-sales="198" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/8KrTnwCfBH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mouse Gamer Optico Led Rgb Chroma 4800 Dpi Usb 7 Botões Knup na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdxd-lyzhutrnusqvb8" alt="Mouse Gamer Optico Led Rgb Chroma 4800 Dpi Usb 7 Botões Knup" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1903,7 +1912,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58268021161" data-vc-product-category="games" data-vc-product-name="Suporte Controle PS5 Parede Porta Controle playstation Organizador Gamer Fone Headset DualSense" data-vc-product-sales="174" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/114t4S0VB4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Controle PS5 Parede Porta Controle playstation Organizador Gamer Fone Headset DualSense na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-muqw5abfdjpe26" alt="Suporte Controle PS5 Parede Porta Controle playstation Organizador Gamer Fone Headset DualSense" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1918,7 +1927,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58252876974" data-vc-product-category="games" data-vc-product-name="Headset Headphone Fone de ouvido gamer com microfone para PS4 console de jogos" data-vc-product-sales="173" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/1BOhUaVVIG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Headphone Fone de ouvido gamer com microfone para PS4 console de jogos na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mj75gmryw93a31" alt="Headset Headphone Fone de ouvido gamer com microfone para PS4 console de jogos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1933,7 +1942,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58217837701" data-vc-product-category="games" data-vc-product-name="Fone de Ouvido G11 TWS Bluetooth 5.0 Sem Fio Gamer com Microfone Mini In-Ear para Jogos Esportes Celular" data-vc-product-sales="247" data-vc-product-rating="4.6">
   <a class="product-photo" href="https://s.shopee.com.br/2LanH7YnPP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido G11 TWS Bluetooth 5.0 Sem Fio Gamer com Microfone Mini In-Ear para Jogos Esportes Celular na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-msx81cj9wkcmdc" alt="Fone de Ouvido G11 TWS Bluetooth 5.0 Sem Fio Gamer com Microfone Mini In-Ear para Jogos Esportes Celular" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1948,7 +1957,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58267850147" data-vc-product-category="games" data-vc-product-name="Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6" data-vc-product-sales="192" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/9pgoZNxduZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6 na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-msxidirga878a2" alt="Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1963,7 +1972,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23097771262" data-vc-product-category="games" data-vc-product-name="Teclado Gamer TGT M16L, Rainbow, ABNT2, Preto, TGT-M16L-RBW01" data-vc-product-sales="155" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/2LaRpWJgGQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Teclado Gamer TGT M16L, Rainbow, ABNT2, Preto, TGT-M16L-RBW01 na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdwu-m0336kb5cqnaef" alt="Teclado Gamer TGT M16L, Rainbow, ABNT2, Preto, TGT-M16L-RBW01" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1978,7 +1987,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="8796181616" data-vc-product-category="games" data-vc-product-name="Headset Fone Gamer de ouvido com microfone Para PC Ps4 XBOX Computador Celular, P3  Headphone" data-vc-product-sales="171" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/30qLfxOWZR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Headset Fone Gamer de ouvido com microfone Para PC Ps4 XBOX Computador Celular, P3  Headphone na loja">
     <img src="https://cf.shopee.com.br/file/e11a49a82d3777f3375369317a42c03f" alt="Headset Fone Gamer de ouvido com microfone Para PC Ps4 XBOX Computador Celular, P3  Headphone" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -1993,7 +2002,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58251894759" data-vc-product-category="games" data-vc-product-name="Fones de ouvido Qkz Ak6/Ak6 Ultra esportivos para corrida com controle de linha e microfone  Gamer Músico Com Case" data-vc-product-sales="179" data-vc-product-rating="4.8">
   <a class="product-photo" href="https://s.shopee.com.br/2BGqSaw3o9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fones de ouvido Qkz Ak6/Ak6 Ultra esportivos para corrida com controle de linha e microfone  Gamer Músico Com Case na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mi6wp9sn5c7af1" alt="Fones de ouvido Qkz Ak6/Ak6 Ultra esportivos para corrida com controle de linha e microfone  Gamer Músico Com Case" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2008,7 +2017,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23498326950" data-vc-product-category="games" data-vc-product-name="Controle Xbox 360 Ou Play e PC Com Fio USB – Joystick Gamer Compatível Windows / Plug &amp; Play" data-vc-product-sales="106" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/60TeQnZIjF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Controle Xbox 360 Ou Play e PC Com Fio USB – Joystick Gamer Compatível Windows / Plug &amp; Play na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mm689u9w8fes6b" alt="Controle Xbox 360 Ou Play e PC Com Fio USB – Joystick Gamer Compatível Windows / Plug &amp; Play" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2023,7 +2032,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23194938809" data-vc-product-category="games" data-vc-product-name="QRD Spark N5 Controle com Efeito Hall Joystick Anti-Drift para PS4 PS3 Android iOS PC Universal Gamer" data-vc-product-sales="124" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/9fMwnXLLHn" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver QRD Spark N5 Controle com Efeito Hall Joystick Anti-Drift para PS4 PS3 Android iOS PC Universal Gamer na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825a8-mw9pqum0u8sw69" alt="QRD Spark N5 Controle com Efeito Hall Joystick Anti-Drift para PS4 PS3 Android iOS PC Universal Gamer" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2038,7 +2047,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="58213338372" data-vc-product-category="games" data-vc-product-name="Kit 10 Chaveiros Gamer Controle Videogame Emborrachado Azul" data-vc-product-sales="149" data-vc-product-rating="4.9">
   <a class="product-photo" href="https://s.shopee.com.br/5fqo2BaZP9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Chaveiros Gamer Controle Videogame Emborrachado Azul na loja">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824id-mq0ozekkuxaj67" alt="Kit 10 Chaveiros Gamer Controle Videogame Emborrachado Azul" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
@@ -2053,7 +2062,7 @@ document.addEventListener('click',function(event){
   </div>
 </article>
 
-<article class="product-card">
+<article class="product-card" data-vc-product-id="23499230690" data-vc-product-category="games" data-vc-product-name="Altomex Fone de Ouvido Gamer Bluetooth Sem Fio com Cancelamento de Ruído Preto" data-vc-product-sales="187" data-vc-product-rating="4.7">
   <a class="product-photo" href="https://s.shopee.com.br/30qU4LWG3j" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Altomex Fone de Ouvido Gamer Bluetooth Sem Fio com Cancelamento de Ruído Preto na loja">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mil2kb0aqqrm98" alt="Altomex Fone de Ouvido Gamer Bluetooth Sem Fio com Cancelamento de Ruído Preto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
