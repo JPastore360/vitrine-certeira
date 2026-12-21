@@ -1,0 +1,46 @@
+name: SEO - páginas individuais de produtos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 10 * * *"
+permissions:
+  contents: write
+concurrency:
+  group: seo-product-pages
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Gerar páginas dos 20 produtos mais fortes
+        run: python scripts/generate_top_product_pages.py
+      - name: Validar HTML e sitemap
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          pages = list(Path("produtos").glob("*/index.html"))
+          assert len(pages) >= 10, f"Poucas páginas geradas: {len(pages)}"
+          for page in pages:
+              text = page.read_text(encoding="utf-8")
+              assert "<title>" in text and 'rel="canonical"' in text and 'rel="nofollow sponsored noopener"' in text
+          ET.parse("sitemap.xml")
+          print(f"Validação concluída: {len(pages)} páginas.")
+          PY
+      - name: Publicar arquivos gerados no GitHub Pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add produtos sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração para publicar."
+          else
+            git commit -m "SEO: atualizar páginas dos 20 produtos selecionados"
+            git push
+          fi
