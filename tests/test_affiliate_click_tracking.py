@@ -1,6 +1,10 @@
+import sys
 import unittest
+from pathlib import Path
 
-from scripts.build_catalog_pages import card_html
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_catalog_pages import card_html
 
 
 class AffiliateClickTrackingMarkupTests(unittest.TestCase):
