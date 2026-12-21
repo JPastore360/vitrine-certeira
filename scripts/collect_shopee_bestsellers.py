@@ -147,7 +147,7 @@ def is_duplicate_selected(candidate, selected_names):
     for name in selected_names:
         jaccard, common, sequence = title_similarity(candidate, name)
         # Keep distinct models/variants while catching reordered or seller-suffixed titles.
-        if common >= 3 and (jaccard >= 0.78 or sequence >= 0.93):
+        if common >= 3 and (jaccard >= 0.78 or sequence >= 0.95):
             return True
     return False
 
