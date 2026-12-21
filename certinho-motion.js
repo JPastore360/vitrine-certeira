@@ -47,15 +47,16 @@
   }
 
   const categoryMap = [
-    ["tech", ["tecnologia", "tech", "celular", "fone", "power bank", "projetor", "eletronico", "acessorio"]],
-    ["casa", ["casa", "cozinha", "natal", "marmita", "garrafa", "panela", "decoracao"]],
+    ["tech", ["tecnologia", "tech", "celular", "fone", "fone bluetooth", "power bank", "projetor", "eletronico", "acessorio"]],
+    ["casa", ["casa", "cozinha", "decoracao", "panela", "garrafa", "marmita", "organizacao", "limpeza"]],
     ["games", ["game", "games", "gamer", "controle", "ps5", "playstation", "gta", "jogo"]],
-    ["tools", ["ferramenta", "lavadora", "kit ferramentas", "equipamento"]],
+    ["fitness", ["academia", "fitness", "treino", "musculacao", "faixa elastica", "halter", "luva de treino"]],
+    ["tools", ["ferramenta", "lavadora", "kit ferramentas", "equipamento", "chave de impacto"]],
     ["auto", ["automotivo", "carro", "moto", "som automotivo", "compressor", "bateria"]],
     ["agro", ["agro", "campo", "rural", "fazenda"]],
     ["perfume", ["perfume", "fragrancia", "colonia"]],
     ["beauty", ["skincare", "skin care", "protetor solar", "serum", "hidratante", "retinol", "beleza"]],
-    ["util", ["utilidade", "utilidades", "dia a dia"]]
+    ["util", ["utilidade", "utilidades", "dia a dia", "infusor", "saco de lixo"]]
   ];
 
   const stopWords = new Set([
@@ -77,6 +78,14 @@
 
     const words = q.split(/\s+/).filter(word => word.length > 2 && !stopWords.has(word));
     const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
+    const budgetMatch = q.match(/(?:ate|até|menos de|no maximo|maximo|por ate|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
+    const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
+    const priceNumber = value => {
+      const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
+      if (!match) return null;
+      const raw = match[1];
+      return raw.includes(",") ? Number(raw.replace(/\./g, "").replace(",", ".")) : Number(raw);
+    };
 
     // Cumprimentos e conversa geral não devem disparar uma lista aleatória de produtos.
     if (!category && words.length === 0 && !popularIntent) return [];
@@ -112,6 +121,10 @@
       .filter(item => {
         if (category && item.product.category !== category) return false;
         if (words.length && item.score === (category ? 10 : 0)) return false;
+        if (budget !== null) {
+          const price = priceNumber(item.product.price);
+          if (price === null || price > budget) return false;
+        }
         return true;
       })
       .sort((a, b) =>
@@ -126,7 +139,10 @@
   }
 
   function showProductCards(items) {
-    if (!items.length) return;
+    if (!items.length) {
+      addMessage("Não encontrei uma opção que corresponda exatamente ao pedido no catálogo atual. Você pode tentar outra categoria ou ampliar a faixa de preço.");
+      return;
+    }
 
     const heading = document.createElement("div");
     heading.className = "ai-msg bot";
@@ -339,5 +355,5 @@
   }, true);
 
   const note = panel.querySelector(".ai-note");
-  if (note) note.textContent = "Certinho • assistente com Gemini e catálogo da Vitrine.";
+  if (note) note.textContent = "CERTINHO · CURADORIA E CATÁLOGO VITRINE CERTEIRA";
 })();
