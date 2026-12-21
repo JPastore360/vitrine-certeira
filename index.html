@@ -157,6 +157,65 @@ body.assistant-open .ai-launch{display:none}
 @media(max-width:620px){#productGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#productGrid .product-body{padding:10px;gap:6px}#productGrid .product-body h2{font-size:12px;min-height:49px;-webkit-line-clamp:3}#productGrid .product-description{font-size:10px;min-height:28px}#productGrid .product-price{font-size:15px}#productGrid .product-button{font-size:10px;padding:9px 5px}#productGrid .product-tag{font-size:8px;left:6px;top:6px}}
 @media(max-width:360px){#productGrid{gap:8px}#productGrid .product-body{padding:8px}#productGrid .product-body h2{font-size:11px}#productGrid .product-price{font-size:14px}}
 
+
+/* VITRINE SIGNATURE — identidade visual refinada */
+:root{--bg:#0b0d10;--surface:#14181d;--surface2:#1b2027;--text:#f5f4f1;--muted:#a5adb7;--orange:#ff922e;--orange2:#ffc078;--line:#29313a;--mint:#72d8bd}
+body{background:radial-gradient(ellipse at 50% -18%,#27313b 0,transparent 43%),var(--bg);color:var(--text)}
+.topbar{background:rgba(11,13,16,.91);border-bottom-color:#303944}
+.brand .logo{background:linear-gradient(145deg,#ffc078,#f07820);box-shadow:0 5px 18px #ff922e30}
+.navlinks a{transition:color .18s ease}.navlinks a:hover{color:var(--orange2)}
+.navcta,.btn.primary{background:linear-gradient(135deg,#ffb45f,#f47c22);box-shadow:0 8px 24px #f47c2224}
+.hero{position:relative}.hero:before{content:"";position:absolute;width:360px;height:360px;right:4%;top:30px;background:#ff922e0d;filter:blur(65px);border-radius:50%;pointer-events:none}
+.hero h1{letter-spacing:-.045em}.hero h1 span{background:linear-gradient(100deg,#ffd09a,#ff922e 65%,#e87827);-webkit-background-clip:text;background-clip:text;color:transparent}
+.heroVisual{border:1px solid #35404b;background:radial-gradient(circle at 82% 12%,#ff922e22,transparent 38%),linear-gradient(145deg,#1a222a,#11151a);box-shadow:0 24px 70px #0005}
+.featuretile,.catbox,.card,.editorial,.step,.faq article{border-color:#2b3540}
+.featuretile,.catbox{background:linear-gradient(145deg,#171e25,#11161c)}
+.card{box-shadow:0 12px 32px #0002;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:#8b542b;box-shadow:0 18px 42px #0005}
+.card .tag,.product-tag{background:linear-gradient(135deg,#ffc078,#f47c22)}
+.sectiontitle,.sectionhead h2{letter-spacing:-.025em}
+.editorial{background:radial-gradient(circle at 90% 30%,#ff922e18,transparent 32%),#151b21}
+.footer{border-top:1px solid #29313a}
+.ai-launch{right:24px;bottom:90px;min-height:68px;padding:9px 18px 9px 10px;gap:12px;border:1px solid #ffd19a66;border-radius:20px;background:linear-gradient(125deg,#ffc078 0%,#ff922e 48%,#e87521 100%);color:#17120d;box-shadow:0 14px 38px #0008,0 0 0 5px #ff922e12;animation:certinhoFloat 3.2s ease-in-out infinite}
+.ai-launch:hover{transform:translateY(-3px);box-shadow:0 18px 45px #0009,0 0 0 7px #ff922e18}
+@keyframes certinhoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ai-launch .robot-face,.ai-avatar{display:grid;place-items:center;position:relative;flex:0 0 auto;overflow:visible;border:1px solid #ffcb8b66;background:radial-gradient(circle at 35% 25%,#364452,#141b23 72%);color:#ffc078;box-shadow:inset 0 1px 8px #fff1,0 4px 12px #0004}
+.ai-launch .robot-face{width:48px;height:48px;border-radius:16px}
+.mascot-face:before{content:"";position:absolute;width:13px;height:8px;left:50%;top:-7px;transform:translateX(-50%);border:2px solid #ffc078;border-bottom:0;border-radius:10px 10px 0 0}
+.mascot-face:after{content:"";position:absolute;width:5px;height:5px;left:50%;top:-12px;transform:translateX(-50%);border-radius:50%;background:#72d8bd;box-shadow:0 0 10px #72d8bd}
+.mascot-eyes{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:2px}
+.mascot-eyes i{display:block;width:6px;height:8px;border-radius:5px;background:#ffc078;box-shadow:0 0 8px #ffc07888}
+.mascot-mouth{position:absolute;width:13px;height:5px;left:50%;top:29px;transform:translateX(-50%);border-bottom:2px solid #72d8bd;border-radius:0 0 9px 9px}
+.ai-launch .launch-text b{font-size:13px;letter-spacing:.01em}.ai-launch .launch-text small{font-size:10px;color:#352417;font-weight:750;opacity:.88}
+.ai-launch .launch-pulse{right:9px;top:8px;background:#72d8bd;box-shadow:0 0 0 4px #72d8bd25,0 0 12px #72d8bd}
+.ai-panel{right:24px;bottom:22px;width:min(410px,calc(100vw - 28px));height:min(620px,calc(100dvh - 44px));border:1px solid #3b4652;border-radius:25px;background:#10151b;box-shadow:0 30px 90px #000c;backdrop-filter:blur(18px)}
+.ai-head{min-height:76px;padding:15px 17px;background:radial-gradient(circle at 0 0,#ff922e26,transparent 58%),linear-gradient(110deg,#202a34,#141a21);border-bottom:1px solid #303a45}
+.ai-avatar{width:46px;height:46px;border-radius:16px}
+.ai-head-copy b{display:flex;align-items:center;gap:8px;font-size:15px;letter-spacing:.01em}
+.ai-head-copy b em{font-size:8px;font-style:normal;letter-spacing:.12em;color:#ffc078;border:1px solid #ffb45f55;border-radius:99px;padding:4px 6px}
+.ai-head-copy small{display:flex;align-items:center;gap:6px;color:#aeb8c2;font-size:11px}
+.ai-head-copy small i{width:6px;height:6px;border-radius:50%;background:#72d8bd;box-shadow:0 0 8px #72d8bd}
+.ai-close{width:32px;height:32px;border:1px solid #3b4652;border-radius:10px;background:#ffffff08;color:#d8e0e7;font-size:22px;line-height:1}
+.ai-welcome{padding:15px 17px 13px;background:linear-gradient(110deg,#1a222a,#151b22);border-bottom:1px solid #29333d}
+.ai-welcome span{display:block;margin-bottom:6px;color:#ffc078;font-size:9px;font-weight:850;letter-spacing:.16em}
+.ai-welcome b{display:block;color:#f6f3ed;font-size:15px;letter-spacing:-.02em}
+.ai-welcome small{display:block;margin-top:5px;color:#aeb8c2;font-size:11px;line-height:1.45}
+.ai-messages{padding:16px;background:radial-gradient(ellipse at 0 0,#ff922e08,transparent 55%)}
+.ai-msg{font-size:13px;line-height:1.55;padding:12px 14px;border-radius:15px;max-width:88%;box-shadow:0 4px 15px #0002}
+.ai-msg.bot{background:linear-gradient(145deg,#202a33,#1a222a);color:#f0f2f4;border:1px solid #35414d;border-top-left-radius:5px}
+.ai-msg.user{background:linear-gradient(135deg,#ffc078,#f18a2c);color:#21170f;border:1px solid #ffd09a;border-bottom-right-radius:5px;font-weight:650}
+.ai-suggestions{padding:5px 14px 13px;background:#10151b}
+.ai-suggestions button{border:1px solid #3a4652;background:#1a222a;color:#dfe5e9;border-radius:11px;padding:9px 11px;font-size:11px;font-weight:700;transition:border-color .18s,background .18s}
+.ai-suggestions button:hover{border-color:#ffad5a;background:#2a251f;color:#ffd09a}
+.ai-form{padding:12px 14px;background:#151c23;border-top:1px solid #303a45}
+.ai-form input{background:#0d1217;border:1px solid #3a4652;border-radius:12px;padding:12px 13px;color:#f4f5f6;font-size:12px}
+.ai-form input:focus{border-color:#ffad5a;box-shadow:0 0 0 3px #ff922e20}
+.ai-form button{display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:12px;background:linear-gradient(135deg,#ffc078,#f47c22);color:#21170f;font-size:12px}
+.ai-form button span{font-size:16px}
+.ai-note{padding:0 14px 12px;background:#151c23;color:#83909b;font-size:8px;letter-spacing:.12em;text-align:center}
+@media(max-width:620px){.ai-launch{right:12px;bottom:84px;min-height:60px;padding:8px 13px 8px 9px}.ai-launch .robot-face{width:42px;height:42px}.ai-panel{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 20px));max-height:calc(100dvh - 20px);border-radius:21px}.ai-welcome{padding:13px 15px}.ai-head{padding:13px 15px}}
+@media(prefers-reduced-motion:reduce){.ai-launch{animation:none;transition:none}.card{transition:none}}
+
 </style>
 <!-- Google Analytics 4 - Vitrine Certeira -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
@@ -28498,9 +28557,23 @@ if(!window.__vcAffiliateTrackingBound){
 });
 </script>
 
-<!-- Assistente Vitrine flutuante: convite visível e chat -->
-<button class="ai-launch" id="aiLaunch" type="button" aria-label="Abrir Certinho, assistente da Vitrine Certeira"><span class="robot-face" aria-hidden="true">🤖</span><span class="launch-text"><b>Posso ajudar?</b><small>Encontre seu próximo achado</small></span><i class="launch-pulse" aria-hidden="true"></i></button>
-<section class="ai-panel" id="aiPanel" aria-label="Assistente Vitrine" aria-live="polite"><header class="ai-head"><span class="ai-avatar" aria-hidden="true">🤖</span><span class="ai-head-copy"><b>Certinho</b><small>Seu guia de achados da Vitrine</small></span><button class="ai-close" id="aiClose" type="button" aria-label="Fechar">×</button></header><div class="ai-messages" id="aiMessages"><div class="ai-msg bot">Olá! 👋 Eu sou o Certinho, seu guia da Vitrine Certeira. O que você quer encontrar ou comprar hoje?</div></div><div class="ai-suggestions"><button type="button" data-ask="Quero ver produtos de tecnologia">Tecnologia</button><button type="button" data-ask="Quero ferramentas úteis">Ferramentas</button><button type="button" data-ask="Quero produtos para carro">Automotivo</button><button type="button" data-ask="Me mostre os achados mais interessantes">Ver achados</button></div><form class="ai-form" id="aiForm"><input id="aiInput" type="text" placeholder="Escreva o que procura..." aria-label="Digite o que procura"><button type="submit">Enviar</button></form><div class="ai-note">Certinho • assistente com Gemini e catálogo da Vitrine.</div></section>
+<!-- Certinho: assistente da Vitrine Certeira -->
+<button class="ai-launch" id="aiLaunch" type="button" aria-label="Abrir Certinho, seu consultor de achados">
+  <span class="robot-face mascot-face" aria-hidden="true"><span class="mascot-eyes"><i></i><i></i></span><span class="mascot-mouth"></span></span>
+  <span class="launch-text"><b>Fale com o Certinho</b><small>Te ajudo a encontrar um bom achado</small></span><i class="launch-pulse" aria-hidden="true"></i>
+</button>
+<section class="ai-panel" id="aiPanel" aria-label="Assistente Certinho da Vitrine Certeira" aria-live="polite">
+  <header class="ai-head">
+    <span class="ai-avatar mascot-face" aria-hidden="true"><span class="mascot-eyes"><i></i><i></i></span><span class="mascot-mouth"></span></span>
+    <span class="ai-head-copy"><b>Certinho <em>SEU GUIA DE COMPRAS</em></b><small><i></i> Online para ajudar você</small></span>
+    <button class="ai-close" id="aiClose" type="button" aria-label="Fechar">×</button>
+  </header>
+  <div class="ai-welcome"><span>CURADORIA VITRINE CERTEIRA</span><b>Vamos encontrar algo que vale a pena.</b><small>Me conte o que você procura. Eu te ajudo a filtrar os achados.</small></div>
+  <div class="ai-messages" id="aiMessages"><div class="ai-msg bot">Oi! Eu sou o Certinho 👋 Posso encontrar produtos por categoria, utilidade ou faixa de preço. O que você tem em mente?</div></div>
+  <div class="ai-suggestions"><button type="button" data-ask="Quero ver produtos de tecnologia">✦ Tecnologia</button><button type="button" data-ask="Quero ferramentas úteis">Ferramentas</button><button type="button" data-ask="Quero produtos para casa e cozinha">Casa e cozinha</button><button type="button" data-ask="Me mostre os achados mais interessantes">Ver os achados</button></div>
+  <form class="ai-form" id="aiForm"><input id="aiInput" type="text" placeholder="Ex.: fone bluetooth até R$ 100" aria-label="Digite o que procura"><button type="submit" aria-label="Enviar mensagem">Enviar <span>↗</span></button></form>
+  <div class="ai-note">CERTINHO · CURADORIA E CATÁLOGO VITRINE CERTEIRA</div>
+</section>
 <script src="/vitrine-pagination.js?v=2"></script>
 <script src="vitrine-enhancements.js"></script>
 <script src="/certinho-motion.js?v=20261220-worker-hostfix"></script>
