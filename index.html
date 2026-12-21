@@ -29920,46 +29920,6 @@ async function loadShopeeImageMap(){
 }
 loadShopeeImageMap();
 
-// GA4: rastreamento unificado de cliques afiliados.
-// Um clique gera apenas um evento personalizado: affiliate_click.
-// Abrange cards do catálogo e links de produtos exibidos pelo Certinho.
-if (!window.__vcAffiliateTrackingBound) {
-  window.__vcAffiliateTrackingBound = true;
-  document.addEventListener('click', function(event) {
-    const link = event.target.closest('a[href][rel~="sponsored"]');
-    if (!link || link.dataset.vcTracked === '1' || typeof gtag !== 'function') return;
-    link.dataset.vcTracked = '1';
-
-    const card = link.closest('.card, .ai-result, .product-card');
-    const productName = card?.querySelector('h2, h3, strong')?.textContent?.trim()
-      || link.getAttribute('aria-label')
-      || link.textContent.trim()
-      || 'Produto';
-    const category = card?.querySelector('.product-category, .catlabel')?.textContent?.trim() || '';
-    const host = new URL(link.href, location.href).hostname.toLowerCase();
-    const marketplace = /shopee/.test(host) ? 'Shopee'
-      : /(mercadolivre|mercadolibre|meli\.la)/.test(host) ? 'Mercado Livre'
-      : /amazon/.test(host) ? 'Amazon'
-      : 'Outro';
-    const productId = productName.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-
-    gtag('event', 'affiliate_click', {
-      product_name: productName,
-      product_id: productId,
-      product_category: category || 'Não informada',
-      marketplace: marketplace,
-      link_url: link.href,
-      link_domain: host,
-      link_text: link.textContent.trim(),
-      page_path: location.pathname,
-      event_source: card?.classList.contains('ai-result') ? 'certinho' : 'vitrine',
-      outbound: true,
-      transport_type: 'beacon'
-    });
-  });
-}
-
 // Clique em categoria
 document.querySelectorAll('.filter').forEach(function(button) {
   button.addEventListener('click', function() {
@@ -30090,25 +30050,35 @@ document.querySelectorAll('.catbox[data-target]').forEach(box=>box.addEventListe
 
 
 
+
 // VC:AFFILIATE_TRACKING_START
 if(!window.__vcAffiliateTrackingBound){
   window.__vcAffiliateTrackingBound=true;
   document.addEventListener('click',function(event){
-    const link=event.target.closest('a[rel~="sponsored"]');
-    if(!link || typeof gtag!=='function')return;
+    const link=event.target.closest('a[href][rel~="sponsored"]');
+    if(!link || link.dataset.vcTracked==='1' || typeof gtag!=='function')return;
+    link.dataset.vcTracked='1';
     const card=link.closest('.product-card,.card,.ai-result');
-    const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3,strong')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-    const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
-    const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
-    const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : link.classList.contains('ai-result-link') ? 'certinho_recommendation' : 'other';
+    const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3,strong')?.textContent?.trim() || link.getAttribute('aria-label') || link.textContent.trim() || 'Produto';
+    const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || 'Não informada';
+    const host=new URL(link.href,location.href).hostname.toLowerCase();
+    const marketplace=/shopee/.test(host)?'Shopee':/(mercadolivre|mercadolibre|meli\.la)/.test(host)?'Mercado Livre':/amazon/.test(host)?'Amazon':'Outro';
+    const fallbackId=title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const productId=card?.dataset?.vcProductId || fallbackId;
+    const sales=Number(card?.dataset?.vcProductSales);
+    const rating=Number(card?.dataset?.vcProductRating);
+    const placement=card?.classList.contains('ai-result')?'certinho_recommendation':link.classList.contains('product-photo')||link.classList.contains('product-image')?'product_image':link.classList.contains('product-button')||link.classList.contains('offer')?'product_button':'other';
+    const position=card?.parentElement?Array.from(card.parentElement.children).filter(el=>el.matches('.product-card,.card,.ai-result')).indexOf(card)+1:0;
     gtag('event','affiliate_click',{
-      affiliate_network:'shopee',product_id:card?.dataset?.vcProductId || '',
-      product_name:title,product_category:category,
-      product_sales:Number(card?.dataset?.vcProductSales || 0),
-      product_rating:Number(card?.dataset?.vcProductRating || 0),
-      link_placement:placement,product_position:position,
-      link_url:link.href,page_path:location.pathname,page_title:document.title,
-      transport_type:'beacon'
+      affiliate_network:marketplace,marketplace:marketplace,
+      product_id:productId,product_name:title,product_category:category,
+      product_sales:Number.isFinite(sales)&&sales>0?sales:undefined,
+      product_rating:Number.isFinite(rating)&&rating>0?rating:undefined,
+      link_placement:placement,product_position:position>0?position:undefined,
+      link_url:link.href,link_domain:host,link_text:link.textContent.trim(),
+      page_path:location.pathname,page_title:document.title,
+      event_source:card?.classList.contains('ai-result')?'certinho':'vitrine',
+      outbound:true,transport_type:'beacon'
     });
   });
 }
