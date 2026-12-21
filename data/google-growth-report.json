@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-20T23:44:42.936804-03:00",
+  "generated_at": "2026-12-21T14:02:54.361856-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
   "catalog": {
-    "total_records": 1788,
-    "valid_cards_with_image_price_and_affiliate_link": 1788,
-    "products_meeting_sales_rating_and_commission_rules": 1783,
-    "products_eligible_for_public_listing": 1783,
+    "total_records": 1880,
+    "valid_cards_with_image_price_and_affiliate_link": 1880,
+    "products_meeting_sales_rating_and_commission_rules": 1875,
+    "products_eligible_for_public_listing": 1875,
     "products_excluded_from_public_listing": 5,
     "public_listing_rules": {
       "minimum_sales": 100,
@@ -17,15 +17,15 @@
       "image_and_affiliate_link": "valid_https"
     },
     "category_counts": {
-      "Academia & Fitness": 267,
-      "Agro": 116,
-      "Automotivo": 111,
-      "Beleza & Skincare": 120,
-      "Casa & Cozinha": 412,
-      "Ferramentas": 135,
-      "Games": 122,
-      "Perfumes": 103,
-      "Tecnologia": 354,
+      "Academia & Fitness": 290,
+      "Agro": 123,
+      "Automotivo": 116,
+      "Beleza & Skincare": 126,
+      "Casa & Cozinha": 429,
+      "Ferramentas": 140,
+      "Games": 133,
+      "Perfumes": 104,
+      "Tecnologia": 371,
       "Utilidades": 48
     },
     "quality_issues": {
@@ -297,6 +297,17 @@
         "sales": 20101,
         "rating": 4.7,
         "growth_score": 81.53,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
+        "id": "23299372913",
+        "name": "Percarbonato de Sódio 100% Puro Tira Manchas Roupas Brancas e Coloridas Limpeza em Geral",
+        "category": "Casa & Cozinha",
+        "price": "R$ 16,49 a R$ 52,99",
+        "sales": 16937,
+        "rating": 4.9,
+        "growth_score": 81.52,
         "affiliate_link_valid": true,
         "image_valid": true
       },
@@ -574,23 +585,12 @@
         "growth_score": 79.69,
         "affiliate_link_valid": true,
         "image_valid": true
-      },
-      {
-        "id": "21197690424",
-        "name": "Chaleira Jarra Elétrica 110V ou 220V 1.8 Litros Inox Prateada",
-        "category": "Casa & Cozinha",
-        "price": "R$ 43,99",
-        "sales": 13213,
-        "rating": 4.9,
-        "growth_score": 79.58,
-        "affiliate_link_valid": true,
-        "image_valid": true
       }
     ]
   },
   "google_presence": {
     "sitemap_status": "valid",
-    "sitemap_url_count": 32,
+    "sitemap_url_count": 53,
     "sitemap_homepage_included": true,
     "robots_txt_present": true,
     "ga4_measurement_ids_detected": [

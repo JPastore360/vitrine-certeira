@@ -1,17 +1,16 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "target": 100,
-  "alreadyAddedToday": 3,
-  "remainingTarget": 97,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 1,
+  "added": 92,
   "searches": [
     {
       "keyword": "fone bluetooth",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "celular smartphone",
@@ -37,9 +36,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -51,9 +49,8 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "liquidificador",
@@ -107,16 +104,14 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "skincare",
@@ -163,9 +158,8 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utilidades domesticas",
@@ -177,9 +171,8 @@
     {
       "keyword": "organizacao",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "halteres musculacao",
@@ -240,9 +233,8 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios fitness",
@@ -268,16 +260,14 @@
     {
       "keyword": "suporte celular",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luminaria led",
@@ -296,9 +286,8 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "headset gamer",
@@ -317,9 +306,8 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "pulverizador manual",
@@ -331,29 +319,850 @@
     {
       "keyword": "colchonete exercicios",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     }
   ],
   "selected": [
     {
-      "itemId": "20498184766",
-      "name": "Kit 5 Faixa Elastica Treino Ginastica Pilates E Fisioterapia",
-      "sales": 639,
+      "itemId": "23299372913",
+      "name": "Percarbonato de Sódio 100% Puro Tira Manchas Roupas Brancas e Coloridas Limpeza em Geral",
+      "sales": 16937,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 91.9,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23099869803",
+      "name": "Kit Clareador Facial Completo Hidrabene – Sabonete, Sérum Multicorretivo, Hidratante e Protetor Solar FPS 70",
+      "sales": 5874,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 89.25,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "23493930815",
+      "name": "Escova De Limpeza 9 Em 1  Elétrica Giratória Com Cabo Alongador",
+      "sales": 5192,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 87.96,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "52809373757",
+      "name": "Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco",
+      "sales": 6502,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 84.46,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "8786125317",
+      "name": "NIVEA Creme Hidratante Lata 29g",
+      "sales": 6044,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 83.58,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "23093406328",
+      "name": "Principia Kit 2 Protetores Solares Facial PS-01 FPS 60",
+      "sales": 1058,
+      "ratingStar": 5.0,
+      "commissionRate": 0.17,
+      "growthScore": 83.51,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "58269629179",
+      "name": "Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g",
+      "sales": 1568,
+      "ratingStar": 4.9,
+      "commissionRate": 0.15,
+      "growthScore": 83.46,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "23399025451",
+      "name": "Principia Kit Todo Dia c/ Gel de Limpeza GL-01 + Protetor Solar Facial PS-01 FPS 60",
+      "sales": 1111,
+      "ratingStar": 4.9,
+      "commissionRate": 0.17,
+      "growthScore": 83.18,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "18799265098",
+      "name": "Kit 3/4/6 Luminárias Lâmpada Led Recarregável Sensor De Presença",
+      "sales": 1786,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 81.93,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58207052294",
+      "name": "Snow Foam Pulverizador Manual Alta Pressão Borrifador Espuma 2 Litros Lavagem Automotiva",
+      "sales": 836,
+      "ratingStar": 4.8,
+      "commissionRate": 0.18,
+      "growthScore": 81.81,
+      "category": "Agro"
+    },
+    {
+      "itemId": "18297630809",
+      "name": "Fio Elétrico Cabo Flexível 6mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex",
+      "sales": 1967,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "growthScore": 81.64,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "27496067131",
+      "name": "[Oficial] Arencia NAD + E Vitamina C Booster Shot Sachet Duo (2 Unidades)",
+      "sales": 1304,
+      "ratingStar": 5.0,
+      "commissionRate": 0.13,
+      "growthScore": 81.35,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "8732540788",
+      "name": "Módulo Amplificador Taramps TS 400x4 - 4 Canais - 400 Watts RMS",
+      "sales": 2216,
+      "ratingStar": 4.9,
+      "commissionRate": 0.1,
+      "growthScore": 81.25,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22635657699",
+      "name": "Kit Fonte + Cabo Carregador  Lightning Usb-C Tipo C 1m de Carregamento Rápido/Dados  11 12 13 14 Max e 14 Pro Max 14",
+      "sales": 1830,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "growthScore": 81.23,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23093489477",
+      "name": "Mini Aspirador de Pó Portátil Automotivo Casa Sem Fio 3 em 1 Recarregável Potente 6000Pa",
+      "sales": 4520,
+      "ratingStar": 4.6,
+      "commissionRate": 0.07,
+      "growthScore": 80.97,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22997988210",
+      "name": "Kit De Reparo De Couro Fita Adesiva Preta Para Móveis , Sofás , Assentos De Carros",
+      "sales": 4358,
+      "ratingStar": 4.8,
+      "commissionRate": 0.05,
+      "growthScore": 80.3,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "58252076983",
+      "name": "Y10 Motocicleta Sem Fio Bluetooth 5.3 Fone de Ouvido Capacete Kit de Chamadas Mãos Livres À Prova D'Água Interco",
+      "sales": 2789,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "growthScore": 80.28,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "20597664676",
+      "name": "Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Reversível Com Maleta Jogo De Ferramentas Completo",
+      "sales": 5735,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 80.18,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22393096204",
+      "name": "Carregador Super Rápido Turbo 50w / 68w / 125w e 168w Entrada e Saída de Carga Tipo C",
+      "sales": 1350,
       "ratingStar": 4.7,
       "commissionRate": 0.12,
-      "growthScore": 98.2,
+      "growthScore": 78.92,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22310437916",
+      "name": "Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil  Lixa Elimina Calo Portátil Usb Pilha",
+      "sales": 4875,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 78.67,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23232308359",
+      "name": "Colchão Carrinho Moises Colchonete Fronha 100% Algodão Menino Menina Neutro Confortável",
+      "sales": 667,
+      "ratingStar": 4.9,
+      "commissionRate": 0.15,
+      "growthScore": 78.64,
       "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22497310912",
+      "name": "Fone de Ouvido Bluetooth 5.0 Sem Fio Visor LED Digital Inteligente Som HD Estilo Gamer Esportivo Android iOS",
+      "sales": 453,
+      "ratingStar": 4.8,
+      "commissionRate": 0.18,
+      "growthScore": 78.36,
+      "category": "Games"
+    },
+    {
+      "itemId": "6088745076",
+      "name": "Capacete Moto Aberto Pro Tork New Liberty 3 Viseira Cristal",
+      "sales": 3543,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 78.06,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58202097018",
+      "name": "Caneta Paint Original Reparadora Pintura Automotiva Permanente Tira Riscos Carro Moto Retoque de Placa Tênis Pneus",
+      "sales": 4171,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 77.79,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "15611126118",
+      "name": "Cama Colchonete Almofada para Cachorro ou Gato Caminha Pet - Muito Confortável",
+      "sales": 804,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 77.43,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22494146431",
+      "name": "Colchonete de Academia 90x40x2cm Compacto Espuma D23 Impermeável Azul Preto Mat Yoga Pilates",
+      "sales": 893,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 77.42,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "53053245387",
+      "name": "Ventilador Pequeno De Cílios Mini Portátil Recarregável USB de Mão Suporte Mesa Silencioso Ideal",
+      "sales": 794,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 77.36,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "9478115936",
+      "name": "Suporte Porta Controle Videogame Gamer Para Ps4 Xbox Ps5",
+      "sales": 874,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 77.3,
+      "category": "Games"
+    },
+    {
+      "itemId": "58266647872",
+      "name": "Fone de Ouvido Bluetooth Y69 PRO Ear Clip Borboleta 5.4 Sem Fio Gamer Baixa Latência Bateria 24H",
+      "sales": 1400,
+      "ratingStar": 4.8,
+      "commissionRate": 0.09,
+      "growthScore": 77.22,
+      "category": "Games"
+    },
+    {
+      "itemId": "46414219477",
+      "name": "Porta ovos 4 andares em plastico para geladeira Organizador 30 ovo sistema rolante automatico",
+      "sales": 1413,
+      "ratingStar": 4.6,
+      "commissionRate": 0.1,
+      "growthScore": 76.91,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22593006959",
+      "name": "Câmera Segurança Prova D'água Infravermelho Lâmpada Sem Fio Wifi",
+      "sales": 3133,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 76.77,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23394445493",
+      "name": "KIT 50/100/150/200 Formas Assadeira Papel Manteiga Descartável Para Air fryer Sem Sujeira Leo Store BR Leo Store BR",
+      "sales": 2825,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 76.19,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23898040058",
+      "name": "Caixa de Som Portátil Bluetooth com LED Rádio FM USB e SD",
+      "sales": 1731,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 76.15,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23798831442",
+      "name": "Suporte Porta Ovos Rolante 4 Andares Plástico Durável Organizador de Geladeira 30 Ovos",
+      "sales": 2715,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 75.96,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "19197735852",
+      "name": "Jogo de Soquetes 46 Peças com Chave Catraca Bits e Maleta Kit de Ferramentas",
+      "sales": 2761,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 75.46,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "18799785582",
+      "name": "Forma de Silicone  Assadeira Air Fryer e Forno Forma para Fritadeira Elétrica com Alça",
+      "sales": 2053,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 74.38,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "19660152781",
+      "name": "Cama Para Cachorro Cama Pet Colchonete Pet Caminha de Cachorro e Gato",
+      "sales": 435,
+      "ratingStar": 4.7,
+      "commissionRate": 0.14,
+      "growthScore": 74.2,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22294507989",
+      "name": "Liquidificador Electrolux 1500W 3.2L Efficient TriForce 15 Velocidades Cinza (EBL1500)",
+      "sales": 1760,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 74.11,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22012688887",
+      "name": "Pulverizador Para Garrafa Pet Manual Borrifador",
+      "sales": 892,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "growthScore": 73.85,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22697307193",
+      "name": "Caixa de som Bluetooth Com Led RGB Portátil USB FM TWS",
+      "sales": 1167,
+      "ratingStar": 4.8,
+      "commissionRate": 0.06,
+      "growthScore": 73.69,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "48163636865",
+      "name": "Caixa de som Bluetooth Portátil Com Led RGB Portátil FM USB TWS 50W Para Praia, Festa ou Viagem",
+      "sales": 487,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 73.53,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58216299080",
+      "name": "Perfume Masculino 100ml Fragrância Marcante Amadeirada Sofisticada Longa Duração",
+      "sales": 440,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 73.43,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "18999071004",
+      "name": "Carregador 50W Turbo Power Carregamento Rápido USB-C+Cabo tipo-C",
+      "sales": 1689,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 73.28,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23893867117",
+      "name": "Alaxe5 Geração Alto Falante Original Envio Imediato",
+      "sales": 1690,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 72.68,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "20899077237",
+      "name": "kit 5 Faixas Elástica de Resistência para yoga Pilates Treino Academia- Entrega Rapido",
+      "sales": 1439,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 72.38,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22497179567",
+      "name": "Câmera De Segurança a Prova de água Lente Dupla APP YOOSEE IP66 Camera IP WiFi 360 Sensor Visão Noturna Externa",
+      "sales": 1229,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 72.09,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "56516657648",
+      "name": "Corda de Pular Kikos Light 2,75m Ajustável, Silicone, Pegadores Anatômicos Para Exercícios Aeróbicos",
+      "sales": 236,
+      "ratingStar": 4.9,
+      "commissionRate": 0.14,
+      "growthScore": 71.95,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "20398090730",
+      "name": "Mangueira Jardim Reforçada Lisa Flexivel 50 30 25 20 15 10 7 Metros",
+      "sales": 693,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 71.82,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58263968484",
+      "name": "Snow Foam Manual Pulverizador Automotivo Borrifador de Espuma 2 Litros para Lavar Carro e Moto",
+      "sales": 1229,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 71.49,
+      "category": "Agro"
+    },
+    {
+      "itemId": "19799323261",
+      "name": "Kit3/6/9/12 Suporte Do Cabo Clipe Universal O Invólucro  Organizador Para Cabos De Armazenamento De Mixer Liquidificador",
+      "sales": 1058,
+      "ratingStar": 4.8,
+      "commissionRate": 0.04,
+      "growthScore": 71.47,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "40881634244",
+      "name": "Forma Airfryer Descartável Papel Antiaderente Redonda Quadrada 50 100 200 250 Unidades",
+      "sales": 1305,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 71.23,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23893228453",
+      "name": "Forma Descartável Papel Airfryer Antiaderente Para Cozinha",
+      "sales": 1113,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 70.93,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58255909754",
+      "name": "Mangueira Jardim Anti Torção Não Dobra Reforçada 05/10/15/20/25/30/35 e 50 Metros Preta Laranja Azul",
+      "sales": 1368,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 70.89,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58257875190",
+      "name": "INOVA fone de ouvido bluetooth sem fio Headset Gamer Microfone P2 3.5mm TF Universal KV-6709",
+      "sales": 325,
+      "ratingStar": 4.9,
+      "commissionRate": 0.1,
+      "growthScore": 70.42,
+      "category": "Games"
+    },
+    {
+      "itemId": "20799892548",
+      "name": "Fritadeira Elétrica Sem Óleo Air Fryer Mondial 5L Grand Family AFN-50 Timer 1900W",
+      "sales": 868,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 70.12,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "47864368491",
+      "name": "VOKRU fone de ouvido bluetooth sem fio fone sem fio bluetooth 5.3 headset gamer",
+      "sales": 257,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 69.93,
+      "category": "Games"
+    },
+    {
+      "itemId": "19599333263",
+      "name": "Luva Hand Grip Couro Sintetico Sem Furo Academia Hipertrofia Crossfit Premium Promoção",
+      "sales": 320,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "growthScore": 69.73,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23798738042",
+      "name": "Luminária Emergência Lâmpada Portátil 30 60 90 Leds Recarregável Bivolt Luz Branca Fria",
+      "sales": 895,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 69.7,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23298641811",
+      "name": "Corda De Pular Profissional Ajustavel Crossfit Malhar Saúde Corda de Pular  Rolamento Funcional  3M",
+      "sales": 379,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 69.62,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "18999562267",
+      "name": "Leitor De Cartão Usb 3.0 Adaptador Micro Sd/sdxc 5gbps Envio Imediato",
+      "sales": 773,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 69.47,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58211229370",
+      "name": "Corda de Pular Crossfit Profissional Agnite com Rolamento Aço Cabo Regulável",
+      "sales": 191,
+      "ratingStar": 4.9,
+      "commissionRate": 0.12,
+      "growthScore": 69.1,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58262351452",
+      "name": "Adaptador USB-C OTG 3 Em 1 Para Celular Notebook Cartão SD Micro SD Leitor",
+      "sales": 672,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 68.68,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58209603177",
+      "name": "Luva de Academia Musculação Treino Max Grip Protetor de Pegada Antiderrapante 4 Dedos",
+      "sales": 315,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 68.58,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "57616219975",
+      "name": "Kit 2 Arrastes Copo Liquidificador Mondial L99 L850 L900 L1000 L1200",
+      "sales": 649,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 68.48,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58260597282",
+      "name": "Fone De Ouvido Bluetooth Sem Fio Orelha De Gato LED Gamer Dobrável Som HD Microfone PC",
+      "sales": 299,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 68.28,
+      "category": "Games"
+    },
+    {
+      "itemId": "58262405915",
+      "name": "Controle Sem Fio para Smart Tv Pc Gamer e PS4 Com Cabo Carregável-Tops",
+      "sales": 568,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 67.73,
+      "category": "Games"
+    },
+    {
+      "itemId": "58257000086",
+      "name": "Fone ouvido Xiaomi Redmi Airdots 2 /S TWS Preto sem Fio Bluetooth 5.0 Gamer",
+      "sales": 160,
+      "ratingStar": 4.7,
+      "commissionRate": 0.12,
+      "growthScore": 66.9,
+      "category": "Games"
+    },
+    {
+      "itemId": "16617589825",
+      "name": "Par Halter Emborrachado 1 kg Treino Musculação Fitness Fortalecimento Físico Saúde Reabilitação",
+      "sales": 229,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 66.78,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58255651995",
+      "name": "Tapete Yoga Mat Abdominal Prancha Corda 1,70mx55cmx5mm Exercício em Casa Colchonete Tatame",
+      "sales": 508,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 66.5,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58211744474",
+      "name": "Mini Leitor De Cartão Micro Sd / M2 Adaptador Usb Pendrive",
+      "sales": 391,
+      "ratingStar": 4.6,
+      "commissionRate": 0.06,
+      "growthScore": 66.33,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "19699865070",
+      "name": "Adaptador Leitor Cartão De Memória Micro SD USB 2.0 Para Computador Notebook",
+      "sales": 535,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 66.2,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23492822674",
+      "name": "Luva Para Treino Academia CrossFit o Par",
+      "sales": 430,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 66.16,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "20697293733",
+      "name": "Kit 11 Extensor Elastico Treino Em Casa + Kit 5 Mini Band",
+      "sales": 264,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 66.15,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "19098335351",
+      "name": "KIT 6 Forma De Silicone Assadeira Air Fryer Em Silicone Flexível Lavável Forno e Microondas",
+      "sales": 460,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 65.94,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58205627562",
+      "name": "3 EM 1 Cabo Adaptador Leitor de Cartao de Memoria  Micro SD, TF E USB para Tipo C",
+      "sales": 406,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 65.84,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58217378585",
+      "name": "Halter Bola 1kg Par 2 Unidades Ferro Fundido Pintado Preto Academia Treino Musculação",
+      "sales": 374,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 65.38,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58213543192",
+      "name": "BML A500 Fone de Ouvido Bluetooth ANC Híbrido Fone Sem Fio Headset Gamer com Cancelamento de Ruído 69H Bateria Hi-Res",
+      "sales": 204,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 65.3,
+      "category": "Games"
+    },
+    {
+      "itemId": "58271259914",
+      "name": "Adaptador USB Tipo C Leitor de Cartão 3 em 1 USB 3.0 OTG SD Micro SD, Compatível iPhone 15 16 17 Android Samsung Noteboo",
+      "sales": 236,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 65.29,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22497416636",
+      "name": "Leitor Usb Adaptador De Cartão De Memória Micro Sd Até 64gb",
+      "sales": 501,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 65.22,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23598179259",
+      "name": "Kit Treine Em Casa Completo Elástico Extensor Cross + Corda de Pular + Kit com 5 Faixa Mini Band",
+      "sales": 403,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 65.2,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "19299452649",
+      "name": "Kit 5 Faixas Elásticas Para Exercícios Multifuncional Yoga Fisioterapia e Treino",
+      "sales": 394,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 65.07,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58206134079",
+      "name": "K12 Caixa de som sem fio com microfone Karaokê, Mini Alto-falante Bluetooth portátil 1Microfones/2 Microfones",
+      "sales": 155,
+      "ratingStar": 4.8,
+      "commissionRate": 0.09,
+      "growthScore": 64.82,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58218022370",
+      "name": "Kit 3 Faixas Elásticas 3 Níveis Resistência Yoga Pilates Academia Treino em Casa",
+      "sales": 369,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 64.7,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "22098774948",
+      "name": "Pillow Top Massageador Colchonete Caixa De Ovo Casca Anti-escaras D23",
+      "sales": 396,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 64.5,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58218179606",
+      "name": "HALTER BOLA EMBORRACHADO 1KG PAR  TREINO EM CASA ACADEMIA KIT 2 UNIDADES FUNCIONAL FISIOTERAPIA CONTEM 2 UNIDADES",
+      "sales": 312,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 64.36,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "41685505919",
+      "name": "Coqueteleria Shaker Academia Garrafa de 500 ml Cor Rosa BPA Free",
+      "sales": 269,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 63.52,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23097717759",
+      "name": "Par De Luva Para Academia Neoprene Treino Musculação Feminina Masculina GA-123 PRONTO ENTREGA",
+      "sales": 245,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 62.4,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "19097808615",
+      "name": "Mangueira Expansível Elástica Flexível 15m / 30m Metros Jardim Retrátil Multiuso",
+      "sales": 213,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 61.61,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23494824286",
+      "name": "Kit 5 Mini Bands Elástico Exercício Treino Em Casa 5 Níveis Cor Rosa",
+      "sales": 187,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 61.48,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58263872178",
+      "name": "Kit 2 Pulverizador para Garrafa Pet Spray Manual Multiuso",
+      "sales": 204,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 61.37,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58217837701",
+      "name": "Fone de Ouvido G11 TWS Bluetooth 5.0 Sem Fio Gamer com Microfone Mini In-Ear para Jogos Esportes Celular",
+      "sales": 247,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 61.24,
+      "category": "Games"
+    },
+    {
+      "itemId": "23499230690",
+      "name": "Altomex Fone de Ouvido Gamer Bluetooth Sem Fio com Cancelamento de Ruído Preto",
+      "sales": 187,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 60.28,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 2018,
-    "not_enough_sales": 247,
-    "rating_below_4_5_or_missing": 34
+    "duplicate": 1426,
+    "not_enough_sales": 198,
+    "rating_below_4_5_or_missing": 24,
+    "duplicate_api_result": 9
   },
-  "duplicateCandidatesRemoved": 0,
-  "searchErrors": 1,
-  "candidatePool": 1,
+  "duplicateCandidatesRemoved": 1,
+  "searchErrors": 12,
+  "candidatePool": 93,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -362,5 +1171,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-20T23:44:40.505319-03:00"
+  "updatedAt": "2026-12-21T14:02:51.285456-03:00"
 }
