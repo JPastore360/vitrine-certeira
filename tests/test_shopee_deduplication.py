@@ -52,6 +52,20 @@ class ShopeeDeduplicationTests(unittest.TestCase):
             )
         )
 
+    def test_same_image_catches_reworded_listing_titles(self):
+        known = {
+            "https://images.example/gamer-kit.jpg": [
+                "Kit Mobilador Completo Gamer Teclado Mouse RGB Hub Usb Tipo C Free Fire Android OTG Tripé Flexível"
+            ]
+        }
+        self.assertTrue(
+            collector.is_duplicate_image_name(
+                "Mobilador Gamer para Celular Free Fire Roblox com Teclado RGB Mouse Gamer Mouse Pad Hub USB-C para Jogos Android Mobile",
+                "https://images.example/gamer-kit.jpg",
+                known,
+            )
+        )
+
     def test_existing_rendered_cards_are_indexed(self):
         original = collector.HTML_FILE
         fixture = """
