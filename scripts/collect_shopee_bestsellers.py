@@ -193,8 +193,17 @@ def title_similarity(candidate, existing):
     return jaccard, common, sequence
 
 
+def has_conflicting_specs(candidate, existing):
+    """Do not merge titles that advertise different measurable product variants."""
+    units = r"(?:gb|tb|mb|mah|ml|kg|g|w|v|cm|mm|pol|polegadas|hz|l|pcs|un)"
+    pattern = re.compile(r"\b\d+(?:[.,]\d+)?\s?" + units + r"\b", re.I)
+    left = {normalize(item).replace(" ", "") for item in pattern.findall(str(candidate or ""))}
+    right = {normalize(item).replace(" ", "") for item in pattern.findall(str(existing or ""))}
+    return bool(left and right and left.isdisjoint(right))
+
+
 def is_duplicate_name(candidate, existing_names):
-    """Conservative title match; avoid merging different models or product sizes."""
+    """Conservative title match; do not merge distinct capacity/size/power variants."""
     candidate_normalized = normalize(candidate)
     if not candidate_normalized:
         return False
@@ -204,6 +213,8 @@ def is_duplicate_name(candidate, existing_names):
             continue
         if candidate_normalized == existing_normalized:
             return True
+        if has_conflicting_specs(candidate, name):
+            continue
         jaccard, common, sequence = title_similarity(candidate, name)
         if common >= 3 and (jaccard >= 0.78 or sequence >= 0.93):
             return True
@@ -217,7 +228,7 @@ def is_duplicate_image_name(candidate_name, candidate_image, known_image_names):
         return False
     for known_name in known_image_names.get(image_key, []):
         jaccard, common, sequence = title_similarity(candidate_name, known_name)
-        if common >= 5 and (jaccard >= 0.35 or sequence >= 0.78):
+        if common >= 3 and (jaccard >= 0.60 or sequence >= 0.84):
             return True
     return False
 
@@ -356,7 +367,7 @@ def image_is_valid(value):
 def extract_existing_html_products():
     """Index manually seeded products and prerendered product cards in the homepage."""
     document = HTML_FILE.read_text(encoding="utf-8")
-    match = re.search(r"const\s+products\s*=\s*\[(.*?)\n\];", document, re.S)
+    match = re.search(r"const\s+products\s*=\s*\[(.*?)\n\s*\];", document, re.S)
     if not match:
         raise RuntimeError("Não encontrei o catálogo principal em index.html.")
 
