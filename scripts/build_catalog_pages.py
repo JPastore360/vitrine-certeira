@@ -884,8 +884,8 @@ if(!window.__vcAffiliateTrackingBound){
     const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3,strong')?.textContent?.trim() || link.getAttribute('aria-label') || link.textContent.trim() || 'Produto';
     const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || 'Não informada';
     const host=new URL(link.href,location.href).hostname.toLowerCase();
-    const marketplace=/shopee/.test(host)?'Shopee':/(mercadolivre|mercadolibre|meli\\.la)/.test(host)?'Mercado Livre':/amazon/.test(host)?'Amazon':'Outro';
-    const fallbackId=title.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const marketplace=/shopee/.test(host)?'Shopee':/(mercadolivre|mercadolibre|meli\.la)/.test(host)?'Mercado Livre':/amazon/.test(host)?'Amazon':'Outro';
+    const fallbackId=title.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
     const productId=card?.dataset?.vcProductId || fallbackId;
     const sales=Number(card?.dataset?.vcProductSales);
     const rating=Number(card?.dataset?.vcProductRating);
