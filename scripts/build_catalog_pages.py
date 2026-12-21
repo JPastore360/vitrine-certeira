@@ -873,6 +873,11 @@ def main() -> None:
         start = home.index(tracking_start)
         end = home.index(tracking_end, start) + len(tracking_end)
         home = home[:start] + home[end:]
+    # Remove the legacy homepage listener so only the richer tracked listener is active.
+    legacy_start = home.find("// GA4: rastreamento unificado de cliques afiliados.")
+    legacy_end = home.find("// Clique em categoria", legacy_start)
+    if legacy_start >= 0 and legacy_end > legacy_start:
+        home = home[:legacy_start] + home[legacy_end:]
     tracking = r"""// VC:AFFILIATE_TRACKING_START
 if(!window.__vcAffiliateTrackingBound){
   window.__vcAffiliateTrackingBound=true;
