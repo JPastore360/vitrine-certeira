@@ -469,7 +469,7 @@ def card_html(p: dict, compact: bool = False) -> str:
     )
     proof = '<div class="card-proof">' + "".join(parts) + "</div>"
     return f"""
-<article class="product-card">
+<article class="product-card" data-vc-product-id="{esc(p.get('itemId') or p.get('id'))}" data-vc-product-category="{esc(p.get('category'))}" data-vc-product-name="{esc(p['name'])}" data-vc-product-sales="{sales}" data-vc-product-rating="{rating:.1f}">
   <a class="product-photo" href="{esc(p['affiliateUrl'])}" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver {esc(p['name'])} na loja">
     <img src="{esc(p['image'])}" alt="{esc(p['name'])}" loading="lazy" decoding="async">
     <span class="product-tag">{esc(p.get('tag') or 'ACHADO SELECIONADO')}</span>
@@ -629,13 +629,22 @@ document.addEventListener('click',function(event){{
   const link=event.target.closest('a[rel~="sponsored"]');
   if(!link || typeof gtag!=='function')return;
   const card=link.closest('.product-card,.card');
-  const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
   gtag('event','affiliate_click',{{ 
+    affiliate_network:'shopee',
+    product_id:card?.dataset?.vcProductId || '',
     product_name:title,
     product_category:category,
+    product_sales:Number(card?.dataset?.vcProductSales || 0),
+    product_rating:Number(card?.dataset?.vcProductRating || 0),
+    link_placement:placement,
+    product_position:position,
     link_url:link.href,
     page_path:location.pathname,
+    page_title:document.title,
     transport_type:'beacon'
   }});
 }});
@@ -870,12 +879,19 @@ if(!window.__vcAffiliateTrackingBound){
   document.addEventListener('click',function(event){
     const link=event.target.closest('a[rel~="sponsored"]');
     if(!link || typeof gtag!=='function')return;
-    const card=link.closest('.product-card,.card');
-    const title=card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-    const category=card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+    const card=link.closest('.product-card,.card,.ai-result');
+    const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3,strong')?.textContent?.trim() || link.getAttribute('aria-label') || '';
+    const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
+    const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
+    const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : link.classList.contains('ai-result-link') ? 'certinho_recommendation' : 'other';
     gtag('event','affiliate_click',{
-      product_name:title,product_category:category,link_url:link.href,
-      page_path:location.pathname,transport_type:'beacon'
+      affiliate_network:'shopee',product_id:card?.dataset?.vcProductId || '',
+      product_name:title,product_category:category,
+      product_sales:Number(card?.dataset?.vcProductSales || 0),
+      product_rating:Number(card?.dataset?.vcProductRating || 0),
+      link_placement:placement,product_position:position,
+      link_url:link.href,page_path:location.pathname,page_title:document.title,
+      transport_type:'beacon'
     });
   });
 }
