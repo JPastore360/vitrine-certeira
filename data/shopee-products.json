@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-20T17:50:20.627704-03:00",
+  "lastValidatedAt": "2026-12-20T23:44:40.505319-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -36160,6 +36160,27 @@
       "shopName": "Vortek Lab3D",
       "productLink": "https://shopee.com.br/product/636652396/58267850147",
       "addedAt": "2026-12-20"
+    },
+    {
+      "id": "shopee-20498184766",
+      "itemId": "20498184766",
+      "store": "Shopee",
+      "name": "Kit 5 Faixa Elastica Treino Ginastica Pilates E Fisioterapia",
+      "category": "fitness",
+      "categoryName": "Academia & Fitness",
+      "description": "Mais vendido na Shopee: 639 vendas registradas. Avaliação 4.7/5 na loja DXL COMERCIAL.",
+      "price": "R$ 17,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-ma09utrgy7nd67",
+      "affiliateUrl": "https://s.shopee.com.br/5LEPbb4H3o",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 639,
+      "ratingStar": 4.7,
+      "growthScore": 98.2,
+      "commissionRate": 0.12,
+      "shopName": "DXL COMERCIAL",
+      "productLink": "https://shopee.com.br/product/1512056703/20498184766",
+      "addedAt": "2026-12-20"
     }
   ],
   "dailyBatches": [
@@ -36187,6 +36208,6 @@
     "2026-12-19",
     "2026-12-20"
   ],
-  "lastDailyAdded": 3,
+  "lastDailyAdded": 4,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

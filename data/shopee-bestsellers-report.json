@@ -1,8 +1,8 @@
 {
   "date": "2026-12-20",
   "target": 100,
-  "alreadyAddedToday": 2,
-  "remainingTarget": 98,
+  "alreadyAddedToday": 3,
+  "remainingTarget": 97,
   "mode": "daily",
   "added": 1,
   "searches": [
@@ -37,8 +37,9 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera wifi",
@@ -85,8 +86,9 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
@@ -126,8 +128,9 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "serum facial",
@@ -153,8 +156,9 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "irrigacao jardim",
@@ -173,8 +177,9 @@
     {
       "keyword": "organizacao",
       "category": "Utilidades",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "halteres musculacao",
@@ -277,8 +282,9 @@
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "ventilador mesa",
@@ -304,8 +310,9 @@
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "limpeza automotiva",
@@ -317,35 +324,35 @@
     {
       "keyword": "pulverizador manual",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "colchonete exercicios",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     }
   ],
   "selected": [
     {
-      "itemId": "58267850147",
-      "name": "Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6",
-      "sales": 192,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 98.8,
-      "category": "Games"
+      "itemId": "20498184766",
+      "name": "Kit 5 Faixa Elastica Treino Ginastica Pilates E Fisioterapia",
+      "sales": 639,
+      "ratingStar": 4.7,
+      "commissionRate": 0.12,
+      "growthScore": 98.2,
+      "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 1679,
-    "not_enough_sales": 245,
-    "rating_below_4_5_or_missing": 25
+    "duplicate": 2018,
+    "not_enough_sales": 247,
+    "rating_below_4_5_or_missing": 34
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 8,
+  "searchErrors": 1,
   "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
@@ -355,5 +362,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-20T17:50:20.627704-03:00"
+  "updatedAt": "2026-12-20T23:44:40.505319-03:00"
 }
