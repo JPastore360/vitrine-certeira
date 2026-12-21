@@ -216,6 +216,59 @@ body{background:radial-gradient(ellipse at 50% -18%,#27313b 0,transparent 43%),v
 @media(max-width:620px){.ai-launch{right:12px;bottom:84px;min-height:60px;padding:8px 13px 8px 9px}.ai-launch .robot-face{width:42px;height:42px}.ai-panel{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 20px));max-height:calc(100dvh - 20px);border-radius:21px}.ai-welcome{padding:13px 15px}.ai-head{padding:13px 15px}}
 @media(prefers-reduced-motion:reduce){.ai-launch{animation:none;transition:none}.card{transition:none}}
 
+
+/* Vitrine polish v4 — hierarchy, spacing and chat usability */
+.heroVisual{min-height:390px;justify-content:flex-start;gap:18px;padding:28px 30px}
+.visualBadge{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;font-size:11px;letter-spacing:.1em;color:#ffc078;font-weight:850}
+.visualHeadline{font-size:clamp(25px,2.3vw,32px);max-width:360px;line-height:1.18;letter-spacing:-.04em}
+.visualHeadline span{color:#ffad55}
+.visualTiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:auto}
+.visualTile{display:grid;grid-template-columns:30px minmax(0,1fr);grid-template-rows:auto auto;align-content:center;column-gap:9px;row-gap:3px;min-height:78px;padding:13px 14px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff07}
+.visualTile .emoji{grid-row:1/3;align-self:center;font-size:22px}
+.visualTile strong{font-size:13px;line-height:1.25;white-space:normal}
+.visualTile small{font-size:11px;line-height:1.35;color:#aeb0b6;white-space:normal}
+.hero .trustrow{gap:18px;margin-top:27px}
+.hero .trustrow span{font-size:11px}
+.ai-panel{width:min(410px,calc(100vw - 28px));height:min(620px,calc(100dvh - 48px));border-color:#594329;box-shadow:0 24px 80px #000c,0 0 0 1px #ffae4b12}
+.ai-head{padding:14px 16px;min-height:72px}
+.ai-avatar{flex:0 0 46px}
+.ai-head-copy{min-width:0}
+.ai-head-copy b{flex-wrap:wrap;row-gap:5px}
+.ai-welcome{padding:13px 17px 14px}
+.ai-welcome b{font-size:16px;line-height:1.3}
+.ai-welcome small{font-size:12px}
+.ai-messages{min-height:130px;padding:16px;gap:12px}
+.ai-msg{max-width:94%;font-size:13px;line-height:1.6}
+.ai-suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px 14px;background:#121820;border-top:1px solid #ffffff0b}
+.ai-suggestions button{min-height:38px;border-radius:10px;padding:8px 10px;font-size:11px;white-space:normal}
+.ai-form{padding:12px 14px;gap:9px}
+.ai-form input{min-height:44px;font-size:13px}
+.ai-form button{min-height:44px;padding:0 16px;white-space:nowrap}
+.ai-note{padding:0 14px 12px}
+.ai-launch{right:22px;bottom:24px}
+.ai-launch .launch-text small{max-width:205px;line-height:1.3}
+@media(max-width:1000px){
+ .heroVisual{min-height:unset;gap:16px}
+ .visualTiles{margin-top:4px}
+}
+@media(max-width:620px){
+ .heroVisual{padding:20px;gap:14px}
+ .visualHeadline{font-size:25px}
+ .visualTile{min-height:72px;padding:10px}
+ .visualTile .emoji{font-size:19px}
+ .visualTile strong{font-size:12px}
+ .visualTile small{font-size:10px}
+ .ai-panel{right:10px;bottom:10px;width:calc(100vw - 20px);height:min(650px,calc(100dvh - 20px));max-height:calc(100dvh - 20px)}
+ .ai-launch{right:12px;bottom:14px}
+ .ai-suggestions{gap:7px;padding:10px 12px}
+ .ai-suggestions button{min-height:36px}
+}
+@media(max-width:380px){
+ .visualTiles{grid-template-columns:1fr}
+ .visualTile{min-height:62px}
+ .ai-head-copy b em{font-size:7px}
+}
+
 </style>
 <!-- Google Analytics 4 - Vitrine Certeira -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
