@@ -144,20 +144,10 @@ def title_tokens(value):
 
 
 def is_duplicate_selected(candidate, selected_names):
-    candidate_tokens = title_tokens(candidate)
-    candidate_normalized = normalize(candidate)
     for name in selected_names:
-        existing_tokens = title_tokens(name)
-        if not candidate_tokens or not existing_tokens:
-            continue
-        overlap = len(candidate_tokens & existing_tokens) / max(
-            1, min(len(candidate_tokens), len(existing_tokens))
-        )
-        sequence = difflib.SequenceMatcher(
-            None, candidate_normalized, normalize(name)
-        ).ratio()
+        jaccard, common, sequence = title_similarity(candidate, name)
         # Keep distinct models/variants while catching reordered or seller-suffixed titles.
-        if sequence >= 0.93 or (overlap >= 0.90 and len(candidate_tokens & existing_tokens) >= 4):
+        if common >= 3 and (jaccard >= 0.78 or sequence >= 0.93):
             return True
     return False
 
@@ -194,13 +184,13 @@ def title_similarity(candidate, existing):
     candidate_tokens = title_tokens(candidate)
     existing_tokens = title_tokens(existing)
     if not candidate_tokens or not existing_tokens:
-        return 0.0, 0
+        return 0.0, 0, 0.0
     common = len(candidate_tokens & existing_tokens)
-    overlap = common / max(1, min(len(candidate_tokens), len(existing_tokens)))
+    jaccard = common / max(1, len(candidate_tokens | existing_tokens))
     sequence = difflib.SequenceMatcher(
         None, normalize(candidate), normalize(existing)
     ).ratio()
-    return max(overlap, sequence), common
+    return jaccard, common, sequence
 
 
 def is_duplicate_name(candidate, existing_names):
@@ -214,10 +204,8 @@ def is_duplicate_name(candidate, existing_names):
             continue
         if candidate_normalized == existing_normalized:
             return True
-        similarity, common = title_similarity(candidate, name)
-        if common >= 3 and similarity >= 0.90:
-            return True
-        if common >= 5 and similarity >= 0.86:
+        jaccard, common, sequence = title_similarity(candidate, name)
+        if common >= 3 and (jaccard >= 0.78 or sequence >= 0.93):
             return True
     return False
 
@@ -228,8 +216,8 @@ def is_duplicate_image_name(candidate_name, candidate_image, known_image_names):
     if not image_key:
         return False
     for known_name in known_image_names.get(image_key, []):
-        similarity, common = title_similarity(candidate_name, known_name)
-        if common >= 3 and similarity >= 0.68:
+        jaccard, common, sequence = title_similarity(candidate_name, known_name)
+        if common >= 3 and (jaccard >= 0.55 or sequence >= 0.82):
             return True
     return False
 
@@ -468,7 +456,7 @@ def main():
         for p in feed["products"]
         if p.get("itemId") or p.get("id")
     }
-    all_names = existing_names + feed_names
+    all_names = list(dict.fromkeys(existing_names + feed_names))
     all_links = existing_links | feed_links
     all_product_links = existing_product_links | feed_product_links
     all_ids = existing_ids | feed_ids
@@ -477,11 +465,15 @@ def main():
         image_key = normalize_url(product.get("image"))
         product_name = str(product.get("name") or "").strip()
         if image_key and product_name:
-            all_image_names.setdefault(image_key, []).append(product_name)
+            names_for_image = all_image_names.setdefault(image_key, [])
+            if product_name not in names_for_image:
+                names_for_image.append(product_name)
     for image_url, product_name in html_image_pairs:
         image_key = normalize_url(image_url)
         if image_key and product_name:
-            all_image_names.setdefault(image_key, []).append(product_name)
+            names_for_image = all_image_names.setdefault(image_key, [])
+            if product_name not in names_for_image:
+                names_for_image.append(product_name)
 
     candidates = {}
     candidate_names = []
