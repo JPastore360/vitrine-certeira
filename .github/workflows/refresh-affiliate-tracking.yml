@@ -22,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -31,20 +33,37 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests -p "test_*.py"
 
-      - name: Rebuild pages with richer affiliate attribution
-        run: python scripts/build_catalog_pages.py
-
-      - name: Validate SEO and catalog quality
-        run: python scripts/seo_bot_quality_gate.py
-
-      - name: Commit generated pages
+      - name: Rebuild and publish with retry for concurrent catalog updates
+        shell: bash
         run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html sitemap.xml achados/ guias/ *.html
-          if git diff --cached --quiet; then
-            echo "No generated page changes."
-          else
+
+          for attempt in 1 2 3 4; do
+            echo "Atualização do catálogo, tentativa ${attempt}/4"
+            git fetch origin main
+            git reset --hard origin/main
+
+            python scripts/build_catalog_pages.py
+            python scripts/seo_bot_quality_gate.py
+
+            git add index.html sitemap.xml achados/ guias/ *.html
+            if git diff --cached --quiet; then
+              echo "Nenhuma alteração gerada."
+              exit 0
+            fi
+
             git commit -m "Atualiza rastreamento de cliques afiliados"
-            git push
-          fi
+            if git push origin HEAD:main; then
+              echo "Páginas atualizadas e publicadas."
+              exit 0
+            fi
+
+            echo "Houve uma publicação concorrente; buscando a versão mais recente e reconstruindo."
+            git reset --hard origin/main
+            sleep 2
+          done
+
+          echo "::error::Não foi possível publicar após quatro tentativas."
+          exit 1
