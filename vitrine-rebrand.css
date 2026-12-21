@@ -264,3 +264,12 @@ body{background:#f4f4f5!important;color:#202127!important}
  #productGrid .product-body h2{font-size:11px!important}
  #productGrid .product-price{font-size:15px!important}
 }
+
+
+/* Header search — shared live product filter */
+.market-search{display:flex;align-items:center;gap:9px;flex:1 1 250px;max-width:390px;min-width:160px;padding:10px 13px;border:1px solid #45464c;border-radius:9px;background:#fff;color:#777}
+.market-search:focus-within{border-color:#ff9a36;box-shadow:0 0 0 3px #ff922e22}
+.market-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#24252a;font-size:12px}
+.market-search input::placeholder{color:#8a8b90}
+@media(max-width:900px){.market-search{order:4;flex:1 1 100%;max-width:none;margin:0 0 8px}.topbar .nav{padding-bottom:8px!important}}
+@media(max-width:520px){.market-search{min-width:100%;padding:9px 11px}.market-search input{font-size:12px}}
