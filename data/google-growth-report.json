@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-21T14:02:54.361856-03:00",
+  "generated_at": "2026-12-21T17:33:57.092763-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
   "catalog": {
-    "total_records": 1880,
-    "valid_cards_with_image_price_and_affiliate_link": 1880,
-    "products_meeting_sales_rating_and_commission_rules": 1875,
-    "products_eligible_for_public_listing": 1875,
+    "total_records": 1888,
+    "valid_cards_with_image_price_and_affiliate_link": 1888,
+    "products_meeting_sales_rating_and_commission_rules": 1883,
+    "products_eligible_for_public_listing": 1883,
     "products_excluded_from_public_listing": 5,
     "public_listing_rules": {
       "minimum_sales": 100,
@@ -21,12 +21,12 @@
       "Agro": 123,
       "Automotivo": 116,
       "Beleza & Skincare": 126,
-      "Casa & Cozinha": 429,
+      "Casa & Cozinha": 431,
       "Ferramentas": 140,
-      "Games": 133,
+      "Games": 134,
       "Perfumes": 104,
-      "Tecnologia": 371,
-      "Utilidades": 48
+      "Tecnologia": 375,
+      "Utilidades": 49
     },
     "quality_issues": {
       "nota_abaixo_de_4_5_ou_nao_informada": 5,
