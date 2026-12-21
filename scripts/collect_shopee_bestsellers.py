@@ -8,6 +8,7 @@ per scheduled run when enough high-quality candidates are available.
 """
 import difflib
 import hashlib
+import html as html_lib
 import json
 import math
 import os
@@ -16,6 +17,7 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from datetime import datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -160,19 +162,74 @@ def is_duplicate_selected(candidate, selected_names):
     return False
 
 
-def is_duplicate_name(candidate, existing_names):
+def normalize_url(value):
+    """Canonicalize URLs so tracking parameters do not create duplicate listings."""
+    raw = str(value or "").strip()
+    if not raw:
+        return ""
+    try:
+        parsed = urlsplit(raw)
+        if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+            return raw.rstrip("/")
+        host = parsed.netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        tracking = {
+            "ref", "ref_", "tag", "linkcode", "linkid", "ascsubtag",
+            "btn_type", "btn_ref", "utm_source", "utm_medium", "utm_campaign",
+            "utm_content", "utm_term", "tracking_id", "sp_atk",
+        }
+        query = [
+            (key, val) for key, val in parse_qsl(parsed.query, keep_blank_values=True)
+            if key.lower() not in tracking and not key.lower().startswith("utm_")
+        ]
+        query.sort()
+        path = parsed.path.rstrip("/") or "/"
+        return urlunsplit((parsed.scheme.lower(), host, path, urlencode(query), ""))
+    except (TypeError, ValueError):
+        return raw.rstrip("/")
+
+
+def title_similarity(candidate, existing):
     candidate_tokens = title_tokens(candidate)
+    existing_tokens = title_tokens(existing)
+    if not candidate_tokens or not existing_tokens:
+        return 0.0, 0
+    common = len(candidate_tokens & existing_tokens)
+    overlap = common / max(1, min(len(candidate_tokens), len(existing_tokens)))
+    sequence = difflib.SequenceMatcher(
+        None, normalize(candidate), normalize(existing)
+    ).ratio()
+    return max(overlap, sequence), common
+
+
+def is_duplicate_name(candidate, existing_names):
+    """Conservative title match; avoid merging different models or product sizes."""
+    candidate_normalized = normalize(candidate)
+    if not candidate_normalized:
+        return False
     for name in existing_names:
-        existing_tokens = title_tokens(name)
-        if not candidate_tokens or not existing_tokens:
+        existing_normalized = normalize(name)
+        if not existing_normalized:
             continue
-        overlap = len(candidate_tokens & existing_tokens) / max(
-            1, min(len(candidate_tokens), len(existing_tokens))
-        )
-        sequence = difflib.SequenceMatcher(
-            None, normalize(candidate), normalize(name)
-        ).ratio()
-        if overlap >= 0.88 or sequence >= 0.90:
+        if candidate_normalized == existing_normalized:
+            return True
+        similarity, common = title_similarity(candidate, name)
+        if common >= 3 and similarity >= 0.90:
+            return True
+        if common >= 5 and similarity >= 0.86:
+            return True
+    return False
+
+
+def is_duplicate_image_name(candidate_name, candidate_image, known_image_names):
+    """Use image as supporting evidence, never as a standalone duplicate key."""
+    image_key = normalize_url(candidate_image)
+    if not image_key:
+        return False
+    for known_name in known_image_names.get(image_key, []):
+        similarity, common = title_similarity(candidate_name, known_name)
+        if common >= 3 and similarity >= 0.68:
             return True
     return False
 
@@ -309,22 +366,50 @@ def image_is_valid(value):
 
 
 def extract_existing_html_products():
-    html = HTML_FILE.read_text(encoding="utf-8")
-    match = re.search(r"const\s+products\s*=\s*\[(.*?)\n\];", html, re.S)
+    """Index manually seeded products and prerendered product cards in the homepage."""
+    document = HTML_FILE.read_text(encoding="utf-8")
+    match = re.search(r"const\s+products\s*=\s*\[(.*?)\n\];", document, re.S)
     if not match:
         raise RuntimeError("Não encontrei o catálogo principal em index.html.")
-    names, links, ids = [], set(), set()
+
+    names, links, ids, product_links = [], set(), set(), set()
+    image_name_pairs = []
     for block in re.split(r"\n\s*\{", match.group(1))[1:]:
         name = re.search(r'name\s*:\s*"([^"]+)"', block)
         link = re.search(r'affiliateUrl\s*:\s*"(https://[^"]+)"', block)
-        item = re.search(r'(?:itemId|productId)\s*:\s*"?(\d+)"?', block)
+        product_link = re.search(r'productLink\s*:\s*"(https://[^"]+)"', block)
+        image = re.search(r'image\s*:\s*"(https://[^"]+)"', block)
+        item = re.search(r'(?:itemId|productId)\s*:\s*"?([0-9]+)"?', block)
         if name:
-            names.append(name.group(1))
+            names.append(html_lib.unescape(name.group(1)))
+            if image:
+                image_name_pairs.append((image.group(1), html_lib.unescape(name.group(1))))
         if link:
-            links.add(link.group(1))
+            links.add(normalize_url(link.group(1)))
+        if product_link:
+            product_links.add(normalize_url(product_link.group(1)))
         if item:
             ids.add(str(item.group(1)))
-    return names, links, ids
+
+    # The homepage also contains thousands of static product cards generated from the feed.
+    # Index those cards as well; the JS seed array above is not the complete catalogue.
+    card_blocks = re.findall(
+        r'<article\b(?=[^>]*\bproduct-card\b)[^>]*>(.*?)</article>',
+        document,
+        flags=re.I | re.S,
+    )
+    for block in card_blocks:
+        title_match = re.search(r'<h[1-4]\b[^>]*>(.*?)</h[1-4]>', block, flags=re.I | re.S)
+        title = html_lib.unescape(re.sub(r'<[^>]+>', ' ', title_match.group(1))).strip() if title_match else ""
+        if title:
+            names.append(title)
+        for href in re.findall(r'<a\b[^>]*\bhref=["\'](https?://[^"\']+)["\']', block, flags=re.I):
+            links.add(normalize_url(href))
+        if title:
+            for image in re.findall(r'<img\b[^>]*\bsrc=["\'](https?://[^"\']+)["\']', block, flags=re.I):
+                image_name_pairs.append((image, title))
+
+    return names, links, ids, product_links, image_name_pairs
 
 
 def main():
