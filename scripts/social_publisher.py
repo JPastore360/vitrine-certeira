@@ -9,6 +9,7 @@ token or paid scheduler is required.
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import math
 import os
@@ -28,6 +29,7 @@ FEED_PATH = ROOT / "data" / "shopee-products.json"
 STATE_PATH = ROOT / "data" / "social-publisher-state.json"
 PINTEREST_STATE_PATH = ROOT / "data" / "pinterest-rss-state.json"
 PINTEREST_RSS_PATH = ROOT / "pinterest-rss.xml"
+DAILY_OFFER_PAGE = ROOT / "achado-do-dia.html"
 ASSET_DIR = ROOT / "social-content" / "generated"
 SITE_BASE = "https://vitrinecerteira.com.br"
 SITE_URL = SITE_BASE + "/"
@@ -304,8 +306,8 @@ def build_caption(product: dict) -> str:
         f"⭐ Avaliação informada: {rating:.1f}/5",
         f"🛍️ Categoria: {category}",
         "",
-        "Confira os detalhes, disponibilidade e preço final na loja parceira.",
-        "Acesse: https://vitrinecerteira.com.br/",
+        "🛍️ Quer ver este produto? Toque no link do nosso perfil e abra “Achado do Dia”.",
+        "A oferta é atualizada diariamente no nosso site.",
         "",
         "Aviso de afiliado: esta publicação contém divulgação por link de afiliado. Podemos receber comissão por compras qualificadas, sem custo adicional para você.",
         "",
@@ -315,6 +317,88 @@ def build_caption(product: dict) -> str:
     if len(caption) > 2200:
         raise ValueError("Legenda excede o limite de 2.200 caracteres.")
     return caption
+
+
+def build_daily_offer_page(product: dict, destination: Path = DAILY_OFFER_PAGE) -> None:
+    """Render the stable, mobile-friendly link-in-bio destination for today's offer."""
+    title = html.escape(str(product.get("name") or "Achado do Dia"))
+    price = html.escape(str(product.get("price") or "Consulte o preço"))
+    category = html.escape(str(product.get("categoryName") or "Achados"))
+    image_url = html.escape(str(product.get("image") or ""), quote=True)
+    affiliate_url = html.escape(str(product.get("affiliateUrl") or ""), quote=True)
+    store = str(product.get("store") or "").strip()
+    store_name = html.escape(store if store else "loja parceira")
+    rating = float(product.get("ratingStar") or 0)
+    sales = int(float(product.get("sales") or 0))
+    safe_title = html.escape(str(product.get("name") or "Achado selecionado"), quote=True)
+    canonical = f"{SITE_BASE}/achado-do-dia.html"
+    description = html.escape(
+        f"{str(product.get('name') or 'Achado do Dia')} por {str(product.get('price') or 'preço a consultar')}. "
+        "Confira detalhes e disponibilidade na loja parceira."
+    )
+    if not safe_http_url(product.get("image")) or not safe_http_url(product.get("affiliateUrl")):
+        raise ValueError("Não é possível gerar a página do Achado do Dia sem imagem e link HTTPS válidos.")
+
+    page = f"""<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title} | Achado do Dia — Vitrine Certeira</title>
+  <meta name="description" content="{description}">
+  <link rel="canonical" href="{canonical}">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="{safe_title}">
+  <meta property="og:description" content="{description}">
+  <meta property="og:image" content="{image_url}">
+  <meta property="og:url" content="{canonical}">
+  <meta name="theme-color" content="#111111">
+  <style>
+    :root {{ color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
+    * {{ box-sizing: border-box; }}
+    body {{ margin: 0; min-height: 100vh; background: #101012; color: #f7f7f7; }}
+    main {{ width: min(100% - 32px, 680px); margin: 0 auto; padding: 28px 0 48px; }}
+    .brand {{ display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 15px; background: #ff922e; color: #171717; font-weight: 900; letter-spacing: .04em; }}
+    .eyebrow {{ margin: 27px 0 8px; color: #ffad52; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }}
+    h1 {{ margin: 0 0 18px; font-size: clamp(1.55rem, 5vw, 2.3rem); line-height: 1.15; }}
+    .product-image {{ display: block; width: 100%; max-height: 460px; object-fit: contain; border-radius: 20px; background: #fff; }}
+    .info {{ display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0; }}
+    .pill {{ border: 1px solid #34343a; border-radius: 999px; padding: 8px 12px; color: #d7d7dc; font-size: .9rem; }}
+    .price {{ margin: 18px 0 7px; color: #ffad52; font-size: clamp(2rem, 7vw, 2.7rem); font-weight: 900; }}
+    .note {{ margin: 0 0 20px; color: #bdbdc4; line-height: 1.55; }}
+    .cta {{ display: flex; justify-content: center; align-items: center; width: 100%; min-height: 58px; padding: 15px 20px; border-radius: 14px; background: #ff922e; color: #171717; text-decoration: none; font-size: 1.08rem; font-weight: 900; text-align: center; }}
+    .disclosure {{ margin-top: 22px; border: 1px solid #34343a; border-radius: 14px; padding: 14px 16px; color: #bdbdc4; font-size: .88rem; line-height: 1.55; }}
+    footer {{ margin-top: 26px; color: #8e8e96; font-size: .82rem; text-align: center; }}
+    footer a {{ color: #ffad52; }}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="brand">VITRINE CERTEIRA <span>•</span> ACHADO DO DIA</div>
+    <p class="eyebrow">Oferta selecionada para você</p>
+    <h1>{title}</h1>
+    <img class="product-image" src="{image_url}" alt="{safe_title}" loading="eager">
+    <div class="info">
+      <span class="pill">{category}</span>
+      <span class="pill">⭐ {rating:.1f}/5</span>
+      <span class="pill">{sales:,} vendas informadas</span>
+    </div>
+    <p class="price">{price}</p>
+    <p class="note">Preço e disponibilidade podem mudar na loja parceira. Confira as condições antes de concluir a compra.</p>
+    <a class="cta" href="{affiliate_url}" target="_blank" rel="sponsored nofollow noopener">VER OFERTA NA {store_name.upper()} →</a>
+    <div class="disclosure">
+      <strong>Transparência:</strong> esta página contém link de afiliado. A Vitrine Certeira pode receber comissão por compras qualificadas, sem custo adicional para você.
+    </div>
+    <footer>
+      <p>Achado atualizado diariamente pela Vitrine Certeira.</p>
+      <a href="{SITE_URL}">Voltar para a Vitrine Certeira</a>
+    </footer>
+  </main>
+</body>
+</html>
+"""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(page, encoding="utf-8")
 
 
 def pinterest_landing_url(product: dict) -> str:
@@ -427,6 +511,7 @@ def prepare(manifest_path: Path) -> None:
     pinterest_state["lastUpdated"] = now.isoformat()
     save_json(PINTEREST_STATE_PATH, pinterest_state)
     write_pinterest_rss(items)
+    build_daily_offer_page(product)
 
     manifest = {
         "date": date_key,
@@ -438,6 +523,7 @@ def prepare(manifest_path: Path) -> None:
         "imageUrl": image_url,
         "pinterestRssPath": str(PINTEREST_RSS_PATH.relative_to(ROOT)),
         "pinterestRssUrl": f"{SITE_BASE}/pinterest-rss.xml",
+        "dailyOfferPage": f"{SITE_BASE}/achado-do-dia.html",
         "pinterestLink": pinterest_item["link"],
         "siteUrl": SITE_URL,
     }
@@ -557,7 +643,7 @@ def verify_instagram_asset(instagram_user_id: str, token: str) -> dict:
 
 def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds: int = 10) -> None:
     manifest = load_json(manifest_path, {})
-    urls = [manifest.get("imageUrl"), manifest.get("pinterestRssUrl")]
+    urls = [manifest.get("imageUrl"), manifest.get("pinterestRssUrl"), manifest.get("dailyOfferPage")]
     if not all(safe_http_url(url) for url in urls):
         raise ValueError("Manifesto não contém URLs públicas HTTPS válidas.")
     last_error = None

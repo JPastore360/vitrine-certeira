@@ -14,6 +14,7 @@ class SocialPublisherTests(unittest.TestCase):
         self.now = datetime(2026, 12, 22, 10, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
         self.product = {
             "id": "shopee-123",
+            "store": "Shopee",
             "name": "Organizador multiuso para cozinha",
             "price": "R$ 29,90",
             "image": "https://images.example.com/product.jpg",
@@ -70,13 +71,32 @@ class SocialPublisherTests(unittest.TestCase):
     def test_caption_contains_affiliate_disclosure(self):
         caption = publisher.build_caption(self.product)
         self.assertIn("Aviso de afiliado", caption)
-        self.assertIn("https://vitrinecerteira.com.br/", caption)
+        self.assertIn("link do nosso perfil", caption)
+        self.assertIn("Achado do Dia", caption)
         self.assertNotIn(self.product["affiliateUrl"], caption)
 
     def test_pinterest_link_stays_on_claimed_domain(self):
         link = publisher.pinterest_landing_url(self.product)
         self.assertTrue(link.startswith("https://vitrinecerteira.com.br/"))
         self.assertIn("utm_source=pinterest", link)
+
+    def test_daily_offer_page_has_clickable_affiliate_button_and_disclosure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "achado-do-dia.html"
+            publisher.build_daily_offer_page(self.product, path)
+            page = path.read_text(encoding="utf-8")
+        self.assertIn(self.product["name"], page)
+        self.assertIn(self.product["affiliateUrl"], page)
+        self.assertIn('rel="sponsored nofollow noopener"', page)
+        self.assertIn("VER OFERTA NA SHOPEE", page)
+        self.assertIn("link de afiliado", page)
+        self.assertIn("https://vitrinecerteira.com.br/achado-do-dia.html", page)
+
+    def test_daily_offer_page_rejects_non_https_image_or_affiliate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "achado-do-dia.html"
+            with self.assertRaises(ValueError):
+                publisher.build_daily_offer_page(dict(self.product, affiliateUrl="http://example.com"), path)
 
     def test_pinterest_rss_is_valid_and_uses_enclosure_image(self):
         date_key = self.now.date().isoformat()

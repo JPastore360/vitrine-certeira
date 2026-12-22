@@ -2,7 +2,7 @@
 
 ## Arquitetura sem assinatura paga de agendamento
 
-- Instagram: publicação direta pela Instagram Platform / Meta Graph API, usando API do Instagram com Login Unificado e token de usuário do sistema empresarial.
+- Instagram: publicação direta pela Instagram Platform / Meta Graph API, usando API do Instagram com Login Unificado e token de usuário do sistema empresarial. A legenda direciona para o link clicável do perfil (bio), porque URLs comuns em legendas do feed não são links clicáveis.
 - Pinterest: feed RSS 2.0 hospedado no domínio da Vitrine Certeira. A conta Pinterest Business importa automaticamente novos Pins depois que o domínio é reivindicado e o feed é conectado a um quadro.
 - Automação: GitHub Actions, todos os dias às 10h30 (America/Sao_Paulo).
 - Não usa a API paga do Metricool e não compra anúncios.
@@ -34,6 +34,15 @@ No repositório JPastore360/vitrine-certeira, abra Settings → Secrets and vari
 Os dois nomes são sensíveis a maiúsculas/minúsculas e precisam ser exatamente iguais aos mostrados acima. O valor de cada secret não pode ser consultado novamente pelo GitHub depois de salvo.
 
 O código usa instagram_basic e instagram_content_publish para verificar o ativo atribuído pelo endpoint /me/assigned_instagram_accounts e publicar fotos no feed. Não usa permissões de anúncios, mensagens ou comentários, mesmo que apareçam na tela de configuração do app.
+
+## Configuração manual necessária no Instagram (uma única vez)
+
+Adicione este link externo no perfil profissional `@juliopastoreoficial` em Editar perfil → Links → Adicionar link externo:
+
+- URL: `https://vitrinecerteira.com.br/achado-do-dia.html`
+- Título: `Achado do Dia | Vitrine Certeira`
+
+Mantenha esse endereço fixo na bio. A automação atualiza diariamente a página para mostrar o produto publicado no feed e um botão de saída para o link afiliado. A legenda do Instagram passa a orientar o visitante a tocar no link do perfil e abrir “Achado do Dia”. O link da bio precisa ser cadastrado manualmente uma única vez; a API de publicação não altera links do perfil.
 
 ## Configuração manual necessária no Pinterest (uma única vez)
 
