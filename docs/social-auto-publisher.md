@@ -1,23 +1,25 @@
 # Publicação orgânica automática — Vitrine Certeira
 
+## Arquitetura sem assinatura paga de agendamento
+
+- Instagram: publicação direta pela Instagram Platform / Meta Graph API, usando API do Instagram com Login Unificado e token de usuário do sistema empresarial.
+- Pinterest: feed RSS 2.0 hospedado no domínio da Vitrine Certeira. A conta Pinterest Business importa automaticamente novos Pins depois que o domínio é reivindicado e o feed é conectado a um quadro.
+- Automação: GitHub Actions, todos os dias às 10h30 (America/Sao_Paulo).
+- Não usa a API paga do Metricool e não compra anúncios.
+
 ## O que a rotina faz
 
-- Executa diariamente às 10h30 (America/Sao_Paulo), depois da janela matinal de atualização do catálogo.
-- Lê data/shopee-products.json e exige lastValidatedAt com no máximo 36 horas.
-- Seleciona um produto por dia com link afiliado HTTPS, imagem HTTPS, preço válido, pelo menos 100 vendas e avaliação mínima de 4,5.
-- Evita repetir o mesmo produto por 21 dias.
-- Cria uma arte vertical com identidade visual da Vitrine Certeira.
-- Publica a arte no repositório público para gerar URL estável.
-- Agenda um post de feed no Instagram e um Pin no Pinterest via Metricool com autoPublish=true.
-- Inclui aviso de link afiliado, direciona o Pin ao site e salva o estado de cada canal para reduzir duplicidade.
+1. Lê data/shopee-products.json e exige lastValidatedAt com no máximo 36 horas.
+2. Seleciona um produto por dia que tenha link afiliado HTTPS, imagem HTTPS, preço válido, pelo menos 100 vendas, avaliação mínima 4,5 e comissão positiva.
+3. Evita reutilizar o mesmo produto por 21 dias e preserva a seleção em reexecuções do mesmo dia.
+4. Cria uma arte vertical JPEG 1080x1350 com identidade visual da Vitrine Certeira.
+5. Publica a imagem e o arquivo pinterest-rss.xml no repositório principal; o GitHub Pages disponibiliza os arquivos no domínio.
+6. Confirma que a imagem e o RSS estão públicos antes de chamar a Meta.
+7. Cria um contêiner de mídia e publica no feed do Instagram pela Graph API.
+8. Atualiza o RSS 2.0 para o Pinterest com título, descrição, imagem e link para uma página do domínio reivindicado.
+9. Registra o estado para evitar publicações duplicadas.
 
-Se o catálogo estiver desatualizado, a imagem não puder ser baixada, os campos obrigatórios estiverem ausentes ou a mídia não for aceita pelo Metricool, a publicação é bloqueada.
-
-## Requisitos da Metricool
-
-A API da Metricool está disponível nos planos Advanced e Custom. Free e Starter não incluem acesso à API. Não faça upgrade sem comparar o custo com o benefício esperado.
-
-A conta deve manter Instagram profissional e Pinterest Business conectados à marca no Metricool. A conexão visual na tela do app não substitui o token de API usado pelo workflow.
+Se o catálogo estiver desatualizado, a imagem não puder ser baixada, campos obrigatórios estiverem ausentes, o arquivo público não estiver acessível ou a Meta não confirmar o contêiner, a publicação é bloqueada.
 
 ## GitHub Secrets necessários
 
@@ -25,31 +27,44 @@ No repositório JPastore360/vitrine-certeira, abra Settings → Secrets and vari
 
 | Secret | Conteúdo |
 |---|---|
-| METRICOOL_API_TOKEN | Token de API da Metricool (nunca enviar no chat ou gravar em arquivo) |
-| METRICOOL_USER_ID | ID numérico do usuário Metricool, obtido na URL da marca depois de userId= |
-| METRICOOL_BLOG_ID | ID da marca Vitrine Certeira; o ID retornado pela integração nesta sessão foi 7097528, confirme na URL da marca |
-| METRICOOL_PINTEREST_BOARD_ID | ID do quadro Pinterest de destino, como texto numérico |
+| META_IG_ACCESS_TOKEN | Token de usuário do sistema empresarial gerado na configuração da API do Instagram com Login Unificado. Nunca compartilhe ou grave em arquivo. |
+| META_IG_USER_ID | ID da conta profissional do Instagram associada ao portfólio JPastore. |
 
-Para obter o userId, abra a marca no Metricool no navegador e observe a URL, que contém blogId=...&userId=....
+Os dois nomes são sensíveis a maiúsculas/minúsculas e precisam ser exatamente iguais aos mostrados acima. O valor de cada secret não pode ser consultado novamente pelo GitHub depois de salvo.
 
-Para obter METRICOOL_PINTEREST_BOARD_ID, abra o quadro correto na conta Pinterest Business e copie o identificador numérico da URL/detalhes do quadro. Não use o nome de exibição do perfil como ID do quadro.
+O código usa apenas os escopos instagram_basic e instagram_content_publish para obter a identidade da conta e publicar fotos no feed. Não usa permissões de anúncios, mensagens ou comentários, mesmo que apareçam na tela de configuração do app.
 
-**Nunca cole o token de API em conversa, Issue, commit ou arquivo do repositório.** Use somente GitHub Secrets.
+## Configuração manual necessária no Pinterest (uma única vez)
+
+A automação gera e atualiza este feed:
+
+https://vitrinecerteira.com.br/pinterest-rss.xml
+
+Para ativar a importação automática:
+
+1. Use a conta Pinterest Business da Vitrine Certeira.
+2. Reivindique o domínio vitrinecerteira.com.br em Configurações → Contas conectadas → Sites. O domínio pode ser reivindicado por tag HTML, arquivo HTML ou registro DNS TXT.
+3. Depois que o Pinterest confirmar a reivindicação, abra Configurações → Criar Pins em massa → Publicar automaticamente → Conectar feed RSS.
+4. Informe https://vitrinecerteira.com.br/pinterest-rss.xml e selecione o quadro de destino.
+5. Salve.
+
+O feed está no formato RSS 2.0. Cada item contém link dentro do domínio reivindicado, título, descrição e imagem JPEG em enclosure/media:content. O Pinterest pode importar cada atualização em até 24 horas; a conta Business deve manter o feed conectado ao quadro.
 
 ## Execução e monitoramento
 
 - Workflow: .github/workflows/social-auto-publisher.yml
 - Horário diário: 10h30 no fuso America/Sao_Paulo.
 - Também pode ser executado manualmente em GitHub → Actions → Social - publicacao organica diaria → Run workflow.
-- O resumo e os logs informam se foi possível gerar a arte, se faltam credenciais ou se algum canal falhou.
-- O estado de publicações fica em data/social-publisher-state.json.
+- O resumo e os logs mostram a geração da arte, publicação Instagram, estado do RSS e falhas.
+- Feed público: https://vitrinecerteira.com.br/pinterest-rss.xml
+- Estado de publicações Instagram: data/social-publisher-state.json
+- Estado dos itens RSS: data/pinterest-rss-state.json
 
 ## Limites deliberados
 
-- A versão inicial publica uma peça por dia em cada canal, não vários posts repetidos.
-- Usa imagem estática de produto; não produz Reels ou vídeos.
-- O texto declara a natureza afiliada e não apresenta a comissão como benefício do comprador.
-- O preço é o valor recebido no feed e a legenda orienta a confirmar preço e disponibilidade na loja.
-- Pinterest precisa de um quadro de destino. Sem seu ID, Instagram pode ser agendado, mas Pinterest é ignorado com aviso.
-- Sem token/ID de usuário/ID da marca, o workflow apenas prepara a arte e não tenta publicar.
-- A publicação automática depende de a Metricool e cada rede autorizarem o formato/conta. O autoPublish=true solicita publicação sem confirmação manual; a resposta do agendador ainda deve ser monitorada no Metricool.
+- Uma publicação estática por dia no feed do Instagram; não gera Reels ou Stories nesta versão.
+- Pinterest usa RSS nativo do Pinterest Business e não publica Pins via API nem via Metricool.
+- O texto contém identificação de link afiliado e orienta a conferir preço e disponibilidade na loja.
+- O preço usado na arte vem do último catálogo validado e não deve ser interpretado como garantia de preço atual.
+- Em falha ambígua durante uma tentativa de publicação no Instagram, o estado fica em review_required. O sistema não repete automaticamente para evitar duplicações; conferir o Instagram antes de liberar nova tentativa.
+- O token é usado somente como variável de ambiente do GitHub Actions e nunca é escrito no manifesto, logs ou repositório.
