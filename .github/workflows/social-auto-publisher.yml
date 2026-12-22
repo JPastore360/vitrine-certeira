@@ -1,0 +1,121 @@
+name: Social - publicacao organica diaria
+
+on:
+  schedule:
+    # 10:30 in America/Sao_Paulo (UTC-3)
+    - cron: "30 13 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vitrine-social-auto-publisher
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout do catalogo
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar biblioteca de artes
+        run: python -m pip install --upgrade Pillow
+
+      - name: Validar sintaxe e testes
+        run: |
+          python -m py_compile scripts/social_publisher.py
+          python -m unittest tests.test_social_publisher
+
+      - name: Escolher produto e criar arte da marca
+        run: |
+          python scripts/social_publisher.py prepare --manifest "$RUNNER_TEMP/social-publish.json"
+
+      - name: Publicar arte gerada no repositorio para URL publica
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add social-content/generated/
+          if git diff --cached --quiet; then
+            echo "Nenhuma nova arte para salvar."
+            exit 0
+          fi
+          git commit -m "Gera arte social diaria da Vitrine Certeira"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Arte publicada no repositorio."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "::error::Nao foi possivel salvar a arte na main."
+          exit 1
+
+      - name: Agendar Instagram e Pinterest com Metricool
+        id: metricool_publish
+        if: \${{ secrets.METRICOOL_API_TOKEN != '' && secrets.METRICOOL_USER_ID != '' && secrets.METRICOOL_BLOG_ID != '' }}
+        continue-on-error: true
+        env:
+          METRICOOL_API_TOKEN: \${{ secrets.METRICOOL_API_TOKEN }}
+          METRICOOL_USER_ID: \${{ secrets.METRICOOL_USER_ID }}
+          METRICOOL_BLOG_ID: \${{ secrets.METRICOOL_BLOG_ID }}
+          METRICOOL_PINTEREST_BOARD_ID: \${{ secrets.METRICOOL_PINTEREST_BOARD_ID }}
+        run: |
+          python scripts/social_publisher.py publish --manifest "$RUNNER_TEMP/social-publish.json"
+
+      - name: Avisar que faltam credenciais do Metricool
+        if: \${{ secrets.METRICOOL_API_TOKEN == '' || secrets.METRICOOL_USER_ID == '' || secrets.METRICOOL_BLOG_ID == '' }}
+        run: |
+          echo "::warning::Artes geradas, mas publicacao automatica bloqueada. Configure METRICOOL_API_TOKEN, METRICOOL_USER_ID e METRICOOL_BLOG_ID nos GitHub Secrets."
+          echo "### Publicacao automatica pendente" >> "$GITHUB_STEP_SUMMARY"
+          echo "A arte foi gerada. Adicione os secrets do Metricool para ativar o agendamento automatico." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Informar que falta o quadro do Pinterest
+        if: \${{ secrets.METRICOOL_PINTEREST_BOARD_ID == '' && secrets.METRICOOL_API_TOKEN != '' }}
+        run: |
+          echo "::warning::Instagram pode ser agendado, mas o Pinterest sera ignorado ate METRICOOL_PINTEREST_BOARD_ID ser configurado."
+          echo "Pinterest pendente: configure METRICOOL_PINTEREST_BOARD_ID com o ID do quadro." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Salvar estado e impedir publicacao duplicada
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/social-publisher-state.json
+          if git diff --cached --quiet; then
+            echo "Nenhum estado novo para salvar."
+            exit 0
+          fi
+          git commit -m "Registra estado das publicacoes sociais"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Estado das publicacoes salvo."
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "::error::Nao foi possivel salvar o estado das publicacoes."
+          exit 1
+
+      - name: Falhar a execucao se algum canal configurado falhou
+        if: \${{ steps.metricool_publish.outcome == 'failure' }}
+        run: |
+          echo "::error::Um canal de publicacao apresentou erro. Consulte o log Metricool acima."
+          exit 1
