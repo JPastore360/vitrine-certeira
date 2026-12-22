@@ -15,7 +15,8 @@
 4. Cria uma arte vertical JPEG 1080x1350 com identidade visual da Vitrine Certeira.
 5. Publica a imagem e o arquivo pinterest-rss.xml no repositório principal; o GitHub Pages disponibiliza os arquivos no domínio.
 6. Confirma que a imagem e o RSS estão públicos antes de chamar a Meta.
-7. Cria um contêiner de mídia e publica no feed do Instagram pela Graph API.
+7. Usa o token do usuário do sistema em /me/assigned_instagram_accounts para confirmar que META_IG_USER_ID corresponde ao ativo @juliopastoreoficial compartilhado com o app.
+8. Cria um contêiner de mídia e publica no feed do Instagram pela Graph API.
 8. Atualiza o RSS 2.0 para o Pinterest com título, descrição, imagem e link para uma página do domínio reivindicado.
 9. Registra o estado para evitar publicações duplicadas.
 
@@ -32,7 +33,7 @@ No repositório JPastore360/vitrine-certeira, abra Settings → Secrets and vari
 
 Os dois nomes são sensíveis a maiúsculas/minúsculas e precisam ser exatamente iguais aos mostrados acima. O valor de cada secret não pode ser consultado novamente pelo GitHub depois de salvo.
 
-O código usa apenas os escopos instagram_basic e instagram_content_publish para obter a identidade da conta e publicar fotos no feed. Não usa permissões de anúncios, mensagens ou comentários, mesmo que apareçam na tela de configuração do app.
+O código usa instagram_basic e instagram_content_publish para verificar o ativo atribuído pelo endpoint /me/assigned_instagram_accounts e publicar fotos no feed. Não usa permissões de anúncios, mensagens ou comentários, mesmo que apareçam na tela de configuração do app.
 
 ## Configuração manual necessária no Pinterest (uma única vez)
 
