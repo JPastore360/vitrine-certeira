@@ -49,9 +49,19 @@ class SocialPublisherTests(unittest.TestCase):
             publisher.choose_product(feed, {"published": []}, now=self.now)
 
     def test_recently_used_product_is_not_reused(self):
-        state = {"published": [{"date": self.now.date().isoformat(), "productId": self.product["id"]}]}
+        recent_date = (self.now - timedelta(days=2)).date().isoformat()
+        state = {"published": [{"date": recent_date, "productId": self.product["id"]}]}
         with self.assertRaises(ValueError):
             publisher.choose_product(self.feed, state, now=self.now)
+
+    def test_same_day_retry_reuses_the_same_product(self):
+        state = {"published": [{
+            "date": self.now.date().isoformat(),
+            "productId": self.product["id"],
+            "channels": {"instagram": {"status": "scheduled"}},
+        }]}
+        selected = publisher.choose_product(self.feed, state, now=self.now)
+        self.assertEqual(selected["id"], self.product["id"])
 
     def test_caption_includes_affiliate_disclosure_and_site(self):
         caption = publisher.build_caption(self.product)
