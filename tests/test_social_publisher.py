@@ -162,7 +162,7 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertEqual(page.count('class="cta"'), 3)
         self.assertIn('rel="sponsored nofollow noopener"', page)
         self.assertIn("VER OFERTA NA SHOPEE", page)
-        self.assertIn("link de afiliado", page)
+        self.assertIn("links de afiliados", page)
         self.assertIn("https://vitrinecerteira.com.br/vitrine/", page)
 
     def test_daily_offer_page_rejects_non_https_image_or_affiliate(self):
