@@ -29,7 +29,7 @@ FEED_PATH = ROOT / "data" / "shopee-products.json"
 STATE_PATH = ROOT / "data" / "social-publisher-state.json"
 PINTEREST_STATE_PATH = ROOT / "data" / "pinterest-rss-state.json"
 PINTEREST_RSS_PATH = ROOT / "pinterest-rss.xml"
-DAILY_OFFER_PAGE = ROOT / "achado-do-dia.html"
+DAILY_OFFER_PAGE = ROOT / "vitrine" / "index.html"
 ASSET_DIR = ROOT / "social-content" / "generated"
 SITE_BASE = "https://vitrinecerteira.com.br"
 SITE_URL = SITE_BASE + "/"
@@ -306,7 +306,7 @@ def build_caption(product: dict) -> str:
         f"⭐ Avaliação informada: {rating:.1f}/5",
         f"🛍️ Categoria: {category}",
         "",
-        "🛍️ Quer ver este produto? Toque no link do nosso perfil e abra “Achado do Dia”.",
+        "🛍️ Quer ver este produto? Toque no link do nosso perfil e conheça a Vitrine.",
         "A oferta é atualizada diariamente no nosso site.",
         "",
         "Aviso de afiliado: esta publicação contém divulgação por link de afiliado. Podemos receber comissão por compras qualificadas, sem custo adicional para você.",
@@ -331,7 +331,7 @@ def build_daily_offer_page(product: dict, destination: Path = DAILY_OFFER_PAGE) 
     rating = float(product.get("ratingStar") or 0)
     sales = int(float(product.get("sales") or 0))
     safe_title = html.escape(str(product.get("name") or "Achado selecionado"), quote=True)
-    canonical = f"{SITE_BASE}/achado-do-dia.html"
+    canonical = f"{SITE_BASE}/vitrine/"
     description = html.escape(
         f"{str(product.get('name') or 'Achado do Dia')} por {str(product.get('price') or 'preço a consultar')}. "
         "Confira detalhes e disponibilidade na loja parceira."
@@ -344,7 +344,7 @@ def build_daily_offer_page(product: dict, destination: Path = DAILY_OFFER_PAGE) 
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | Achado do Dia — Vitrine Certeira</title>
+  <title>{title} | Vitrine — Vitrine Certeira</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="product">
@@ -374,8 +374,8 @@ def build_daily_offer_page(product: dict, destination: Path = DAILY_OFFER_PAGE) 
 </head>
 <body>
   <main>
-    <div class="brand">VITRINE CERTEIRA <span>•</span> ACHADO DO DIA</div>
-    <p class="eyebrow">Oferta selecionada para você</p>
+    <div class="brand">VITRINE CERTEIRA <span>•</span> SELEÇÃO DA VITRINE</div>
+    <p class="eyebrow">Seleção especial da Vitrine Certeira</p>
     <h1>{title}</h1>
     <img class="product-image" src="{image_url}" alt="{safe_title}" loading="eager">
     <div class="info">
@@ -523,7 +523,7 @@ def prepare(manifest_path: Path) -> None:
         "imageUrl": image_url,
         "pinterestRssPath": str(PINTEREST_RSS_PATH.relative_to(ROOT)),
         "pinterestRssUrl": f"{SITE_BASE}/pinterest-rss.xml",
-        "dailyOfferPage": f"{SITE_BASE}/achado-do-dia.html",
+        "dailyOfferPage": f"{SITE_BASE}/vitrine/",
         "pinterestLink": pinterest_item["link"],
         "siteUrl": SITE_URL,
     }

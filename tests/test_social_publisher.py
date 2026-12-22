@@ -72,7 +72,7 @@ class SocialPublisherTests(unittest.TestCase):
         caption = publisher.build_caption(self.product)
         self.assertIn("Aviso de afiliado", caption)
         self.assertIn("link do nosso perfil", caption)
-        self.assertIn("Achado do Dia", caption)
+        self.assertIn("conheça a Vitrine", caption)
         self.assertNotIn(self.product["affiliateUrl"], caption)
 
     def test_pinterest_link_stays_on_claimed_domain(self):
@@ -82,7 +82,7 @@ class SocialPublisherTests(unittest.TestCase):
 
     def test_daily_offer_page_has_clickable_affiliate_button_and_disclosure(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "achado-do-dia.html"
+            path = Path(tmp) / "vitrine" / "index.html"
             publisher.build_daily_offer_page(self.product, path)
             page = path.read_text(encoding="utf-8")
         self.assertIn(self.product["name"], page)
@@ -90,7 +90,7 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertIn('rel="sponsored nofollow noopener"', page)
         self.assertIn("VER OFERTA NA SHOPEE", page)
         self.assertIn("link de afiliado", page)
-        self.assertIn("https://vitrinecerteira.com.br/achado-do-dia.html", page)
+        self.assertIn("https://vitrinecerteira.com.br/vitrine/", page)
 
     def test_daily_offer_page_rejects_non_https_image_or_affiliate(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -39,10 +39,10 @@ O código usa instagram_basic e instagram_content_publish para verificar o ativo
 
 Adicione este link externo no perfil profissional `@juliopastoreoficial` em Editar perfil → Links → Adicionar link externo:
 
-- URL: `https://vitrinecerteira.com.br/achado-do-dia.html`
-- Título: `Achado do Dia | Vitrine Certeira`
+- URL: `https://vitrinecerteira.com.br/vitrine/`
+- Título: `Vitrine | Vitrine Certeira`
 
-Mantenha esse endereço fixo na bio. A automação atualiza diariamente a página para mostrar o produto publicado no feed e um botão de saída para o link afiliado. A legenda do Instagram passa a orientar o visitante a tocar no link do perfil e abrir “Achado do Dia”. O link da bio precisa ser cadastrado manualmente uma única vez; a API de publicação não altera links do perfil.
+Mantenha esse endereço fixo na bio. A automação atualiza diariamente a página em `/vitrine/` com o produto publicado e seu botão de compra com link afiliado. A legenda do Instagram orienta o visitante a abrir a Vitrine pelo link do perfil. O link da bio precisa ser cadastrado manualmente uma única vez; a API de publicação não altera links do perfil.
 
 ## Configuração manual necessária no Pinterest (uma única vez)
 
