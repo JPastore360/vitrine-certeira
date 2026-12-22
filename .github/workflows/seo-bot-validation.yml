@@ -49,9 +49,6 @@ jobs:
       - name: Gerar páginas estáticas, guias comerciais e sitemap
         run: python scripts/build_catalog_pages.py
 
-      - name: Gerar páginas estáticas, categorias, guias e sitemap
-        run: python scripts/build_catalog_pages.py
-
       - name: Validar catálogo e páginas SEO geradas
         run: python scripts/seo_bot_quality_gate.py
 
