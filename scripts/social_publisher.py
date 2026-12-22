@@ -35,6 +35,8 @@ SITE_BASE = "https://vitrinecerteira.com.br"
 SITE_URL = SITE_BASE + "/"
 TIMEZONE = "America/Sao_Paulo"
 MAX_FEED_AGE_HOURS = 36
+SLOT_ORDER = ("morning", "afternoon", "evening")
+SLOT_LABELS = {"morning": "Manhã", "afternoon": "Tarde", "evening": "Noite"}
 REUSE_AFTER_DAYS = 21
 PINTEREST_RSS_ITEMS = 10
 META_GRAPH_VERSION = "v27.0"
@@ -152,33 +154,83 @@ def product_score(product: dict) -> float:
     return math.log1p(sales) * rating * (1 + commission * 2)
 
 
-def choose_product(feed: dict, state: dict, now: datetime | None = None) -> dict:
+def resolve_slot(now: datetime | None = None, requested_slot: str = "auto") -> str:
+    """Resolve a publication slot in America/Sao_Paulo."""
+    if requested_slot not in {"auto", *SLOT_ORDER}:
+        raise ValueError(f"Horário inválido: {requested_slot}.")
+    if requested_slot != "auto":
+        return requested_slot
+    local_now = (now or datetime.now(ZoneInfo(TIMEZONE))).astimezone(ZoneInfo(TIMEZONE))
+    if local_now.hour < 13:
+        return "morning"
+    if local_now.hour < 18:
+        return "afternoon"
+    return "evening"
+
+
+def normalize_state_slots(state: dict) -> dict:
+    """Migrate legacy once-daily entries to morning/afternoon/evening slots."""
+    for entry in state.get("published", []):
+        if not isinstance(entry, dict) or entry.get("slot") in SLOT_ORDER:
+            continue
+        timestamp = None
+        channels = entry.get("channels", {})
+        instagram = channels.get("instagram", {}) if isinstance(channels, dict) else {}
+        if isinstance(instagram, dict):
+            timestamp = instagram.get("publishedAt") or instagram.get("attemptedAt")
+        if not timestamp:
+            timestamp = entry.get("preparedAt") or entry.get("createdAt")
+        if timestamp:
+            try:
+                parsed = datetime.fromisoformat(str(timestamp).replace("Z", "+00:00"))
+                if parsed.tzinfo is None:
+                    parsed = parsed.replace(tzinfo=timezone.utc)
+                local_hour = parsed.astimezone(ZoneInfo(TIMEZONE)).hour
+                entry["slot"] = "morning" if local_hour < 13 else "afternoon" if local_hour < 18 else "evening"
+                continue
+            except ValueError:
+                pass
+        entry["slot"] = "morning"
+    return state
+
+
+def choose_product(
+    feed: dict,
+    state: dict,
+    now: datetime | None = None,
+    slot: str = "auto",
+) -> dict:
     validate_feed_timestamp(feed, now=now)
     products = feed.get("products")
     if not isinstance(products, list):
         raise ValueError("O feed não contém a lista products.")
-    current_date = (now or datetime.now(ZoneInfo(TIMEZONE))).astimezone(ZoneInfo(TIMEZONE)).date()
+    current = (now or datetime.now(ZoneInfo(TIMEZONE))).astimezone(ZoneInfo(TIMEZONE))
+    current_date = current.date()
+    selected_slot = resolve_slot(current, slot)
+    state = normalize_state_slots(state)
     history = state.get("published", [])
 
-    # Keep the same product if a same-day retry resumes an incomplete workflow.
-    today_entry = next(
+    # Retries of the same daily slot always resume the same product.
+    slot_entry = next(
         (
             entry for entry in history
-            if isinstance(entry, dict) and str(entry.get("date")) == current_date.isoformat()
+            if isinstance(entry, dict)
+            and str(entry.get("date")) == current_date.isoformat()
+            and entry.get("slot") == selected_slot
         ),
         None,
     )
-    if today_entry:
-        already_selected = next(
+    if slot_entry:
+        selected = next(
             (
                 product for product in products
-                if str(product.get("id")) == str(today_entry.get("productId"))
+                if str(product.get("id")) == str(slot_entry.get("productId"))
                 and product_is_publishable(product)
             ),
             None,
         )
-        if already_selected:
-            return already_selected
+        if selected:
+            return selected
 
     blocked_ids = set()
     for entry in history:
@@ -196,7 +248,9 @@ def choose_product(feed: dict, state: dict, now: datetime | None = None) -> dict
         if product_is_publishable(product) and str(product.get("id")) not in blocked_ids
     ]
     if not candidates:
-        raise ValueError("Nenhum produto passou pelos critérios de qualidade/recência ou todos foram usados recentemente.")
+        raise ValueError(
+            "Nenhum produto passou pelos critérios de qualidade/recência ou todos foram usados recentemente."
+        )
     return max(candidates, key=product_score)
 
 
@@ -319,79 +373,126 @@ def build_caption(product: dict) -> str:
     return caption
 
 
-def build_daily_offer_page(product: dict, destination: Path = DAILY_OFFER_PAGE) -> None:
-    """Render the stable, mobile-friendly link-in-bio destination for today's offer."""
-    title = html.escape(str(product.get("name") or "Achado do Dia"))
-    price = html.escape(str(product.get("price") or "Consulte o preço"))
-    category = html.escape(str(product.get("categoryName") or "Achados"))
-    image_url = html.escape(str(product.get("image") or ""), quote=True)
-    affiliate_url = html.escape(str(product.get("affiliateUrl") or ""), quote=True)
-    store = str(product.get("store") or "").strip()
-    store_name = html.escape(store if store else "loja parceira")
-    rating = float(product.get("ratingStar") or 0)
-    sales = int(float(product.get("sales") or 0))
-    safe_title = html.escape(str(product.get("name") or "Achado selecionado"), quote=True)
-    canonical = f"{SITE_BASE}/vitrine/"
-    description = html.escape(
-        f"{str(product.get('name') or 'Achado do Dia')} por {str(product.get('price') or 'preço a consultar')}. "
-        "Confira detalhes e disponibilidade na loja parceira."
-    )
-    if not safe_http_url(product.get("image")) or not safe_http_url(product.get("affiliateUrl")):
-        raise ValueError("Não é possível gerar a página do Achado do Dia sem imagem e link HTTPS válidos.")
+def build_daily_offer_page(products: list[dict] | dict, destination: Path = DAILY_OFFER_PAGE) -> None:
+    """Render the stable /vitrine/ page with every selected offer for today."""
+    if isinstance(products, dict):
+        products = [products]
+    if not isinstance(products, list):
+        raise ValueError("A página da Vitrine precisa receber uma lista de produtos.")
+    valid_products = []
+    seen_ids = set()
+    for product in products:
+        if not isinstance(product, dict) or not product_is_publishable(product):
+            continue
+        product_id = str(product.get("id"))
+        if product_id in seen_ids:
+            continue
+        seen_ids.add(product_id)
+        valid_products.append(product)
+    if not valid_products:
+        raise ValueError("Nenhuma oferta válida para gerar a página da Vitrine.")
 
+    slot_rank = {slot: index for index, slot in enumerate(SLOT_ORDER)}
+    valid_products.sort(key=lambda item: slot_rank.get(item.get("slot"), 99))
+    primary = valid_products[0]
+    primary_title = str(primary.get("name") or "Ofertas selecionadas")
+    description_text = (
+        f"{len(valid_products)} ofertas selecionadas pela Vitrine Certeira. "
+        "Confira preços, detalhes e disponibilidade nas lojas parceiras."
+    )
+    title = html.escape("Vitrine Certeira | Ofertas selecionadas")
+    description = html.escape(description_text, quote=True)
+    canonical = f"{SITE_BASE}/vitrine/"
+    page_cards = []
+
+    for index, product in enumerate(valid_products, start=1):
+        product_title = html.escape(str(product.get("name") or "Produto selecionado"))
+        product_alt = html.escape(str(product.get("name") or "Produto selecionado"), quote=True)
+        price = html.escape(str(product.get("price") or "Consulte o preço"))
+        category = html.escape(str(product.get("categoryName") or "Achados"))
+        image_url = html.escape(str(product.get("image") or ""), quote=True)
+        affiliate_url = html.escape(str(product.get("affiliateUrl") or ""), quote=True)
+        store = str(product.get("store") or "").strip()
+        store_name = html.escape(store if store else "loja parceira")
+        rating = float(product.get("ratingStar") or 0)
+        sales = int(float(product.get("sales") or 0))
+        slot = str(product.get("slot") or "")
+        slot_label = SLOT_LABELS.get(slot, "Oferta selecionada")
+        if not safe_http_url(product.get("image")) or not safe_http_url(product.get("affiliateUrl")):
+            raise ValueError(f"Oferta {product.get('id')} sem imagem ou link afiliado HTTPS.")
+        page_cards.append(f"""
+      <article class="offer-card">
+        <div class="offer-topline"><span>OFERTA {index:02d}</span><span>{html.escape(slot_label.upper())}</span></div>
+        <h2>{product_title}</h2>
+        <img class="product-image" src="{image_url}" alt="{product_alt}" loading="lazy">
+        <div class="info">
+          <span class="pill">{category}</span>
+          <span class="pill">⭐ {rating:.1f}/5</span>
+          <span class="pill">{sales:,} vendas informadas</span>
+        </div>
+        <p class="price">{price}</p>
+        <p class="note">Preço e disponibilidade podem mudar na loja parceira. Confira as condições antes de concluir a compra.</p>
+        <a class="cta" href="{affiliate_url}" target="_blank" rel="sponsored nofollow noopener">VER OFERTA NA {store_name.upper()} →</a>
+      </article>""")
+
+    cards_html = "\n".join(page_cards)
     page = f"""<!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{title} | Vitrine — Vitrine Certeira</title>
+  <title>{title}</title>
   <meta name="description" content="{description}">
   <link rel="canonical" href="{canonical}">
-  <meta property="og:type" content="product">
-  <meta property="og:title" content="{safe_title}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
-  <meta property="og:image" content="{image_url}">
+  <meta property="og:image" content="{html.escape(str(primary.get('image') or ''), quote=True)}">
   <meta property="og:url" content="{canonical}">
   <meta name="theme-color" content="#111111">
   <style>
     :root {{ color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
     * {{ box-sizing: border-box; }}
     body {{ margin: 0; min-height: 100vh; background: #101012; color: #f7f7f7; }}
-    main {{ width: min(100% - 32px, 680px); margin: 0 auto; padding: 28px 0 48px; }}
+    main {{ width: min(100% - 32px, 1080px); margin: 0 auto; padding: 28px 0 48px; }}
     .brand {{ display: inline-flex; align-items: center; gap: 10px; padding: 13px 18px; border-radius: 15px; background: #ff922e; color: #171717; font-weight: 900; letter-spacing: .04em; }}
-    .eyebrow {{ margin: 27px 0 8px; color: #ffad52; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }}
-    h1 {{ margin: 0 0 18px; font-size: clamp(1.55rem, 5vw, 2.3rem); line-height: 1.15; }}
-    .product-image {{ display: block; width: 100%; max-height: 460px; object-fit: contain; border-radius: 20px; background: #fff; }}
-    .info {{ display: flex; flex-wrap: wrap; gap: 9px; margin: 18px 0; }}
-    .pill {{ border: 1px solid #34343a; border-radius: 999px; padding: 8px 12px; color: #d7d7dc; font-size: .9rem; }}
-    .price {{ margin: 18px 0 7px; color: #ffad52; font-size: clamp(2rem, 7vw, 2.7rem); font-weight: 900; }}
-    .note {{ margin: 0 0 20px; color: #bdbdc4; line-height: 1.55; }}
-    .cta {{ display: flex; justify-content: center; align-items: center; width: 100%; min-height: 58px; padding: 15px 20px; border-radius: 14px; background: #ff922e; color: #171717; text-decoration: none; font-size: 1.08rem; font-weight: 900; text-align: center; }}
-    .disclosure {{ margin-top: 22px; border: 1px solid #34343a; border-radius: 14px; padding: 14px 16px; color: #bdbdc4; font-size: .88rem; line-height: 1.55; }}
-    footer {{ margin-top: 26px; color: #8e8e96; font-size: .82rem; text-align: center; }}
+    .intro {{ margin: 28px 0 24px; }}
+    .eyebrow {{ margin: 0 0 8px; color: #ffad52; font-size: .82rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }}
+    h1 {{ margin: 0 0 10px; font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.12; }}
+    .intro-note {{ margin: 0; color: #bdbdc4; line-height: 1.55; }}
+    .offers {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)); gap: 20px; align-items: start; }}
+    .offer-card {{ min-width: 0; padding: 18px; border: 1px solid #34343a; border-radius: 20px; background: #17171b; }}
+    .offer-topline {{ display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: #ffad52; font-size: .72rem; font-weight: 900; letter-spacing: .08em; }}
+    h2 {{ margin: 12px 0 14px; font-size: clamp(1.1rem, 3vw, 1.35rem); line-height: 1.28; }}
+    .product-image {{ display: block; width: 100%; height: 260px; object-fit: contain; border-radius: 15px; background: #fff; }}
+    .info {{ display: flex; flex-wrap: wrap; gap: 7px; margin: 15px 0; }}
+    .pill {{ border: 1px solid #34343a; border-radius: 999px; padding: 7px 10px; color: #d7d7dc; font-size: .78rem; }}
+    .price {{ margin: 14px 0 6px; color: #ffad52; font-size: clamp(1.65rem, 5vw, 2.2rem); font-weight: 900; }}
+    .note {{ margin: 0 0 16px; color: #bdbdc4; line-height: 1.5; font-size: .9rem; }}
+    .cta {{ display: flex; justify-content: center; align-items: center; width: 100%; min-height: 56px; padding: 14px 16px; border-radius: 13px; background: #ff922e; color: #171717; text-decoration: none; font-size: 1rem; font-weight: 900; text-align: center; }}
+    .disclosure {{ margin-top: 24px; border: 1px solid #34343a; border-radius: 14px; padding: 14px 16px; color: #bdbdc4; font-size: .88rem; line-height: 1.55; }}
+    footer {{ margin-top: 24px; color: #8e8e96; font-size: .82rem; text-align: center; }}
     footer a {{ color: #ffad52; }}
+    @media (max-width: 540px) {{ main {{ width: min(100% - 24px, 680px); padding-top: 18px; }} .offers {{ grid-template-columns: 1fr; }} .offer-card {{ padding: 15px; }} .product-image {{ height: 245px; }} }}
   </style>
 </head>
 <body>
   <main>
     <div class="brand">VITRINE CERTEIRA <span>•</span> SELEÇÃO DA VITRINE</div>
-    <p class="eyebrow">Seleção especial da Vitrine Certeira</p>
-    <h1>{title}</h1>
-    <img class="product-image" src="{image_url}" alt="{safe_title}" loading="eager">
-    <div class="info">
-      <span class="pill">{category}</span>
-      <span class="pill">⭐ {rating:.1f}/5</span>
-      <span class="pill">{sales:,} vendas informadas</span>
-    </div>
-    <p class="price">{price}</p>
-    <p class="note">Preço e disponibilidade podem mudar na loja parceira. Confira as condições antes de concluir a compra.</p>
-    <a class="cta" href="{affiliate_url}" target="_blank" rel="sponsored nofollow noopener">VER OFERTA NA {store_name.upper()} →</a>
+    <section class="intro">
+      <p class="eyebrow">Curadoria diária de produtos</p>
+      <h1>Ofertas selecionadas para boas escolhas.</h1>
+      <p class="intro-note">Confira as opções de hoje, compare os detalhes e acesse cada loja parceira diretamente pelo botão da oferta.</p>
+    </section>
+    <section class="offers" aria-label="Ofertas selecionadas">
+      {cards_html}
+    </section>
     <div class="disclosure">
-      <strong>Transparência:</strong> esta página contém link de afiliado. A Vitrine Certeira pode receber comissão por compras qualificadas, sem custo adicional para você.
+      <strong>Transparência:</strong> esta página contém links de afiliados. A Vitrine Certeira pode receber comissão por compras qualificadas, sem custo adicional para você.
     </div>
     <footer>
-      <p>Achado atualizado diariamente pela Vitrine Certeira.</p>
-      <a href="{SITE_URL}">Voltar para a Vitrine Certeira</a>
+      <p>Seleção atualizada diariamente pela Vitrine Certeira.</p>
+      <a href="{SITE_URL}">Conheça o site completo</a>
     </footer>
   </main>
 </body>
@@ -477,14 +578,15 @@ def save_state(state: dict) -> None:
     save_json(STATE_PATH, state)
 
 
-def prepare(manifest_path: Path) -> None:
+def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
     feed = load_json(FEED_PATH, {})
-    state = load_state()
+    state = normalize_state_slots(load_state())
     now = datetime.now(ZoneInfo(TIMEZONE))
-    product = choose_product(feed, state, now=now)
+    slot = resolve_slot(now, requested_slot)
+    product = choose_product(feed, state, now=now, slot=slot)
     product_id = re.sub(r"[^a-zA-Z0-9_-]", "-", str(product["id"]))
     date_key = now.date().isoformat()
-    image_path = ASSET_DIR / f"{date_key}-{product_id}.jpg"
+    image_path = ASSET_DIR / f"{date_key}-{slot}-{product_id}.jpg"
     render_creative(product, image_path, 1080, 1350)
 
     relative_image = image_path.relative_to(ROOT).as_posix()
@@ -492,13 +594,22 @@ def prepare(manifest_path: Path) -> None:
     existing_entry = next(
         (
             entry for entry in state.get("published", [])
-            if entry.get("date") == date_key and str(entry.get("productId")) == str(product["id"])
+            if entry.get("date") == date_key and entry.get("slot") == slot
         ),
         None,
     )
     if existing_entry is None:
-        existing_entry = {"date": date_key, "productId": str(product["id"]), "channels": {}}
+        existing_entry = {
+            "date": date_key,
+            "slot": slot,
+            "productId": str(product["id"]),
+            "preparedAt": now.isoformat(),
+            "channels": {},
+        }
         state.setdefault("published", []).append(existing_entry)
+    else:
+        existing_entry["slot"] = slot
+        existing_entry["productId"] = str(product["id"])
     save_state(state)
 
     pinterest_state = load_json(PINTEREST_STATE_PATH, {"items": []})
@@ -506,15 +617,29 @@ def prepare(manifest_path: Path) -> None:
     items = pinterest_state.get("items", [])
     if not any(item.get("guid") == pinterest_item["guid"] for item in items):
         items.append(pinterest_item)
-    items = sorted(items, key=lambda item: str(item.get("date", "")))[-PINTEREST_RSS_ITEMS:]
+    items = sorted(items, key=lambda item: (str(item.get("date", "")), str(item.get("guid", ""))))[-PINTEREST_RSS_ITEMS:]
     pinterest_state["items"] = items
     pinterest_state["lastUpdated"] = now.isoformat()
     save_json(PINTEREST_STATE_PATH, pinterest_state)
     write_pinterest_rss(items)
-    build_daily_offer_page(product)
+
+    # The permanent link-in-bio page contains all unique offers selected today.
+    products_by_id = {str(item.get("id")): item for item in feed.get("products", []) if isinstance(item, dict)}
+    todays_offers = []
+    for entry in state.get("published", []):
+        if str(entry.get("date")) != date_key:
+            continue
+        stored_product = products_by_id.get(str(entry.get("productId")))
+        if stored_product and product_is_publishable(stored_product):
+            offer = dict(stored_product)
+            offer["slot"] = entry.get("slot") or "morning"
+            todays_offers.append(offer)
+    build_daily_offer_page(todays_offers)
 
     manifest = {
         "date": date_key,
+        "slot": slot,
+        "slotLabel": SLOT_LABELS[slot],
         "createdAt": now.isoformat(),
         "productId": str(product["id"]),
         "product": product,
@@ -529,7 +654,8 @@ def prepare(manifest_path: Path) -> None:
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    log(f"Conteúdo preparado para {product['name']}.")
+    log(f"Conteúdo preparado para {product['name']} ({SLOT_LABELS[slot]}).")
+    log(f"Ofertas de hoje na página /vitrine/: {len(todays_offers)}.")
     log(f"Imagem gerada: {relative_image}")
     log(f"Feed RSS do Pinterest atualizado: {PINTEREST_RSS_PATH.relative_to(ROOT)}")
     log(f"Manifesto: {manifest_path}")
@@ -681,29 +807,42 @@ def publish_instagram(manifest_path: Path) -> int:
         raise ValueError("Manifesto incompleto ou mídia pública inválida.")
     if not str(manifest.get("caption") or "").strip() or "Aviso de afiliado" not in manifest["caption"]:
         raise ValueError("Aviso de afiliado ausente; publicação bloqueada.")
+    slot = str(manifest.get("slot") or resolve_slot(
+        datetime.fromisoformat(str(manifest.get("createdAt")).replace("Z", "+00:00")),
+        "auto",
+    ))
+    if slot not in SLOT_ORDER:
+        raise ValueError("Manifesto contém um horário de publicação inválido.")
 
-    state = load_state()
+    state = normalize_state_slots(load_state())
     entry = next(
         (
             item for item in state.get("published", [])
-            if item.get("date") == manifest["date"] and str(item.get("productId")) == str(manifest["productId"])
+            if item.get("date") == manifest["date"] and item.get("slot") == slot
         ),
         None,
     )
     if entry is None:
-        entry = {"date": manifest["date"], "productId": str(manifest["productId"]), "channels": {}}
+        entry = {
+            "date": manifest["date"],
+            "slot": slot,
+            "productId": str(manifest["productId"]),
+            "channels": {},
+        }
         state.setdefault("published", []).append(entry)
+    if str(entry.get("productId")) != str(manifest["productId"]):
+        raise RuntimeError("O produto do manifesto não corresponde ao produto reservado para este horário.")
     channels = entry.setdefault("channels", {})
     previous = channels.get("instagram", {})
     previous_status = str(previous.get("status") if isinstance(previous, dict) else previous)
     if previous_status == "published":
-        log("Instagram: este produto já foi publicado hoje; evitando duplicação.")
+        log(f"Instagram ({SLOT_LABELS[slot]}): esta oferta já foi publicada; evitando duplicação.")
         return 0
     if previous_status in {"publishing", "review_required"}:
-        log("Instagram: há tentativa anterior sem confirmação final. Publicação bloqueada para evitar duplicação; revisar no Instagram.")
+        log(f"Instagram ({SLOT_LABELS[slot]}): existe uma tentativa sem confirmação final. Publicação bloqueada para evitar duplicação.")
         return 0
 
-    # Lock this attempt before the network call. Ambiguous failures require manual
+    # Lock this slot before the network call. Ambiguous failures require manual
     # review instead of blindly repeating a potentially successful publication.
     channels["instagram"] = {
         "status": "publishing",
@@ -756,7 +895,7 @@ def publish_instagram(manifest_path: Path) -> int:
         except Exception as permalink_error:
             log(f"Publicação realizada; não foi possível consultar o permalink: {permalink_error}")
         save_state(state)
-        log(f"Instagram: publicação confirmada pela Meta. Media ID: {media_id}")
+        log(f"Instagram ({SLOT_LABELS[slot]}): publicação confirmada pela Meta. Media ID: {media_id}")
         return 0
     except Exception as exc:
         channels["instagram"] = {
@@ -778,10 +917,11 @@ def main() -> int:
         choices=("prepare", "verify-assets", "publish-instagram"),
     )
     parser.add_argument("--manifest", required=True, type=Path)
+    parser.add_argument("--slot", choices=("auto", *SLOT_ORDER), default="auto")
     args = parser.parse_args()
     try:
         if args.command == "prepare":
-            prepare(args.manifest)
+            prepare(args.manifest, requested_slot=args.slot)
             return 0
         if args.command == "verify-assets":
             verify_public_assets(args.manifest)
