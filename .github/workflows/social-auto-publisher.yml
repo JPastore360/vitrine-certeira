@@ -2,9 +2,21 @@ name: Social - publicacao organica diaria
 
 on:
   schedule:
-    # 10:30 in America/Sao_Paulo (UTC-3)
-    - cron: "30 13 * * *"
+    # America/Sao_Paulo (UTC-3): 10:30, 15:30 and 19:00.
+    - cron: "30 13,18 * * *"
+    - cron: "0 22 * * *"
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "Faixa de publicação"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - morning
+          - afternoon
+          - evening
 
 permissions:
   contents: write
@@ -40,7 +52,7 @@ jobs:
 
       - name: Selecionar produto, criar arte e atualizar RSS do Pinterest
         run: |
-          python scripts/social_publisher.py prepare --manifest "$RUNNER_TEMP/social-publish.json"
+          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Publicar imagem e feed RSS no GitHub Pages
         shell: bash
