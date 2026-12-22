@@ -1,4 +1,5 @@
 import tempfile
+from unittest import mock
 import unittest
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -98,6 +99,46 @@ class SocialPublisherTests(unittest.TestCase):
     def test_meta_graph_api_version_is_explicit(self):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
+
+
+    def test_unified_login_verifies_assigned_instagram_asset(self):
+        expected = {
+            "data": [{
+                "id": "17841400090948840",
+                "username": "juliopastoreoficial",
+            }]
+        }
+        with mock.patch.object(publisher, "graph_api_request", return_value=expected) as request:
+            account = publisher.verify_instagram_asset("17841400090948840", "fake-test-token")
+        self.assertEqual(account["username"], "juliopastoreoficial")
+        request.assert_called_once_with(
+            "GET",
+            "me/assigned_instagram_accounts",
+            "fake-test-token",
+            {"fields": "id,username", "limit": 100},
+        )
+
+    def test_unified_login_blocks_wrong_instagram_asset(self):
+        response = {
+            "data": [{
+                "id": "111",
+                "username": "anotheraccount",
+            }]
+        }
+        with unittest.mock.patch.object(publisher, "graph_api_request", return_value=response):
+            with self.assertRaisesRegex(RuntimeError, "não aparece entre os ativos"):
+                publisher.verify_instagram_asset("17841400090948840", "fake-test-token")
+
+    def test_unified_login_blocks_wrong_username(self):
+        response = {
+            "data": [{
+                "id": "17841400090948840",
+                "username": "anotheraccount",
+            }]
+        }
+        with unittest.mock.patch.object(publisher, "graph_api_request", return_value=response):
+            with self.assertRaisesRegex(RuntimeError, "fluxo espera"):
+                publisher.verify_instagram_asset("17841400090948840", "fake-test-token")
 
     def test_expected_username_is_fixed_to_connected_account(self):
         self.assertEqual(publisher.EXPECTED_INSTAGRAM_USERNAME, "juliopastoreoficial")
