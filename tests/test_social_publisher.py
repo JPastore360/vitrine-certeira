@@ -25,9 +25,35 @@ class SocialPublisherTests(unittest.TestCase):
             "ratingStar": 4.8,
             "commissionRate": 0.12,
         }
+        self.second_product = dict(
+            self.product,
+            id="shopee-456",
+            name="Fone Bluetooth sem fio",
+            price="R$ 59,90",
+            image="https://images.example.com/headphones.jpg",
+            affiliateUrl="https://s.shopee.com.br/headphones",
+            category="tech",
+            categoryName="Tecnologia",
+            sales=2400,
+            ratingStar=4.9,
+            commissionRate=0.15,
+        )
+        self.third_product = dict(
+            self.product,
+            id="shopee-789",
+            name="Kit faixa elástica para treino",
+            price="R$ 39,90",
+            image="https://images.example.com/bands.jpg",
+            affiliateUrl="https://s.shopee.com.br/bands",
+            category="fitness",
+            categoryName="Fitness",
+            sales=1800,
+            ratingStar=4.8,
+            commissionRate=0.14,
+        )
         self.feed = {
             "lastValidatedAt": self.now.isoformat(),
-            "products": [self.product],
+            "products": [self.product, self.second_product, self.third_product],
         }
 
     def test_parse_price_brazilian_format(self):
@@ -45,7 +71,45 @@ class SocialPublisherTests(unittest.TestCase):
 
     def test_product_can_be_selected_when_feed_is_fresh(self):
         selected = publisher.choose_product(self.feed, {"published": []}, now=self.now)
-        self.assertEqual(selected["id"], self.product["id"])
+        self.assertIn(selected["id"], {self.product["id"], self.second_product["id"], self.third_product["id"]})
+
+    def test_three_time_slots_are_resolved_in_brasilia_timezone(self):
+        morning = datetime(2026, 12, 22, 10, 30, tzinfo=ZoneInfo("America/Sao_Paulo"))
+        afternoon = datetime(2026, 12, 22, 15, 30, tzinfo=ZoneInfo("America/Sao_Paulo"))
+        evening = datetime(2026, 12, 22, 19, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
+        self.assertEqual(publisher.resolve_slot(morning), "morning")
+        self.assertEqual(publisher.resolve_slot(afternoon), "afternoon")
+        self.assertEqual(publisher.resolve_slot(evening), "evening")
+
+    def test_different_slots_select_different_products_on_same_day(self):
+        state = {"published": [{
+            "date": self.now.date().isoformat(),
+            "slot": "morning",
+            "productId": self.product["id"],
+            "channels": {"instagram": {"status": "published"}},
+        }]}
+        afternoon = self.now.replace(hour=15, minute=30)
+        selected = publisher.choose_product(self.feed, state, now=afternoon, slot="afternoon")
+        self.assertNotEqual(selected["id"], self.product["id"])
+
+    def test_same_slot_retry_reuses_the_reserved_product(self):
+        state = {"published": [{
+            "date": self.now.date().isoformat(),
+            "slot": "morning",
+            "productId": self.second_product["id"],
+            "channels": {"instagram": {"status": "published"}},
+        }]}
+        selected = publisher.choose_product(self.feed, state, now=self.now, slot="morning")
+        self.assertEqual(selected["id"], self.second_product["id"])
+
+    def test_legacy_post_is_migrated_to_its_actual_daypart(self):
+        state = {"published": [{
+            "date": "2026-12-22",
+            "productId": self.product["id"],
+            "channels": {"instagram": {"status": "published", "publishedAt": "2026-12-22T18:43:24+00:00"}},
+        }]}
+        publisher.normalize_state_slots(state)
+        self.assertEqual(state["published"][0]["slot"], "afternoon")
 
     def test_stale_feed_is_blocked(self):
         old = self.now - timedelta(hours=publisher.MAX_FEED_AGE_HOURS + 1)
@@ -56,16 +120,17 @@ class SocialPublisherTests(unittest.TestCase):
     def test_product_used_in_last_21_days_is_not_reused(self):
         recent_date = (self.now - timedelta(days=2)).date().isoformat()
         state = {"published": [{"date": recent_date, "productId": self.product["id"]}]}
-        with self.assertRaises(ValueError):
-            publisher.choose_product(self.feed, state, now=self.now)
+        selected = publisher.choose_product(self.feed, state, now=self.now)
+        self.assertNotEqual(selected["id"], self.product["id"])
 
     def test_same_day_retry_reuses_same_product(self):
         state = {"published": [{
             "date": self.now.date().isoformat(),
+            "slot": "morning",
             "productId": self.product["id"],
             "channels": {"instagram": {"status": "published"}},
         }]}
-        selected = publisher.choose_product(self.feed, state, now=self.now)
+        selected = publisher.choose_product(self.feed, state, now=self.now, slot="morning")
         self.assertEqual(selected["id"], self.product["id"])
 
     def test_caption_contains_affiliate_disclosure(self):
@@ -80,21 +145,29 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertTrue(link.startswith("https://vitrinecerteira.com.br/"))
         self.assertIn("utm_source=pinterest", link)
 
-    def test_daily_offer_page_has_clickable_affiliate_button_and_disclosure(self):
+    def test_daily_offer_page_shows_all_daily_products_with_separate_affiliate_buttons(self):
+        offers = [
+            dict(self.product, slot="afternoon"),
+            dict(self.second_product, slot="evening"),
+            dict(self.third_product, slot="morning"),
+        ]
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "vitrine" / "index.html"
-            publisher.build_daily_offer_page(self.product, path)
+            publisher.build_daily_offer_page(offers, path)
             page = path.read_text(encoding="utf-8")
-        self.assertIn(self.product["name"], page)
-        self.assertIn(self.product["affiliateUrl"], page)
+        for product in offers:
+            self.assertIn(product["name"], page)
+            self.assertIn(product["affiliateUrl"], page)
+        self.assertEqual(page.count('class="offer-card"'), 3)
+        self.assertEqual(page.count('class="cta"'), 3)
         self.assertIn('rel="sponsored nofollow noopener"', page)
         self.assertIn("VER OFERTA NA SHOPEE", page)
-        self.assertIn("link de afiliado", page)
+        self.assertIn("links de afiliados", page)
         self.assertIn("https://vitrinecerteira.com.br/vitrine/", page)
 
     def test_daily_offer_page_rejects_non_https_image_or_affiliate(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path = Path(tmp) / "achado-do-dia.html"
+            path = Path(tmp) / "vitrine" / "index.html"
             with self.assertRaises(ValueError):
                 publisher.build_daily_offer_page(dict(self.product, affiliateUrl="http://example.com"), path)
 
