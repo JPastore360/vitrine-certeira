@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-22T01:17:04.975618-03:00",
+  "lastValidatedAt": "2026-12-22T15:21:29.507359-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -39562,6 +39562,69 @@
       "shopName": "Linda Stores",
       "productLink": "https://shopee.com.br/product/1527381530/18399866730",
       "addedAt": "2026-12-22"
+    },
+    {
+      "id": "shopee-22498358699",
+      "itemId": "22498358699",
+      "store": "Shopee",
+      "name": "Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME",
+      "category": "auto",
+      "categoryName": "Automotivo",
+      "description": "Mais vendido na Shopee: 3012 vendas registradas. Avaliação 4.8/5 na loja Ilha da Eletrônica LTDA.",
+      "price": "R$ 15,90 a R$ 45,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820l8-mrkknlxrp1qfbf",
+      "affiliateUrl": "https://s.shopee.com.br/907kbiLCMB",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 3012,
+      "ratingStar": 4.8,
+      "growthScore": 98.8,
+      "commissionRate": 0.12,
+      "shopName": "Ilha da Eletrônica LTDA",
+      "productLink": "https://shopee.com.br/product/353039989/22498358699",
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "shopee-23497914753",
+      "itemId": "23497914753",
+      "store": "Shopee",
+      "name": "Caixa De Som Speaker Bluetooth RGB Portátil 5W usb/aux",
+      "category": "tech",
+      "categoryName": "Tecnologia",
+      "description": "Mais vendido na Shopee: 252 vendas registradas. Avaliação 4.8/5 na loja JUNGLE.SHOP.",
+      "price": "R$ 23,88 a R$ 26,88",
+      "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-m15rs3z25u1a91",
+      "affiliateUrl": "https://s.shopee.com.br/9pgrb9bhkh",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 252,
+      "ratingStar": 4.8,
+      "growthScore": 70.54,
+      "commissionRate": 0.03,
+      "shopName": "JUNGLE.SHOP",
+      "productLink": "https://shopee.com.br/product/1351679961/23497914753",
+      "addedAt": "2026-12-22"
+    },
+    {
+      "id": "shopee-58200448338",
+      "itemId": "58200448338",
+      "store": "Shopee",
+      "name": "Fone de ouvido estéreo sem fio à prova d'água com Bluetooth caixa de carregamento longa duração T70",
+      "category": "tech",
+      "categoryName": "Tecnologia",
+      "description": "Mais vendido na Shopee: 231 vendas registradas. Avaliação 4.7/5 na loja Cuco Variedades.",
+      "price": "R$ 45,99 a R$ 68,99",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820lc-ms04vb3imy2vc7",
+      "affiliateUrl": "https://s.shopee.com.br/W9CTg23nn",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 231,
+      "ratingStar": 4.7,
+      "growthScore": 69.35,
+      "commissionRate": 0.03,
+      "shopName": "Cuco Variedades",
+      "productLink": "https://shopee.com.br/product/1457230584/58200448338",
+      "addedAt": "2026-12-22"
     }
   ],
   "dailyBatches": [
@@ -39591,6 +39654,6 @@
     "2026-12-21",
     "2026-12-22"
   ],
-  "lastDailyAdded": 61,
+  "lastDailyAdded": 64,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

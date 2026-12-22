@@ -1,10 +1,10 @@
 {
   "date": "2026-12-22",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 61,
+  "remainingTarget": 39,
   "mode": "daily",
-  "added": 61,
+  "added": 3,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -30,9 +30,8 @@
     {
       "keyword": "carregador usb c",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "power bank",
@@ -44,9 +43,8 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utensilios cozinha",
@@ -58,9 +56,8 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores casa",
@@ -86,16 +83,14 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "controle gamer",
@@ -163,16 +158,14 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizacao",
@@ -198,9 +191,8 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -247,9 +239,8 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -261,9 +252,8 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "suporte celular",
@@ -275,9 +265,8 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luminaria led",
@@ -296,9 +285,8 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "headset gamer",
@@ -338,564 +326,41 @@
   ],
   "selected": [
     {
-      "itemId": "58216407854",
-      "name": "X55 Fones De Ouvido TWS Sleep Sem Fio Bluetooth Display Led HIFI Som Estéreo Fone À Prova D'água Com Cancelame-tc",
-      "sales": 8356,
-      "ratingStar": 4.7,
-      "commissionRate": 0.09,
-      "growthScore": 89.44,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22693960720",
-      "name": "Bluetooth Sem fio Fone de ouvido Ergonômico TWS Suporte Orelha Pendurada Anti-queda",
-      "sales": 7152,
-      "ratingStar": 4.7,
-      "commissionRate": 0.1,
-      "growthScore": 89.35,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22491618254",
-      "name": "Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato",
-      "sales": 7235,
-      "ratingStar": 4.7,
-      "commissionRate": 0.07,
-      "growthScore": 86.92,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23694958937",
-      "name": "Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio",
-      "sales": 10322,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 86.9,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22792809253",
-      "name": "Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android",
-      "sales": 6062,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "growthScore": 86.7,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58266152095",
-      "name": "Kit 2 Body Splash Perfumes Feminino Árabe Ayra e Amber Royale 200ml",
-      "sales": 1488,
-      "ratingStar": 4.5,
-      "commissionRate": 0.18,
-      "growthScore": 85.48,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "19899586753",
-      "name": "Fone de Ouvido Sem Fio Com Cancelamento De Ruído Bluetooth Pop-Up",
-      "sales": 7215,
+      "itemId": "22498358699",
+      "name": "Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME",
+      "sales": 3012,
       "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 84.17,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22694294672",
-      "name": "INOVA Fone De Ouvido Sem Fio Bluetooth TWS 5 .3 Original Com Cancelamento De Ruído E Longa Duração De Bateria",
-      "sales": 3856,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 83.54,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58257588955",
-      "name": "Fone De Ouvido X55 Sem Fio Bluetooth Com Display Led À Prova D'água",
-      "sales": 7159,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 83.52,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22794271989",
-      "name": "Fone P47 Headphone Sem Fio Estéreo Redução de Ruídos Bluetooth 5.0 Universal",
-      "sales": 6385,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 83.44,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22494456015",
-      "name": "Fone de ouvido Bluetooth Sem Fio Headphone Bluetooth Recarregável P9 Air Top Casual Esportivo",
-      "sales": 6948,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 83.34,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58268287031",
-      "name": "Fone de Ouvido Sem Fio Bluetooth Pro 5 Com Cancelamento De Ruído Pop-Up para iOS -GPS",
-      "sales": 5283,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 81.71,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "54508095749",
-      "name": "Fone de Ouvido Sem Fio PODSPRO 6 Estereo Com Cancelamento De Ruído Bluetooth Pop-Up para iOS E Android",
-      "sales": 4456,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 81.3,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22797599385",
-      "name": "Fone De Ouvido Bluetooth TWS E6s / A6s Sem Fio Intra-auricular com Microfone",
-      "sales": 4757,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 81.09,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23798855636",
-      "name": "Fone de Ouvido TWS Sem Fio Intra-Auricular Bluetooth 5.0 Bateria Longa Estéreo HD",
-      "sales": 3660,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 80.13,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58271236444",
-      "name": "Fone de Ouvido Bluetooth 5.1 Sem Fio Case Com Display Digital Android e IOS",
-      "sales": 3846,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 79.83,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58270300105",
-      "name": "X55 Fones De Ouvido Para Dormir Bluetooth 5.3 Sem Fio HiFi Estéreo Com Cancelamento De Ruído À Prova D'água Fone Es",
-      "sales": 3326,
-      "ratingStar": 4.7,
-      "commissionRate": 0.04,
-      "growthScore": 79.79,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23798836546",
-      "name": "Suporte Prateleira Porta Shampoo Organizador De Canto Com Adesivo",
-      "sales": 3216,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 79.36,
-      "category": "Utilidades"
-    },
-    {
-      "itemId": "23697633057",
-      "name": "Fone de ouvido Sem Fio Bluetooth TWS Esportivo Design Pendurado Na Orelha Ergonômico K-G37PRO",
-      "sales": 2725,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 78.98,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22598826303",
-      "name": "Kit Mobilador Completo Teclado Mouse Gamer Rgb Mouse Pad Hub Tipo c Tripe",
-      "sales": 2231,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 77.19,
-      "category": "Games"
-    },
-    {
-      "itemId": "23098648575",
-      "name": "Fone de Ouvido Bluetooth Open Ear OWS-15 Sem Fio com Microfone Som Estéreo",
-      "sales": 2121,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 76.89,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "20497723525",
-      "name": "Fone De Ouvido Earcuffs Condução De Ossos Sem Fio Bluetooth Auriculares TWS Earbuds",
-      "sales": 2536,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "growthScore": 76.15,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "50712626713",
-      "name": "Fone de Ouvido Bluetooth Sem Fio TWS Pro 3 Com Microfone e Touch Para Celular Android e iOS",
-      "sales": 703,
-      "ratingStar": 4.6,
-      "commissionRate": 0.11,
-      "growthScore": 75.79,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22495070421",
-      "name": "Carregador Mini Power Bank 10000mAh Bateria Sem Fio 2em1 Carregador Portátil para iPhone e Tipo-C",
-      "sales": 2150,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 75.77,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "18999196284",
-      "name": "Fone De Ouvido Sem Fio E6s Bluetooth 5.0 Tws Com Tela LED Digital",
-      "sales": 1687,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 75.52,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "20798022468",
-      "name": "P9 Air Bluetooth Music Fone De Ouvido Estéreo Sem Fio Com Microfone PRETO",
-      "sales": 1849,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 75.47,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58216433905",
-      "name": "Fone De Ouvido Sem Fio Bluetooth 5.0 E6s e A6s Pronta Entrega no Brasil - CAROLSTORE",
-      "sales": 1557,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 75.05,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23993091677",
-      "name": "Fone De Ouvido Bluetooth TWS M10/S20 Alto Espelho 5.2 Sem Fio Com Estéreo Binaural Touch HIFI",
-      "sales": 1549,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 75.02,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23693514712",
-      "name": "Kit 2 Pretinho Baba de Camelo Automotivo Concentrado 500ml",
-      "sales": 1627,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 74.71,
+      "commissionRate": 0.12,
+      "growthScore": 98.8,
       "category": "Automotivo"
     },
     {
-      "itemId": "48717947960",
-      "name": "Fone De Ouvido Inpods 13 Bluetooth Sem Fio Com Microfone Fones esportivos Adequado Branco",
-      "sales": 1571,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 74.5,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22293204923",
-      "name": "Kit 10 Gotejadores Irrigadores de Plantas Jardim Garrafa Pet Dosador Vaso 1 gota por Minuto",
-      "sales": 339,
-      "ratingStar": 4.8,
-      "commissionRate": 0.13,
-      "growthScore": 74.32,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22898922862",
-      "name": "Carregador Power Bank Portátil 20000mah Universal Saida 4 Cabos com suporte lanterna",
-      "sales": 1337,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 73.54,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22694434441",
-      "name": "5 Em 1 20.000mah Carregador Portátil Power Bank Solar Com Saida 4 Cabos SUPORTE LED lanterna",
-      "sales": 1149,
+      "itemId": "23497914753",
+      "name": "Caixa De Som Speaker Bluetooth RGB Portátil 5W usb/aux",
+      "sales": 252,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "growthScore": 73.24,
+      "growthScore": 70.54,
       "category": "Tecnologia"
     },
     {
-      "itemId": "8514428979",
-      "name": "Fone De Ouvido Sem Fio E6s Bluetooth 5.0  Tws Preto",
-      "sales": 1204,
+      "itemId": "58200448338",
+      "name": "Fone de ouvido estéreo sem fio à prova d'água com Bluetooth caixa de carregamento longa duração T70",
+      "sales": 231,
       "ratingStar": 4.7,
       "commissionRate": 0.03,
-      "growthScore": 72.92,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "11501156695",
-      "name": "Suporte Fone De Ouvido Headset E 1 Controle Gamer em Aço Preto",
-      "sales": 236,
-      "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "growthScore": 71.94,
-      "category": "Games"
-    },
-    {
-      "itemId": "22094181224",
-      "name": "Babá Eletrônica Wi-Fi YOOSEE com Visão Noturna Infravermelha Câmera de Segurança Inteligente",
-      "sales": 821,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 71.84,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23893313838",
-      "name": "Fone de Ouvido Sem Fio Bluetooth com Condução Óssea/Compacto e Leve/Resistente a Água/Tipo-C",
-      "sales": 1098,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "growthScore": 71.17,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "20998186324",
-      "name": "Relógio Smartwatch D20 pro coloca foto na tela controle de musicas Bluetooth USB com Monitor",
-      "sales": 957,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 70.95,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "23893963553",
-      "name": "Cunjunto de Panelas Antiaderente Jogo com 8 Peças Caçarola Panela Frigideira Premium Teflon 5 Camadas com Tampa de Vidro",
-      "sales": 761,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 70.19,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18097800819",
-      "name": "Jogo De Panelas Antiaderente 10 Peças Bianco Conjunto Kit Teflon  Com Tampa De Vidro Temperado Cozinha",
-      "sales": 248,
-      "ratingStar": 4.8,
-      "commissionRate": 0.1,
-      "growthScore": 69.97,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23998529712",
-      "name": "Kit Mobilador Gamer Completo Celular Android Teclado Mouse OTG Hub Tripé",
-      "sales": 361,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "growthScore": 69.93,
-      "category": "Games"
-    },
-    {
-      "itemId": "22793090494",
-      "name": "Air Pro 4 Tws Fone De Ouvido Sem Fio Bluetooth 5.1Mini Fones Esportivos Para Android / Ios iphone",
-      "sales": 706,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 69.74,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "41809564883",
-      "name": "2026 original Smartwatch S10 Pro Mini Chamada Bluetooth Com monitor De Frequência Cardíaca Do Calculadora",
-      "sales": 608,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 69.46,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22198397758",
-      "name": "VENTILADOR 50CM MESA E PAREDE FLOW TURBO WAP",
-      "sales": 292,
-      "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 69.04,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58207915239",
-      "name": "Jogo de Panelas ⚠️LANÇAMENTO⚠️ 8 Peças MARF Cor Madeira Antiaderente Teflon Premium 5 Camadas + Talheres",
-      "sales": 581,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 68.59,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58210642319",
-      "name": "Jogo de Panelas Antiaderente 11 Peças com Chapa Grill - Com Tampas de Vidro e Utensílios, Cabos Térmicos",
-      "sales": 385,
-      "ratingStar": 4.8,
-      "commissionRate": 0.05,
-      "growthScore": 68.41,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "50056427133",
-      "name": "【enviamos em até 2 dias】Estação de Musculação Banco para Supino com Encosto Ajustável",
-      "sales": 248,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "growthScore": 68.3,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23599196520",
-      "name": "Mangueira de Jardim Anti Torção Flexivel Não Dobra Reforçada 5/10/15/20/25/30/35 e 50 Metros",
-      "sales": 460,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 67.2,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58202917829",
-      "name": "Parafusadeira Furadeira com 2 Baterias de 48v  Maleta e Acessórios Completo",
-      "sales": 375,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 67.19,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "21299607301",
-      "name": "Jogo De Panelas 8 Peças Teflon Antiaderente Frigideira Caçarola Fervedor Talheres Tampa De Vidro",
-      "sales": 296,
-      "ratingStar": 4.7,
-      "commissionRate": 0.06,
-      "growthScore": 67.08,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "23799171599",
-      "name": "Fone De Ouvido NOVO Ruído Cancelando Earbuds Bluetooth Sem Fio HiFi Stereo Com Carregamento De Visor Digital",
-      "sales": 447,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 66.43,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58267043821",
-      "name": "Parafusadeira Furadeira De Impacto Brushless 48V Sem Fio Kit Com 2 Baterias Brocas E Acessórios",
-      "sales": 326,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 66.36,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58267390193",
-      "name": "Halter Bola 2kg Par 2 Unidades Ferro Fundido Pintado Preto Academia Treino Musculação",
-      "sales": 310,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 66.06,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "21099673763",
-      "name": "Mangueira de Jardim Reforçada Flexível Lisa com Engate Rápido, Conector e Bico 5 a 50 Metros JCN FLEX",
-      "sales": 174,
-      "ratingStar": 4.7,
-      "commissionRate": 0.08,
-      "growthScore": 65.6,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58206216370",
-      "name": "Body Splash Perfume Corporal Árabe Feminino e Masculino Longa Duração 200ml Face Beautiful",
-      "sales": 313,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 65.51,
-      "category": "Perfumes"
-    },
-    {
-      "itemId": "50462363099",
-      "name": "QCY Headset Gamer Sem Fio HEROAD GT2 RGB Bluetooth 6.0 2.4GHz THX 7.1 ENC Mic 127H Bateria PC PS5 Switch",
-      "sales": 282,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 65.5,
-      "category": "Games"
-    },
-    {
-      "itemId": "23598552596",
-      "name": "Kit 12/24/36 Gotejador para Plantas Irrigador de Água Garrafa Pet Regador Automático Jardim Horta Dosador Vaso",
-      "sales": 266,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 64.55,
-      "category": "Agro"
-    },
-    {
-      "itemId": "21897627660",
-      "name": "Kit Gamer Completo Fone De Ouvido Headset + Teclado Semi Mecânico + Mouse 1200dpi Usb Rgb Iluminado Para Jogos Pc",
-      "sales": 279,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 64.23,
-      "category": "Games"
-    },
-    {
-      "itemId": "23393830908",
-      "name": "Mouse Gamer LED RGB 7 Botoes 3200 DPI Alta Precisao Iluminado USB Jogos PC Notebook",
-      "sales": 140,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 61.35,
-      "category": "Games"
-    },
-    {
-      "itemId": "22498558669",
-      "name": "Ventilador de Mesa Arno 40cm X-Treme 7 Preto VE70 – 220 Volts",
-      "sales": 131,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 60.96,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "18399866730",
-      "name": "Hub USB Adaptador Multifuncional 4em1/5em1/7em1/8em1 ou 8em2",
-      "sales": 134,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 60.49,
+      "growthScore": 69.35,
       "category": "Tecnologia"
     }
   ],
   "rejected": {
-    "duplicate": 2002,
-    "not_enough_sales": 252,
-    "rating_below_4_5_or_missing": 34,
-    "duplicate_api_result": 1
+    "duplicate": 1538,
+    "not_enough_sales": 188,
+    "rating_below_4_5_or_missing": 21
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 61,
+  "searchErrors": 12,
+  "candidatePool": 3,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -904,5 +369,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-22T01:17:04.975618-03:00"
+  "updatedAt": "2026-12-22T15:21:29.507359-03:00"
 }
