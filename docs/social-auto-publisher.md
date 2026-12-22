@@ -4,21 +4,22 @@
 
 - Instagram: publicação direta pela Instagram Platform / Meta Graph API, usando API do Instagram com Login Unificado e token de usuário do sistema empresarial. A legenda direciona para o link clicável do perfil (bio), porque URLs comuns em legendas do feed não são links clicáveis.
 - Pinterest: feed RSS 2.0 hospedado no domínio da Vitrine Certeira. A conta Pinterest Business importa automaticamente novos Pins depois que o domínio é reivindicado e o feed é conectado a um quadro.
-- Automação: GitHub Actions, todos os dias às 10h30 (America/Sao_Paulo).
+- Automação: GitHub Actions, três janelas diárias no fuso America/Sao_Paulo: 10h30, 15h30 e 19h00. Esses horários são janelas iniciais de teste, não uma promessa de vendas.
 - Não usa a API paga do Metricool e não compra anúncios.
 
 ## O que a rotina faz
 
 1. Lê data/shopee-products.json e exige lastValidatedAt com no máximo 36 horas.
-2. Seleciona um produto por dia que tenha link afiliado HTTPS, imagem HTTPS, preço válido, pelo menos 100 vendas, avaliação mínima 4,5 e comissão positiva.
-3. Evita reutilizar o mesmo produto por 21 dias e preserva a seleção em reexecuções do mesmo dia.
+2. Seleciona um produto por janela (manhã, tarde e noite) com link afiliado HTTPS, imagem HTTPS, preço válido, pelo menos 100 vendas, avaliação mínima 4,5 e comissão positiva.
+3. Evita reutilizar o mesmo produto por 21 dias, inclusive entre as três janelas do mesmo dia, e preserva a seleção da janela em reexecuções.
 4. Cria uma arte vertical JPEG 1080x1350 com identidade visual da Vitrine Certeira.
-5. Publica a imagem e o arquivo pinterest-rss.xml no repositório principal; o GitHub Pages disponibiliza os arquivos no domínio.
-6. Confirma que a imagem e o RSS estão públicos antes de chamar a Meta.
-7. Usa o token do usuário do sistema em /me/assigned_instagram_accounts para confirmar que META_IG_USER_ID corresponde ao ativo @juliopastoreoficial compartilhado com o app.
-8. Cria um contêiner de mídia e publica no feed do Instagram pela Graph API.
-8. Atualiza o RSS 2.0 para o Pinterest com título, descrição, imagem e link para uma página do domínio reivindicado.
-9. Registra o estado para evitar publicações duplicadas.
+5. Atualiza `/vitrine/` com todas as ofertas selecionadas no dia; cada produto aparece com sua própria imagem e botão de compra.
+6. Publica a imagem, a página da Vitrine e o arquivo pinterest-rss.xml no repositório principal; o GitHub Pages disponibiliza os arquivos no domínio.
+7. Confirma que a imagem, a página da Vitrine e o RSS estão públicos antes de chamar a Meta.
+8. Usa o token do usuário do sistema em /me/assigned_instagram_accounts para confirmar que META_IG_USER_ID corresponde ao ativo @juliopastoreoficial compartilhado com o app.
+9. Cria um contêiner de mídia e publica no feed do Instagram pela Graph API.
+10. Atualiza o RSS 2.0 para o Pinterest com título, descrição, imagem e link para uma página do domínio reivindicado.
+11. Registra o estado por data e janela para evitar publicações duplicadas.
 
 Se o catálogo estiver desatualizado, a imagem não puder ser baixada, campos obrigatórios estiverem ausentes, o arquivo público não estiver acessível ou a Meta não confirmar o contêiner, a publicação é bloqueada.
 
@@ -42,7 +43,7 @@ Adicione este link externo no perfil profissional `@juliopastoreoficial` em Edit
 - URL: `https://vitrinecerteira.com.br/vitrine/`
 - Título: `Vitrine | Vitrine Certeira`
 
-Mantenha esse endereço fixo na bio. A automação atualiza diariamente a página em `/vitrine/` com o produto publicado e seu botão de compra com link afiliado. A legenda do Instagram orienta o visitante a abrir a Vitrine pelo link do perfil. O link da bio precisa ser cadastrado manualmente uma única vez; a API de publicação não altera links do perfil.
+Mantenha esse endereço fixo na bio. A automação atualiza diariamente a página em `/vitrine/` com até três ofertas do dia, cada uma com seu botão de compra e link afiliado. A legenda do Instagram orienta o visitante a abrir a Vitrine pelo link do perfil. O link da bio precisa ser cadastrado manualmente uma única vez; a API de publicação não altera links do perfil.
 
 ## Configuração manual necessária no Pinterest (uma única vez)
 
@@ -63,8 +64,8 @@ O feed está no formato RSS 2.0. Cada item contém link dentro do domínio reivi
 ## Execução e monitoramento
 
 - Workflow: .github/workflows/social-auto-publisher.yml
-- Horário diário: 10h30 no fuso America/Sao_Paulo.
-- Também pode ser executado manualmente em GitHub → Actions → Social - publicacao organica diaria → Run workflow.
+- Horários diários: 10h30 (manhã), 15h30 (tarde) e 19h00 (noite), no fuso America/Sao_Paulo. O workflow aceita `workflow_dispatch` com as opções `auto`, `morning`, `afternoon` e `evening`.
+- Também pode ser executado manualmente em GitHub → Actions → Social - publicacao organica diaria → Run workflow. A opção `auto` identifica a janela pelo horário local.
 - O resumo e os logs mostram a geração da arte, publicação Instagram, estado do RSS e falhas.
 - Feed público: https://vitrinecerteira.com.br/pinterest-rss.xml
 - Estado de publicações Instagram: data/social-publisher-state.json
@@ -72,7 +73,7 @@ O feed está no formato RSS 2.0. Cada item contém link dentro do domínio reivi
 
 ## Limites deliberados
 
-- Uma publicação estática por dia no feed do Instagram; não gera Reels ou Stories nesta versão.
+- Até três publicações estáticas por dia no feed do Instagram; não gera Reels ou Stories nesta versão. Os horários são hipóteses iniciais de engajamento e devem ser reavaliados com alcance, cliques no site e comissões por produto.
 - Pinterest usa RSS nativo do Pinterest Business e não publica Pins via API nem via Metricool.
 - O texto contém identificação de link afiliado e orienta a conferir preço e disponibilidade na loja.
 - O preço usado na arte vem do último catálogo validado e não deve ser interpretado como garantia de preço atual.
