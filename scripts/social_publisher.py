@@ -500,13 +500,13 @@ def wait_for_container(container_id: str, token: str, max_attempts: int = 24, de
             "GET",
             container_id,
             token,
-            {"fields": "status_code,status"},
+            {"fields": "status_code"},
         )
         status = str(result.get("status_code") or "").upper()
         if status == "FINISHED":
             return
         if status in {"ERROR", "EXPIRED"}:
-            raise RuntimeError(f"Contêiner de mídia retornou status {status}: {result.get('status', '')}")
+            raise RuntimeError(f"Contêiner de mídia retornou status {status}.")
         if status not in {"IN_PROGRESS", "PUBLISHED", ""}:
             raise RuntimeError(f"Status inesperado do contêiner de mídia: {status}")
         if attempt < max_attempts:
@@ -524,7 +524,7 @@ def verify_instagram_asset(instagram_user_id: str, token: str) -> dict:
         "GET",
         "me/assigned_instagram_accounts",
         token,
-        {"fields": "id,username", "limit": 100},
+        {},
     )
     accounts = result.get("data", [])
     if not isinstance(accounts, list):
@@ -538,12 +538,21 @@ def verify_instagram_asset(instagram_user_id: str, token: str) -> dict:
         raise RuntimeError(
             "A conta configurada em META_IG_USER_ID não aparece entre os ativos Instagram atribuídos ao token do usuário do sistema."
         )
-    username = str(account.get("username") or "").lstrip("@").lower()
+
+    # The assigned-accounts edge documents no query parameters. Read the IG
+    # node separately to validate its username before publishing.
+    profile = graph_api_request(
+        "GET",
+        target_id,
+        token,
+        {"fields": "id,username"},
+    )
+    username = str(profile.get("username") or "").lstrip("@").lower()
     if username and username != EXPECTED_INSTAGRAM_USERNAME:
         raise RuntimeError(
             f"Token autorizado para @{username}, mas o fluxo espera @{EXPECTED_INSTAGRAM_USERNAME}; publicação bloqueada."
         )
-    return account
+    return profile
 
 
 def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds: int = 10) -> None:
