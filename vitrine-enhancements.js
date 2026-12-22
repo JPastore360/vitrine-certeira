@@ -13,3 +13,30 @@ document.getElementById('vcOpenCompare').onclick=()=>{if(chosen.length!==2){aler
 document.getElementById('vcClose').onclick=()=>modal.classList.remove('visible');modal.onclick=e=>{if(e.target===modal)modal.classList.remove('visible')};document.getElementById('vcClearCompare').onclick=()=>{chosen=[];sync()};
 document.getElementById('vcSort').onchange=e=>{let mode=e.target.value;if(mode==='original'){document.getElementById('search').dispatchEvent(new Event('input'));return}let active=document.querySelector('.filter.active')?.dataset.cat||'all',query=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(active==='all'||p.category===active)&&(p.name+' '+p.categoryName+' '+p.description).toLowerCase().includes(query));list.sort((a,b)=>mode==='name'?a.name.localeCompare(b.name,'pt-BR'):(a.categoryName||'').localeCompare(b.categoryName||'','pt-BR'));grid.innerHTML=list.map(p=>card(p)).join('');sync()};
 new MutationObserver(sync).observe(grid,{childList:true});daily();sync()})();
+
+/* J.Pastore creator credit: open the official Instagram profile. */
+(() => {
+  const credit = document.querySelector(".creator-credit");
+  if (!credit || credit.querySelector(".creator-credit-link")) return;
+
+  const link = document.createElement("a");
+  link.className = "creator-credit-link";
+  link.href = "https://www.instagram.com/juliopastoreoficial/";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.setAttribute("aria-label", "Visitar o Instagram de J.Pastore");
+
+  while (credit.firstChild) {
+    link.appendChild(credit.firstChild);
+  }
+  credit.appendChild(link);
+
+  const style = document.createElement("style");
+  style.textContent = [
+    ".creator-credit-link{display:inline-flex;align-items:center;gap:4px;color:inherit;text-decoration:none;cursor:pointer;transition:opacity .2s ease}",
+    ".creator-credit-link:hover{opacity:.82;text-decoration:underline;text-underline-offset:4px}",
+    ".creator-credit-link:focus-visible{outline:2px solid #ff941f;outline-offset:5px;border-radius:3px}"
+  ].join("");
+  document.head.appendChild(style);
+})();
+
