@@ -513,6 +513,38 @@ def wait_for_container(container_id: str, token: str, max_attempts: int = 24, de
             time.sleep(delay_seconds)
     raise TimeoutError("A Meta não concluiu o processamento da imagem no tempo esperado.")
 
+def verify_instagram_asset(instagram_user_id: str, token: str) -> dict:
+    """Verify the system-user token can see the exact Instagram asset assigned to the app.
+
+    Unified Login tokens represent a Business Integration System User, not the
+    Instagram profile itself. Therefore use /me/assigned_instagram_accounts
+    instead of treating /{ig_user_id} as the token identity.
+    """
+    result = graph_api_request(
+        "GET",
+        "me/assigned_instagram_accounts",
+        token,
+        {"fields": "id,username", "limit": 100},
+    )
+    accounts = result.get("data", [])
+    if not isinstance(accounts, list):
+        raise RuntimeError("A Meta retornou uma lista inválida de contas atribuídas.")
+    target_id = str(instagram_user_id).strip()
+    account = next(
+        (item for item in accounts if isinstance(item, dict) and str(item.get("id", "")) == target_id),
+        None,
+    )
+    if account is None:
+        raise RuntimeError(
+            "A conta configurada em META_IG_USER_ID não aparece entre os ativos Instagram atribuídos ao token do usuário do sistema."
+        )
+    username = str(account.get("username") or "").lstrip("@").lower()
+    if username and username != EXPECTED_INSTAGRAM_USERNAME:
+        raise RuntimeError(
+            f"Token autorizado para @{username}, mas o fluxo espera @{EXPECTED_INSTAGRAM_USERNAME}; publicação bloqueada."
+        )
+    return account
+
 
 def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds: int = 10) -> None:
     manifest = load_json(manifest_path, {})
@@ -585,20 +617,7 @@ def publish_instagram(manifest_path: Path) -> int:
     save_state(state)
 
     try:
-        account = graph_api_request(
-            "GET",
-            instagram_user_id,
-            token,
-            {"fields": "id,username"},
-        )
-        returned_id = str(account.get("id") or "")
-        username = str(account.get("username") or "").lstrip("@").lower()
-        if returned_id and returned_id != instagram_user_id:
-            raise RuntimeError("A Meta retornou um ID de Instagram diferente do configurado.")
-        if username and username != EXPECTED_INSTAGRAM_USERNAME:
-            raise RuntimeError(
-                f"Token autorizado para @{username}, mas o fluxo espera @{EXPECTED_INSTAGRAM_USERNAME}; publicação bloqueada."
-            )
+        verify_instagram_asset(instagram_user_id, token)
 
         container = graph_api_request(
             "POST",
