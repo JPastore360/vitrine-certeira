@@ -29,7 +29,7 @@ FEED_PATH = ROOT / "data" / "shopee-products.json"
 STATE_PATH = ROOT / "data" / "social-publisher-state.json"
 PINTEREST_STATE_PATH = ROOT / "data" / "pinterest-rss-state.json"
 PINTEREST_RSS_PATH = ROOT / "pinterest-rss.xml"
-DAILY_OFFER_PAGE = ROOT / "achado-do-dia.html"
+DAILY_OFFER_PAGE = ROOT / "vitrine" / "index.html"
 ASSET_DIR = ROOT / "social-content" / "generated"
 SITE_BASE = "https://vitrinecerteira.com.br"
 SITE_URL = SITE_BASE + "/"
@@ -306,7 +306,7 @@ def build_caption(product: dict) -> str:
         f"⭐ Avaliação informada: {rating:.1f}/5",
         f"🛍️ Categoria: {category}",
         "",
-        "🛍️ Quer ver este produto? Toque no link do nosso perfil e abra “Achado do Dia”.",
+        "🛍️ Quer ver este produto? Toque no link do nosso perfil e conheça a Vitrine.",
         "A oferta é atualizada diariamente no nosso site.",
         "",
         "Aviso de afiliado: esta publicação contém divulgação por link de afiliado. Podemos receber comissão por compras qualificadas, sem custo adicional para você.",
