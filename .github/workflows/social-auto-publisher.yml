@@ -36,7 +36,7 @@ jobs:
       - name: Validar sintaxe e testes
         run: |
           python -m py_compile scripts/social_publisher.py
-          python -m unittest tests.test_social_publisher
+          python -m unittest discover -s tests -p "test_*.py"
 
       - name: Escolher produto e criar arte da marca
         run: |
@@ -65,27 +65,46 @@ jobs:
           echo "::error::Nao foi possivel salvar a arte na main."
           exit 1
 
+      - name: Verificar credenciais do Metricool
+        id: metricool_credentials
+        env:
+          METRICOOL_API_TOKEN: ${{ secrets.METRICOOL_API_TOKEN }}
+          METRICOOL_USER_ID: ${{ secrets.METRICOOL_USER_ID }}
+          METRICOOL_BLOG_ID: ${{ secrets.METRICOOL_BLOG_ID }}
+          METRICOOL_PINTEREST_BOARD_ID: ${{ secrets.METRICOOL_PINTEREST_BOARD_ID }}
+        run: |
+          if [[ -n "$METRICOOL_API_TOKEN" && -n "$METRICOOL_USER_ID" && -n "$METRICOOL_BLOG_ID" ]]; then
+            echo "api_configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "api_configured=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$METRICOOL_PINTEREST_BOARD_ID" ]]; then
+            echo "pinterest_board_configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "pinterest_board_configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Agendar Instagram e Pinterest com Metricool
         id: metricool_publish
-        if: \${{ secrets.METRICOOL_API_TOKEN != '' && secrets.METRICOOL_USER_ID != '' && secrets.METRICOOL_BLOG_ID != '' }}
+        if: ${{ steps.metricool_credentials.outputs.api_configured == 'true' }}
         continue-on-error: true
         env:
-          METRICOOL_API_TOKEN: \${{ secrets.METRICOOL_API_TOKEN }}
-          METRICOOL_USER_ID: \${{ secrets.METRICOOL_USER_ID }}
-          METRICOOL_BLOG_ID: \${{ secrets.METRICOOL_BLOG_ID }}
-          METRICOOL_PINTEREST_BOARD_ID: \${{ secrets.METRICOOL_PINTEREST_BOARD_ID }}
+          METRICOOL_API_TOKEN: ${{ secrets.METRICOOL_API_TOKEN }}
+          METRICOOL_USER_ID: ${{ secrets.METRICOOL_USER_ID }}
+          METRICOOL_BLOG_ID: ${{ secrets.METRICOOL_BLOG_ID }}
+          METRICOOL_PINTEREST_BOARD_ID: ${{ secrets.METRICOOL_PINTEREST_BOARD_ID }}
         run: |
           python scripts/social_publisher.py publish --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Avisar que faltam credenciais do Metricool
-        if: \${{ secrets.METRICOOL_API_TOKEN == '' || secrets.METRICOOL_USER_ID == '' || secrets.METRICOOL_BLOG_ID == '' }}
+        if: ${{ steps.metricool_credentials.outputs.api_configured != 'true' }}
         run: |
           echo "::warning::Artes geradas, mas publicacao automatica bloqueada. Configure METRICOOL_API_TOKEN, METRICOOL_USER_ID e METRICOOL_BLOG_ID nos GitHub Secrets."
           echo "### Publicacao automatica pendente" >> "$GITHUB_STEP_SUMMARY"
           echo "A arte foi gerada. Adicione os secrets do Metricool para ativar o agendamento automatico." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Informar que falta o quadro do Pinterest
-        if: \${{ secrets.METRICOOL_PINTEREST_BOARD_ID == '' && secrets.METRICOOL_API_TOKEN != '' }}
+        if: ${{ steps.metricool_credentials.outputs.api_configured == 'true' && steps.metricool_credentials.outputs.pinterest_board_configured != 'true' }}
         run: |
           echo "::warning::Instagram pode ser agendado, mas o Pinterest sera ignorado ate METRICOOL_PINTEREST_BOARD_ID ser configurado."
           echo "Pinterest pendente: configure METRICOOL_PINTEREST_BOARD_ID com o ID do quadro." >> "$GITHUB_STEP_SUMMARY"
@@ -115,7 +134,7 @@ jobs:
           exit 1
 
       - name: Falhar a execucao se algum canal configurado falhou
-        if: \${{ steps.metricool_publish.outcome == 'failure' }}
+        if: ${{ steps.metricool_publish.outcome == 'failure' }}
         run: |
           echo "::error::Um canal de publicacao apresentou erro. Consulte o log Metricool acima."
           exit 1
