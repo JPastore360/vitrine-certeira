@@ -16,9 +16,9 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 30
     steps:
-      - name: Checkout do catalogo
+      - name: Checkout da main
         uses: actions/checkout@v4
         with:
           ref: main
@@ -30,86 +30,84 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Instalar biblioteca de artes
+      - name: Instalar Pillow para gerar as artes
         run: python -m pip install --upgrade Pillow
 
-      - name: Validar sintaxe e testes
+      - name: Validar sintaxe e testes da automacao social
         run: |
           python -m py_compile scripts/social_publisher.py
           python -m unittest discover -s tests -p "test_*.py"
 
-      - name: Escolher produto e criar arte da marca
+      - name: Selecionar produto, criar arte e atualizar RSS do Pinterest
         run: |
           python scripts/social_publisher.py prepare --manifest "$RUNNER_TEMP/social-publish.json"
 
-      - name: Publicar arte gerada no repositorio para URL publica
+      - name: Publicar imagem e feed RSS no GitHub Pages
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add social-content/generated/
+          git add social-content/generated/ pinterest-rss.xml data/pinterest-rss-state.json data/social-publisher-state.json
           if git diff --cached --quiet; then
-            echo "Nenhuma nova arte para salvar."
+            echo "Nenhuma alteracao nova de conteudo social."
             exit 0
           fi
-          git commit -m "Gera arte social diaria da Vitrine Certeira"
+          git commit -m "Social: gerar conteudo diario Instagram e Pinterest"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
-              echo "Arte publicada no repositorio."
+              echo "Arte e feed RSS enviados para a main."
               exit 0
             fi
+            echo "Sincronizando alteracoes concorrentes (tentativa $${attempt}/4)."
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Conflito ao publicar conteudo social; interrompendo sem sobrescrever alteracoes."
+              exit 1
+            fi
           done
-          echo "::error::Nao foi possivel salvar a arte na main."
+          echo "::error::Nao foi possivel publicar os arquivos sociais na main."
           exit 1
 
-      - name: Verificar credenciais do Metricool
-        id: metricool_credentials
+      - name: Aguardar imagem e RSS ficarem publicos no dominio
+        run: python scripts/social_publisher.py verify-assets --manifest "$RUNNER_TEMP/social-publish.json"
+
+      - name: Verificar Secrets da Meta
+        id: meta_credentials
         env:
-          METRICOOL_API_TOKEN: ${{ secrets.METRICOOL_API_TOKEN }}
-          METRICOOL_USER_ID: ${{ secrets.METRICOOL_USER_ID }}
-          METRICOOL_BLOG_ID: ${{ secrets.METRICOOL_BLOG_ID }}
-          METRICOOL_PINTEREST_BOARD_ID: ${{ secrets.METRICOOL_PINTEREST_BOARD_ID }}
+          META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
         run: |
-          if [[ -n "$METRICOOL_API_TOKEN" && -n "$METRICOOL_USER_ID" && -n "$METRICOOL_BLOG_ID" ]]; then
-            echo "api_configured=true" >> "$GITHUB_OUTPUT"
+          if [[ -n "$META_IG_ACCESS_TOKEN" && -n "$META_IG_USER_ID" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
           else
-            echo "api_configured=false" >> "$GITHUB_OUTPUT"
-          fi
-          if [[ -n "$METRICOOL_PINTEREST_BOARD_ID" ]]; then
-            echo "pinterest_board_configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "pinterest_board_configured=false" >> "$GITHUB_OUTPUT"
+            echo "configured=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Agendar Instagram e Pinterest com Metricool
-        id: metricool_publish
-        if: ${{ steps.metricool_credentials.outputs.api_configured == 'true' }}
+      - name: Publicar feed no Instagram pela API oficial da Meta
+        id: instagram_publish
+        if: ${{ steps.meta_credentials.outputs.configured == 'true' }}
         continue-on-error: true
         env:
-          METRICOOL_API_TOKEN: ${{ secrets.METRICOOL_API_TOKEN }}
-          METRICOOL_USER_ID: ${{ secrets.METRICOOL_USER_ID }}
-          METRICOOL_BLOG_ID: ${{ secrets.METRICOOL_BLOG_ID }}
-          METRICOOL_PINTEREST_BOARD_ID: ${{ secrets.METRICOOL_PINTEREST_BOARD_ID }}
-        run: |
-          python scripts/social_publisher.py publish --manifest "$RUNNER_TEMP/social-publish.json"
+          META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python scripts/social_publisher.py publish-instagram --manifest "$RUNNER_TEMP/social-publish.json"
 
-      - name: Avisar que faltam credenciais do Metricool
-        if: ${{ steps.metricool_credentials.outputs.api_configured != 'true' }}
+      - name: Avisar que a publicacao do Instagram esta pendente
+        if: ${{ steps.meta_credentials.outputs.configured != 'true' }}
         run: |
-          echo "::warning::Artes geradas, mas publicacao automatica bloqueada. Configure METRICOOL_API_TOKEN, METRICOOL_USER_ID e METRICOOL_BLOG_ID nos GitHub Secrets."
-          echo "### Publicacao automatica pendente" >> "$GITHUB_STEP_SUMMARY"
-          echo "A arte foi gerada. Adicione os secrets do Metricool para ativar o agendamento automatico." >> "$GITHUB_STEP_SUMMARY"
+          echo "::warning::Imagem e RSS preparados, mas a publicacao no Instagram foi bloqueada porque META_IG_ACCESS_TOKEN ou META_IG_USER_ID nao esta configurado."
+          echo "### Instagram pendente" >> "$GITHUB_STEP_SUMMARY"
+          echo "Configure os GitHub Secrets META_IG_ACCESS_TOKEN e META_IG_USER_ID para ativar a publicacao pela Meta." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Informar que falta o quadro do Pinterest
-        if: ${{ steps.metricool_credentials.outputs.api_configured == 'true' && steps.metricool_credentials.outputs.pinterest_board_configured != 'true' }}
+      - name: Informar configuracao do RSS do Pinterest
         run: |
-          echo "::warning::Instagram pode ser agendado, mas o Pinterest sera ignorado ate METRICOOL_PINTEREST_BOARD_ID ser configurado."
-          echo "Pinterest pendente: configure METRICOOL_PINTEREST_BOARD_ID com o ID do quadro." >> "$GITHUB_STEP_SUMMARY"
+          echo "### Pinterest via RSS" >> "$GITHUB_STEP_SUMMARY"
+          echo "Feed atualizado: https://vitrinecerteira.com.br/pinterest-rss.xml" >> "$GITHUB_STEP_SUMMARY"
+          echo "O Pinterest precisa ter o dominio vitrinecerteira.com.br reivindicado e este feed conectado a um quadro Business para importar Pins automaticamente." >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Salvar estado e impedir publicacao duplicada
+      - name: Salvar estado da publicacao no repositorio
         if: always()
         shell: bash
         run: |
@@ -118,23 +116,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/social-publisher-state.json
           if git diff --cached --quiet; then
-            echo "Nenhum estado novo para salvar."
+            echo "Estado das publicacoes sem alteracoes adicionais."
             exit 0
           fi
-          git commit -m "Registra estado das publicacoes sociais"
+          git commit -m "Social: registrar estado da publicacao diaria"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
               echo "Estado das publicacoes salvo."
               exit 0
             fi
             git fetch origin main
-            git rebase origin/main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Conflito ao salvar estado social."
+              exit 1
+            fi
           done
-          echo "::error::Nao foi possivel salvar o estado das publicacoes."
+          echo "::error::Nao foi possivel salvar estado social."
           exit 1
 
-      - name: Falhar a execucao se algum canal configurado falhou
-        if: ${{ steps.metricool_publish.outcome == 'failure' }}
+      - name: Falhar se a Meta nao confirmou a publicacao
+        if: ${{ steps.instagram_publish.outcome == 'failure' }}
         run: |
-          echo "::error::Um canal de publicacao apresentou erro. Consulte o log Metricool acima."
+          echo "::error::A API da Meta nao confirmou a publicacao. Verifique o log e o Instagram antes de repetir para evitar duplicidade."
           exit 1
