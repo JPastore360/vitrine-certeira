@@ -1,9 +1,9 @@
 import tempfile
-from unittest import mock
 import unittest
 import xml.etree.ElementTree as ET
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
 from pathlib import Path
+from unittest import mock
 from zoneinfo import ZoneInfo
 
 from scripts import social_publisher as publisher
@@ -100,48 +100,55 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
 
-
     def test_unified_login_verifies_assigned_instagram_asset(self):
-        expected = {
-            "data": [{
-                "id": "17841400090948840",
-                "username": "juliopastoreoficial",
-            }]
-        }
-        with mock.patch.object(publisher, "graph_api_request", return_value=expected) as request:
+        with mock.patch.object(
+            publisher,
+            "graph_api_request",
+            side_effect=[
+                {"data": [{"id": "17841400090948840", "permitted_roles": ["MANAGE"]}]},
+                {"id": "17841400090948840", "username": "juliopastoreoficial"},
+            ],
+        ) as request:
             account = publisher.verify_instagram_asset("17841400090948840", "fake-test-token")
         self.assertEqual(account["username"], "juliopastoreoficial")
-        request.assert_called_once_with(
+        self.assertEqual(request.call_count, 2)
+        request.assert_any_call("GET", "me/assigned_instagram_accounts", "fake-test-token", {})
+        request.assert_any_call(
             "GET",
-            "me/assigned_instagram_accounts",
+            "17841400090948840",
             "fake-test-token",
-            {"fields": "id,username", "limit": 100},
+            {"fields": "id,username"},
         )
 
     def test_unified_login_blocks_wrong_instagram_asset(self):
         response = {
             "data": [{
                 "id": "111",
-                "username": "anotheraccount",
+                "permitted_roles": ["MANAGE"],
             }]
         }
-        with unittest.mock.patch.object(publisher, "graph_api_request", return_value=response):
+        with mock.patch.object(publisher, "graph_api_request", return_value=response) as request:
             with self.assertRaisesRegex(RuntimeError, "não aparece entre os ativos"):
                 publisher.verify_instagram_asset("17841400090948840", "fake-test-token")
+        request.assert_called_once_with("GET", "me/assigned_instagram_accounts", "fake-test-token", {})
 
     def test_unified_login_blocks_wrong_username(self):
         response = {
             "data": [{
                 "id": "17841400090948840",
-                "username": "anotheraccount",
+                "permitted_roles": ["MANAGE"],
             }]
         }
-        with unittest.mock.patch.object(publisher, "graph_api_request", return_value=response):
+        with mock.patch.object(
+            publisher,
+            "graph_api_request",
+            side_effect=[
+                response,
+                {"id": "17841400090948840", "username": "anotheraccount"},
+            ],
+        ):
             with self.assertRaisesRegex(RuntimeError, "fluxo espera"):
                 publisher.verify_instagram_asset("17841400090948840", "fake-test-token")
-
-    def test_expected_username_is_fixed_to_connected_account(self):
-        self.assertEqual(publisher.EXPECTED_INSTAGRAM_USERNAME, "juliopastoreoficial")
 
 
 if __name__ == "__main__":
