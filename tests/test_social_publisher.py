@@ -120,8 +120,8 @@ class SocialPublisherTests(unittest.TestCase):
     def test_product_used_in_last_21_days_is_not_reused(self):
         recent_date = (self.now - timedelta(days=2)).date().isoformat()
         state = {"published": [{"date": recent_date, "productId": self.product["id"]}]}
-        with self.assertRaises(ValueError):
-            publisher.choose_product(self.feed, state, now=self.now)
+        selected = publisher.choose_product(self.feed, state, now=self.now)
+        self.assertNotEqual(selected["id"], self.product["id"])
 
     def test_same_day_retry_reuses_same_product(self):
         state = {"published": [{
