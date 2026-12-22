@@ -129,6 +129,29 @@ def choose_product(feed: dict, state: dict, now: datetime | None = None) -> dict
         raise ValueError("O feed não contém a lista products.")
     current_date = (now or datetime.now(ZoneInfo(TIMEZONE))).astimezone(ZoneInfo(TIMEZONE)).date()
     history = state.get("published", [])
+
+    # If today's run already scheduled one channel, reuse that same product
+    # so a retry can complete the other channel without publishing a second item.
+    today_entry = next(
+        (
+            entry for entry in history
+            if isinstance(entry, dict)
+            and str(entry.get("date")) == current_date.isoformat()
+        ),
+        None,
+    )
+    if today_entry:
+        already_selected = next(
+            (
+                product for product in products
+                if str(product.get("id")) == str(today_entry.get("productId"))
+                and product_is_publishable(product)
+            ),
+            None,
+        )
+        if already_selected:
+            return already_selected
+
     blocked_ids = set()
     for entry in history:
         if not isinstance(entry, dict):
