@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare branded affiliate content and auto-schedule it through Metricool.
+"""Prepare and publish daily affiliate content for Vitrine Certeira.
 
-The workflow intentionally refuses stale or incomplete product data. Credentials
-are read only from environment variables/GitHub Actions secrets; never commit tokens.
+Instagram publishing uses Meta's Instagram API with Unified Login
+(Business Integration System User access token). Pinterest publishing uses
+the business account's native RSS auto-publish feature; no Pinterest API
+token or paid scheduler is required.
 """
 from __future__ import annotations
 
@@ -11,24 +13,31 @@ import json
 import math
 import os
 import re
-import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATH = ROOT / "data" / "shopee-products.json"
 STATE_PATH = ROOT / "data" / "social-publisher-state.json"
+PINTEREST_STATE_PATH = ROOT / "data" / "pinterest-rss-state.json"
+PINTEREST_RSS_PATH = ROOT / "pinterest-rss.xml"
 ASSET_DIR = ROOT / "social-content" / "generated"
-SITE_URL = "https://vitrinecerteira.com.br/"
-RAW_BASE = "https://raw.githubusercontent.com/JPastore360/vitrine-certeira/main"
+SITE_BASE = "https://vitrinecerteira.com.br"
+SITE_URL = SITE_BASE + "/"
 TIMEZONE = "America/Sao_Paulo"
 MAX_FEED_AGE_HOURS = 36
 REUSE_AFTER_DAYS = 21
-METRICOOL_BASE = "https://app.metricool.com/api"
+PINTEREST_RSS_ITEMS = 10
+META_GRAPH_VERSION = "v27.0"
+META_GRAPH_BASE = f"https://graph.facebook.com/{META_GRAPH_VERSION}"
+EXPECTED_INSTAGRAM_USERNAME = "juliopastoreoficial"
 
 CATEGORY_HASHTAGS = {
     "tech": "#Tecnologia #Acessorios #Achados",
@@ -42,6 +51,20 @@ CATEGORY_HASHTAGS = {
     "games": "#Games #AcessoriosGamer #Tecnologia",
     "util": "#Utilidades #Achados #DicasDeCompra",
 }
+
+CATEGORY_LANDING_PAGES = {
+    "tech": "tecnologia.html",
+    "fitness": "categorias.html",
+    "casa": "casa-utilidades.html",
+    "tools": "ferramentas.html",
+    "auto": "automotivo.html",
+    "agro": "agro.html",
+    "perfume": "perfumes.html",
+    "beauty": "categorias.html",
+    "games": "games.html",
+    "util": "casa-utilidades.html",
+}
+
 
 def log(message: str) -> None:
     print(f"[Vitrine Certeira] {message}", flush=True)
@@ -75,6 +98,11 @@ def load_json(path: Path, default):
         return default
     with path.open("r", encoding="utf-8") as file:
         return json.load(file)
+
+
+def save_json(path: Path, data: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def validate_feed_timestamp(feed: dict, now: datetime | None = None) -> datetime:
@@ -130,13 +158,11 @@ def choose_product(feed: dict, state: dict, now: datetime | None = None) -> dict
     current_date = (now or datetime.now(ZoneInfo(TIMEZONE))).astimezone(ZoneInfo(TIMEZONE)).date()
     history = state.get("published", [])
 
-    # If today's run already scheduled one channel, reuse that same product
-    # so a retry can complete the other channel without publishing a second item.
+    # Keep the same product if a same-day retry resumes an incomplete workflow.
     today_entry = next(
         (
             entry for entry in history
-            if isinstance(entry, dict)
-            and str(entry.get("date")) == current_date.isoformat()
+            if isinstance(entry, dict) and str(entry.get("date")) == current_date.isoformat()
         ),
         None,
     )
@@ -194,7 +220,7 @@ def wrap_text(draw, text: str, font, max_width: int, max_lines: int = 3) -> list
     return lines
 
 
-def render_creative(product: dict, destination: Path, width: int, height: int) -> None:
+def render_creative(product: dict, destination: Path, width: int = 1080, height: int = 1350) -> None:
     try:
         from PIL import Image, ImageDraw, ImageFont, ImageOps
     except ImportError as exc:
@@ -204,15 +230,22 @@ def render_creative(product: dict, destination: Path, width: int, height: int) -
         str(product["image"]),
         headers={"User-Agent": "VitrineCerteiraSocialPublisher/1.0"},
     )
-    with urllib.request.urlopen(request, timeout=25) as response:
-        content_type = response.headers.get("Content-Type", "")
-        raw = response.read(8 * 1024 * 1024 + 1)
+    try:
+        with urllib.request.urlopen(request, timeout=25) as response:
+            content_type = response.headers.get("Content-Type", "")
+            raw = response.read(8 * 1024 * 1024 + 1)
+    except (urllib.error.URLError, urllib.error.HTTPError) as exc:
+        raise RuntimeError(f"Não foi possível baixar a imagem do produto: {exc}") from exc
     if len(raw) > 8 * 1024 * 1024:
         raise ValueError("Imagem excede o limite de 8 MB.")
     if content_type and not content_type.lower().startswith("image/"):
         raise ValueError("A URL do produto não retornou uma imagem.")
+
     import io
-    source = Image.open(io.BytesIO(raw)).convert("RGB")
+    try:
+        source = Image.open(io.BytesIO(raw)).convert("RGB")
+    except Exception as exc:
+        raise ValueError("O arquivo de imagem do produto é inválido.") from exc
     if source.width < 240 or source.height < 240:
         raise ValueError("Imagem do produto tem resolução insuficiente.")
 
@@ -263,7 +296,6 @@ def build_caption(product: dict) -> str:
     category = str(product.get("categoryName") or "Achados")
     hashtags = CATEGORY_HASHTAGS.get(str(product.get("category") or ""), "#Achados #ComprasInteligentes")
     rating = float(product.get("ratingStar") or 0)
-    sales = int(float(product.get("sales") or 0))
     lines = [
         "🔎 ACHADO SELECIONADO PELA VITRINE CERTEIRA",
         "",
@@ -279,76 +311,78 @@ def build_caption(product: dict) -> str:
         "",
         f"{hashtags} #VitrineCerteira",
     ]
-    return "\n".join(lines)
+    caption = "\n".join(lines)
+    if len(caption) > 2200:
+        raise ValueError("Legenda excede o limite de 2.200 caracteres.")
+    return caption
 
 
-def metricool_request(method: str, path: str, token: str, user_id: str, blog_id: str, payload=None):
-    query = urllib.parse.urlencode({"userId": user_id, "blogId": blog_id})
-    url = f"{METRICOOL_BASE}{path}?{query}"
-    data = None if payload is None else json.dumps(payload, ensure_ascii=False).encode("utf-8")
-    request = urllib.request.Request(
-        url,
-        data=data,
-        method=method,
-        headers={
-            "X-Mc-Auth": token,
-            "Content-Type": "application/json",
-            "Accept": "application/json",
-            "User-Agent": "VitrineCerteiraSocialPublisher/1.0",
-        },
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=40) as response:
-            content = response.read().decode("utf-8")
-            return json.loads(content) if content.strip() else {}
-    except urllib.error.HTTPError as exc:
-        body = exc.read().decode("utf-8", errors="replace")[:1000]
-        raise RuntimeError(f"Metricool respondeu HTTP {exc.code}: {body}") from exc
-    except urllib.error.URLError as exc:
-        raise RuntimeError(f"Falha de conexão com Metricool: {exc.reason}") from exc
-
-
-def extract_normalized_url(value) -> str:
-    if isinstance(value, str) and value.startswith("https://"):
-        return value
-    if isinstance(value, dict):
-        for key in ("url", "normalizedUrl", "mediaUrl", "fileUrl"):
-            candidate = value.get(key)
-            if isinstance(candidate, str) and candidate.startswith("https://"):
-                return candidate
-        for key in ("data", "result", "media", "file"):
-            if key in value:
-                found = extract_normalized_url(value[key])
-                if found:
-                    return found
-    if isinstance(value, list):
-        for item in value:
-            found = extract_normalized_url(item)
-            if found:
-                return found
-    return ""
-
-
-def normalize_media(image_url: str, token: str, user_id: str, blog_id: str) -> str:
+def pinterest_landing_url(product: dict) -> str:
+    page = CATEGORY_LANDING_PAGES.get(str(product.get("category") or ""), "index.html")
+    content_id = urllib.parse.quote(str(product.get("id") or "achado"), safe="")
     query = urllib.parse.urlencode({
-        "userId": user_id,
-        "blogId": blog_id,
-        "url": image_url,
-        "detailedErrors": "true",
+        "utm_source": "pinterest",
+        "utm_medium": "organic",
+        "utm_campaign": "achado_do_dia",
+        "utm_content": content_id,
     })
-    request = urllib.request.Request(
-        f"{METRICOOL_BASE}/actions/normalize/image/url?{query}",
-        headers={"X-Mc-Auth": token, "Accept": "application/json"},
+    return f"{SITE_BASE}/{page}?{query}"
+
+
+def pinterest_item_from_product(product: dict, date_key: str, image_url: str) -> dict:
+    rating = float(product.get("ratingStar") or 0)
+    category = str(product.get("categoryName") or "Achados")
+    description = (
+        f"{category}: {product['name']}. Preço consultado: {product['price']}. "
+        f"Avaliação informada: {rating:.1f}/5. Confira detalhes e disponibilidade na Vitrine Certeira. "
+        "Conteúdo com link afiliado: podemos receber comissão por compras qualificadas."
     )
-    try:
-        with urllib.request.urlopen(request, timeout=45) as response:
-            result = json.loads(response.read().decode("utf-8"))
-    except (urllib.error.HTTPError, urllib.error.URLError, json.JSONDecodeError) as exc:
-        raise RuntimeError(f"Metricool não conseguiu preparar a imagem: {exc}") from exc
-    normalized = extract_normalized_url(result)
-    if not normalized:
-        raise RuntimeError("Metricool não retornou uma URL de mídia normalizada; publicação bloqueada.")
-    return normalized
+    return {
+        "guid": f"vitrine-certeira-{date_key}-{product['id']}",
+        "date": date_key,
+        "title": str(product["name"])[:100],
+        "description": description[:500],
+        "link": pinterest_landing_url(product),
+        "image": image_url,
+    }
+
+
+def write_pinterest_rss(items: list[dict], destination: Path = PINTEREST_RSS_PATH) -> None:
+    ET.register_namespace("media", "http://search.yahoo.com/mrss/")
+    rss = ET.Element("rss", {"version": "2.0"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "Vitrine Certeira — Achados que valem a pena"
+    ET.SubElement(channel, "link").text = SITE_URL
+    ET.SubElement(channel, "description").text = (
+        "Seleção diária de produtos úteis, ofertas e recomendações da Vitrine Certeira. "
+        "Conteúdo de afiliados identificado e direcionado ao nosso site."
+    )
+    ET.SubElement(channel, "language").text = "pt-BR"
+    ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
+
+    for entry in sorted(items, key=lambda item: str(item.get("date", "")))[-PINTEREST_RSS_ITEMS:]:
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = str(entry["title"])
+        ET.SubElement(item, "description").text = str(entry["description"])
+        ET.SubElement(item, "link").text = str(entry["link"])
+        ET.SubElement(item, "guid", {"isPermaLink": "false"}).text = str(entry["guid"])
+        try:
+            published = datetime.fromisoformat(str(entry["date"])).replace(tzinfo=ZoneInfo(TIMEZONE))
+        except ValueError:
+            published = datetime.now(ZoneInfo(TIMEZONE))
+        ET.SubElement(item, "pubDate").text = format_datetime(published)
+        ET.SubElement(item, "enclosure", {
+            "url": str(entry["image"]),
+            "length": "0",
+            "type": "image/jpeg",
+        })
+        ET.SubElement(item, "{http://search.yahoo.com/mrss/}content", {
+            "url": str(entry["image"]),
+            "medium": "image",
+        })
+
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(rss).write(destination, encoding="utf-8", xml_declaration=True)
 
 
 def load_state() -> dict:
@@ -356,8 +390,7 @@ def load_state() -> dict:
 
 
 def save_state(state: dict) -> None:
-    STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(state, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    save_json(STATE_PATH, state)
 
 
 def prepare(manifest_path: Path) -> None:
@@ -369,127 +402,277 @@ def prepare(manifest_path: Path) -> None:
     date_key = now.date().isoformat()
     image_path = ASSET_DIR / f"{date_key}-{product_id}.jpg"
     render_creative(product, image_path, 1080, 1350)
-    image_url = f"{RAW_BASE}/social-content/generated/{image_path.name}"
+
+    relative_image = image_path.relative_to(ROOT).as_posix()
+    image_url = f"{SITE_BASE}/{relative_image}"
+    existing_entry = next(
+        (
+            entry for entry in state.get("published", [])
+            if entry.get("date") == date_key and str(entry.get("productId")) == str(product["id"])
+        ),
+        None,
+    )
+    if existing_entry is None:
+        existing_entry = {"date": date_key, "productId": str(product["id"]), "channels": {}}
+        state.setdefault("published", []).append(existing_entry)
+    save_state(state)
+
+    pinterest_state = load_json(PINTEREST_STATE_PATH, {"items": []})
+    pinterest_item = pinterest_item_from_product(product, date_key, image_url)
+    items = pinterest_state.get("items", [])
+    if not any(item.get("guid") == pinterest_item["guid"] for item in items):
+        items.append(pinterest_item)
+    items = sorted(items, key=lambda item: str(item.get("date", "")))[-PINTEREST_RSS_ITEMS:]
+    pinterest_state["items"] = items
+    pinterest_state["lastUpdated"] = now.isoformat()
+    save_json(PINTEREST_STATE_PATH, pinterest_state)
+    write_pinterest_rss(items)
+
     manifest = {
         "date": date_key,
         "createdAt": now.isoformat(),
-        "publishAt": (now + timedelta(minutes=20)).replace(second=0, microsecond=0).isoformat(),
         "productId": str(product["id"]),
         "product": product,
         "caption": build_caption(product),
-        "imagePath": str(image_path.relative_to(ROOT)),
+        "imagePath": relative_image,
         "imageUrl": image_url,
+        "pinterestRssPath": str(PINTEREST_RSS_PATH.relative_to(ROOT)),
+        "pinterestRssUrl": f"{SITE_BASE}/pinterest-rss.xml",
+        "pinterestLink": pinterest_item["link"],
         "siteUrl": SITE_URL,
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     log(f"Conteúdo preparado para {product['name']}.")
-    log(f"Imagem gerada: {image_path.relative_to(ROOT)}")
+    log(f"Imagem gerada: {relative_image}")
+    log(f"Feed RSS do Pinterest atualizado: {PINTEREST_RSS_PATH.relative_to(ROOT)}")
     log(f"Manifesto: {manifest_path}")
 
 
-def publish(manifest_path: Path) -> int:
-    token = os.environ.get("METRICOOL_API_TOKEN", "").strip()
-    user_id = os.environ.get("METRICOOL_USER_ID", "").strip()
-    blog_id = os.environ.get("METRICOOL_BLOG_ID", "").strip()
-    board_id = os.environ.get("METRICOOL_PINTEREST_BOARD_ID", "").strip()
-    if not token or not user_id or not blog_id:
-        log("PUBLICAÇÃO NÃO EXECUTADA: configure METRICOOL_API_TOKEN, METRICOOL_USER_ID e METRICOOL_BLOG_ID nos GitHub Secrets.")
+def graph_api_request(method: str, path: str, token: str, params: dict | None = None) -> dict:
+    endpoint = f"{META_GRAPH_BASE}/{path.lstrip('/')}"
+    params = params or {}
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "Accept": "application/json",
+        "User-Agent": "VitrineCerteiraSocialPublisher/1.0",
+    }
+    data = None
+    if method.upper() == "GET":
+        query = urllib.parse.urlencode(params)
+        url = f"{endpoint}?{query}" if query else endpoint
+    else:
+        url = endpoint
+        data = urllib.parse.urlencode(params).encode("utf-8")
+        headers["Content-Type"] = "application/x-www-form-urlencoded"
+    request = urllib.request.Request(url, data=data, method=method.upper(), headers=headers)
+    try:
+        with urllib.request.urlopen(request, timeout=45) as response:
+            payload = response.read().decode("utf-8")
+    except urllib.error.HTTPError as exc:
+        body = exc.read().decode("utf-8", errors="replace")[:1200]
+        try:
+            error_json = json.loads(body)
+            error = error_json.get("error", {})
+            message = error.get("message") or body
+            code = error.get("code")
+            subcode = error.get("error_subcode")
+            raise RuntimeError(f"Meta Graph API HTTP {exc.code} (code={code}, subcode={subcode}): {message}") from exc
+        except json.JSONDecodeError:
+            raise RuntimeError(f"Meta Graph API HTTP {exc.code}: {body}") from exc
+    except urllib.error.URLError as exc:
+        raise RuntimeError(f"Falha ao acessar Meta Graph API: {exc.reason}") from exc
+    try:
+        result = json.loads(payload) if payload else {}
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("Meta Graph API retornou uma resposta JSON inválida.") from exc
+    if isinstance(result, dict) and result.get("error"):
+        error = result["error"]
+        raise RuntimeError(
+            f"Meta Graph API error (code={error.get('code')}): {error.get('message', 'erro sem descrição')}"
+        )
+    return result if isinstance(result, dict) else {}
+
+
+def wait_for_container(container_id: str, token: str, max_attempts: int = 24, delay_seconds: int = 5) -> None:
+    for attempt in range(1, max_attempts + 1):
+        result = graph_api_request(
+            "GET",
+            container_id,
+            token,
+            {"fields": "status_code,status"},
+        )
+        status = str(result.get("status_code") or "").upper()
+        if status == "FINISHED":
+            return
+        if status in {"ERROR", "EXPIRED"}:
+            raise RuntimeError(f"Contêiner de mídia retornou status {status}: {result.get('status', '')}")
+        if status not in {"IN_PROGRESS", "PUBLISHED", ""}:
+            raise RuntimeError(f"Status inesperado do contêiner de mídia: {status}")
+        if attempt < max_attempts:
+            time.sleep(delay_seconds)
+    raise TimeoutError("A Meta não concluiu o processamento da imagem no tempo esperado.")
+
+
+def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds: int = 10) -> None:
+    manifest = load_json(manifest_path, {})
+    urls = [manifest.get("imageUrl"), manifest.get("pinterestRssUrl")]
+    if not all(safe_http_url(url) for url in urls):
+        raise ValueError("Manifesto não contém URLs públicas HTTPS válidas.")
+    last_error = None
+    for attempt in range(1, attempts + 1):
+        try:
+            for url in urls:
+                request = urllib.request.Request(url, headers={"User-Agent": "VitrineCerteiraSocialPublisher/1.0"})
+                with urllib.request.urlopen(request, timeout=20) as response:
+                    if response.status < 200 or response.status >= 300:
+                        raise RuntimeError(f"HTTP {response.status} em {url}")
+                    content_type = response.headers.get("Content-Type", "").lower()
+                    if url.endswith(".jpg") and "image/" not in content_type:
+                        raise RuntimeError(f"URL da imagem não retornou conteúdo de imagem: {content_type}")
+                    if url.endswith(".xml") and "xml" not in content_type and "text/" not in content_type:
+                        raise RuntimeError(f"URL do RSS não retornou XML: {content_type}")
+            log("Imagem e feed RSS já estão públicos no domínio da Vitrine Certeira.")
+            return
+        except Exception as exc:
+            last_error = exc
+            if attempt < attempts:
+                log(f"Aguardando publicação dos arquivos no site ({attempt}/{attempts}).")
+                time.sleep(delay_seconds)
+    raise RuntimeError(f"Arquivos ainda não estão acessíveis publicamente: {last_error}")
+
+
+def publish_instagram(manifest_path: Path) -> int:
+    token = os.environ.get("META_IG_ACCESS_TOKEN", "").strip()
+    instagram_user_id = os.environ.get("META_IG_USER_ID", "").strip()
+    if not token or not instagram_user_id:
+        log("PUBLICAÇÃO NÃO EXECUTADA: configure META_IG_ACCESS_TOKEN e META_IG_USER_ID nos GitHub Secrets.")
         return 0
 
     manifest = load_json(manifest_path, {})
     if not manifest.get("productId") or not safe_http_url(manifest.get("imageUrl")):
-        raise ValueError("Manifesto incompleto ou mídia inválida.")
+        raise ValueError("Manifesto incompleto ou mídia pública inválida.")
     if not str(manifest.get("caption") or "").strip() or "Aviso de afiliado" not in manifest["caption"]:
         raise ValueError("Aviso de afiliado ausente; publicação bloqueada.")
 
     state = load_state()
-    entry = next((item for item in state.get("published", []) if item.get("date") == manifest["date"] and item.get("productId") == manifest["productId"]), None)
+    entry = next(
+        (
+            item for item in state.get("published", [])
+            if item.get("date") == manifest["date"] and str(item.get("productId")) == str(manifest["productId"])
+        ),
+        None,
+    )
     if entry is None:
-        entry = {"date": manifest["date"], "productId": manifest["productId"], "channels": {}}
+        entry = {"date": manifest["date"], "productId": str(manifest["productId"]), "channels": {}}
         state.setdefault("published", []).append(entry)
+    channels = entry.setdefault("channels", {})
+    previous = channels.get("instagram", {})
+    previous_status = str(previous.get("status") if isinstance(previous, dict) else previous)
+    if previous_status == "published":
+        log("Instagram: este produto já foi publicado hoje; evitando duplicação.")
+        return 0
+    if previous_status in {"publishing", "review_required"}:
+        log("Instagram: há tentativa anterior sem confirmação final. Publicação bloqueada para evitar duplicação; revisar no Instagram.")
+        return 0
 
-    errors = []
-    image_cache = None
-    scheduled_at = datetime.fromisoformat(manifest["publishAt"]).astimezone(ZoneInfo(TIMEZONE))
-    date_time = scheduled_at.strftime("%Y-%m-%dT%H:%M:%S")
-    product = manifest["product"]
-    short_title = str(product.get("name") or "Achado selecionado")[:95]
-
-    channels = [
-        ("instagram", "instagram", {"type": "POST"}),
-        ("pinterest", "pinterest", {"boardId": board_id, "pinTitle": short_title, "pinLink": SITE_URL}),
-    ]
-    for channel, provider, network_data in channels:
-        if channel in entry["channels"]:
-            log(f"{channel}: já existe agendamento registrado para este produto/data; ignorando duplicata.")
-            continue
-        if channel == "pinterest" and not board_id:
-            log("Pinterest não agendado: configure METRICOOL_PINTEREST_BOARD_ID com o ID do quadro.")
-            continue
-        try:
-            if image_cache is None:
-                image_cache = normalize_media(manifest["imageUrl"], token, user_id, blog_id)
-            payload = {
-                "publicationDate": {"dateTime": date_time, "timezone": TIMEZONE},
-                "text": manifest["caption"],
-                "providers": [{"network": provider}],
-                "media": [image_cache],
-                "autoPublish": True,
-            }
-            if channel == "instagram":
-                payload["instagramData"] = network_data
-            else:
-                payload["pinterestData"] = network_data
-            job_id = f"vc-{manifest['date']}-{manifest['productId']}-{channel}"
-            query = urllib.parse.urlencode({"userId": user_id, "blogId": blog_id, "jobId": job_id})
-            # The scheduler endpoint accepts jobId as an optional query parameter.
-            request = urllib.request.Request(
-                f"{METRICOOL_BASE}/v2/scheduler/posts?{query}",
-                data=json.dumps(payload, ensure_ascii=False).encode("utf-8"),
-                method="POST",
-                headers={
-                    "X-Mc-Auth": token,
-                    "Content-Type": "application/json",
-                    "Accept": "application/json",
-                    "User-Agent": "VitrineCerteiraSocialPublisher/1.0",
-                },
-            )
-            try:
-                with urllib.request.urlopen(request, timeout=45) as response:
-                    result = json.loads(response.read().decode("utf-8"))
-            except urllib.error.HTTPError as exc:
-                body = exc.read().decode("utf-8", errors="replace")[:1000]
-                raise RuntimeError(f"Metricool HTTP {exc.code}: {body}") from exc
-            data = result.get("data", {}) if isinstance(result, dict) else {}
-            entry["channels"][channel] = {
-                "status": "scheduled",
-                "postId": data.get("id") if isinstance(data, dict) else None,
-                "scheduledAt": manifest["publishAt"],
-            }
-            save_state(state)
-            log(f"{channel}: agendamento criado com autoPublish=true.")
-        except Exception as exc:
-            errors.append(f"{channel}: {exc}")
-            log(f"ERRO {channel}: {exc}")
-
-    state["lastRun"] = datetime.now(timezone.utc).isoformat()
+    # Lock this attempt before the network call. Ambiguous failures require manual
+    # review instead of blindly repeating a potentially successful publication.
+    channels["instagram"] = {
+        "status": "publishing",
+        "attemptedAt": datetime.now(timezone.utc).isoformat(),
+    }
     save_state(state)
-    if errors:
-        raise RuntimeError("Falha em um ou mais canais: " + " | ".join(errors))
-    return 0
+
+    try:
+        account = graph_api_request(
+            "GET",
+            instagram_user_id,
+            token,
+            {"fields": "id,username"},
+        )
+        returned_id = str(account.get("id") or "")
+        username = str(account.get("username") or "").lstrip("@").lower()
+        if returned_id and returned_id != instagram_user_id:
+            raise RuntimeError("A Meta retornou um ID de Instagram diferente do configurado.")
+        if username and username != EXPECTED_INSTAGRAM_USERNAME:
+            raise RuntimeError(
+                f"Token autorizado para @{username}, mas o fluxo espera @{EXPECTED_INSTAGRAM_USERNAME}; publicação bloqueada."
+            )
+
+        container = graph_api_request(
+            "POST",
+            f"{instagram_user_id}/media",
+            token,
+            {
+                "image_url": manifest["imageUrl"],
+                "caption": manifest["caption"],
+            },
+        )
+        container_id = str(container.get("id") or "")
+        if not container_id:
+            raise RuntimeError("A Meta não retornou o ID do contêiner de imagem.")
+        channels["instagram"]["containerId"] = container_id
+        channels["instagram"]["status"] = "container_created"
+        save_state(state)
+
+        wait_for_container(container_id, token)
+        channels["instagram"]["status"] = "publishing"
+        save_state(state)
+
+        published = graph_api_request(
+            "POST",
+            f"{instagram_user_id}/media_publish",
+            token,
+            {"creation_id": container_id},
+        )
+        media_id = str(published.get("id") or "")
+        if not media_id:
+            raise RuntimeError("A Meta não confirmou o ID da publicação.")
+        channels["instagram"] = {
+            "status": "published",
+            "mediaId": media_id,
+            "containerId": container_id,
+            "publishedAt": datetime.now(timezone.utc).isoformat(),
+        }
+        try:
+            media = graph_api_request("GET", media_id, token, {"fields": "id,permalink,timestamp"})
+            if media.get("permalink"):
+                channels["instagram"]["permalink"] = media["permalink"]
+        except Exception as permalink_error:
+            log(f"Publicação realizada; não foi possível consultar o permalink: {permalink_error}")
+        save_state(state)
+        log(f"Instagram: publicação confirmada pela Meta. Media ID: {media_id}")
+        return 0
+    except Exception as exc:
+        channels["instagram"] = {
+            "status": "review_required",
+            "error": str(exc)[:1000],
+            "attemptedAt": datetime.now(timezone.utc).isoformat(),
+        }
+        save_state(state)
+        raise RuntimeError(
+            "Publicação no Instagram não foi confirmada. O estado foi bloqueado para evitar posts duplicados; confira o perfil antes de tentar novamente. "
+            + str(exc)
+        ) from exc
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("prepare", "publish"))
+    parser.add_argument(
+        "command",
+        choices=("prepare", "verify-assets", "publish-instagram"),
+    )
     parser.add_argument("--manifest", required=True, type=Path)
     args = parser.parse_args()
     try:
         if args.command == "prepare":
             prepare(args.manifest)
             return 0
-        return publish(args.manifest)
+        if args.command == "verify-assets":
+            verify_public_assets(args.manifest)
+            return 0
+        return publish_instagram(args.manifest)
     except Exception as exc:
         log(f"ERRO: {exc}")
         return 1
