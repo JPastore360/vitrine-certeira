@@ -14,6 +14,7 @@ class SocialPublisherTests(unittest.TestCase):
         self.now = datetime(2026, 12, 22, 10, 0, tzinfo=ZoneInfo("America/Sao_Paulo"))
         self.product = {
             "id": "shopee-123",
+            "store": "Shopee",
             "name": "Organizador multiuso para cozinha",
             "price": "R$ 29,90",
             "image": "https://images.example.com/product.jpg",
@@ -70,7 +71,8 @@ class SocialPublisherTests(unittest.TestCase):
     def test_caption_contains_affiliate_disclosure(self):
         caption = publisher.build_caption(self.product)
         self.assertIn("Aviso de afiliado", caption)
-        self.assertIn("https://vitrinecerteira.com.br/", caption)
+        self.assertIn("link do nosso perfil", caption)
+        self.assertIn("Achado do Dia", caption)
         self.assertNotIn(self.product["affiliateUrl"], caption)
 
     def test_pinterest_link_stays_on_claimed_domain(self):
