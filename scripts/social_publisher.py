@@ -361,7 +361,7 @@ def build_caption(product: dict) -> str:
         f"🛍️ Categoria: {category}",
         "",
         "🛍️ Quer ver este produto? Toque no link do nosso perfil e conheça a Vitrine.",
-        "A oferta é atualizada diariamente no nosso site.",
+        "As ofertas são atualizadas ao longo do dia no nosso site.",
         "",
         "Aviso de afiliado: esta publicação contém divulgação por link de afiliado. Podemos receber comissão por compras qualificadas, sem custo adicional para você.",
         "",
