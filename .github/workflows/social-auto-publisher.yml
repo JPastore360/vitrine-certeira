@@ -59,7 +59,7 @@ jobs:
               echo "Arte e feed RSS enviados para a main."
               exit 0
             fi
-            echo "Sincronizando alteracoes concorrentes (tentativa $${attempt}/4)."
+            echo "Sincronizando alteracoes concorrentes (tentativa ${attempt}/4)."
             git fetch origin main
             if ! git rebase origin/main; then
               git rebase --abort || true
