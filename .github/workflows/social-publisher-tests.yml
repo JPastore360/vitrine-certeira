@@ -1,0 +1,38 @@
+name: Social Publisher - testes unitarios
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "scripts/social_publisher.py"
+      - "tests/test_social_publisher.py"
+      - ".github/workflows/social-publisher-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/social_publisher.py"
+      - "tests/test_social_publisher.py"
+      - ".github/workflows/social-publisher-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar sintaxe Python
+        run: python -m py_compile scripts/social_publisher.py tests/test_social_publisher.py
+
+      - name: Executar testes do publicador social
+        run: python -m unittest discover -s tests -p "test_social_publisher.py" -v
