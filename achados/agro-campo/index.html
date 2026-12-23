@@ -41,7 +41,7 @@ gtag('config', 'G-ZRZ9ZCZJEH');
     const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
     if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.ai-result');
+    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -58,7 +58,7 @@ gtag('config', 'G-ZRZ9ZCZJEH');
     const sales = Number(card?.dataset?.vcProductSales);
     const rating = Number(card?.dataset?.vcProductRating);
     const children = card?.parentElement
-      ? Array.from(card.parentElement.children).filter(el => el.matches('[data-vc-product-id],.product-card,.card,.ai-result'))
+      ? Array.from(card.parentElement.children).filter(el => el.matches('[data-vc-product-id],.product-card,.card,.panel,.ai-result'))
       : [];
     const position = card ? children.indexOf(card) + 1 : 0;
     const placement = card?.classList.contains('ai-result') ? 'certinho_recommendation'
