@@ -9,6 +9,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 from analytics_tracking import analytics_tracking_script
 from urllib.parse import urlparse
 
@@ -16,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FEED = ROOT / "data" / "shopee-products.json"
 OUT = ROOT / "produtos"
 SITEMAP = ROOT / "sitemap.xml"
+PINTEREST_STATE = ROOT / "data" / "pinterest-rss-state.json"
 BASE = "https://vitrinecerteira.com.br"
 NS = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
 ET.register_namespace("", NS["sm"])
@@ -112,12 +114,31 @@ def main() -> None:
     feed = json.loads(FEED.read_text(encoding="utf-8"))
     ranked = [p for p in feed.get("products", []) if eligible(p)]
     ranked.sort(key=lambda p: (float(p.get("growthScore") or 0), float(p.get("sales") or 0), float(p.get("ratingStar") or 0)), reverse=True)
+    # Keep the 20 strongest SEO pages and generate pages for all eligible
+    # products scheduled in today's Pinterest RSS batch.
     selected, seen = [], set()
-    for p in ranked:
+    for p in ranked[:20]:
         key = str(p.get("itemId") or p.get("id") or p.get("affiliateUrl"))
-        if key in seen: continue
-        seen.add(key); selected.append(p)
-        if len(selected) == 20: break
+        if key not in seen:
+            seen.add(key)
+            selected.append(p)
+
+    pinterest_state = json.loads(PINTEREST_STATE.read_text(encoding="utf-8")) if PINTEREST_STATE.exists() else {}
+    today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
+    scheduled_ids = {
+        str(item.get("productId") or "")
+        for item in pinterest_state.get("items", [])
+        if isinstance(item, dict) and str(item.get("date") or "") == today
+    }
+    products_by_id = {str(p.get("id") or ""): p for p in feed.get("products", []) if isinstance(p, dict)}
+    for product_id in sorted(scheduled_ids):
+        p = products_by_id.get(product_id)
+        if not p or not eligible(p):
+            continue
+        key = str(p.get("itemId") or p.get("id") or p.get("affiliateUrl"))
+        if key not in seen:
+            seen.add(key)
+            selected.append(p)
     if len(selected) < 10:
         raise RuntimeError(f"Apenas {len(selected)} produtos passaram pelos critérios; geração cancelada.")
     updated = datetime.now(timezone.utc).date().isoformat()
