@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-23T14:04:05.458846-03:00",
+  "lastValidatedAt": "2026-12-23T15:19:14.705792-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {

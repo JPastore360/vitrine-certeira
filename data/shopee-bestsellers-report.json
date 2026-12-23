@@ -1,10 +1,10 @@
 {
   "date": "2026-12-23",
   "target": 200,
-  "alreadyAddedToday": 13,
-  "remainingTarget": 187,
+  "alreadyAddedToday": 14,
+  "remainingTarget": 186,
   "mode": "daily",
-  "added": 1,
+  "added": 0,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -23,9 +23,8 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "carregador usb c",
@@ -37,9 +36,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -65,8 +63,9 @@
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "air fryer",
@@ -106,8 +105,9 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume feminino",
@@ -119,9 +119,8 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "protetor solar facial",
@@ -154,8 +153,9 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "irrigacao jardim",
@@ -166,8 +166,9 @@
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizacao",
@@ -184,15 +185,15 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -218,8 +219,9 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
@@ -231,8 +233,9 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios fitness",
@@ -272,8 +275,9 @@
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "ventilador mesa",
@@ -292,15 +296,15 @@
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza automotiva",
@@ -324,25 +328,15 @@
       "status": "ok"
     }
   ],
-  "selected": [
-    {
-      "itemId": "23098930853",
-      "name": "Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante",
-      "sales": 739,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 99.4,
-      "category": "Casa & Cozinha"
-    }
-  ],
+  "selected": [],
   "rejected": {
-    "duplicate": 1590,
-    "not_enough_sales": 127,
-    "rating_below_4_5_or_missing": 32
+    "duplicate": 1679,
+    "not_enough_sales": 242,
+    "rating_below_4_5_or_missing": 29
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 12,
-  "candidatePool": 1,
+  "searchErrors": 8,
+  "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -351,5 +345,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-23T14:04:05.458846-03:00"
+  "updatedAt": "2026-12-23T15:19:14.705792-03:00"
 }
