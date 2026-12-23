@@ -26,36 +26,68 @@ header{border-bottom:1px solid var(--border);background:#101012}.nav{min-height:
 @media(max-width:820px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product-photo{height:190px}}
 @media(max-width:500px){.wrap{width:min(100% - 24px,1180px)}.nav{align-items:flex-start;flex-direction:column;padding:13px 0}.navlinks{gap:12px;font-size:13px}.products{gap:10px}.product-photo{height:145px;padding:7px}.product-body{padding:11px}.product-body h2{font-size:14px}.product-description{font-size:12px}.product-price{font-size:15px}.product-button{font-size:11px;padding:9px}.countline{align-items:flex-start;flex-direction:column}}
 </style>
+
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
 <script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-ZRZ9ZCZJEH');
-document.addEventListener('click',function(event){
-  const link=event.target.closest('a[rel~="sponsored"]');
-  if(!link || typeof gtag!=='function')return;
-  const card=link.closest('.product-card,.card');
-  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
-  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
-  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
-  gtag('event','affiliate_click',{ 
-    affiliate_network:'shopee',
-    product_id:card?.dataset?.vcProductId || '',
-    product_name:title,
-    product_category:category,
-    product_sales:Number(card?.dataset?.vcProductSales || 0),
-    product_rating:Number(card?.dataset?.vcProductRating || 0),
-    link_placement:placement,
-    product_position:position,
-    link_url:link.href,
-    page_path:location.pathname,
-    page_title:document.title,
-    transport_type:'beacon'
+window.dataLayer = window.dataLayer || [];
+function gtag(){ window.dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-ZRZ9ZCZJEH');
+(function(){
+  if (window.__vcAffiliateTrackingBound) return;
+  window.__vcAffiliateTrackingBound = true;
+  document.addEventListener('click', function(event){
+    const target = event.target;
+    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
+    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    link.dataset.vcTracked = '1';
+    const card = link.closest('[data-vc-product-id],.product-card,.card,.ai-result');
+    const title = card?.dataset?.vcProductName
+      || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
+      || link.getAttribute('aria-label')
+      || link.textContent.trim()
+      || 'Produto';
+    const category = card?.dataset?.vcProductCategory
+      || card?.querySelector('.product-category,.catlabel,.eyebrow')?.textContent?.trim()
+      || 'Não informada';
+    const host = new URL(link.href, location.href).hostname.toLowerCase();
+    const marketplace = /shopee/.test(host) ? 'Shopee'
+      : /(mercadolivre|mercadolibre|meli\.la)/.test(host) ? 'Mercado Livre'
+      : /amazon/.test(host) ? 'Amazon' : 'Outro';
+    const productId = card?.dataset?.vcProductId || '';
+    const sales = Number(card?.dataset?.vcProductSales);
+    const rating = Number(card?.dataset?.vcProductRating);
+    const children = card?.parentElement
+      ? Array.from(card.parentElement.children).filter(el => el.matches('[data-vc-product-id],.product-card,.card,.ai-result'))
+      : [];
+    const position = card ? children.indexOf(card) + 1 : 0;
+    const placement = card?.classList.contains('ai-result') ? 'certinho_recommendation'
+      : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
+      : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
+      : 'other';
+    window.gtag('event', 'affiliate_click', {
+      affiliate_network: marketplace,
+      marketplace: marketplace,
+      product_id: productId,
+      product_name: title,
+      product_category: category,
+      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+      link_placement: placement,
+      product_position: position > 0 ? position : undefined,
+      link_url: link.href,
+      link_domain: host,
+      link_text: link.textContent.trim(),
+      page_path: location.pathname,
+      page_title: document.title,
+      event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
+      outbound: true,
+      transport_type: 'beacon'
+    });
   });
-});
+})();
 </script>
+
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">VITRINE <b>CERTEIRA</b></a><nav class="navlinks"><a href="/">Início</a><a href="/categorias.html">Categorias</a><a href="/guia-compra.html">Guias de compra</a><a href="/#achados">Todas as ofertas</a></nav></div></header>
