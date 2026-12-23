@@ -228,7 +228,38 @@ class SocialPublisherTests(unittest.TestCase):
             self.assertEqual(enclosure.attrib["url"], image_url)
             self.assertEqual(enclosure.attrib["type"], "image/jpeg")
 
-    def test_pinterest_daily_batch_fills_200_unique_products_and_is_idempotent(self):
+    def test_pinterest_default_daily_batch_starts_at_40_and_is_idempotent(self):
+        date_key = self.now.date().isoformat()
+        products = [
+            dict(
+                self.product,
+                id=f"shopee-{index}",
+                name=f"Produto de teste {index}",
+                image=f"https://images.example.com/product-{index}.jpg",
+                sales=5000 - index,
+            )
+            for index in range(100)
+        ]
+
+        state = publisher.populate_pinterest_daily_batch(
+            products, {"items": [], "usedProductIds": []}, date_key,
+            priority_product=products[0],
+        )
+        daily_items = [item for item in state["items"] if item["date"] == date_key]
+        self.assertEqual(state["dailyPinLimit"], 40)
+        self.assertEqual(len(daily_items), 40)
+        self.assertEqual(len({item["productId"] for item in daily_items}), 40)
+        self.assertTrue(all(item["link"].startswith("https://vitrinecerteira.com.br/") for item in daily_items))
+
+        retried = publisher.populate_pinterest_daily_batch(
+            products, state, date_key, priority_product=products[0],
+        )
+        retried_daily = [item for item in retried["items"] if item["date"] == date_key]
+        self.assertEqual(len(retried_daily), 40)
+        self.assertEqual(len({item["productId"] for item in retried_daily}), 40)
+        self.assertEqual(len(retried["usedProductIds"]), 40)
+
+    def test_pinterest_daily_batch_can_scale_to_80_120_and_200(self):
         date_key = self.now.date().isoformat()
         products = [
             dict(
@@ -240,25 +271,19 @@ class SocialPublisherTests(unittest.TestCase):
             )
             for index in range(205)
         ]
+        state = {"items": [], "usedProductIds": [], "dailyPinLimit": 80}
+        state = publisher.populate_pinterest_daily_batch(products, state, date_key)
+        self.assertEqual(len([x for x in state["items"] if x["date"] == date_key]), 80)
+        state["dailyPinLimit"] = 120
+        state = publisher.populate_pinterest_daily_batch(products, state, date_key)
+        self.assertEqual(len([x for x in state["items"] if x["date"] == date_key]), 120)
+        state["dailyPinLimit"] = 200
+        state = publisher.populate_pinterest_daily_batch(products, state, date_key)
+        daily = [x for x in state["items"] if x["date"] == date_key]
+        self.assertEqual(len(daily), 200)
+        self.assertEqual(len({x["productId"] for x in daily}), 200)
 
-        state = publisher.populate_pinterest_daily_batch(
-            products, {"items": [], "usedProductIds": []}, date_key,
-            priority_product=products[0],
-        )
-        daily_items = [item for item in state["items"] if item["date"] == date_key]
-        self.assertEqual(len(daily_items), 200)
-        self.assertEqual(len({item["productId"] for item in daily_items}), 200)
-        self.assertTrue(all(item["link"].startswith("https://vitrinecerteira.com.br/") for item in daily_items))
-
-        retried = publisher.populate_pinterest_daily_batch(
-            products, state, date_key, priority_product=products[0],
-        )
-        retried_daily = [item for item in retried["items"] if item["date"] == date_key]
-        self.assertEqual(len(retried_daily), 200)
-        self.assertEqual(len({item["productId"] for item in retried_daily}), 200)
-        self.assertEqual(len(retried["usedProductIds"]), 200)
-
-    def test_pinterest_daily_batch_respects_200_pin_daily_cap(self):
+    def test_pinterest_batch_trims_existing_200_to_40_but_preserves_used_ids(self):
         date_key = self.now.date().isoformat()
         products = [
             dict(
@@ -268,23 +293,33 @@ class SocialPublisherTests(unittest.TestCase):
                 image=f"https://images.example.com/product-{index}.jpg",
                 sales=5000 - index,
             )
-            for index in range(250)
+            for index in range(205)
         ]
         existing = [
             dict(
                 publisher.pinterest_item_from_product(products[index], date_key, products[index]["image"]),
                 productId=products[index]["id"],
             )
-            for index in range(150)
+            for index in range(200)
         ]
         state = publisher.populate_pinterest_daily_batch(
             products,
-            {"items": existing, "usedProductIds": [item["id"] for item in products[:150]]},
+            {"items": existing, "usedProductIds": [item["id"] for item in products[:200]]},
             date_key,
         )
-        daily_items = [item for item in state["items"] if item["date"] == date_key]
-        self.assertEqual(len(daily_items), 200)
-        self.assertEqual(len({item["productId"] for item in daily_items}), 200)
+        daily = [item for item in state["items"] if item["date"] == date_key]
+        self.assertEqual(len(daily), 40)
+        self.assertEqual(len({item["productId"] for item in daily}), 40)
+        self.assertEqual(len(state["usedProductIds"]), 200)
+        self.assertEqual(state["dailyPinCount"], 40)
+
+    def test_pinterest_daily_batch_rejects_unsupported_ramp_limit(self):
+        with self.assertRaisesRegex(ValueError, "Limite diário do Pinterest inválido"):
+            publisher.populate_pinterest_daily_batch(
+                [self.product],
+                {"items": [], "usedProductIds": [], "dailyPinLimit": 60},
+                self.now.date().isoformat(),
+            )
 
     def test_meta_graph_api_version_is_explicit(self):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
