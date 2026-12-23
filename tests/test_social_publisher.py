@@ -326,7 +326,11 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
 
     def test_story_is_reserved_for_the_afternoon_slot(self):
-        manifest = {"slot": "morning", "productId": self.product["id"]}
+        manifest = {
+            "slot": "morning",
+            "productId": self.product["id"],
+            "storyImageUrl": "https://vitrinecerteira.com.br/social-content/generated/story.jpg",
+        }
         with mock.patch.object(publisher, "load_json", return_value=manifest):
             with mock.patch.dict("os.environ", {
                 "META_IG_ACCESS_TOKEN": "test-token",
