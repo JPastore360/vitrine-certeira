@@ -1,6 +1,13 @@
 name: Social - publicacao organica diaria
 
 on:
+  # Disparo controlado por commit especial; o job ignora pushes normais.
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/social-auto-publisher.yml
+
   schedule:
     # America/Sao_Paulo (UTC-3). Cada janela tem retentativas curtas caso o schedule do GitHub atrase ou seja perdido.
     # Retentativas frequentes (a cada 5 min) dentro de cada janela BRT.
@@ -38,6 +45,7 @@ concurrency:
 
 jobs:
   publish:
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -63,7 +71,7 @@ jobs:
 
       - name: Selecionar produto, criar arte e atualizar RSS do Pinterest
         run: |
-          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
+          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && contains(github.event.head_commit.message, '[force-social-morning]') && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Publicar imagem e feed RSS no GitHub Pages
         shell: bash
