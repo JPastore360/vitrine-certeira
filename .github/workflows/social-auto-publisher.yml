@@ -125,6 +125,15 @@ jobs:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
         run: python scripts/social_publisher.py publish-instagram --manifest "$RUNNER_TEMP/social-publish.json"
 
+      - name: Publicar Story diario no Instagram pela API oficial da Meta
+        id: instagram_story_publish
+        if: ${{ steps.meta_credentials.outputs.configured == 'true' }}
+        continue-on-error: true
+        env:
+          META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+        run: python scripts/social_publisher.py publish-instagram-story --manifest "$RUNNER_TEMP/social-publish.json"
+
       - name: Avisar que a publicacao do Instagram esta pendente
         if: ${{ steps.meta_credentials.outputs.configured != 'true' }}
         run: |
@@ -167,7 +176,7 @@ jobs:
           exit 1
 
       - name: Falhar se a Meta nao confirmou a publicacao
-        if: ${{ steps.instagram_publish.outcome == 'failure' }}
+        if: ${{ steps.instagram_publish.outcome == 'failure' || steps.instagram_story_publish.outcome == 'failure' }}
         run: |
-          echo "::error::A API da Meta nao confirmou a publicacao. Verifique o log e o Instagram antes de repetir para evitar duplicidade."
+          echo "::error::A API da Meta nao confirmou a publicacao do feed ou do Story. Verifique o log e o Instagram antes de repetir para evitar duplicidade."
           exit 1
