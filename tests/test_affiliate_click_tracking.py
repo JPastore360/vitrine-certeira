@@ -63,6 +63,13 @@ class UnifiedAffiliateAnalyticsTests(unittest.TestCase):
         self.assertIn("affiliate_click", guide)
         self.assertIn("link_url: link.href", guide)
 
+    def test_catalog_builder_keeps_transparency_pages_linked_and_discoverable(self):
+        source = (ROOT / "scripts" / "build_catalog_pages.py").read_text(encoding="utf-8")
+        self.assertIn("/metodologia-de-curadoria.html", source)
+        self.assertIn("/politica-de-privacidade.html", source)
+        self.assertIn("analytics_tracking_script", source)
+        self.assertIn("for static_path, priority in", source)
+
     def test_individual_product_page_tracks_its_offer_link(self):
         product = {
             "id": "shopee-123",
