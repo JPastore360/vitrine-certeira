@@ -1,10 +1,10 @@
 {
   "date": "2026-12-23",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 6,
+  "remainingTarget": 94,
   "mode": "daily",
-  "added": 6,
+  "added": 7,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -72,16 +72,14 @@
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "ferramentas eletricas",
@@ -107,16 +105,14 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "skincare",
@@ -135,9 +131,8 @@
     {
       "keyword": "serum facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios automotivos",
@@ -163,16 +158,14 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizacao",
@@ -184,9 +177,8 @@
     {
       "keyword": "halteres musculacao",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit academia em casa",
@@ -205,9 +197,8 @@
     {
       "keyword": "barra de porta musculacao",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "tapete yoga",
@@ -226,8 +217,9 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
@@ -274,9 +266,8 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luminaria led",
@@ -288,9 +279,8 @@
     {
       "keyword": "ventilador mesa",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -337,68 +327,77 @@
   ],
   "selected": [
     {
-      "itemId": "20699326253",
-      "name": "Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D'água Visão Noturna - Bivolt",
-      "sales": 1189,
+      "itemId": "58214853079",
+      "name": "Fone De Ouvido Sem Fio M10 TWS Bluetooth 5.3 display Led Touch",
+      "sales": 6133,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 86.95,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "19499495312",
+      "name": "Parafusadeira e Furadeira de Impacto Reversível PFV 238I Vonder com 2 Bateria 20v e Maleta Broca",
+      "sales": 390,
       "ratingStar": 4.9,
-      "commissionRate": 0.07,
-      "growthScore": 99.4,
+      "commissionRate": 0.12,
+      "growthScore": 82.04,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "20597474892",
+      "name": "Caixa de som Bluetooth Portátil FM Usb Sd",
+      "sales": 879,
+      "ratingStar": 4.8,
+      "commissionRate": 0.06,
+      "growthScore": 79.06,
       "category": "Tecnologia"
     },
     {
-      "itemId": "22493962597",
-      "name": "Drone com câmera | Mini Drone Pro WIFI FPV Com Câmera RC Toy 4K Quadcopter Dobrável Em Ângulo HD",
-      "sales": 1056,
+      "itemId": "22798671498",
+      "name": "kit Parafusadeira furadeira 48 Pçs a Bateria Carregador Usb (Dupla posição) C/Caixa de ferramentas",
+      "sales": 1205,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "growthScore": 89.31,
-      "category": "Tecnologia"
+      "growthScore": 77.29,
+      "category": "Ferramentas"
     },
     {
-      "itemId": "58203507628",
-      "name": "Kit Completo Treino em Casa - Elásticos Extensor Dedos Mini Band Corda HandGrip + Brinde",
-      "sales": 210,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "growthScore": 85.37,
-      "category": "Academia & Fitness"
+      "itemId": "58200346289",
+      "name": "3-30 Peças Para Aço Inoxidável Cobre Ferro Alumínio Haste De Solda De Baixa Temperatura Reparo Kit De Agente Fusível",
+      "sales": 1324,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 76.09,
+      "category": "Ferramentas"
     },
     {
-      "itemId": "18768570659",
-      "name": "Kit Mobilador Celular Gamer Headset + Teclado + Mouse e Hub USB | Tipo C ou V8",
-      "sales": 231,
+      "itemId": "58216010292",
+      "name": "Fone De Ouvido Headset Gamer Bluetooth 5.4 RGB Sem Fio Wireless Com Microfone Adaptador USB Para PC NFB-151",
+      "sales": 656,
       "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "growthScore": 77.53,
+      "growthScore": 73.46,
       "category": "Games"
     },
     {
-      "itemId": "57809490467",
-      "name": "Adaptador Leitor Cartão De Memória USB Micro SD TF SD M2 4 Em 1 Alta Velocidade - Envio Imediato",
-      "sales": 194,
+      "itemId": "58216358054",
+      "name": "Fone Bluetooth Q18mini Mini para Dormir Sem Fio TWS Gamer Baixa Latência Bateria 18H",
+      "sales": 102,
       "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 76.18,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "29494050592",
-      "name": "Kit 5 Banda Faixa Elástica de Resistência Band para Treino Yoga Pilates Treino Academia Musculação",
-      "sales": 177,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 75.47,
-      "category": "Academia & Fitness"
+      "commissionRate": 0.09,
+      "growthScore": 69.28,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 2011,
-    "not_enough_sales": 249,
-    "rating_below_4_5_or_missing": 34
+    "duplicate": 1616,
+    "not_enough_sales": 155,
+    "rating_below_4_5_or_missing": 22
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 1,
-  "candidatePool": 6,
+  "searchErrors": 11,
+  "candidatePool": 7,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -407,5 +406,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-23T00:43:58.324017-03:00"
+  "updatedAt": "2026-12-23T13:19:40.429462-03:00"
 }
