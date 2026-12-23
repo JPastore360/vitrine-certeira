@@ -325,6 +325,83 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
 
+    def test_story_is_reserved_for_the_afternoon_slot(self):
+        manifest = {"slot": "morning", "productId": self.product["id"]}
+        with mock.patch.object(publisher, "load_json", return_value=manifest):
+            with mock.patch.dict("os.environ", {
+                "META_IG_ACCESS_TOKEN": "test-token",
+                "META_IG_USER_ID": "17841400090948840",
+            }):
+                with mock.patch.object(publisher, "graph_api_request") as graph_request:
+                    result = publisher.publish_instagram_story(Path("unused-manifest.json"))
+        self.assertEqual(result, 0)
+        graph_request.assert_not_called()
+
+    def test_story_publishes_once_and_records_meta_confirmation(self):
+        date_key = self.now.date().isoformat()
+        state = {
+            "published": [{
+                "date": date_key,
+                "slot": "afternoon",
+                "productId": self.product["id"],
+                "channels": {},
+            }],
+            "lastRun": None,
+        }
+        manifest = {
+            "date": date_key,
+            "slot": "afternoon",
+            "productId": self.product["id"],
+            "storyImageUrl": "https://vitrinecerteira.com.br/social-content/generated/story.jpg",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            state_path = Path(tmp) / "social-state.json"
+            manifest_path = Path(tmp) / "manifest.json"
+            with mock.patch.object(publisher, "STATE_PATH", state_path):
+                publisher.save_state(state)
+                publisher.save_json(manifest_path, manifest)
+                with mock.patch.dict("os.environ", {
+                    "META_IG_ACCESS_TOKEN": "test-token",
+                    "META_IG_USER_ID": "17841400090948840",
+                }):
+                    with mock.patch.object(publisher, "verify_instagram_asset") as verify:
+                        with mock.patch.object(
+                            publisher,
+                            "graph_api_request",
+                            side_effect=[{"id": "story-container-1"}, {"id": "story-media-1"}],
+                        ) as graph_request:
+                            with mock.patch.object(publisher, "wait_for_container") as wait:
+                                result = publisher.publish_instagram_story(manifest_path)
+                                self.assertEqual(result, 0)
+                                verify.assert_called_once_with("17841400090948840", "test-token")
+                                wait.assert_called_once_with("story-container-1", "test-token")
+                                graph_request.assert_any_call(
+                                    "POST",
+                                    "17841400090948840/media",
+                                    "test-token",
+                                    {
+                                        "media_type": "STORIES",
+                                        "image_url": manifest["storyImageUrl"],
+                                    },
+                                )
+                                graph_request.assert_any_call(
+                                    "POST",
+                                    "17841400090948840/media_publish",
+                                    "test-token",
+                                    {"creation_id": "story-container-1"},
+                                )
+                                self.assertEqual(graph_request.call_count, 2)
+
+                                saved = publisher.load_state()
+                                story = saved["published"][0]["channels"]["instagramStory"]
+                                self.assertEqual(story["status"], "published")
+                                self.assertEqual(story["mediaId"], "story-media-1")
+
+                                # A retry after confirmation must never publish the same Story again.
+                                result = publisher.publish_instagram_story(manifest_path)
+                                self.assertEqual(result, 0)
+                                self.assertEqual(graph_request.call_count, 2)
+
     def test_unified_login_verifies_assigned_instagram_asset(self):
         with mock.patch.object(
             publisher,
