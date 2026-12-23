@@ -38,7 +38,8 @@ MAX_FEED_AGE_HOURS = 36
 SLOT_ORDER = ("morning", "afternoon", "evening")
 SLOT_LABELS = {"morning": "Manhã", "afternoon": "Tarde", "evening": "Noite"}
 REUSE_AFTER_DAYS = 21
-PINTEREST_RSS_ITEMS = 10
+PINTEREST_DAILY_PIN_LIMIT = 200
+PINTEREST_RSS_ITEMS = 1000  # buffer para filas do Pinterest (até 200 Pins/dia)
 META_GRAPH_VERSION = "v27.0"
 META_GRAPH_BASE = f"https://graph.facebook.com/{META_GRAPH_VERSION}"
 EXPECTED_INSTAGRAM_USERNAME = "juliopastoreoficial"
@@ -532,6 +533,74 @@ def pinterest_item_from_product(product: dict, date_key: str, image_url: str) ->
     }
 
 
+def populate_pinterest_daily_batch(
+    products: list[dict],
+    pinterest_state: dict,
+    date_key: str,
+    priority_product: dict | None = None,
+) -> dict:
+    """Add up to Pinterest's official 200/day RSS limit, without reusing product IDs."""
+    items = pinterest_state.get("items", [])
+    if not isinstance(items, list):
+        items = []
+
+    used_ids = {
+        str(product_id)
+        for product_id in pinterest_state.get("usedProductIds", [])
+        if str(product_id).strip()
+    }
+    # Migrate existing items: product IDs are kept in state, never in the public RSS.
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        product_id = str(item.get("productId") or "").strip()
+        if not product_id:
+            guid_parts = str(item.get("guid") or "").split("-", 5)
+            if len(guid_parts) == 6:
+                product_id = guid_parts[5]
+        if product_id:
+            used_ids.add(product_id)
+
+    daily_count = sum(
+        1 for item in items
+        if isinstance(item, dict) and str(item.get("date")) == date_key
+    )
+
+    candidates = []
+    if isinstance(priority_product, dict):
+        candidates.append(priority_product)
+    candidates.extend(
+        sorted(
+            (item for item in products if isinstance(item, dict)),
+            key=product_score,
+            reverse=True,
+        )
+    )
+
+    for product in candidates:
+        if daily_count >= PINTEREST_DAILY_PIN_LIMIT:
+            break
+        if not product_is_publishable(product):
+            continue
+        product_id = str(product.get("id") or "").strip()
+        if not product_id or product_id in used_ids:
+            continue
+
+        pin = pinterest_item_from_product(product, date_key, str(product["image"]))
+        pin["productId"] = product_id
+        items.append(pin)
+        used_ids.add(product_id)
+        daily_count += 1
+
+    pinterest_state["items"] = sorted(
+        items,
+        key=lambda item: (str(item.get("date", "")), str(item.get("guid", ""))),
+    )[-PINTEREST_RSS_ITEMS:]
+    pinterest_state["usedProductIds"] = sorted(used_ids)
+    pinterest_state["lastUpdated"] = datetime.now(ZoneInfo(TIMEZONE)).isoformat()
+    return pinterest_state
+
+
 def write_pinterest_rss(items: list[dict], destination: Path = PINTEREST_RSS_PATH) -> None:
     ET.register_namespace("media", "http://search.yahoo.com/mrss/")
     rss = ET.Element("rss", {"version": "2.0"})
@@ -612,16 +681,15 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
         existing_entry["productId"] = str(product["id"])
     save_state(state)
 
-    pinterest_state = load_json(PINTEREST_STATE_PATH, {"items": []})
-    pinterest_item = pinterest_item_from_product(product, date_key, image_url)
-    items = pinterest_state.get("items", [])
-    if not any(item.get("guid") == pinterest_item["guid"] for item in items):
-        items.append(pinterest_item)
-    items = sorted(items, key=lambda item: (str(item.get("date", "")), str(item.get("guid", ""))))[-PINTEREST_RSS_ITEMS:]
-    pinterest_state["items"] = items
-    pinterest_state["lastUpdated"] = now.isoformat()
+    pinterest_state = load_json(PINTEREST_STATE_PATH, {"items": [], "usedProductIds": []})
+    pinterest_state = populate_pinterest_daily_batch(
+        feed.get("products", []),
+        pinterest_state,
+        date_key,
+        priority_product=product,
+    )
     save_json(PINTEREST_STATE_PATH, pinterest_state)
-    write_pinterest_rss(items)
+    write_pinterest_rss(pinterest_state["items"])
 
     # The permanent link-in-bio page contains all unique offers selected today.
     products_by_id = {str(item.get("id")): item for item in feed.get("products", []) if isinstance(item, dict)}
