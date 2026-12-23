@@ -625,6 +625,18 @@ def populate_pinterest_daily_batch(
 
     today_items.sort(key=current_item_score)
     today_items = today_items[:daily_limit]
+    # Refresh links for today's existing RSS items as well as newly added items.
+    # Older records may still carry category URLs from the previous strategy.
+    for item in today_items:
+        product_id = str(item.get("productId") or "").strip()
+        if not product_id:
+            guid_parts = str(item.get("guid") or "").split("-", 5)
+            if len(guid_parts) == 6:
+                product_id = guid_parts[5]
+        product = products_by_id.get(product_id)
+        if product and product_is_publishable(product):
+            item["productId"] = product_id
+            item["link"] = pinterest_landing_url(product)
     items = historical_items + today_items
     daily_count = len(today_items)
 
