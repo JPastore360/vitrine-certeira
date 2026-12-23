@@ -45,6 +45,21 @@ def classify(title):
     return "outros"
 
 
+def is_allowed_landing_url(value):
+    try:
+        parsed = urlparse(value)
+        return (
+            parsed.scheme == "https"
+            and parsed.hostname is not None
+            and parsed.hostname.lower() in {"vitrinecerteira.com.br", "www.vitrinecerteira.com.br"}
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.port in (None, 443)
+        )
+    except ValueError:
+        return False
+
+
 def read_offers():
     response = requests.get(RSS_URL, timeout=20, headers={"User-Agent": "RadarCerteiro/1.0"})
     response.raise_for_status()
@@ -57,8 +72,8 @@ def read_offers():
         description = (item.findtext("description") or "").strip()
         if not link:
             continue
-        parsed = urlparse(link)
-        if parsed.scheme != "https" or parsed.netloc.lower() not in {"vitrinecerteira.com.br", "www.vitrinecerteira.com.br"}:
+        if not is_allowed_landing_url(link):
+            log.warning("Oferta ignorada por URL fora do domínio permitido: %s", link)
             continue
         offers.append({"guid": guid, "title": title, "link": link, "description": re.sub(r"<[^>]+>", " ", description).strip(), "category": classify(title)})
     return offers
@@ -98,8 +113,13 @@ async def category_callback(update: Update, context: ContextTypes.DEFAULT_TYPE):
     query = update.callback_query
     await query.answer()
     selected = context.user_data.setdefault("selected_categories", set())
+    if not query.data:
+        return
     if query.data.startswith("cat:"):
         key = query.data.split(":", 1)[1]
+        if key not in CATEGORIES:
+            await query.answer("Categoria inválida.", show_alert=True)
+            return
         if key in selected:
             selected.remove(key)
         else:
