@@ -73,13 +73,16 @@ jobs:
         run: |
           python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
-      - name: Publicar imagem e feed RSS no GitHub Pages
+      - name: Gerar páginas individuais dos produtos agendados no Pinterest
+        run: python scripts/generate_top_product_pages.py
+
+      - name: Publicar imagem, páginas individuais e feed RSS no GitHub Pages
         shell: bash
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add social-content/generated/ pinterest-rss.xml vitrine/ data/pinterest-rss-state.json data/social-publisher-state.json
+          git add social-content/generated/ pinterest-rss.xml vitrine/ produtos/ sitemap.xml data/pinterest-rss-state.json data/social-publisher-state.json
           if git diff --cached --quiet; then
             echo "Nenhuma alteracao nova de conteudo social."
             exit 0
