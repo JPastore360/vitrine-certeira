@@ -132,6 +132,22 @@ def main() -> None:
         url = f"{BASE}/produtos/{slug}/"
         urls.append(url)
         cards.append(f'<article><a href="/produtos/{slug}/"><img src="{esc(p["image"])}" alt="{esc(p["name"])}" loading="lazy"><h2>{esc(p["name"])}</h2></a><p>{int(float(p.get("sales") or 0)):,} vendas informadas • ★ {float(p.get("ratingStar") or 0):.1f}/5</p><a class="button" href="/produtos/{slug}/">Ver análise e oferta</a></article>')
+
+    # Older product pages may still be in the sitemap; retrofit the same click event
+    # without inventing product IDs or removing URLs/redirect targets.
+    for existing_page in OUT.glob("*/index.html"):
+        page_html = existing_page.read_text(encoding="utf-8")
+        if "G-ZRZ9ZCZJEH" in page_html and "affiliate_click" in page_html:
+            continue
+        if "</head>" not in page_html:
+            raise RuntimeError(f"Página individual sem fechamento head: {existing_page}")
+        page_html = page_html.replace(
+            "</head>",
+            analytics_tracking_script("product_page") + "\\n</head>",
+            1,
+        )
+        existing_page.write_text(page_html, encoding="utf-8")
+
     index = f'''<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow"><meta name="description" content="Produtos selecionados pela Vitrine Certeira com base em vendas, avaliações, preço, imagem e link de afiliado."><link rel="canonical" href="{BASE}/produtos/"><title>Produtos selecionados | Vitrine Certeira</title><style>body{{margin:0;background:#0d0d0f;color:#f5f5f6;font:16px/1.5 system-ui}}main{{max-width:1180px;margin:auto;padding:30px 18px}}a{{color:inherit;text-decoration:none}}h1{{font-size:36px}}p{{color:#aaa}}.grid{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}article{{background:#19191d;border:1px solid #303037;border-radius:16px;padding:14px}}img{{width:100%;height:190px;object-fit:contain;background:#111;border-radius:10px}}h2{{font-size:16px;line-height:1.4}}.button{{display:block;background:#ff921f;color:#171717;text-align:center;padding:10px;border-radius:10px;font-weight:800}}@media(max-width:800px){{.grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}@media(max-width:420px){{.grid{{grid-template-columns:1fr}}}}</style></head><body><main><a href="/">← Vitrine Certeira</a><h1>Produtos selecionados</h1><p>Seleção atualizada com critérios de vendas, avaliação, comissão, imagem e link de afiliado. Confira os detalhes e as condições diretamente na loja.</p><div class="grid">{''.join(cards)}</div></main></body></html>'''
     (OUT / "index.html").write_text(index, encoding="utf-8")
     tree = ET.parse(SITEMAP)
