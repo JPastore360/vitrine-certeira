@@ -297,4 +297,16 @@
     <lastmod>2026-12-22</lastmod>
     <priority>0.65</priority>
   </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/metodologia-de-curadoria.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://vitrinecerteira.com.br/politica-de-privacidade.html</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.40</priority>
+  </url>
 </urlset>
