@@ -3,7 +3,7 @@
 ## Arquitetura sem assinatura paga de agendamento
 
 - Instagram: publicação direta pela Instagram Platform / Meta Graph API, usando API do Instagram com Login Unificado e token de usuário do sistema empresarial. A legenda direciona para o link clicável do perfil (bio), porque URLs comuns em legendas do feed não são links clicáveis.
-- Pinterest: feed RSS 2.0 hospedado no domínio da Vitrine Certeira. A conta Pinterest Business importa automaticamente até 200 Pins por dia, conforme o limite documentado do RSS, usando produtos únicos aprovados e histórico para evitar republicações.
+- Pinterest: feed RSS 2.0 hospedado no domínio da Vitrine Certeira. A rotina começa com 40 novos Pins por dia e pode subir progressivamente para 80, 120 e 200 apenas após revisão dos indicadores, saúde do feed e ausência de erros/duplicações. O histórico de IDs impede republicações.
 - Automação: GitHub Actions, três janelas diárias no fuso America/Sao_Paulo: 10h30, 15h30 e 19h00. Esses horários são janelas iniciais de teste, não uma promessa de vendas.
 - Não usa a API paga do Metricool e não compra anúncios.
 
