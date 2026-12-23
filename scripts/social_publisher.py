@@ -39,7 +39,9 @@ SLOT_ORDER = ("morning", "afternoon", "evening")
 SLOT_LABELS = {"morning": "Manhã", "afternoon": "Tarde", "evening": "Noite"}
 REUSE_AFTER_DAYS = 21
 PINTEREST_DAILY_PIN_LIMIT = 200
-PINTEREST_RSS_ITEMS = 1000  # buffer para filas do Pinterest (até 200 Pins/dia)
+PINTEREST_INITIAL_DAILY_PIN_LIMIT = 40
+PINTEREST_ALLOWED_DAILY_PIN_LIMITS = (40, 80, 120, 200)
+PINTEREST_RSS_ITEMS = 1000  # histórico suficiente para a fila RSS do Pinterest
 META_GRAPH_VERSION = "v27.0"
 META_GRAPH_BASE = f"https://graph.facebook.com/{META_GRAPH_VERSION}"
 EXPECTED_INSTAGRAM_USERNAME = "juliopastoreoficial"
@@ -539,10 +541,23 @@ def populate_pinterest_daily_batch(
     date_key: str,
     priority_product: dict | None = None,
 ) -> dict:
-    """Add up to Pinterest's official 200/day RSS limit, without reusing product IDs."""
+    """Add a staged daily Pinterest batch, keeping product IDs unique across days."""
     items = pinterest_state.get("items", [])
     if not isinstance(items, list):
         items = []
+
+    daily_limit = int(
+        pinterest_state.get("dailyPinLimit", PINTEREST_INITIAL_DAILY_PIN_LIMIT)
+    )
+    if daily_limit not in PINTEREST_ALLOWED_DAILY_PIN_LIMITS:
+        raise ValueError(
+            "Limite diário do Pinterest inválido. Use 40, 80, 120 ou 200 Pins."
+        )
+
+    pinterest_state.setdefault("dailyPinLimit", PINTEREST_INITIAL_DAILY_PIN_LIMIT)
+    pinterest_state.setdefault("rampStartDate", date_key)
+    pinterest_state.setdefault("rampStageStartedDate", date_key)
+    pinterest_state.setdefault("rampStage", f"{daily_limit}_pins_per_day")
 
     used_ids = {
         str(product_id)
@@ -561,10 +576,40 @@ def populate_pinterest_daily_batch(
         if product_id:
             used_ids.add(product_id)
 
-    daily_count = sum(
-        1 for item in items
+    products_by_id = {
+        str(product.get("id")): product
+        for product in products
+        if isinstance(product, dict) and product.get("id")
+    }
+    priority_id = str(priority_product.get("id")) if isinstance(priority_product, dict) else ""
+
+    # Enforce the active daily cap even when an earlier feed already contains
+    # more Pins for the current date. Keep the strongest products first.
+    historical_items = [
+        item for item in items
+        if isinstance(item, dict) and str(item.get("date")) != date_key
+    ]
+    today_items = [
+        item for item in items
         if isinstance(item, dict) and str(item.get("date")) == date_key
-    )
+    ]
+
+    def current_item_score(item: dict) -> tuple[int, float, str]:
+        product_id = str(item.get("productId") or "")
+        if not product_id:
+            guid_parts = str(item.get("guid") or "").split("-", 5)
+            product_id = guid_parts[5] if len(guid_parts) == 6 else ""
+        product = products_by_id.get(product_id, {})
+        return (
+            0 if product_id == priority_id and priority_id else 1,
+            -product_score(product) if product else 0.0,
+            str(item.get("guid") or ""),
+        )
+
+    today_items.sort(key=current_item_score)
+    today_items = today_items[:daily_limit]
+    items = historical_items + today_items
+    daily_count = len(today_items)
 
     candidates = []
     if isinstance(priority_product, dict):
@@ -578,7 +623,7 @@ def populate_pinterest_daily_batch(
     )
 
     for product in candidates:
-        if daily_count >= PINTEREST_DAILY_PIN_LIMIT:
+        if daily_count >= daily_limit:
             break
         if not product_is_publishable(product):
             continue
@@ -592,11 +637,18 @@ def populate_pinterest_daily_batch(
         used_ids.add(product_id)
         daily_count += 1
 
-    pinterest_state["items"] = sorted(
-        items,
-        key=lambda item: (str(item.get("date", "")), str(item.get("guid", ""))),
-    )[-PINTEREST_RSS_ITEMS:]
+    def rss_order(item: dict) -> tuple[str, float, str]:
+        product_id = str(item.get("productId") or "")
+        product = products_by_id.get(product_id, {})
+        return (
+            str(item.get("date", "")),
+            -product_score(product) if product else 0.0,
+            str(item.get("guid", "")),
+        )
+
+    pinterest_state["items"] = sorted(items, key=rss_order)[-PINTEREST_RSS_ITEMS:]
     pinterest_state["usedProductIds"] = sorted(used_ids)
+    pinterest_state["dailyPinCount"] = daily_count
     pinterest_state["lastUpdated"] = datetime.now(ZoneInfo(TIMEZONE)).isoformat()
     return pinterest_state
 
