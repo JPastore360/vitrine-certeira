@@ -23,6 +23,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
+from analytics_tracking import analytics_tracking_script
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATH = ROOT / "data" / "shopee-products.json"
@@ -425,7 +426,7 @@ def build_daily_offer_page(products: list[dict] | dict, destination: Path = DAIL
         if not safe_http_url(product.get("image")) or not safe_http_url(product.get("affiliateUrl")):
             raise ValueError(f"Oferta {product.get('id')} sem imagem ou link afiliado HTTPS.")
         page_cards.append(f"""
-      <article class="offer-card">
+      <article class="offer-card" data-vc-product-id="{html.escape(str(product.get('itemId') or product.get('id') or ''), quote=True)}" data-vc-product-name="{product_title}" data-vc-product-category="{html.escape(str(product.get('category') or ''), quote=True)}" data-vc-product-sales="{sales}" data-vc-product-rating="{rating:.1f}">
         <div class="offer-topline"><span>OFERTA {index:02d}</span><span>{html.escape(slot_label.upper())}</span></div>
         <h2>{product_title}</h2>
         <img class="product-image" src="{image_url}" alt="{product_alt}" loading="lazy">
@@ -454,6 +455,7 @@ def build_daily_offer_page(products: list[dict] | dict, destination: Path = DAIL
   <meta property="og:image" content="{html.escape(str(primary.get('image') or ''), quote=True)}">
   <meta property="og:url" content="{canonical}">
   <meta name="theme-color" content="#111111">
+  {analytics_tracking_script("social_landing")}
   <style>
     :root {{ color-scheme: dark; font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }}
     * {{ box-sizing: border-box; }}
