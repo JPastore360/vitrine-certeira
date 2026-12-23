@@ -688,6 +688,13 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
         date_key,
         priority_product=product,
     )
+    pinterest_item = next(
+        (
+            item for item in pinterest_state["items"]
+            if item.get("guid") == f"vitrine-certeira-{date_key}-{product['id']}"
+        ),
+        pinterest_item_from_product(product, date_key, image_url),
+    )
     save_json(PINTEREST_STATE_PATH, pinterest_state)
     write_pinterest_rss(pinterest_state["items"])
 
