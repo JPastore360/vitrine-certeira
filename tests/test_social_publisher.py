@@ -264,6 +264,27 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertEqual(len({item["productId"] for item in retried_daily}), 40)
         self.assertEqual(len(retried["usedProductIds"]), 40)
 
+    def test_pinterest_daily_batch_refreshes_existing_category_links_to_product_pages(self):
+        date_key = self.now.date().isoformat()
+        existing = {
+            "guid": f"vitrine-certeira-{date_key}-{self.product['id']}",
+            "date": date_key,
+            "title": self.product["name"],
+            "description": "Existing pin",
+            "link": "https://vitrinecerteira.com.br/casa-utilidades.html?utm_source=pinterest",
+            "image": self.product["image"],
+            "productId": self.product["id"],
+        }
+        state = publisher.populate_pinterest_daily_batch(
+            [self.product],
+            {"items": [existing], "usedProductIds": [self.product["id"]]},
+            date_key,
+        )
+        refreshed = state["items"][0]["link"]
+        self.assertIn("/produtos/organizador-multiuso-para-cozinha-shopee-123/", refreshed)
+        self.assertIn("utm_source=pinterest", refreshed)
+        self.assertNotIn("/casa-utilidades.html", refreshed)
+
     def test_pinterest_daily_batch_can_scale_to_80_120_and_200(self):
         date_key = self.now.date().isoformat()
         products = [
