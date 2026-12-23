@@ -23,7 +23,11 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from analytics_tracking import analytics_tracking_script
+
+try:
+    from .analytics_tracking import analytics_tracking_script
+except ImportError:  # Support direct execution as `python scripts/social_publisher.py`.
+    from analytics_tracking import analytics_tracking_script
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATH = ROOT / "data" / "shopee-products.json"
