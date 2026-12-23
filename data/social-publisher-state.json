@@ -13,6 +13,13 @@
         }
       },
       "slot": "afternoon"
+    },
+    {
+      "date": "2026-12-22",
+      "slot": "evening",
+      "productId": "shopee-25293647491",
+      "preparedAt": "2026-12-22T22:54:15.836127-03:00",
+      "channels": {}
     }
   ],
   "lastRun": null
