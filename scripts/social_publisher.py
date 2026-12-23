@@ -15,6 +15,7 @@ import math
 import os
 import re
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -512,8 +513,17 @@ def build_daily_offer_page(products: list[dict] | dict, destination: Path = DAIL
     destination.write_text(page, encoding="utf-8")
 
 
+def pinterest_product_slug(product: dict) -> str:
+    name = unicodedata.normalize("NFKD", str(product.get("name") or ""))
+    name = name.encode("ascii", "ignore").decode()
+    name = re.sub(r"[^a-zA-Z0-9]+", "-", name.lower()).strip("-")
+    name = name[:72].strip("-") or "produto"
+    product_id = re.sub(r"[^a-zA-Z0-9]+", "-", str(product.get("itemId") or product.get("id") or ""))
+    product_id = product_id[-18:].strip("-") or "item"
+    return f"{name}-{product_id}"
+
+
 def pinterest_landing_url(product: dict) -> str:
-    page = CATEGORY_LANDING_PAGES.get(str(product.get("category") or ""), "index.html")
     content_id = urllib.parse.quote(str(product.get("id") or "achado"), safe="")
     query = urllib.parse.urlencode({
         "utm_source": "pinterest",
@@ -521,7 +531,7 @@ def pinterest_landing_url(product: dict) -> str:
         "utm_campaign": "achado_do_dia",
         "utm_content": content_id,
     })
-    return f"{SITE_BASE}/{page}?{query}"
+    return f"{SITE_BASE}/produtos/{pinterest_product_slug(product)}/?{query}"
 
 
 def pinterest_item_from_product(product: dict, date_key: str, image_url: str) -> dict:
