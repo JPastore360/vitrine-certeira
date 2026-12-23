@@ -1,10 +1,10 @@
 {
   "date": "2026-12-23",
-  "target": 100,
-  "alreadyAddedToday": 6,
-  "remainingTarget": 94,
+  "target": 200,
+  "alreadyAddedToday": 13,
+  "remainingTarget": 187,
   "mode": "daily",
-  "added": 7,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -65,21 +65,22 @@
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
+    },
+    {
+      "keyword": "air fryer",
+      "category": "Casa & Cozinha",
       "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
-      "keyword": "air fryer",
-      "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
-    },
-    {
       "keyword": "limpeza",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "ferramentas eletricas",
@@ -111,8 +112,9 @@
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "skincare",
@@ -131,8 +133,9 @@
     {
       "keyword": "serum facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios automotivos",
@@ -151,9 +154,8 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "irrigacao jardim",
@@ -170,9 +172,8 @@
     {
       "keyword": "organizacao",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "halteres musculacao",
@@ -183,9 +184,8 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "elastico faixa treino",
@@ -197,8 +197,9 @@
     {
       "keyword": "barra de porta musculacao",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "tapete yoga",
@@ -217,9 +218,8 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
@@ -231,9 +231,8 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios fitness",
@@ -266,21 +265,22 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
-    },
-    {
-      "keyword": "luminaria led",
-      "category": "Casa & Cozinha",
       "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
-      "keyword": "ventilador mesa",
+      "keyword": "luminaria led",
       "category": "Casa & Cozinha",
       "status": "error",
       "error": "Shopee GraphQL: error [10000]: System Error"
+    },
+    {
+      "keyword": "ventilador mesa",
+      "category": "Casa & Cozinha",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -292,9 +292,8 @@
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume masculino",
@@ -327,77 +326,23 @@
   ],
   "selected": [
     {
-      "itemId": "58214853079",
-      "name": "Fone De Ouvido Sem Fio M10 TWS Bluetooth 5.3 display Led Touch",
-      "sales": 6133,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 86.95,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "19499495312",
-      "name": "Parafusadeira e Furadeira de Impacto Reversível PFV 238I Vonder com 2 Bateria 20v e Maleta Broca",
-      "sales": 390,
+      "itemId": "23098930853",
+      "name": "Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante",
+      "sales": 739,
       "ratingStar": 4.9,
-      "commissionRate": 0.12,
-      "growthScore": 82.04,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "20597474892",
-      "name": "Caixa de som Bluetooth Portátil FM Usb Sd",
-      "sales": 879,
-      "ratingStar": 4.8,
-      "commissionRate": 0.06,
-      "growthScore": 79.06,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22798671498",
-      "name": "kit Parafusadeira furadeira 48 Pçs a Bateria Carregador Usb (Dupla posição) C/Caixa de ferramentas",
-      "sales": 1205,
-      "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "growthScore": 77.29,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58200346289",
-      "name": "3-30 Peças Para Aço Inoxidável Cobre Ferro Alumínio Haste De Solda De Baixa Temperatura Reparo Kit De Agente Fusível",
-      "sales": 1324,
-      "ratingStar": 4.5,
-      "commissionRate": 0.03,
-      "growthScore": 76.09,
-      "category": "Ferramentas"
-    },
-    {
-      "itemId": "58216010292",
-      "name": "Fone De Ouvido Headset Gamer Bluetooth 5.4 RGB Sem Fio Wireless Com Microfone Adaptador USB Para PC NFB-151",
-      "sales": 656,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 73.46,
-      "category": "Games"
-    },
-    {
-      "itemId": "58216358054",
-      "name": "Fone Bluetooth Q18mini Mini para Dormir Sem Fio TWS Gamer Baixa Latência Bateria 18H",
-      "sales": 102,
-      "ratingStar": 4.8,
-      "commissionRate": 0.09,
-      "growthScore": 69.28,
-      "category": "Games"
+      "growthScore": 99.4,
+      "category": "Casa & Cozinha"
     }
   ],
   "rejected": {
-    "duplicate": 1616,
-    "not_enough_sales": 155,
-    "rating_below_4_5_or_missing": 22
+    "duplicate": 1590,
+    "not_enough_sales": 127,
+    "rating_below_4_5_or_missing": 32
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 11,
-  "candidatePool": 7,
+  "searchErrors": 12,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -406,5 +351,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-23T13:19:40.429462-03:00"
+  "updatedAt": "2026-12-23T14:04:05.458846-03:00"
 }
