@@ -36,7 +36,7 @@ jobs:
               text = page.read_text(encoding="utf-8")
               assert "<title>" in text and 'rel="canonical"' in text and 'rel="nofollow sponsored noopener"' in text
               assert "G-ZRZ9ZCZJEH" in text and "affiliate_click" in text
-              assert 'data-vc-product-id="' in text
+              assert '<article class="panel"' in text
           ET.parse("sitemap.xml")
           print(f"Validação concluída: {len(pages)} páginas.")
           PY
