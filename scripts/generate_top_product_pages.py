@@ -125,11 +125,17 @@ def main() -> None:
 
     pinterest_state = json.loads(PINTEREST_STATE.read_text(encoding="utf-8")) if PINTEREST_STATE.exists() else {}
     today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
-    scheduled_ids = {
-        str(item.get("productId") or "")
-        for item in pinterest_state.get("items", [])
-        if isinstance(item, dict) and str(item.get("date") or "") == today
-    }
+    scheduled_ids = set()
+    for item in pinterest_state.get("items", []):
+        if not isinstance(item, dict) or str(item.get("date") or "") != today:
+            continue
+        product_id = str(item.get("productId") or "").strip()
+        if not product_id:
+            guid_parts = str(item.get("guid") or "").split("-", 5)
+            if len(guid_parts) == 6:
+                product_id = guid_parts[5]
+        if product_id:
+            scheduled_ids.add(product_id)
     products_by_id = {str(p.get("id") or ""): p for p in feed.get("products", []) if isinstance(p, dict)}
     for product_id in sorted(scheduled_ids):
         p = products_by_id.get(product_id)
