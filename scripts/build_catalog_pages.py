@@ -14,6 +14,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 from product_taxonomy import classify_product_category
+from analytics_tracking import analytics_tracking_script
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_FILE = ROOT / "data" / "shopee-products.json"
@@ -539,11 +540,7 @@ header{{border-bottom:1px solid var(--border);background:#101012}}.nav{{min-heig
 @media(max-width:820px){{.products{{grid-template-columns:repeat(2,minmax(0,1fr))}}.product-photo{{height:190px}}}}
 @media(max-width:500px){{.wrap{{width:min(100% - 24px,1180px)}}.nav{{align-items:flex-start;flex-direction:column;padding:13px 0}}.navlinks{{gap:12px;font-size:13px}}.products{{gap:10px}}.product-photo{{height:145px;padding:7px}}.product-body{{padding:11px}}.product-body h2{{font-size:14px}}.product-description{{font-size:12px}}.product-price{{font-size:15px}}.product-button{{font-size:11px;padding:9px}}.faq{{grid-template-columns:1fr}}}}
 </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
-<script>
-window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag('js',new Date());gtag('config','G-ZRZ9ZCZJEH');
-document.addEventListener('click',function(event){{const link=event.target.closest('a[rel~="sponsored"]');if(!link||typeof gtag!=='function')return;const card=link.closest('.product-card,.card');gtag('event','affiliate_click',{{product_name:card?.querySelector('h2,h3')?.textContent?.trim()||'',product_category:card?.querySelector('.product-category,.catlabel')?.textContent?.trim()||'',link_url:link.href,page_path:location.pathname,transport_type:'beacon'}});}});
-</script>
+{analytics_tracking_script("guide")}
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">VITRINE <b>CERTEIRA</b></a><nav class="navlinks"><a href="/">Início</a><a href="/categorias.html">Categorias</a><a href="/#guias-comparativos">Guias de compra</a><a href="/#achados">Ofertas</a></nav></div></header>
@@ -619,36 +616,7 @@ header{{border-bottom:1px solid var(--border);background:#101012}}.nav{{min-heig
 @media(max-width:820px){{.products{{grid-template-columns:repeat(2,minmax(0,1fr))}}.product-photo{{height:190px}}}}
 @media(max-width:500px){{.wrap{{width:min(100% - 24px,1180px)}}.nav{{align-items:flex-start;flex-direction:column;padding:13px 0}}.navlinks{{gap:12px;font-size:13px}}.products{{gap:10px}}.product-photo{{height:145px;padding:7px}}.product-body{{padding:11px}}.product-body h2{{font-size:14px}}.product-description{{font-size:12px}}.product-price{{font-size:15px}}.product-button{{font-size:11px;padding:9px}}.countline{{align-items:flex-start;flex-direction:column}}}}
 </style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZRZ9ZCZJEH"></script>
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){{dataLayer.push(arguments);}}
-gtag('js',new Date());
-gtag('config','G-ZRZ9ZCZJEH');
-document.addEventListener('click',function(event){{
-  const link=event.target.closest('a[rel~="sponsored"]');
-  if(!link || typeof gtag!=='function')return;
-  const card=link.closest('.product-card,.card');
-  const title=card?.dataset?.vcProductName || card?.querySelector('h2,h3')?.textContent?.trim() || link.getAttribute('aria-label') || '';
-  const category=card?.dataset?.vcProductCategory || card?.querySelector('.product-category,.catlabel')?.textContent?.trim() || '';
-  const position=card?.parentElement ? Array.prototype.indexOf.call(card.parentElement.children,card)+1 : 0;
-  const placement=link.classList.contains('product-photo') ? 'product_image' : link.classList.contains('product-button') ? 'product_button' : 'other';
-  gtag('event','affiliate_click',{{ 
-    affiliate_network:'shopee',
-    product_id:card?.dataset?.vcProductId || '',
-    product_name:title,
-    product_category:category,
-    product_sales:Number(card?.dataset?.vcProductSales || 0),
-    product_rating:Number(card?.dataset?.vcProductRating || 0),
-    link_placement:placement,
-    product_position:position,
-    link_url:link.href,
-    page_path:location.pathname,
-    page_title:document.title,
-    transport_type:'beacon'
-  }});
-}});
-</script>
+{analytics_tracking_script("category")}
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="/">VITRINE <b>CERTEIRA</b></a><nav class="navlinks"><a href="/">Início</a><a href="/categorias.html">Categorias</a><a href="/guia-compra.html">Guias de compra</a><a href="/#achados">Todas as ofertas</a></nav></div></header>
