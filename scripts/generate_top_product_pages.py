@@ -9,6 +9,7 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone
 from pathlib import Path
+from analytics_tracking import analytics_tracking_script
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,6 +88,7 @@ def product_page(p: dict, slug: str, updated: str) -> str:
 <meta property="og:description" content="{esc(desc[:200])}"><meta property="og:image" content="{esc(image)}">
 <title>{esc(name)} | Vitrine Certeira</title>
 <script type="application/ld+json">{schema_json}</script>
+{analytics_tracking_script("product_page")}
 <style>
 :root{{--bg:#0d0d0f;--panel:#19191d;--text:#f5f5f6;--muted:#b8b8c0;--accent:#ff921f;--border:#303037}}
 *{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}}a{{color:inherit;text-decoration:none}}.wrap{{width:min(100% - 32px,1080px);margin:auto}}header{{border-bottom:1px solid var(--border);padding:18px 0}}.brand{{font-weight:900}}.brand span{{color:var(--accent)}}main{{padding:38px 0 60px}}.crumb{{font-size:13px;color:var(--muted);margin-bottom:25px}}.crumb a{{color:var(--accent)}}.layout{{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}}.photo{{background:#18181b;border:1px solid var(--border);border-radius:20px;padding:18px}}.photo img{{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;border-radius:12px}}.panel{{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:26px}}.eyebrow{{color:var(--accent);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(27px,4vw,40px);line-height:1.18;margin:10px 0 14px}}.muted{{color:var(--muted)}}.facts{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}}.fact{{background:#111113;border:1px solid var(--border);border-radius:12px;padding:13px}}.fact b{{display:block;font-size:18px;color:var(--accent)}}.fact small{{color:var(--muted)}}.price{{font-size:27px;font-weight:900;margin:18px 0}}.cta{{display:block;text-align:center;background:var(--accent);color:#171717;padding:15px;border-radius:12px;font-weight:900}}.disclosure{{font-size:12px;color:var(--muted);margin-top:14px}}.section{{margin-top:34px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:23px}}h2{{font-size:21px;margin:0 0 10px}}footer{{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:12px}}
@@ -96,7 +98,7 @@ def product_page(p: dict, slug: str, updated: str) -> str:
 <main class="wrap">
 <nav class="crumb"><a href="/">Início</a> / <a href="/produtos/">Produtos selecionados</a> / {esc(category)}</nav>
 <div class="layout"><div class="photo"><img src="{esc(image)}" alt="{esc(name)}" fetchpriority="high"></div>
-<article class="panel"><div class="eyebrow">{esc(category)} • Oferta afiliada</div>
+<article class="panel" data-vc-product-id="{esc(str(p.get('itemId') or p.get('id') or slug))}" data-vc-product-name="{esc(name)}" data-vc-product-category="{esc(category)}" data-vc-product-sales="{sales}" data-vc-product-rating="{rating:.1f}"><div class="eyebrow">{esc(category)} • Oferta afiliada</div>
 <h1>{esc(name)}</h1><p class="muted">{esc(desc)}</p>
 <div class="facts"><div class="fact"><b>{sales:,}</b><small>Vendas informadas pela loja</small></div><div class="fact"><b>★ {rating:.1f}/5</b><small>Avaliação informada pela loja</small></div><div class="fact"><b>{esc(store)}</b><small>Loja parceira</small></div><div class="fact"><b>{updated}</b><small>Dados atualizados</small></div></div>
 <div class="price">{esc(price)}</div>
