@@ -203,6 +203,9 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertIn("VER OFERTA NA SHOPEE", page)
         self.assertIn("links de afiliados", page)
         self.assertIn("https://vitrinecerteira.com.br/vitrine/", page)
+        self.assertIn("G-ZRZ9ZCZJEH", page)
+        self.assertIn("affiliate_click", page)
+        self.assertIn('data-vc-product-id="shopee-123"', page)
 
     def test_daily_offer_page_rejects_non_https_image_or_affiliate(self):
         with tempfile.TemporaryDirectory() as tmp:
