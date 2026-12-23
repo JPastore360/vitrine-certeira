@@ -279,7 +279,7 @@ def wrap_text(draw, text: str, font, max_width: int, max_lines: int = 3) -> list
     return lines
 
 
-def render_creative(product: dict, destination: Path, width: int = 1080, height: int = 1350) -> None:
+def render_creative(product: dict, destination: Path, width: int = 1080, height: int = 1350, story_mode: bool = False) -> None:
     try:
         from PIL import Image, ImageDraw, ImageFont, ImageOps
     except ImportError as exc:
@@ -344,7 +344,8 @@ def render_creative(product: dict, destination: Path, width: int = 1080, height:
     price_font = font(int(width * 0.06), True)
     draw.text((margin, int(height * 0.84)), str(product["price"]), font=price_font, fill="#ffad52")
     small = font(int(width * 0.023))
-    draw.text((margin, int(height * 0.91)), "Confira preço e disponibilidade no site.", font=small, fill="#dedee2")
+    cta_text = "ACESSE O LINK DA BIO" if story_mode else "Confira preço e disponibilidade no site."
+    draw.text((margin, int(height * 0.91)), cta_text, font=small, fill="#dedee2")
     draw.text((margin, int(height * 0.945)), "VITRINECERTEIRA.COM.BR  |  LINK AFILIADO", font=small, fill="#a7a7ad")
 
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -708,10 +709,14 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
     product_id = re.sub(r"[^a-zA-Z0-9_-]", "-", str(product["id"]))
     date_key = now.date().isoformat()
     image_path = ASSET_DIR / f"{date_key}-{slot}-{product_id}.jpg"
+    story_path = ASSET_DIR / f"{date_key}-{slot}-{product_id}-story.jpg"
     render_creative(product, image_path, 1080, 1350)
+    render_creative(product, story_path, 1080, 1920, story_mode=True)
 
     relative_image = image_path.relative_to(ROOT).as_posix()
     image_url = f"{SITE_BASE}/{relative_image}"
+    relative_story = story_path.relative_to(ROOT).as_posix()
+    story_url = f"{SITE_BASE}/{relative_story}"
     existing_entry = next(
         (
             entry for entry in state.get("published", [])
@@ -773,6 +778,8 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
         "caption": build_caption(product),
         "imagePath": relative_image,
         "imageUrl": image_url,
+        "storyImagePath": relative_story,
+        "storyImageUrl": story_url,
         "pinterestRssPath": str(PINTEREST_RSS_PATH.relative_to(ROOT)),
         "pinterestRssUrl": f"{SITE_BASE}/pinterest-rss.xml",
         "dailyOfferPage": f"{SITE_BASE}/vitrine/",
@@ -896,7 +903,7 @@ def verify_instagram_asset(instagram_user_id: str, token: str) -> dict:
 
 def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds: int = 10) -> None:
     manifest = load_json(manifest_path, {})
-    urls = [manifest.get("imageUrl"), manifest.get("pinterestRssUrl"), manifest.get("dailyOfferPage")]
+    urls = [manifest.get("imageUrl"), manifest.get("storyImageUrl"), manifest.get("pinterestRssUrl"), manifest.get("dailyOfferPage")]
     if not all(safe_http_url(url) for url in urls):
         raise ValueError("Manifesto não contém URLs públicas HTTPS válidas.")
     last_error = None
@@ -1037,11 +1044,106 @@ def publish_instagram(manifest_path: Path) -> int:
         ) from exc
 
 
+
+def publish_instagram_story(manifest_path: Path) -> int:
+    """Publish one daily Story in the afternoon slot, without creating feed duplicates."""
+    token = os.environ.get("META_IG_ACCESS_TOKEN", "").strip()
+    instagram_user_id = os.environ.get("META_IG_USER_ID", "").strip()
+    if not token or not instagram_user_id:
+        log("STORY NÃO PUBLICADO: configure META_IG_ACCESS_TOKEN e META_IG_USER_ID nos GitHub Secrets.")
+        return 0
+
+    manifest = load_json(manifest_path, {})
+    if not manifest.get("productId") or not safe_http_url(manifest.get("storyImageUrl")):
+        raise ValueError("Manifesto sem produto ou imagem pública válida para o Story.")
+    slot = str(manifest.get("slot") or "")
+    if slot != "afternoon":
+        log(f"Story diário: slot {SLOT_LABELS.get(slot, slot)} ignorado; publicação reservada para a tarde.")
+        return 0
+
+    state = normalize_state_slots(load_state())
+    entry = next(
+        (
+            item for item in state.get("published", [])
+            if item.get("date") == manifest.get("date") and item.get("slot") == slot
+        ),
+        None,
+    )
+    if entry is None or str(entry.get("productId")) != str(manifest["productId"]):
+        raise RuntimeError("O Story não corresponde à oferta reservada para o slot da tarde.")
+    channels = entry.setdefault("channels", {})
+    previous = channels.get("instagramStory", {})
+    previous_status = str(previous.get("status") if isinstance(previous, dict) else previous)
+    if previous_status == "published":
+        log("Story do Instagram: publicação diária já confirmada; evitando duplicação.")
+        return 0
+    if previous_status in {"publishing", "container_created", "review_required"}:
+        log("Story do Instagram: existe uma tentativa anterior sem confirmação segura. Publicação bloqueada para evitar duplicação.")
+        return 0
+
+    channels["instagramStory"] = {
+        "status": "publishing",
+        "attemptedAt": datetime.now(timezone.utc).isoformat(),
+    }
+    save_state(state)
+
+    try:
+        verify_instagram_asset(instagram_user_id, token)
+        container = graph_api_request(
+            "POST",
+            f"{instagram_user_id}/media",
+            token,
+            {
+                "media_type": "STORIES",
+                "image_url": manifest["storyImageUrl"],
+            },
+        )
+        container_id = str(container.get("id") or "")
+        if not container_id:
+            raise RuntimeError("A Meta não retornou o ID do contêiner do Story.")
+        channels["instagramStory"]["containerId"] = container_id
+        channels["instagramStory"]["status"] = "container_created"
+        save_state(state)
+
+        wait_for_container(container_id, token)
+        channels["instagramStory"]["status"] = "publishing"
+        save_state(state)
+
+        published = graph_api_request(
+            "POST",
+            f"{instagram_user_id}/media_publish",
+            token,
+            {"creation_id": container_id},
+        )
+        media_id = str(published.get("id") or "")
+        if not media_id:
+            raise RuntimeError("A Meta não confirmou o ID da publicação do Story.")
+        channels["instagramStory"] = {
+            "status": "published",
+            "mediaId": media_id,
+            "containerId": container_id,
+            "publishedAt": datetime.now(timezone.utc).isoformat(),
+        }
+        save_state(state)
+        log(f"Story do Instagram: publicação confirmada pela Meta. Media ID: {media_id}")
+        return 0
+    except Exception as exc:
+        channels["instagramStory"] = {
+            "status": "review_required",
+            "error": str(exc)[:1000],
+            "attemptedAt": datetime.now(timezone.utc).isoformat(),
+        }
+        save_state(state)
+        raise RuntimeError(
+            "A publicação do Story não foi confirmada. O estado foi bloqueado para evitar duplicação; confira o Instagram antes de tentar novamente. "
+            + str(exc)
+        ) from exc
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("prepare", "verify-assets", "publish-instagram"),
+        choices=("prepare", "verify-assets", "publish-instagram", "publish-instagram-story"),
     )
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--slot", choices=("auto", *SLOT_ORDER), default="auto")
@@ -1053,6 +1155,8 @@ def main() -> int:
         if args.command == "verify-assets":
             verify_public_assets(args.manifest)
             return 0
+        if args.command == "publish-instagram-story":
+            return publish_instagram_story(args.manifest)
         return publish_instagram(args.manifest)
     except Exception as exc:
         log(f"ERRO: {exc}")
