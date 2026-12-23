@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "target": 100,
-  "alreadyAddedToday": 61,
-  "remainingTarget": 39,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 3,
+  "added": 6,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -30,8 +30,9 @@
     {
       "keyword": "carregador usb c",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "power bank",
@@ -43,8 +44,9 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utensilios cozinha",
@@ -56,8 +58,9 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -83,14 +86,16 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "controle gamer",
@@ -158,14 +163,16 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizacao",
@@ -191,8 +198,9 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -218,9 +226,8 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
@@ -239,8 +246,9 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -252,8 +260,9 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular",
@@ -265,8 +274,9 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luminaria led",
@@ -285,8 +295,9 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "headset gamer",
@@ -326,41 +337,68 @@
   ],
   "selected": [
     {
-      "itemId": "22498358699",
-      "name": "Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME",
-      "sales": 3012,
-      "ratingStar": 4.8,
-      "commissionRate": 0.12,
-      "growthScore": 98.8,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "23497914753",
-      "name": "Caixa De Som Speaker Bluetooth RGB Portátil 5W usb/aux",
-      "sales": 252,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 70.54,
+      "itemId": "20699326253",
+      "name": "Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D'água Visão Noturna - Bivolt",
+      "sales": 1189,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 99.4,
       "category": "Tecnologia"
     },
     {
-      "itemId": "58200448338",
-      "name": "Fone de ouvido estéreo sem fio à prova d'água com Bluetooth caixa de carregamento longa duração T70",
+      "itemId": "22493962597",
+      "name": "Drone com câmera | Mini Drone Pro WIFI FPV Com Câmera RC Toy 4K Quadcopter Dobrável Em Ângulo HD",
+      "sales": 1056,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 89.31,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58203507628",
+      "name": "Kit Completo Treino em Casa - Elásticos Extensor Dedos Mini Band Corda HandGrip + Brinde",
+      "sales": 210,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 85.37,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "18768570659",
+      "name": "Kit Mobilador Celular Gamer Headset + Teclado + Mouse e Hub USB | Tipo C ou V8",
       "sales": 231,
-      "ratingStar": 4.7,
+      "ratingStar": 4.8,
       "commissionRate": 0.03,
-      "growthScore": 69.35,
+      "growthScore": 77.53,
+      "category": "Games"
+    },
+    {
+      "itemId": "57809490467",
+      "name": "Adaptador Leitor Cartão De Memória USB Micro SD TF SD M2 4 Em 1 Alta Velocidade - Envio Imediato",
+      "sales": 194,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 76.18,
       "category": "Tecnologia"
+    },
+    {
+      "itemId": "29494050592",
+      "name": "Kit 5 Banda Faixa Elástica de Resistência Band para Treino Yoga Pilates Treino Academia Musculação",
+      "sales": 177,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 75.47,
+      "category": "Academia & Fitness"
     }
   ],
   "rejected": {
-    "duplicate": 1538,
-    "not_enough_sales": 188,
-    "rating_below_4_5_or_missing": 21
+    "duplicate": 2011,
+    "not_enough_sales": 249,
+    "rating_below_4_5_or_missing": 34
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 12,
-  "candidatePool": 3,
+  "searchErrors": 1,
+  "candidatePool": 6,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -369,5 +407,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-22T15:21:29.507359-03:00"
+  "updatedAt": "2026-12-23T00:43:58.324017-03:00"
 }
