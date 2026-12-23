@@ -45,7 +45,7 @@ concurrency:
 
 jobs:
   publish:
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') }}
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -71,7 +71,7 @@ jobs:
 
       - name: Selecionar produto, criar arte e atualizar RSS do Pinterest
         run: |
-          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
+          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Publicar imagem e feed RSS no GitHub Pages
         shell: bash
