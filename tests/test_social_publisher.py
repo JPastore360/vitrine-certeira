@@ -228,6 +228,64 @@ class SocialPublisherTests(unittest.TestCase):
             self.assertEqual(enclosure.attrib["url"], image_url)
             self.assertEqual(enclosure.attrib["type"], "image/jpeg")
 
+    def test_pinterest_daily_batch_fills_200_unique_products_and_is_idempotent(self):
+        date_key = self.now.date().isoformat()
+        products = [
+            dict(
+                self.product,
+                id=f"shopee-{index}",
+                name=f"Produto de teste {index}",
+                image=f"https://images.example.com/product-{index}.jpg",
+                sales=5000 - index,
+            )
+            for index in range(205)
+        ]
+
+        state = publisher.populate_pinterest_daily_batch(
+            products, {"items": [], "usedProductIds": []}, date_key,
+            priority_product=products[0],
+        )
+        daily_items = [item for item in state["items"] if item["date"] == date_key]
+        self.assertEqual(len(daily_items), 200)
+        self.assertEqual(len({item["productId"] for item in daily_items}), 200)
+        self.assertTrue(all(item["link"].startswith("https://vitrinecerteira.com.br/") for item in daily_items))
+
+        retried = publisher.populate_pinterest_daily_batch(
+            products, state, date_key, priority_product=products[0],
+        )
+        retried_daily = [item for item in retried["items"] if item["date"] == date_key]
+        self.assertEqual(len(retried_daily), 200)
+        self.assertEqual(len({item["productId"] for item in retried_daily}), 200)
+        self.assertEqual(len(retried["usedProductIds"]), 200)
+
+    def test_pinterest_daily_batch_respects_200_pin_daily_cap(self):
+        date_key = self.now.date().isoformat()
+        products = [
+            dict(
+                self.product,
+                id=f"shopee-{index}",
+                name=f"Produto de teste {index}",
+                image=f"https://images.example.com/product-{index}.jpg",
+                sales=5000 - index,
+            )
+            for index in range(250)
+        ]
+        existing = [
+            dict(
+                publisher.pinterest_item_from_product(products[index], date_key, products[index]["image"]),
+                productId=products[index]["id"],
+            )
+            for index in range(150)
+        ]
+        state = publisher.populate_pinterest_daily_batch(
+            products,
+            {"items": existing, "usedProductIds": [item["id"] for item in products[:150]]},
+            date_key,
+        )
+        daily_items = [item for item in state["items"] if item["date"] == date_key]
+        self.assertEqual(len(daily_items), 200)
+        self.assertEqual(len({item["productId"] for item in daily_items}), 200)
+
     def test_meta_graph_api_version_is_explicit(self):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
