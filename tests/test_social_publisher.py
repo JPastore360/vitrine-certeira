@@ -92,6 +92,45 @@ class SocialPublisherTests(unittest.TestCase):
         selected = publisher.choose_product(self.feed, state, now=afternoon, slot="afternoon")
         self.assertNotEqual(selected["id"], self.product["id"])
 
+    def test_full_daily_cycle_selects_three_unique_products_and_builds_bio_page(self):
+        state = {"published": []}
+        slots = [
+            ("morning", self.now.replace(hour=10, minute=30)),
+            ("afternoon", self.now.replace(hour=15, minute=30)),
+            ("evening", self.now.replace(hour=19, minute=0)),
+        ]
+        selected_offers = []
+        for slot, slot_time in slots:
+            selected = publisher.choose_product(
+                self.feed, state, now=slot_time, slot=slot
+            )
+            self.assertNotIn(
+                selected["id"],
+                [offer["id"] for offer in selected_offers],
+                f"O slot {slot} reutilizou um produto do mesmo dia.",
+            )
+            selected_offers.append(dict(selected, slot=slot))
+            state["published"].append({
+                "date": slot_time.date().isoformat(),
+                "slot": slot,
+                "productId": selected["id"],
+                "channels": {"instagram": {"status": "prepared"}},
+            })
+
+        self.assertEqual(len({item["id"] for item in selected_offers}), 3)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "vitrine" / "index.html"
+            publisher.build_daily_offer_page(selected_offers, path)
+            page = path.read_text(encoding="utf-8")
+
+        self.assertEqual(page.count('class="offer-card"'), 3)
+        self.assertEqual(page.count('class="cta"'), 3)
+        for slot, product in zip(("morning", "afternoon", "evening"), selected_offers):
+            self.assertIn(product["name"], page)
+            self.assertIn(product["affiliateUrl"], page)
+            self.assertIn(publisher.SLOT_LABELS[slot].upper(), page)
+        self.assertIn("https://vitrinecerteira.com.br/vitrine/", page)
+
     def test_same_slot_retry_reuses_the_reserved_product(self):
         state = {"published": [{
             "date": self.now.date().isoformat(),
