@@ -4,7 +4,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_catalog_pages import card_html
+from build_catalog_pages import card_html, commercial_guide_page
+from analytics_tracking import analytics_tracking_script
+from generate_top_product_pages import product_page as build_product_page
 
 
 class AffiliateClickTrackingMarkupTests(unittest.TestCase):
@@ -40,6 +42,50 @@ class AffiliateClickTrackingMarkupTests(unittest.TestCase):
         self.assertIn("product_position:position", source)
         self.assertIn("link.dataset.vcTracked==='1'", source)
         self.assertIn("affiliate_network:marketplace", source)
+
+
+class UnifiedAffiliateAnalyticsTests(unittest.TestCase):
+    def test_shared_tracker_is_guarded_and_enriched(self):
+        script = analytics_tracking_script("category")
+        self.assertIn("G-ZRZ9ZCZJEH", script)
+        self.assertIn("window.__vcAffiliateTrackingBound", script)
+        self.assertIn("link.dataset.vcTracked === '1'", script)
+        self.assertIn("affiliate_network: marketplace", script)
+        self.assertIn("product_id: productId", script)
+        self.assertIn("link_placement: placement", script)
+        self.assertIn("event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category'", script)
+
+    def test_commercial_guide_uses_shared_affiliate_tracking(self):
+        from build_catalog_pages import COMMERCIAL_GUIDES
+        guide = commercial_guide_page(COMMERCIAL_GUIDES[0], [], "2026-12-23")
+        self.assertIn("G-ZRZ9ZCZJEH", guide)
+        self.assertIn("window.__vcAffiliateTrackingBound", guide)
+        self.assertIn("affiliate_click", guide)
+        self.assertIn("link_url: link.href", guide)
+
+    def test_individual_product_page_tracks_its_offer_link(self):
+        product = {
+            "id": "shopee-123",
+            "itemId": "123",
+            "name": "Fone Bluetooth de teste",
+            "description": "Produto de teste para validar rastreamento.",
+            "price": "R$ 99,90",
+            "image": "https://images.example.com/fone.jpg",
+            "affiliateUrl": "https://s.shopee.com.br/example",
+            "category": "tech",
+            "sales": 1200,
+            "ratingStar": 4.8,
+            "commissionRate": 0.12,
+            "store": "Shopee",
+        }
+        page = build_product_page(product, "fone-bluetooth-123", "2026-12-23")
+        self.assertIn('data-vc-product-id="123"', page)
+        self.assertIn('data-vc-product-name="Fone Bluetooth de teste"', page)
+        self.assertIn('data-vc-product-category="Tecnologia"', page)
+        self.assertIn('data-vc-product-sales="1200"', page)
+        self.assertIn('rel="nofollow sponsored noopener"', page)
+        self.assertIn("window.__vcAffiliateTrackingBound", page)
+        self.assertIn("affiliate_click", page)
 
 
 if __name__ == "__main__":
