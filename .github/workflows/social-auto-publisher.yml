@@ -73,7 +73,8 @@ jobs:
         run: |
           python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
-      # Cada item novo do RSS precisa ter sua página individual publicada no mesmo deploy.
+      # Atualiza também os destinos dos Pins de hoje que já estavam no RSS.
+      # Cada item precisa ter sua página individual publicada no mesmo deploy.
       - name: Gerar páginas individuais dos produtos agendados no Pinterest
         run: python scripts/generate_top_product_pages.py
 
