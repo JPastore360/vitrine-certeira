@@ -648,6 +648,15 @@ def main() -> None:
         FEED_FILE.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"Taxonomia corrigida automaticamente: {reclassified} produtos (sem alterar ofertas ou links).")
     home = HOME_FILE.read_text(encoding="utf-8")
+    # Keep the methodology and privacy policy linked in the homepage after every catalog rebuild.
+    about_copy = '<p>A Vitrine Certeira garimpa produtos interessantes em diferentes categorias. A ideia é destacar achados que merecem sua atenção — com praticidade, transparência e sem enrolação.</p>'
+    about_link = '<p>Veja <a href="/metodologia-de-curadoria.html">como selecionamos os produtos</a>, quais dados usamos e quais são os limites desses indicadores.</p>'
+    if about_copy in home and about_link not in home:
+        home = home.replace(about_copy, about_copy + about_link, 1)
+    creator_credit = '<div class="wrap creator-credit">Powered by <strong>J.PASTORE</strong> <span aria-hidden="true">✦</span></div>'
+    legal_links = '<div class="wrap" style="display:flex;gap:14px;flex-wrap:wrap;padding-top:10px;font-size:13px"><a href="/metodologia-de-curadoria.html">Como selecionamos</a><a href="/politica-de-privacidade.html">Política de privacidade</a></div>'
+    if creator_credit in home and legal_links not in home:
+        home = home.replace(creator_credit, creator_credit + legal_links, 1)
     static_products = read_static_products(home)
     all_products = prepare_products(feed_products, static_products)
 
@@ -935,6 +944,24 @@ if(!window.__vcAffiliateTrackingBound){
         if changefreq is None:
             changefreq = ET.SubElement(url, f"{{{NS['sm']}}}changefreq")
         changefreq.text = "weekly"
+
+    # Keep the trust and transparency pages indexable and discoverable.
+    for static_path, priority in (
+        ("metodologia-de-curadoria.html", "0.75"),
+        ("politica-de-privacidade.html", "0.40"),
+    ):
+        static_url = f"{BASE_URL}/{static_path}"
+        if static_url in existing:
+            url = existing[static_url]
+        else:
+            url = ET.SubElement(root, f"{{{NS['sm']}}}url")
+            ET.SubElement(url, f"{{{NS['sm']}}}loc").text = static_url
+            ET.SubElement(url, f"{{{NS['sm']}}}priority").text = priority
+            existing[static_url] = url
+        lastmod = url.find("sm:lastmod", NS)
+        if lastmod is None:
+            lastmod = ET.SubElement(url, f"{{{NS['sm']}}}lastmod")
+        lastmod.text = today
 
     ET.indent(tree, space="  ")
     ET.register_namespace("", NS["sm"])
