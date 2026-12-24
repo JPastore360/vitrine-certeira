@@ -947,8 +947,8 @@ def public_asset_urls(manifest: dict, mode: str = "all") -> list[str]:
 def verify_public_assets(
     manifest_path: Path,
     mode: str = "all",
-    attempts: int = 18,
-    delay_seconds: int = 10,
+    attempts: int = 6,
+    delay_seconds: int = 5,
 ) -> None:
     manifest = load_json(manifest_path, {})
     urls = public_asset_urls(manifest, mode=mode)
@@ -957,7 +957,7 @@ def verify_public_assets(
         try:
             for url in urls:
                 request = urllib.request.Request(url, headers={"User-Agent": "VitrineCerteiraSocialPublisher/1.0"})
-                with urllib.request.urlopen(request, timeout=20) as response:
+                with urllib.request.urlopen(request, timeout=8) as response:
                     if response.status < 200 or response.status >= 300:
                         raise RuntimeError(f"HTTP {response.status} em {url}")
                     content_type = response.headers.get("Content-Type", "").lower()
