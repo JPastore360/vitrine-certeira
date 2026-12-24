@@ -376,6 +376,47 @@ class SocialPublisherTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "URLs públicas HTTPS"):
             publisher.public_asset_urls(manifest, mode="pinterest")
 
+    def test_instagram_feed_pending_states_block_retries_without_meta_calls(self):
+        date_key = self.now.date().isoformat()
+        manifest = {
+            "date": date_key,
+            "slot": "morning",
+            "productId": self.product["id"],
+            "imageUrl": "https://vitrinecerteira.com.br/social-content/generated/feed.jpg",
+            "caption": "Oferta selecionada. Aviso de afiliado: podemos receber comissão.",
+        }
+
+        for status in ("publishing", "container_created", "review_required"):
+            with self.subTest(status=status), tempfile.TemporaryDirectory() as tmp:
+                state_path = Path(tmp) / "social-state.json"
+                manifest_path = Path(tmp) / "manifest.json"
+                state = {
+                    "published": [{
+                        "date": date_key,
+                        "slot": "morning",
+                        "productId": self.product["id"],
+                        "channels": {
+                            "instagram": {
+                                "status": status,
+                                "containerId": "existing-container",
+                            }
+                        },
+                    }],
+                    "lastRun": None,
+                }
+                with mock.patch.object(publisher, "STATE_PATH", state_path):
+                    publisher.save_state(state)
+                    publisher.save_json(manifest_path, manifest)
+                    with mock.patch.dict("os.environ", {
+                        "META_IG_ACCESS_TOKEN": "test-token",
+                        "META_IG_USER_ID": "17841400090948840",
+                    }):
+                        with mock.patch.object(publisher, "verify_instagram_asset") as verify:
+                            with mock.patch.object(publisher, "graph_api_request") as graph_request:
+                                self.assertEqual(publisher.publish_instagram(manifest_path), 0)
+                                verify.assert_not_called()
+                                graph_request.assert_not_called()
+
     def test_meta_graph_api_version_is_explicit(self):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
