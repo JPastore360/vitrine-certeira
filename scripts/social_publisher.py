@@ -260,7 +260,34 @@ def choose_product(
         raise ValueError(
             "Nenhum produto passou pelos critérios de qualidade/recência ou todos foram usados recentemente."
         )
-    return max(candidates, key=product_score)
+
+    # Balance categories over the recent publication history instead of always
+    # selecting the single highest-scoring item (which can overrepresent beauty).
+    product_by_id = {str(product.get("id")): product for product in products}
+    recent_category_counts: dict[str, int] = {}
+    for entry in history:
+        try:
+            published_date = datetime.fromisoformat(str(entry.get("date"))).date()
+        except (TypeError, ValueError):
+            continue
+        if (current_date - published_date).days > 7:
+            continue
+        prior_product = product_by_id.get(str(entry.get("productId")))
+        if prior_product:
+            category = str(prior_product.get("category") or "other")
+            recent_category_counts[category] = recent_category_counts.get(category, 0) + 1
+
+    available_categories = {str(product.get("category") or "other") for product in candidates}
+    least_used_count = min(recent_category_counts.get(category, 0) for category in available_categories)
+    least_used_categories = {
+        category for category in available_categories
+        if recent_category_counts.get(category, 0) == least_used_count
+    }
+    diversified = [
+        product for product in candidates
+        if str(product.get("category") or "other") in least_used_categories
+    ]
+    return max(diversified, key=product_score)
 
 
 def wrap_text(draw, text: str, font, max_width: int, max_lines: int = 3) -> list[str]:
