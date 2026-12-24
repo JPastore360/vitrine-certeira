@@ -230,6 +230,34 @@ jobs:
           echo "### Telegram pendente" >> "$GITHUB_STEP_SUMMARY"
           echo "Configure os dois GitHub Secrets para ativar a publicação." >> "$GITHUB_STEP_SUMMARY"
 
+      - name: Salvar histórico de publicações do Telegram
+        if: always() && steps.telegram_publish.outcome != 'skipped'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/telegram-publisher-state.json
+          if git diff --cached --quiet; then
+            echo "Histórico do Telegram sem alterações."
+            exit 0
+          fi
+          git commit -m "Telegram: salvar histórico de publicações"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Histórico do Telegram salvo."
+              exit 0
+            fi
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Conflito ao salvar histórico do Telegram."
+              exit 1
+            fi
+          done
+          echo "::error::Não foi possível salvar histórico do Telegram."
+          exit 1
+
       - name: Verificar RSS publico do Pinterest sem bloquear o Instagram
         id: pinterest_rss_verify
         if: always()
