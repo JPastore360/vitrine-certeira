@@ -1026,7 +1026,7 @@ def publish_instagram(manifest_path: Path) -> int:
     if previous_status == "published":
         log(f"Instagram ({SLOT_LABELS[slot]}): esta oferta já foi publicada; evitando duplicação.")
         return 0
-    if previous_status in {"publishing", "review_required"}:
+    if previous_status in {"publishing", "container_created", "review_required"}:
         log(f"Instagram ({SLOT_LABELS[slot]}): existe uma tentativa sem confirmação final. Publicação bloqueada para evitar duplicação.")
         return 0
 
