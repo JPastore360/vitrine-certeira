@@ -947,7 +947,7 @@ def public_asset_urls(manifest: dict, mode: str = "all") -> list[str]:
 def verify_public_assets(
     manifest_path: Path,
     mode: str = "all",
-    attempts: int = 6,
+    attempts: int = 12,
     delay_seconds: int = 5,
 ) -> None:
     manifest = load_json(manifest_path, {})
