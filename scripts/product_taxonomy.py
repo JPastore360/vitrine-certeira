@@ -14,7 +14,8 @@ def _normalize(value: object) -> str:
 _SKINCARE = re.compile(
     r"\b(?:skincare|serum|protetor solar|hidratante (?:facial|labial|corporal)|"
     r"creme hidratante|creme para olhos|gel de limpeza|mascara labial|cuidados labiais|"
-    r"oleo labial|bepantol derma|retinal|retinol|niacinamida|ampoule|centella)\b"
+    r"oleo labial|bepantol derma|retinal|retinol|niacinamida|ampoule|centella|"
+    r"renovadores faciais)\b"
 )
 _PERFUME = re.compile(r"\b(?:perfume|parfum|eau de|body splash|colonia|fragrancia)\b")
 _NON_COSMETIC_DEVICE = re.compile(r"\b(?:massageador facial|limpador facial eletrico|escova de limpeza facial eletrica)\b")
