@@ -120,21 +120,24 @@ jobs:
 
               const sameDayRuns = runs.filter(run => localDate(new Date(run.created_at)) === today);
               const instagramRuns = sameDayRuns.filter(run => !String(run.display_title || '').includes('(RSS-only)'));
-              const activeRun = instagramRuns.find(run => ['queued', 'in_progress'].includes(run.status));
+              const inCurrentSlot = run => {
+                const runMinute = localMinute(new Date(run.created_at));
+                return runMinute >= activeWindow.start && runMinute <= activeWindow.end;
+              };
+              const activeRun = instagramRuns.find(run => inCurrentSlot(run) && ['queued', 'in_progress'].includes(run.status));
               if (activeRun) {
-                core.info(`Run social ${activeRun.run_number} esta ${activeRun.status}; aguardando sem duplicar.`);
+                core.info(`Run social ${activeRun.run_number} do slot ${slot} esta ${activeRun.status}; aguardando sem duplicar.`);
                 return;
               }
-              const recentRun = instagramRuns.find(run => (now.getTime() - new Date(run.created_at).getTime()) < 10 * 60 * 1000);
+              const recentRun = instagramRuns.find(run =>
+                inCurrentSlot(run) && (now.getTime() - new Date(run.created_at).getTime()) < 10 * 60 * 1000
+              );
               if (recentRun) {
-                core.info(`Run social ${recentRun.run_number} foi iniciado ha menos de 20 minutos; evitando disparo concorrente.`);
+                core.info(`Run social ${recentRun.run_number} foi iniciado ha menos de 10 minutos neste slot; evitando disparo concorrente.`);
                 return;
               }
 
-              const windowRuns = instagramRuns.filter(run => run.event === 'workflow_dispatch' && (() => {
-                const m = localMinute(new Date(run.created_at));
-                return m >= activeWindow.start && m <= activeWindow.end;
-              })());
+              const windowRuns = instagramRuns.filter(run => run.event === 'workflow_dispatch' && inCurrentSlot(run));
               if (windowRuns.length >= 3) {
                 core.warning(`Ja existem ${windowRuns.length} tentativas no slot ${slot}; interrompendo novas tentativas automaticas.`);
                 return;
