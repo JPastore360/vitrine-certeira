@@ -200,6 +200,23 @@ jobs:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
         run: python scripts/social_publisher.py publish-instagram-story --manifest "$RUNNER_TEMP/social-publish.json"
 
+
+      - name: Publicar oferta no canal Telegram
+        id: telegram_publish
+        if: ${{ inputs.rss_only != true && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != '' }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python scripts/telegram_publisher.py --manifest "$RUNNER_TEMP/social-publish.json"
+
+      - name: Avisar que o Telegram está pendente
+        if: ${{ inputs.rss_only != true && (secrets.TELEGRAM_BOT_TOKEN == '' || secrets.TELEGRAM_CHAT_ID == '') }}
+        run: |
+          echo "::warning::Publicação no Telegram não executada: configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID."
+          echo "### Telegram pendente" >> "$GITHUB_STEP_SUMMARY"
+          echo "Configure os dois GitHub Secrets para ativar a publicação." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Verificar RSS publico do Pinterest sem bloquear o Instagram
         id: pinterest_rss_verify
         if: always()
