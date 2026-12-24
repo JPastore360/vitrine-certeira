@@ -129,14 +129,14 @@ jobs:
             let lastRelevant = null;
 
             while (Date.now() < deadline) {
-              const response = await github.rest.actions.listWorkflowRunsForRepo({
+              const response = await github.rest.actions.listWorkflowRuns({
                 owner, repo, per_page: 100
               });
               const pagesRuns = (response.data.workflow_runs || []).filter(
                 run => run.path === 'dynamic/pages/pages-build-deployment' && run.head_branch === 'main'
               );
               const relevant = [];
-              for (const run of pagesRuns.slice(0, 20)) {
+              for (const run of pagesRuns.slice(0, 10)) {
                 if (run.head_sha === targetSha) {
                   relevant.push(run);
                   continue;
@@ -173,10 +173,13 @@ jobs:
             throw new Error(`GitHub Pages não confirmou o deploy em 6 minutos. Último run: ${lastRelevant?.html_url || 'não localizado'}`);
 
       - name: Verificar imagens e pagina de ofertas do Instagram
+        id: instagram_assets_verify
         if: ${{ inputs.rss_only != true }}
+        continue-on-error: true
         run: python scripts/social_publisher.py verify-instagram-assets --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Verificar Secrets da Meta
+        if: ${{ inputs.rss_only != true }}
         id: meta_credentials
         env:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
@@ -190,7 +193,7 @@ jobs:
 
       - name: Publicar feed no Instagram pela API oficial da Meta
         id: instagram_publish
-        if: ${{ steps.meta_credentials.outputs.configured == 'true' && inputs.rss_only != true }}
+        if: ${{ steps.meta_credentials.outputs.configured == 'true' && inputs.rss_only != true && steps.instagram_assets_verify.outcome == 'success' }}
         continue-on-error: true
         env:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
@@ -208,11 +211,12 @@ jobs:
 
       - name: Verificar RSS publico do Pinterest sem bloquear o Instagram
         id: pinterest_rss_verify
+        if: always()
         continue-on-error: true
         run: python scripts/social_publisher.py verify-rss --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Registrar indisponibilidade do RSS do Pinterest
-        if: ${{ steps.pinterest_rss_verify.outcome == 'failure' }}
+        if: ${{ always() && steps.pinterest_rss_verify.outcome == 'failure' }}
         run: |
           echo "::warning::O RSS do Pinterest foi gerado no repositorio, mas ainda nao foi confirmado como acessivel publicamente. A publicacao do Instagram nao sera bloqueada por isso."
           echo "### Pinterest: verificacao publica pendente" >> "$GITHUB_STEP_SUMMARY"
@@ -257,6 +261,18 @@ jobs:
             fi
           done
           echo "::error::Nao foi possivel salvar estado social."
+          exit 1
+
+      - name: Falhar se os arquivos do Instagram continuarem indisponiveis
+        if: ${{ inputs.rss_only != true && steps.instagram_assets_verify.outcome == 'failure' }}
+        run: |
+          echo "::error::As imagens ou a página diária do Instagram continuam inacessíveis após o deploy do GitHub Pages. A Meta não foi chamada."
+          exit 1
+
+      - name: Falhar se o RSS público continuar indisponivel no modo RSS-only
+        if: ${{ inputs.rss_only == true && steps.pinterest_rss_verify.outcome == 'failure' }}
+        run: |
+          echo "::error::O RSS do Pinterest não foi confirmado publicamente. O conteúdo foi gerado no repositório, mas não está pronto para importação."
           exit 1
 
       - name: Falhar se a Meta nao confirmou a publicacao
