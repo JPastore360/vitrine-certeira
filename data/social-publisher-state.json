@@ -107,6 +107,13 @@
       "productId": "shopee-23096150316",
       "preparedAt": "2026-12-24T18:52:32.345500-03:00",
       "channels": {}
+    },
+    {
+      "date": "2026-12-24",
+      "slot": "evening",
+      "productId": "shopee-22199407844",
+      "preparedAt": "2026-12-24T20:09:01.993571-03:00",
+      "channels": {}
     }
   ],
   "lastRun": null
