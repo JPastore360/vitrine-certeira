@@ -51,7 +51,7 @@ jobs:
     concurrency:
       group: vitrine-social-auto-publisher
       cancel-in-progress: false
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') }}
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') || contains(github.event.head_commit.message, '[force-telegram-only]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -77,7 +77,7 @@ jobs:
 
       - name: Selecionar produto, criar arte e atualizar RSS do Pinterest
         run: |
-          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
+          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') || contains(github.event.head_commit.message, '[force-telegram-only]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
       # Atualiza também os destinos dos Pins de hoje que já estavam no RSS.
       # Cada item precisa ter sua página individual publicada no mesmo deploy.
@@ -165,12 +165,12 @@ jobs:
 
       - name: Verificar imagens e pagina de ofertas do Instagram
         id: instagram_assets_verify
-        if: ${{ inputs.rss_only != true }}
+        if: ${{ inputs.rss_only != true && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[force-telegram-only]')) }}
         continue-on-error: true
         run: python scripts/social_publisher.py verify-instagram-assets --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Verificar Secrets da Meta
-        if: ${{ inputs.rss_only != true }}
+        if: ${{ inputs.rss_only != true && !(github.event_name == 'push' && contains(github.event.head_commit.message, '[force-telegram-only]')) }}
         id: meta_credentials
         env:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
