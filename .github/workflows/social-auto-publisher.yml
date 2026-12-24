@@ -129,7 +129,7 @@ jobs:
             let lastRelevant = null;
 
             while (Date.now() < deadline) {
-              const response = await github.rest.actions.listWorkflowRuns({
+              const response = await github.rest.actions.listWorkflowRunsForRepo({
                 owner, repo, per_page: 100
               });
               const pagesRuns = (response.data.workflow_runs || []).filter(
