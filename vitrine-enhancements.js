@@ -27,9 +27,10 @@ new MutationObserver(sync).observe(grid,{childList:true});daily();sync()})();
   link.href = "https://t.me/vitrinecerteiraoficial";
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "✈ Entrar no Telegram";
-  link.setAttribute("aria-label", "Acessar o canal da Vitrine Certeira no Telegram");
-  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;background:#229ED9;color:#fff;font-weight:800;text-decoration:none;min-height:40px";
+  link.textContent = "🔥 Descobrir achados no Telegram";
+  link.setAttribute("aria-label", "Descobrir ofertas e achados selecionados no canal da Vitrine Certeira no Telegram");
+  link.title = "Acompanhe os achados e ofertas selecionados da Vitrine Certeira pelo Telegram";
+  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#229ED9,#147DB2);color:#fff;font-weight:850;text-decoration:none;min-height:44px;box-shadow:0 5px 16px rgba(34,158,217,.28);transition:transform .18s ease,box-shadow .18s ease";
   links.appendChild(link);
 })();
  
