@@ -56,6 +56,16 @@ def publish(manifest_path: Path) -> int:
         return 0
     if previous and previous.get("productId") != product_id:
         raise RuntimeError("Produto do manifesto difere do produto já reservado para este horário.")
+    duplicate_key = next(
+        (existing_key for existing_key, item in publications.items()
+         if existing_key != key and isinstance(item, dict)
+         and item.get("productId") == product_id
+         and item.get("status") in {"sending", "published", "review_required"}),
+        None,
+    )
+    if duplicate_key:
+        print(f"Telegram: produto {product_id} já consta no histórico ({duplicate_key}); envio bloqueado.")
+        return 0
 
     publications[key] = {
         "status": "sending",
