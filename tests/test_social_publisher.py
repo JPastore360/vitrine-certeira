@@ -175,8 +175,8 @@ class SocialPublisherTests(unittest.TestCase):
     def test_caption_contains_affiliate_disclosure(self):
         caption = publisher.build_caption(self.product)
         self.assertIn("Aviso de afiliado", caption)
-        self.assertIn("link do nosso perfil", caption)
-        self.assertIn("conheça a Vitrine", caption)
+        self.assertIn("Toque no nosso perfil e acesse o LINK DA BIO", caption)
+        self.assertIn("https://vitrinecerteira.com.br/vitrine/", caption)
         self.assertNotIn(self.product["affiliateUrl"], caption)
 
     def test_pinterest_link_targets_individual_product_page_on_claimed_domain(self):
