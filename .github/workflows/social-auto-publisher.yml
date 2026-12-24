@@ -111,8 +111,8 @@ jobs:
           echo "::error::Nao foi possivel publicar os arquivos sociais na main."
           exit 1
 
-      - name: Aguardar imagem e RSS ficarem publicos no dominio
-        run: python scripts/social_publisher.py verify-assets --manifest "$RUNNER_TEMP/social-publish.json"
+      - name: Verificar imagens e pagina de ofertas do Instagram
+        run: python scripts/social_publisher.py verify-instagram-assets --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Verificar Secrets da Meta
         id: meta_credentials
@@ -143,6 +143,18 @@ jobs:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
         run: python scripts/social_publisher.py publish-instagram-story --manifest "$RUNNER_TEMP/social-publish.json"
+
+      - name: Verificar RSS publico do Pinterest sem bloquear o Instagram
+        id: pinterest_rss_verify
+        continue-on-error: true
+        run: python scripts/social_publisher.py verify-rss --manifest "$RUNNER_TEMP/social-publish.json"
+
+      - name: Registrar indisponibilidade do RSS do Pinterest
+        if: ${{ steps.pinterest_rss_verify.outcome == 'failure' }}
+        run: |
+          echo "::warning::O RSS do Pinterest foi gerado no repositorio, mas ainda nao foi confirmado como acessivel publicamente. A publicacao do Instagram nao sera bloqueada por isso."
+          echo "### Pinterest: verificacao publica pendente" >> "$GITHUB_STEP_SUMMARY"
+          echo "O RSS foi gerado, mas a verificacao HTTP falhou. Instagram segue independente." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Avisar que a publicacao do Instagram esta pendente
         if: ${{ steps.meta_credentials.outputs.configured != 'true' && inputs.rss_only != true }}
