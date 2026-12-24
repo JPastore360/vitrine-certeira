@@ -14,7 +14,7 @@ class TelegramPublisherTests(unittest.TestCase):
         self.root = Path(self.tmp.name)
         self.manifest = self.root / "manifest.json"
         self.state = self.root / "telegram-publisher-state.json"
-        self.payload = {
+        payload = {
             "date": "2026-12-24",
             "slot": "evening",
             "productId": "shopee-43852360893",
@@ -22,7 +22,7 @@ class TelegramPublisherTests(unittest.TestCase):
             "caption": "Oferta de teste",
             "dailyOfferPage": "https://vitrinecerteira.com.br/vitrine/",
         }
-        self.manifest.write_text(json.dumps(self.payload), encoding="utf-8")
+        self.manifest.write_text(json.dumps(payload), encoding="utf-8")
         self.state.write_text(json.dumps({"publications": {
             "2026-12-24:afternoon": {
                 "status": "published",
@@ -35,12 +35,8 @@ class TelegramPublisherTests(unittest.TestCase):
         "TELEGRAM_BOT_TOKEN": "test-token",
         "TELEGRAM_CHAT_ID": "@test-channel",
     })
-    @mock.patch("scripts.telegram_publisher.STATE_PATH")
     @mock.patch("scripts.telegram_publisher.urllib.request.urlopen")
-    def test_blocks_product_already_published_in_another_slot(self, urlopen, state_path):
-        state_path.__str__.return_value = str(self.state)
-        # Path methods are used by the publisher, so patch with the actual Path object.
-        state_path.return_value = self.state
+    def test_blocks_product_already_published_in_another_slot(self, urlopen):
         with mock.patch.object(telegram_publisher, "STATE_PATH", self.state):
             result = telegram_publisher.publish(self.manifest)
         self.assertEqual(result, 0)
