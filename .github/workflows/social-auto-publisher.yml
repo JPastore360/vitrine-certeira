@@ -202,7 +202,7 @@ jobs:
 
       - name: Publicar Story diario no Instagram pela API oficial da Meta
         id: instagram_story_publish
-        if: ${{ steps.meta_credentials.outputs.configured == 'true' && inputs.rss_only != true }}
+        if: ${{ steps.meta_credentials.outputs.configured == 'true' && inputs.rss_only != true && steps.instagram_assets_verify.outcome == 'success' }}
         continue-on-error: true
         env:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
