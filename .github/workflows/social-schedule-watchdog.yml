@@ -129,16 +129,16 @@ jobs:
                 core.info(`Run social ${activeRun.run_number} esta ${activeRun.status}; aguardando sem duplicar.`);
                 return;
               }
-              const recentRun = sameDayRuns.find(run => (now.getTime() - new Date(run.created_at).getTime()) < 20 * 60 * 1000);
+              const recentRun = sameDayRuns.find(run => (now.getTime() - new Date(run.created_at).getTime()) < 10 * 60 * 1000);
               if (recentRun) {
                 core.info(`Run social ${recentRun.run_number} foi iniciado ha menos de 20 minutos; evitando disparo concorrente.`);
                 return;
               }
 
-              const windowRuns = sameDayRuns.filter(run => {
+              const windowRuns = sameDayRuns.filter(run => run.event === 'workflow_dispatch' && (() => {
                 const m = localMinute(new Date(run.created_at));
                 return m >= activeWindow.start && m <= activeWindow.end;
-              });
+              })());
               if (windowRuns.length >= 3) {
                 core.warning(`Ja existem ${windowRuns.length} tentativas no slot ${slot}; interrompendo novas tentativas automaticas.`);
                 return;
