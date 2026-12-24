@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-23T15:19:14.705792-03:00",
+  "lastValidatedAt": "2026-12-24T00:46:55.749228-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -39919,6 +39919,69 @@
       "shopName": "VLF DISTRIBUIDORA",
       "productLink": "https://shopee.com.br/product/1397847735/23098930853",
       "addedAt": "2026-12-23"
+    },
+    {
+      "id": "shopee-21199570244",
+      "itemId": "21199570244",
+      "store": "Shopee",
+      "name": "Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 440 vendas registradas. Avaliação 4.8/5 na loja favoritamagazine.",
+      "price": "R$ 101,15",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820li-mumg2cgbhp1e2c",
+      "affiliateUrl": "https://s.shopee.com.br/7pvpRGYyWs",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 440,
+      "ratingStar": 4.8,
+      "growthScore": 98.8,
+      "commissionRate": 0.03,
+      "shopName": "favoritamagazine",
+      "productLink": "https://shopee.com.br/product/1000034318/21199570244",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "shopee-22294179729",
+      "itemId": "22294179729",
+      "store": "Shopee",
+      "name": "Ventilador Portátil Recarregável USB 180° | Retrátil Silencioso | Ventilador de Mesa Baixo Ruído",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 307 vendas registradas. Avaliação 4.5/5 na loja Zênite Tech.",
+      "price": "R$ 35,99 a R$ 36,99",
+      "image": "https://cf.shopee.com.br/file/br-11134207-81zu3-mkjv6io3v30j35",
+      "affiliateUrl": "https://s.shopee.com.br/7fcPExZbrr",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 307,
+      "ratingStar": 4.5,
+      "growthScore": 93.76,
+      "commissionRate": 0.03,
+      "shopName": "Zênite Tech",
+      "productLink": "https://shopee.com.br/product/405562913/22294179729",
+      "addedAt": "2026-12-24"
+    },
+    {
+      "id": "shopee-20999566854",
+      "itemId": "20999566854",
+      "store": "Shopee",
+      "name": "Fone M10 De Ouvido bluetooth 5.3 Sem Fio tws Estéreo Com Pod Carregador Power Bank",
+      "category": "tech",
+      "categoryName": "Tecnologia",
+      "description": "Mais vendido na Shopee: 109 vendas registradas. Avaliação 4.7/5 na loja LOJA 10 IMPORTADOS.",
+      "price": "R$ 19,59",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-8259h-mulaxod05jwo73",
+      "affiliateUrl": "https://s.shopee.com.br/1qecHyl1b2",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 109,
+      "ratingStar": 4.7,
+      "growthScore": 85.66,
+      "commissionRate": 0.03,
+      "shopName": "LOJA 10 IMPORTADOS",
+      "productLink": "https://shopee.com.br/product/893908801/20999566854",
+      "addedAt": "2026-12-24"
     }
   ],
   "dailyBatches": [
@@ -39947,8 +40010,9 @@
     "2026-12-20",
     "2026-12-21",
     "2026-12-22",
-    "2026-12-23"
+    "2026-12-23",
+    "2026-12-24"
   ],
-  "lastDailyAdded": 14,
+  "lastDailyAdded": 3,
   "selectionRule": "Top 200 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

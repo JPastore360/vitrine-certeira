@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "target": 200,
-  "alreadyAddedToday": 14,
-  "remainingTarget": 186,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 200,
   "mode": "daily",
-  "added": 0,
+  "added": 3,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -23,8 +23,9 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "carregador usb c",
@@ -36,8 +37,9 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera wifi",
@@ -119,8 +121,9 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "protetor solar facial",
@@ -160,8 +163,9 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utilidades domesticas",
@@ -173,14 +177,16 @@
     {
       "keyword": "organizacao",
       "category": "Utilidades",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "halteres musculacao",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit academia em casa",
@@ -192,8 +198,9 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -303,8 +310,9 @@
     {
       "keyword": "perfume masculino",
       "category": "Perfumes",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "limpeza automotiva",
@@ -328,15 +336,43 @@
       "status": "ok"
     }
   ],
-  "selected": [],
+  "selected": [
+    {
+      "itemId": "21199570244",
+      "name": "Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V",
+      "sales": 440,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 98.8,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22294179729",
+      "name": "Ventilador Portátil Recarregável USB 180° | Retrátil Silencioso | Ventilador de Mesa Baixo Ruído",
+      "sales": 307,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 93.76,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "20999566854",
+      "name": "Fone M10 De Ouvido bluetooth 5.3 Sem Fio tws Estéreo Com Pod Carregador Power Bank",
+      "sales": 109,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 85.66,
+      "category": "Tecnologia"
+    }
+  ],
   "rejected": {
-    "duplicate": 1679,
-    "not_enough_sales": 242,
-    "rating_below_4_5_or_missing": 29
+    "duplicate": 2051,
+    "not_enough_sales": 262,
+    "rating_below_4_5_or_missing": 34
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 8,
-  "candidatePool": 0,
+  "searchErrors": 0,
+  "candidatePool": 3,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -345,5 +381,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-23T15:19:14.705792-03:00"
+  "updatedAt": "2026-12-24T00:46:55.749228-03:00"
 }
