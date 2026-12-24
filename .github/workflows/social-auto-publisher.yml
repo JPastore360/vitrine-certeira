@@ -142,8 +142,8 @@ jobs:
                   continue;
                 }
                 try {
-                  const comparison = await github.rest.repos.compareCommits({
-                    owner, repo, base: targetSha, head: run.head_sha
+                  const comparison = await github.rest.repos.compareCommitsWithBasehead({
+                    owner, repo, basehead: `${targetSha}...${run.head_sha}`
                   });
                   if (comparison.data.status === 'ahead' || comparison.data.status === 'identical') {
                     relevant.push(run);
