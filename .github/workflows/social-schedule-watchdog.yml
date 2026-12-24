@@ -124,18 +124,19 @@ jobs:
               }
 
               const sameDayRuns = runs.filter(run => localDate(new Date(run.created_at)) === today);
-              const activeRun = sameDayRuns.find(run => ['queued', 'in_progress'].includes(run.status));
+              const instagramRuns = sameDayRuns.filter(run => !String(run.display_title || '').includes('(RSS-only)'));
+              const activeRun = instagramRuns.find(run => ['queued', 'in_progress'].includes(run.status));
               if (activeRun) {
                 core.info(`Run social ${activeRun.run_number} esta ${activeRun.status}; aguardando sem duplicar.`);
                 return;
               }
-              const recentRun = sameDayRuns.find(run => (now.getTime() - new Date(run.created_at).getTime()) < 10 * 60 * 1000);
+              const recentRun = instagramRuns.find(run => (now.getTime() - new Date(run.created_at).getTime()) < 10 * 60 * 1000);
               if (recentRun) {
                 core.info(`Run social ${recentRun.run_number} foi iniciado ha menos de 20 minutos; evitando disparo concorrente.`);
                 return;
               }
 
-              const windowRuns = sameDayRuns.filter(run => run.event === 'workflow_dispatch' && (() => {
+              const windowRuns = instagramRuns.filter(run => run.event === 'workflow_dispatch' && (() => {
                 const m = localMinute(new Date(run.created_at));
                 return m >= activeWindow.start && m <= activeWindow.end;
               })());
