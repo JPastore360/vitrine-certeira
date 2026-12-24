@@ -35,6 +35,11 @@ on:
           - morning
           - afternoon
           - evening
+      rss_only:
+        description: "Apenas atualizar RSS e páginas, sem publicar no Instagram"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -123,7 +128,7 @@ jobs:
 
       - name: Publicar feed no Instagram pela API oficial da Meta
         id: instagram_publish
-        if: ${{ steps.meta_credentials.outputs.configured == 'true' }}
+        if: ${{ steps.meta_credentials.outputs.configured == 'true' && inputs.rss_only != true }}
         continue-on-error: true
         env:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
@@ -132,7 +137,7 @@ jobs:
 
       - name: Publicar Story diario no Instagram pela API oficial da Meta
         id: instagram_story_publish
-        if: ${{ steps.meta_credentials.outputs.configured == 'true' }}
+        if: ${{ steps.meta_credentials.outputs.configured == 'true' && inputs.rss_only != true }}
         continue-on-error: true
         env:
           META_IG_ACCESS_TOKEN: ${{ secrets.META_IG_ACCESS_TOKEN }}
@@ -140,7 +145,7 @@ jobs:
         run: python scripts/social_publisher.py publish-instagram-story --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Avisar que a publicacao do Instagram esta pendente
-        if: ${{ steps.meta_credentials.outputs.configured != 'true' }}
+        if: ${{ steps.meta_credentials.outputs.configured != 'true' && inputs.rss_only != true }}
         run: |
           echo "::warning::Imagem e RSS preparados, mas a publicacao no Instagram foi bloqueada porque META_IG_ACCESS_TOKEN ou META_IG_USER_ID nao esta configurado."
           echo "### Instagram pendente" >> "$GITHUB_STEP_SUMMARY"
