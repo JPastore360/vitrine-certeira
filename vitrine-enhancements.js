@@ -14,6 +14,25 @@ document.getElementById('vcClose').onclick=()=>modal.classList.remove('visible')
 document.getElementById('vcSort').onchange=e=>{let mode=e.target.value;if(mode==='original'){document.getElementById('search').dispatchEvent(new Event('input'));return}let active=document.querySelector('.filter.active')?.dataset.cat||'all',query=document.getElementById('search').value.toLowerCase();let list=products.filter(p=>(active==='all'||p.category===active)&&(p.name+' '+p.categoryName+' '+p.description).toLowerCase().includes(query));list.sort((a,b)=>mode==='name'?a.name.localeCompare(b.name,'pt-BR'):(a.categoryName||'').localeCompare(b.categoryName||'','pt-BR'));grid.innerHTML=list.map(p=>card(p)).join('');sync()};
 new MutationObserver(sync).observe(grid,{childList:true});daily();sync()})();
 
+/* Vitrine Certeira: Telegram channel CTA in the site footer. */
+(() => {
+  const footer = document.querySelector(".footer");
+  if (!footer || footer.querySelector(".vc-telegram-link")) return;
+
+  const links = footer.querySelector(".wrap[style*='display:flex']");
+  if (!links) return;
+
+  const link = document.createElement("a");
+  link.className = "vc-telegram-link";
+  link.href = "https://t.me/vitrinecerteiraoficial";
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.textContent = "✈ Entrar no Telegram";
+  link.setAttribute("aria-label", "Acessar o canal da Vitrine Certeira no Telegram");
+  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;background:#229ED9;color:#fff;font-weight:800;text-decoration:none;min-height:40px";
+  links.appendChild(link);
+})();
+ 
 /* J.Pastore creator credit: open the official Instagram profile. */
 (() => {
   const credit = document.querySelector(".creator-credit");
