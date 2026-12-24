@@ -125,6 +125,10 @@ jobs:
             const repo = context.repo.repo;
             const targetSha = process.env.PAGES_COMMIT_SHA;
             if (!targetSha) throw new Error('Commit dos arquivos sociais não foi identificado.');
+            const targetCommit = await github.rest.repos.getCommit({ owner, repo, ref: targetSha });
+            const targetCommitDate = new Date(
+              targetCommit.data.commit.committer.date || targetCommit.data.commit.author.date
+            ).getTime();
             const deadline = Date.now() + 6 * 60 * 1000;
             let lastRelevant = null;
 
@@ -132,36 +136,22 @@ jobs:
               const response = await github.rest.actions.listWorkflowRunsForRepo({
                 owner, repo, per_page: 100
               });
-              const pagesRuns = (response.data.workflow_runs || []).filter(
-                run => run.path === 'dynamic/pages/pages-build-deployment' && run.head_branch === 'main'
-              );
-              const relevant = [];
-              for (const run of pagesRuns.slice(0, 10)) {
-                if (run.head_sha === targetSha) {
-                  relevant.push(run);
-                  continue;
-                }
-                try {
-                  const comparison = await github.rest.repos.compareCommitsWithBasehead({
-                    owner, repo, basehead: `${targetSha}...${run.head_sha}`
-                  });
-                  if (comparison.data.status === 'ahead' || comparison.data.status === 'identical') {
-                    relevant.push(run);
-                  }
-                } catch (error) {
-                  core.debug(`Nao foi possivel comparar Pages run ${run.id}: ${error.message}`);
-                }
-              }
-              relevant.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+              const relevant = (response.data.workflow_runs || [])
+                .filter(run =>
+                  run.path === 'dynamic/pages/pages-build-deployment' &&
+                  run.head_branch === 'main' &&
+                  new Date(run.created_at).getTime() >= targetCommitDate
+                )
+                .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
               const latest = relevant[0];
               if (latest) {
                 lastRelevant = latest;
                 if (latest.status === 'completed' && latest.conclusion === 'success') {
-                  core.info(`GitHub Pages deploy ${latest.run_number} concluido com sucesso para commit ${targetSha} ou posterior.`);
+                  core.info(`GitHub Pages deploy ${latest.run_number} concluido com sucesso após o commit social.`);
                   return;
                 }
                 if (latest.status === 'completed') {
-                  core.warning(`Pages deploy ${latest.run_number} terminou como ${latest.conclusion}; procurando uma execucao substituta que inclua os arquivos sociais.`);
+                  core.warning(`Pages deploy ${latest.run_number} terminou como ${latest.conclusion}; aguardando deploy substituto.`);
                 } else {
                   core.info(`Aguardando Pages deploy ${latest.run_number}: ${latest.status}.`);
                 }
@@ -171,6 +161,7 @@ jobs:
               await new Promise(resolve => setTimeout(resolve, 10000));
             }
             throw new Error(`GitHub Pages não confirmou o deploy em 6 minutos. Último run: ${lastRelevant?.html_url || 'não localizado'}`);
+
 
       - name: Verificar imagens e pagina de ofertas do Instagram
         id: instagram_assets_verify
