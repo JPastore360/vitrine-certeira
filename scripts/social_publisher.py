@@ -929,11 +929,29 @@ def verify_instagram_asset(instagram_user_id: str, token: str) -> dict:
     return profile
 
 
-def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds: int = 10) -> None:
-    manifest = load_json(manifest_path, {})
-    urls = [manifest.get("imageUrl"), manifest.get("storyImageUrl"), manifest.get("pinterestRssUrl"), manifest.get("dailyOfferPage")]
+def public_asset_urls(manifest: dict, mode: str = "all") -> list[str]:
+    """Return the URLs required by one channel, keeping Instagram independent from Pinterest RSS."""
+    key_sets = {
+        "all": ("imageUrl", "storyImageUrl", "pinterestRssUrl", "dailyOfferPage"),
+        "instagram": ("imageUrl", "storyImageUrl", "dailyOfferPage"),
+        "pinterest": ("pinterestRssUrl",),
+    }
+    if mode not in key_sets:
+        raise ValueError(f"Modo de verificacao de arquivos invalido: {mode}")
+    urls = [manifest.get(key) for key in key_sets[mode]]
     if not all(safe_http_url(url) for url in urls):
-        raise ValueError("Manifesto não contém URLs públicas HTTPS válidas.")
+        raise ValueError("Manifesto não contém URLs públicas HTTPS válidas para este canal.")
+    return urls
+
+
+def verify_public_assets(
+    manifest_path: Path,
+    mode: str = "all",
+    attempts: int = 18,
+    delay_seconds: int = 10,
+) -> None:
+    manifest = load_json(manifest_path, {})
+    urls = public_asset_urls(manifest, mode=mode)
     last_error = None
     for attempt in range(1, attempts + 1):
         try:
@@ -947,14 +965,19 @@ def verify_public_assets(manifest_path: Path, attempts: int = 18, delay_seconds:
                         raise RuntimeError(f"URL da imagem não retornou conteúdo de imagem: {content_type}")
                     if url.endswith(".xml") and "xml" not in content_type and "text/" not in content_type:
                         raise RuntimeError(f"URL do RSS não retornou XML: {content_type}")
-            log("Imagem e feed RSS já estão públicos no domínio da Vitrine Certeira.")
+            if mode == "pinterest":
+                log("Feed RSS do Pinterest está público no domínio da Vitrine Certeira.")
+            elif mode == "instagram":
+                log("Imagens e página de ofertas do Instagram estão públicas no domínio da Vitrine Certeira.")
+            else:
+                log("Imagem, página de ofertas e feed RSS já estão públicos no domínio da Vitrine Certeira.")
             return
         except Exception as exc:
             last_error = exc
             if attempt < attempts:
-                log(f"Aguardando publicação dos arquivos no site ({attempt}/{attempts}).")
+                log(f"Aguardando publicação dos arquivos ({attempt}/{attempts}): {exc}")
                 time.sleep(delay_seconds)
-    raise RuntimeError(f"Arquivos ainda não estão acessíveis publicamente: {last_error}")
+    raise RuntimeError(f"Arquivos do canal {mode} ainda não estão acessíveis publicamente: {last_error}")
 
 
 def publish_instagram(manifest_path: Path) -> int:
@@ -1171,7 +1194,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "command",
-        choices=("prepare", "verify-assets", "publish-instagram", "publish-instagram-story"),
+        choices=("prepare", "verify-assets", "verify-instagram-assets", "verify-rss", "publish-instagram", "publish-instagram-story"),
     )
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--slot", choices=("auto", *SLOT_ORDER), default="auto")
@@ -1181,7 +1204,13 @@ def main() -> int:
             prepare(args.manifest, requested_slot=args.slot)
             return 0
         if args.command == "verify-assets":
-            verify_public_assets(args.manifest)
+            verify_public_assets(args.manifest, mode="all")
+            return 0
+        if args.command == "verify-instagram-assets":
+            verify_public_assets(args.manifest, mode="instagram")
+            return 0
+        if args.command == "verify-rss":
+            verify_public_assets(args.manifest, mode="pinterest")
             return 0
         if args.command == "publish-instagram-story":
             return publish_instagram_story(args.manifest)
