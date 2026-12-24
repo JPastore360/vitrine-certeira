@@ -173,6 +173,7 @@ jobs:
             throw new Error(`GitHub Pages não confirmou o deploy em 6 minutos. Último run: ${lastRelevant?.html_url || 'não localizado'}`);
 
       - name: Verificar imagens e pagina de ofertas do Instagram
+        if: ${{ inputs.rss_only != true }}
         run: python scripts/social_publisher.py verify-instagram-assets --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Verificar Secrets da Meta
