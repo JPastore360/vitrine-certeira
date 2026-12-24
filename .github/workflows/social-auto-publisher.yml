@@ -201,9 +201,22 @@ jobs:
         run: python scripts/social_publisher.py publish-instagram-story --manifest "$RUNNER_TEMP/social-publish.json"
 
 
+      - name: Verificar Secrets do Telegram
+        id: telegram_credentials
+        if: ${{ inputs.rss_only != true }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [[ -n "$TELEGRAM_BOT_TOKEN" && -n "$TELEGRAM_CHAT_ID" ]]; then
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publicar oferta no canal Telegram
         id: telegram_publish
-        if: ${{ inputs.rss_only != true && env.TELEGRAM_BOT_TOKEN != '' && env.TELEGRAM_CHAT_ID != '' }}
+        if: ${{ steps.telegram_credentials.outputs.configured == 'true' && inputs.rss_only != true }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -211,7 +224,7 @@ jobs:
         run: python scripts/telegram_publisher.py --manifest "$RUNNER_TEMP/social-publish.json"
 
       - name: Avisar que o Telegram está pendente
-        if: ${{ inputs.rss_only != true && (secrets.TELEGRAM_BOT_TOKEN == '' || secrets.TELEGRAM_CHAT_ID == '') }}
+        if: ${{ steps.telegram_credentials.outputs.configured != 'true' && inputs.rss_only != true }}
         run: |
           echo "::warning::Publicação no Telegram não executada: configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID."
           echo "### Telegram pendente" >> "$GITHUB_STEP_SUMMARY"
