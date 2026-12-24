@@ -1,6 +1,11 @@
 name: Social - watchdog de recuperacao
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/social-schedule-watchdog.yml
   schedule:
     # America/Sao_Paulo (UTC-3): quatro verificacoes em cada janela.
     - cron: "45 13 * * *"
