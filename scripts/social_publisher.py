@@ -957,14 +957,17 @@ def verify_public_assets(
         try:
             for url in urls:
                 request = urllib.request.Request(url, headers={"User-Agent": "VitrineCerteiraSocialPublisher/1.0"})
-                with urllib.request.urlopen(request, timeout=8) as response:
-                    if response.status < 200 or response.status >= 300:
-                        raise RuntimeError(f"HTTP {response.status} em {url}")
-                    content_type = response.headers.get("Content-Type", "").lower()
-                    if url.endswith(".jpg") and "image/" not in content_type:
-                        raise RuntimeError(f"URL da imagem não retornou conteúdo de imagem: {content_type}")
-                    if url.endswith(".xml") and "xml" not in content_type and "text/" not in content_type:
-                        raise RuntimeError(f"URL do RSS não retornou XML: {content_type}")
+                try:
+                    with urllib.request.urlopen(request, timeout=8) as response:
+                        if response.status < 200 or response.status >= 300:
+                            raise RuntimeError(f"HTTP {response.status} em {url}")
+                        content_type = response.headers.get("Content-Type", "").lower()
+                        if url.endswith(".jpg") and "image/" not in content_type:
+                            raise RuntimeError(f"URL da imagem não retornou conteúdo de imagem: {content_type}")
+                        if url.endswith(".xml") and "xml" not in content_type and "text/" not in content_type:
+                            raise RuntimeError(f"URL do RSS não retornou XML: {content_type}")
+                except Exception as exc:
+                    raise RuntimeError(f"Falha ao verificar {url}: {exc}") from exc
             if mode == "pinterest":
                 log("Feed RSS do Pinterest está público no domínio da Vitrine Certeira.")
             elif mode == "instagram":
