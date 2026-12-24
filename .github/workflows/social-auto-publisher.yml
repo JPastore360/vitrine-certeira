@@ -44,12 +44,11 @@ on:
 permissions:
   contents: write
 
-concurrency:
-  group: vitrine-social-auto-publisher
-  cancel-in-progress: false
-
 jobs:
   publish:
+    concurrency:
+      group: vitrine-social-auto-publisher
+      cancel-in-progress: false
     if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
