@@ -347,6 +347,35 @@ class SocialPublisherTests(unittest.TestCase):
                 self.now.date().isoformat(),
             )
 
+    def test_instagram_asset_checks_are_independent_from_pinterest_rss(self):
+        manifest = {
+            "imageUrl": "https://vitrinecerteira.com.br/social-content/generated/feed.jpg",
+            "storyImageUrl": "https://vitrinecerteira.com.br/social-content/generated/story.jpg",
+            "pinterestRssUrl": "https://vitrinecerteira.com.br/pinterest-rss.xml",
+            "dailyOfferPage": "https://vitrinecerteira.com.br/vitrine/",
+        }
+        self.assertEqual(
+            publisher.public_asset_urls(manifest, mode="instagram"),
+            [manifest["imageUrl"], manifest["storyImageUrl"], manifest["dailyOfferPage"]],
+        )
+        self.assertEqual(
+            publisher.public_asset_urls(manifest, mode="pinterest"),
+            [manifest["pinterestRssUrl"]],
+        )
+
+    def test_instagram_asset_check_does_not_require_pinterest_rss_url(self):
+        manifest = {
+            "imageUrl": "https://vitrinecerteira.com.br/social-content/generated/feed.jpg",
+            "storyImageUrl": "https://vitrinecerteira.com.br/social-content/generated/story.jpg",
+            "dailyOfferPage": "https://vitrinecerteira.com.br/vitrine/",
+        }
+        self.assertEqual(
+            publisher.public_asset_urls(manifest, mode="instagram"),
+            [manifest["imageUrl"], manifest["storyImageUrl"], manifest["dailyOfferPage"]],
+        )
+        with self.assertRaisesRegex(ValueError, "URLs públicas HTTPS"):
+            publisher.public_asset_urls(manifest, mode="pinterest")
+
     def test_meta_graph_api_version_is_explicit(self):
         self.assertEqual(publisher.META_GRAPH_VERSION, "v27.0")
         self.assertTrue(publisher.META_GRAPH_BASE.startswith("https://graph.facebook.com/"))
