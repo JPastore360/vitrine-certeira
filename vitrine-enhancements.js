@@ -30,7 +30,7 @@ new MutationObserver(sync).observe(grid,{childList:true});daily();sync()})();
   link.textContent = "🔥 Descobrir achados no Telegram";
   link.setAttribute("aria-label", "Descobrir ofertas e achados selecionados no canal da Vitrine Certeira no Telegram");
   link.title = "Acompanhe os achados e ofertas selecionados da Vitrine Certeira pelo Telegram";
-  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#229ED9,#147DB2);color:#fff;font-weight:850;text-decoration:none;min-height:44px;box-shadow:0 5px 16px rgba(34,158,217,.28);transition:transform .18s ease,box-shadow .18s ease";
+  link.style.cssText = "display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;max-width:280px;min-height:46px;padding:10px 16px;border-radius:999px;background:linear-gradient(135deg,#229ED9,#147DB2);color:#fff;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:.15px;line-height:1.25;text-align:center;text-decoration:none;white-space:normal;box-shadow:0 5px 16px rgba(34,158,217,.28);transition:transform .18s ease,box-shadow .18s ease";
   links.appendChild(link);
 })();
  
