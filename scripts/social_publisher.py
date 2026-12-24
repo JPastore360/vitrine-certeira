@@ -376,10 +376,24 @@ def render_creative(product: dict, destination: Path, width: int = 1080, height:
 
     price_font = font(int(width * 0.06), True)
     draw.text((margin, int(height * 0.84)), str(product["price"]), font=price_font, fill="#ffad52")
-    small = font(int(width * 0.023))
-    cta_text = "ACESSE O LINK DA BIO" if story_mode else "Confira preço e disponibilidade no site."
-    draw.text((margin, int(height * 0.91)), cta_text, font=small, fill="#dedee2")
-    draw.text((margin, int(height * 0.945)), "VITRINECERTEIRA.COM.BR  |  LINK AFILIADO", font=small, fill="#a7a7ad")
+    cta_text = "ACESSE O LINK DA BIO  ↑"
+    cta_font = font(int(width * 0.029), True)
+    cta_top = int(height * 0.895)
+    cta_bottom = int(height * 0.945)
+    draw.rounded_rectangle(
+        (margin, cta_top, width - margin, cta_bottom),
+        radius=22, fill="#ff922e"
+    )
+    cta_box = draw.textbbox((0, 0), cta_text, font=cta_font)
+    cta_width = cta_box[2] - cta_box[0]
+    cta_height = cta_box[3] - cta_box[1]
+    draw.text(
+        ((width - cta_width) // 2, cta_top + (cta_bottom - cta_top - cta_height) // 2 - cta_box[1]),
+        cta_text, font=cta_font, fill="#171717"
+    )
+    small = font(int(width * 0.020))
+    footer = "VITRINECERTEIRA.COM.BR  |  OFERTAS NO PERFIL"
+    draw.text((margin, int(height * 0.958)), footer, font=small, fill="#a7a7ad")
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(destination, "JPEG", quality=90, optimize=True)
@@ -397,8 +411,8 @@ def build_caption(product: dict) -> str:
         f"⭐ Avaliação informada: {rating:.1f}/5",
         f"🛍️ Categoria: {category}",
         "",
-        "🛍️ Quer ver este produto? Toque no link do nosso perfil e conheça a Vitrine.",
-        "As ofertas são atualizadas ao longo do dia no nosso site.",
+        "👇 Quer comprar este produto? Toque no nosso perfil e acesse o LINK DA BIO.",
+        "A oferta e o botão de compra estão na Vitrine Certeira: https://vitrinecerteira.com.br/vitrine/",
         "",
         "Aviso de afiliado: esta publicação contém divulgação por link de afiliado. Podemos receber comissão por compras qualificadas, sem custo adicional para você.",
         "",
