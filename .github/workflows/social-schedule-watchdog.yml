@@ -1,0 +1,168 @@
+name: Social - watchdog de recuperacao
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/social-schedule-watchdog.yml
+  schedule:
+    # America/Sao_Paulo (UTC-3): quatro verificacoes em cada janela.
+    - cron: "45 13 * * *"
+    - cron: "15 14 * * *"
+    - cron: "45 14 * * *"
+    - cron: "15 15 * * *"
+    - cron: "45 18 * * *"
+    - cron: "15 19 * * *"
+    - cron: "45 19 * * *"
+    - cron: "15 20 * * *"
+    - cron: "15 22 * * *"
+    - cron: "45 22 * * *"
+    - cron: "15 23 * * *"
+    - cron: "45 23 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verificar estado e acionar recuperacao segura
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const workflowId = 'social-auto-publisher.yml';
+            const zone = 'America/Sao_Paulo';
+
+            function localParts(date = new Date()) {
+              const parts = new Intl.DateTimeFormat('en-CA', {
+                timeZone: zone,
+                year: 'numeric', month: '2-digit', day: '2-digit',
+                hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
+              }).formatToParts(date);
+              return Object.fromEntries(parts.filter(p => p.type !== 'literal').map(p => [p.type, p.value]));
+            }
+            function localDate(date = new Date()) {
+              const p = localParts(date);
+              return `${p.year}-${p.month}-${p.day}`;
+            }
+            function localMinute(date = new Date()) {
+              const p = localParts(date);
+              return Number(p.hour) * 60 + Number(p.minute);
+            }
+            async function readJson(path, fallback) {
+              try {
+                const response = await github.rest.repos.getContent({ owner, repo, path, ref: 'main' });
+                if (Array.isArray(response.data) || !response.data.content) return fallback;
+                return JSON.parse(Buffer.from(response.data.content, 'base64').toString('utf8'));
+              } catch (error) {
+                core.warning(`Nao foi possivel ler ${path}: ${error.message}`);
+                return fallback;
+              }
+            }
+
+            const now = new Date();
+            const today = localDate(now);
+            const minute = localMinute(now);
+            const windows = [
+              { slot: 'morning', start: 630, end: 745 },
+              { slot: 'afternoon', start: 930, end: 1045 },
+              { slot: 'evening', start: 1140, end: 1255 }
+            ];
+            const activeWindow = windows.find(w => minute >= w.start && minute <= w.end);
+            const socialState = await readJson('data/social-publisher-state.json', { published: [] });
+            const pinterestState = await readJson('data/pinterest-rss-state.json', { items: [] });
+            const todayPins = (pinterestState.items || []).filter(item => item.date === today);
+            const runsResponse = await github.rest.actions.listWorkflowRuns({
+              owner, repo, workflow_id: workflowId, per_page: 30
+            });
+            const runs = runsResponse.data.workflow_runs || [];
+
+            let slot = activeWindow?.slot || null;
+            let rssOnly = false;
+
+            if (context.eventName === 'push') {
+              // Bootstrap/recovery after deploying this watchdog: refresh RSS now,
+              // but never publish an Instagram post outside its agreed time window.
+              rssOnly = true;
+              if (!slot) {
+                slot = windows.find(w => w.start > minute)?.slot || 'morning';
+              }
+              core.info(`Bootstrap: solicitando atualizacao RSS-only para o slot ${slot}.`);
+            } else {
+              if (!activeWindow) {
+                core.info('Fora das janelas autorizadas; nenhuma acao necessaria.');
+                return;
+              }
+
+              const entry = (socialState.published || []).find(
+                item => item.date === today && item.slot === slot
+              );
+              const ig = entry?.channels?.instagram || {};
+              const story = entry?.channels?.instagramStory || {};
+              const feedConfirmed = ig.status === 'published' && !!ig.mediaId && !!ig.publishedAt && !!ig.permalink;
+              const storyConfirmed = story.status === 'published' && !!story.mediaId && !!story.publishedAt;
+              const pendingStates = ['publishing', 'container_created', 'review_required'];
+              const feedPending = pendingStates.includes(ig.status) || (ig.status === 'published' && !feedConfirmed);
+              const storyPending = pendingStates.includes(story.status) || (story.status === 'published' && !storyConfirmed);
+
+              if (feedPending || (slot === 'afternoon' && storyPending)) {
+                core.warning('Estado Meta pendente/ambiguo; recuperacao automatica bloqueada para evitar duplicidade.');
+                return;
+              }
+
+              const instagramNeedsWork = !feedConfirmed || (slot === 'afternoon' && !storyConfirmed);
+              const pinterestNeedsWork = todayPins.length === 0;
+              if (!instagramNeedsWork && !pinterestNeedsWork) {
+                core.info(`Slot ${slot} e RSS de hoje ja estao confirmados; nada a fazer.`);
+                return;
+              }
+
+              const sameDayRuns = runs.filter(run => localDate(new Date(run.created_at)) === today);
+              const activeRun = sameDayRuns.find(run => ['queued', 'in_progress'].includes(run.status));
+              if (activeRun) {
+                core.info(`Run social ${activeRun.run_number} esta ${activeRun.status}; aguardando sem duplicar.`);
+                return;
+              }
+              const recentRun = sameDayRuns.find(run => (now.getTime() - new Date(run.created_at).getTime()) < 20 * 60 * 1000);
+              if (recentRun) {
+                core.info(`Run social ${recentRun.run_number} foi iniciado ha menos de 20 minutos; evitando disparo concorrente.`);
+                return;
+              }
+
+              const windowRuns = sameDayRuns.filter(run => {
+                const m = localMinute(new Date(run.created_at));
+                return m >= activeWindow.start && m <= activeWindow.end;
+              });
+              if (windowRuns.length >= 3) {
+                core.warning(`Ja existem ${windowRuns.length} tentativas no slot ${slot}; interrompendo novas tentativas automaticas.`);
+                return;
+              }
+              core.warning(`Recuperacao necessaria: Instagram pendente=${instagramNeedsWork}; RSS sem itens de hoje=${pinterestNeedsWork}.`);
+            }
+
+            await github.rest.actions.createWorkflowDispatch({
+              owner,
+              repo,
+              workflow_id: workflowId,
+              ref: 'main',
+              inputs: { slot, rss_only: rssOnly ? 'true' : 'false' }
+            });
+            await core.summary
+              .addHeading('Recuperacao do publicador social')
+              .addTable([
+                [{data:'Campo',header:true},{data:'Resultado',header:true}],
+                ['Data local', today],
+                ['Slot solicitado', slot],
+                ['Modo RSS-only', rssOnly ? 'Sim (sem publicar no Instagram)' : 'Nao'],
+                ['Itens Pinterest de hoje observados', String(todayPins.length)],
+                ['Acionamento', 'workflow_dispatch solicitado']
+              ])
+              .addLink('Abrir execucoes do publicador', `https://github.com/${owner}/${repo}/actions/workflows/${workflowId}`)
+              .write();
+            core.info(`Workflow social acionado para slot ${slot}; rss_only=${rssOnly}.`);
