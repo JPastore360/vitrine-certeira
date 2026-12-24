@@ -41,8 +41,13 @@ def publish(manifest_path: Path) -> int:
     product_id = str(manifest.get("productId") or "")
     image_url = str(manifest.get("imageUrl") or "")
     caption = str(manifest.get("caption") or "").strip()
-    if not date or not slot or not product_id or not image_url.startswith("https://") or not caption:
+    product_page_url = str(manifest.get("dailyOfferPage") or "").strip()
+    if not date or not slot or not product_id or not image_url.startswith("https://") or not caption or not product_page_url.startswith("https://"):
         raise ValueError("Manifesto incompleto para publicação no Telegram.")
+    # Send subscribers to the Vitrine Certeira page that contains today's selected offers.
+    caption = f"{caption}\n\n🔗 Veja esta oferta no nosso site:\n{product_page_url}"
+    if len(caption) > 1024:
+        raise ValueError("Legenda com link excede o limite de 1.024 caracteres do Telegram.")
     key = f"{date}:{slot}"
     state = load_state()
     publications = state.setdefault("publications", {})
