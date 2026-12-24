@@ -10,6 +10,7 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Hidratante Labial Carmed Crystal Pink", "perfume"),
             ("NIVEA Creme Hidratante Lata 145g", "perfume"),
             ("Sérum facial com niacinamida", "perfume"),
+            ("Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa", "perfume"),
         ]
         for name, category in cases:
             with self.subTest(name=name):
