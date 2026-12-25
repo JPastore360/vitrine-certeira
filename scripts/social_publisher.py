@@ -565,14 +565,10 @@ def pinterest_product_slug(product: dict) -> str:
 
 
 def pinterest_landing_url(product: dict) -> str:
-    content_id = urllib.parse.quote(str(product.get("id") or "achado"), safe="")
-    query = urllib.parse.urlencode({
-        "utm_source": "pinterest",
-        "utm_medium": "organic",
-        "utm_campaign": "achado_do_dia",
-        "utm_content": content_id,
-    })
-    return f"{SITE_BASE}/produtos/{pinterest_product_slug(product)}/?{query}"
+    # Pinterest's outbound-link scanner can misclassify tracking-query URLs.
+    # Use the clean canonical product URL; attribution remains available through
+    # on-site affiliate-click tracking after visitors reach the product page.
+    return f"{SITE_BASE}/produtos/{pinterest_product_slug(product)}/"
 
 
 def pinterest_item_from_product(product: dict, date_key: str, image_url: str) -> dict:
