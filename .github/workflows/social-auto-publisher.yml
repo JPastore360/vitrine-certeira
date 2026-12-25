@@ -2,7 +2,7 @@ name: Social - publicacao organica diaria
 run-name: Social publisher - ${{ github.event.inputs.slot || 'auto' }}${{ github.event.inputs.rss_only == 'true' && ' (RSS-only)' || '' }}
 
 on:
-  # Disparo controlado por commit especial; o job ignora pushes normais.
+  # Disparo controlado por commit especial; o job ignora pushes normais. Pins usam URLs canonicas sem parametros de tracking.
   # Telegram permanece autorizado pelo usuário e é publicado pelo fluxo oficial quando o push usa [force-telegram-only].
   push:
     branches:
