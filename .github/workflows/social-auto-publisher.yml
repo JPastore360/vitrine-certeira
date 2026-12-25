@@ -3,6 +3,7 @@ run-name: Social publisher - ${{ github.event.inputs.slot || 'auto' }}${{ github
 
 on:
   # Disparo controlado por commit especial; o job ignora pushes normais.
+  # Telegram permanece autorizado pelo usuário e é publicado pelo fluxo oficial quando o push usa [force-telegram-only].
   push:
     branches:
       - main
