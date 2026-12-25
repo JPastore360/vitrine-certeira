@@ -183,7 +183,7 @@ class SocialPublisherTests(unittest.TestCase):
         link = publisher.pinterest_landing_url(self.product)
         self.assertTrue(link.startswith("https://vitrinecerteira.com.br/produtos/"))
         self.assertIn("/organizador-multiuso-para-cozinha-shopee-123/", link)
-        self.assertIn("utm_source=pinterest", link)
+        self.assertNotIn("?", link)
         self.assertNotIn("affiliateUrl", link)
 
     def test_daily_offer_page_shows_all_daily_products_with_separate_affiliate_buttons(self):
@@ -282,7 +282,7 @@ class SocialPublisherTests(unittest.TestCase):
         )
         refreshed = state["items"][0]["link"]
         self.assertIn("/produtos/organizador-multiuso-para-cozinha-shopee-123/", refreshed)
-        self.assertIn("utm_source=pinterest", refreshed)
+        self.assertNotIn("?", refreshed)
         self.assertNotIn("/casa-utilidades.html", refreshed)
 
     def test_pinterest_daily_batch_can_scale_to_80_120_and_200(self):
