@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "target": 200,
-  "alreadyAddedToday": 3,
-  "remainingTarget": 197,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 200,
   "mode": "daily",
-  "added": 3,
+  "added": 0,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -170,8 +170,9 @@
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizacao",
@@ -190,8 +191,9 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "elastico faixa treino",
@@ -259,8 +261,9 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular",
@@ -272,14 +275,16 @@
     {
       "keyword": "panela antiaderente",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "ventilador mesa",
@@ -331,43 +336,15 @@
       "status": "ok"
     }
   ],
-  "selected": [
-    {
-      "itemId": "26915439031",
-      "name": "[NEW] JBSARA Skin Softening Serum 30ml",
-      "sales": 1087,
-      "ratingStar": 5.0,
-      "commissionRate": 0.3,
-      "growthScore": 100.0,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "43964547805",
-      "name": "Relógio Smartwatch W11 Mini PRO Tela AMOLED Microwear 42mm CHAT GPT Série 10 Lançamento",
-      "sales": 318,
-      "ratingStar": 4.9,
-      "commissionRate": 0.11,
-      "growthScore": 80.25,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22592880124",
-      "name": "Pulverizador Borrifador Manual Pressão 3l Jardim 87801",
-      "sales": 109,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "growthScore": 69.77,
-      "category": "Agro"
-    }
-  ],
+  "selected": [],
   "rejected": {
-    "duplicate": 1880,
-    "not_enough_sales": 184,
+    "duplicate": 2050,
+    "not_enough_sales": 267,
     "rating_below_4_5_or_missing": 33
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 5,
-  "candidatePool": 3,
+  "searchErrors": 0,
+  "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -376,5 +353,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-24T15:01:58.605489-03:00"
+  "updatedAt": "2026-12-25T00:27:47.128688-03:00"
 }
