@@ -51,7 +51,7 @@ jobs:
     concurrency:
       group: vitrine-social-auto-publisher
       cancel-in-progress: false
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') || contains(github.event.head_commit.message, '[force-telegram-only]') }}
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -77,7 +77,7 @@ jobs:
 
       - name: Selecionar produto, criar arte e atualizar RSS do Pinterest
         run: |
-          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]') || contains(github.event.head_commit.message, '[force-telegram-only]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
+          python scripts/social_publisher.py prepare --slot "${{ github.event.inputs.slot || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[force-social-morning]') || contains(github.event.head_commit.message, '[force-pinterest-rss]') || contains(github.event.head_commit.message, '[force-pinterest-rss-retry]') || contains(github.event.head_commit.message, '[force-pinterest-rss-start-40]')) && 'morning') || 'auto' }}" --manifest "$RUNNER_TEMP/social-publish.json"
 
       # Atualiza também os destinos dos Pins de hoje que já estavam no RSS.
       # Cada item precisa ter sua página individual publicada no mesmo deploy.
@@ -200,63 +200,6 @@ jobs:
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
         run: python scripts/social_publisher.py publish-instagram-story --manifest "$RUNNER_TEMP/social-publish.json"
 
-
-      - name: Verificar Secrets do Telegram
-        id: telegram_credentials
-        if: ${{ inputs.rss_only != true }}
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          if [[ -n "$TELEGRAM_BOT_TOKEN" && -n "$TELEGRAM_CHAT_ID" ]]; then
-            echo "configured=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "configured=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Publicar oferta no canal Telegram
-        id: telegram_publish
-        if: ${{ steps.telegram_credentials.outputs.configured == 'true' && inputs.rss_only != true }}
-        continue-on-error: true
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: python scripts/telegram_publisher.py --manifest "$RUNNER_TEMP/social-publish.json"
-
-      - name: Avisar que o Telegram está pendente
-        if: ${{ steps.telegram_credentials.outputs.configured != 'true' && inputs.rss_only != true }}
-        run: |
-          echo "::warning::Publicação no Telegram não executada: configure TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID."
-          echo "### Telegram pendente" >> "$GITHUB_STEP_SUMMARY"
-          echo "Configure os dois GitHub Secrets para ativar a publicação." >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Salvar histórico de publicações do Telegram
-        if: always() && steps.telegram_publish.outcome != 'skipped'
-        shell: bash
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/telegram-publisher-state.json
-          if git diff --cached --quiet; then
-            echo "Histórico do Telegram sem alterações."
-            exit 0
-          fi
-          git commit -m "Telegram: salvar histórico de publicações"
-          for attempt in 1 2 3 4; do
-            if git push origin HEAD:main; then
-              echo "Histórico do Telegram salvo."
-              exit 0
-            fi
-            git fetch origin main
-            if ! git rebase origin/main; then
-              git rebase --abort || true
-              echo "::error::Conflito ao salvar histórico do Telegram."
-              exit 1
-            fi
-          done
-          echo "::error::Não foi possível salvar histórico do Telegram."
-          exit 1
 
       - name: Verificar RSS publico do Pinterest sem bloquear o Instagram
         id: pinterest_rss_verify
