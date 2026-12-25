@@ -4,7 +4,7 @@
   "alreadyAddedToday": 0,
   "remainingTarget": 200,
   "mode": "daily",
-  "added": 0,
+  "added": 2,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -86,16 +86,14 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "controle gamer",
@@ -128,9 +126,8 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "serum facial",
@@ -142,9 +139,8 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios moto",
@@ -156,9 +152,8 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "irrigacao jardim",
@@ -191,16 +186,14 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -219,9 +212,8 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "corda pular",
@@ -247,16 +239,14 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "hub usb adaptador",
@@ -282,9 +272,8 @@
     {
       "keyword": "luminaria led",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "ventilador mesa",
@@ -303,9 +292,8 @@
     {
       "keyword": "headset gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume masculino",
@@ -317,9 +305,8 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "pulverizador manual",
@@ -336,15 +323,34 @@
       "status": "ok"
     }
   ],
-  "selected": [],
+  "selected": [
+    {
+      "itemId": "58263174464",
+      "name": "Kit 50/100/200 ou 300 Formas Airfryer Descartável",
+      "sales": 1580,
+      "ratingStar": 4.7,
+      "commissionRate": 0.05,
+      "growthScore": 93.56,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "40761616665",
+      "name": "Suporte De Telefone De Cabeça-Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Com Clipe",
+      "sales": 3115,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 93.4,
+      "category": "Tecnologia"
+    }
+  ],
   "rejected": {
-    "duplicate": 2050,
-    "not_enough_sales": 267,
-    "rating_below_4_5_or_missing": 33
+    "duplicate": 1437,
+    "not_enough_sales": 236,
+    "rating_below_4_5_or_missing": 25
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 0,
+  "searchErrors": 13,
+  "candidatePool": 2,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -353,5 +359,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-25T00:27:47.128688-03:00"
+  "updatedAt": "2026-12-25T15:03:21.404993-03:00"
 }

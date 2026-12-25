@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-25T00:27:47.128688-03:00",
+  "lastValidatedAt": "2026-12-25T15:03:21.404993-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -40045,6 +40045,48 @@
       "shopName": "HAGRA AGRICOLA DECORAÇÃO FERRAMENTA",
       "productLink": "https://shopee.com.br/product/1197145594/22592880124",
       "addedAt": "2026-12-24"
+    },
+    {
+      "id": "shopee-58263174464",
+      "itemId": "58263174464",
+      "store": "Shopee",
+      "name": "Kit 50/100/200 ou 300 Formas Airfryer Descartável",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 1580 vendas registradas. Avaliação 4.7/5 na loja tbuckstore.",
+      "price": "R$ 13,98 a R$ 39,98",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820m1-mpw77z6o0742d6",
+      "affiliateUrl": "https://s.shopee.com.br/2VuLcqPOB7",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 1580,
+      "ratingStar": 4.7,
+      "growthScore": 93.56,
+      "commissionRate": 0.05,
+      "shopName": "tbuckstore",
+      "productLink": "https://shopee.com.br/product/981104754/58263174464",
+      "addedAt": "2026-12-25"
+    },
+    {
+      "id": "shopee-40761616665",
+      "itemId": "40761616665",
+      "store": "Shopee",
+      "name": "Suporte De Telefone De Cabeça-Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Com Clipe",
+      "category": "tech",
+      "categoryName": "Tecnologia",
+      "description": "Mais vendido na Shopee: 3115 vendas registradas. Avaliação 4.9/5 na loja br.Fashionista.",
+      "price": "R$ 29,36",
+      "image": "https://cf.shopee.com.br/file/sg-11134301-7reo9-m8vck44ich0533",
+      "affiliateUrl": "https://s.shopee.com.br/gShRkGdJE",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 3115,
+      "ratingStar": 4.9,
+      "growthScore": 93.4,
+      "commissionRate": 0.03,
+      "shopName": "br.Fashionista",
+      "productLink": "https://shopee.com.br/product/935991633/40761616665",
+      "addedAt": "2026-12-25"
     }
   ],
   "dailyBatches": [
@@ -40077,6 +40119,6 @@
     "2026-12-24",
     "2026-12-25"
   ],
-  "lastDailyAdded": 0,
+  "lastDailyAdded": 2,
   "selectionRule": "Top 200 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
