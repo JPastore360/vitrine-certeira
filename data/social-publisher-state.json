@@ -164,7 +164,15 @@
       "slot": "evening",
       "productId": "shopee-58268649472",
       "preparedAt": "2026-12-25T20:06:43.482975-03:00",
-      "channels": {}
+      "channels": {
+        "instagram": {
+          "status": "published",
+          "mediaId": "17924961036467062",
+          "containerId": "18660628705003032",
+          "publishedAt": "2026-12-25T23:08:10.945856+00:00",
+          "permalink": "https://www.instagram.com/p/DhY6_rpDW07/"
+        }
+      }
     }
   ],
   "lastRun": null
