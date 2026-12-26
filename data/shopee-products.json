@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-25T15:03:21.404993-03:00",
+  "lastValidatedAt": "2026-12-26T00:26:13.005924-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -40087,6 +40087,27 @@
       "shopName": "br.Fashionista",
       "productLink": "https://shopee.com.br/product/935991633/40761616665",
       "addedAt": "2026-12-25"
+    },
+    {
+      "id": "shopee-22298808376",
+      "itemId": "22298808376",
+      "store": "Shopee",
+      "name": "KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 315 vendas registradas. Avaliação 4.9/5 na loja OnePlatinum.",
+      "price": "R$ 21,90 a R$ 62,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-md11gulnzg1tdb",
+      "affiliateUrl": "https://s.shopee.com.br/A00NBbakmZ",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 315,
+      "ratingStar": 4.9,
+      "growthScore": 99.4,
+      "commissionRate": 0.18,
+      "shopName": "OnePlatinum",
+      "productLink": "https://shopee.com.br/product/973953872/22298808376",
+      "addedAt": "2026-12-26"
     }
   ],
   "dailyBatches": [
@@ -40117,8 +40138,9 @@
     "2026-12-22",
     "2026-12-23",
     "2026-12-24",
-    "2026-12-25"
+    "2026-12-25",
+    "2026-12-26"
   ],
-  "lastDailyAdded": 2,
+  "lastDailyAdded": 1,
   "selectionRule": "Top 200 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
