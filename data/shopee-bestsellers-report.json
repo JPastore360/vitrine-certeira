@@ -1,10 +1,10 @@
 {
   "date": "2026-12-26",
   "target": 200,
-  "alreadyAddedToday": 1,
-  "remainingTarget": 199,
+  "alreadyAddedToday": 2,
+  "remainingTarget": 198,
   "mode": "daily",
-  "added": 1,
+  "added": 0,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -37,9 +37,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -51,14 +50,16 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -84,9 +85,8 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
@@ -112,9 +112,8 @@
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "skincare",
@@ -139,8 +138,9 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios moto",
@@ -194,9 +194,8 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -215,14 +214,16 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
@@ -234,9 +235,8 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios fitness",
@@ -248,22 +248,21 @@
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
-    },
-    {
-      "keyword": "hub usb adaptador",
-      "category": "Tecnologia",
       "status": "error",
       "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
-      "keyword": "suporte celular",
+      "keyword": "hub usb adaptador",
       "category": "Tecnologia",
       "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
+    },
+    {
+      "keyword": "suporte celular",
+      "category": "Tecnologia",
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "panela antiaderente",
@@ -329,25 +328,15 @@
       "status": "ok"
     }
   ],
-  "selected": [
-    {
-      "itemId": "29993124923",
-      "name": "Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs",
-      "sales": 1518,
-      "ratingStar": 4.7,
-      "commissionRate": 0.05,
-      "growthScore": 98.2,
-      "category": "Casa & Cozinha"
-    }
-  ],
+  "selected": [],
   "rejected": {
-    "duplicate": 1712,
-    "not_enough_sales": 256,
-    "rating_below_4_5_or_missing": 31
+    "duplicate": 1699,
+    "not_enough_sales": 232,
+    "rating_below_4_5_or_missing": 19
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 7,
-  "candidatePool": 1,
+  "searchErrors": 8,
+  "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -356,5 +345,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-26T14:05:06.935208-03:00"
+  "updatedAt": "2026-12-26T18:10:59.212165-03:00"
 }
