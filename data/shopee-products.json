@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-26T00:26:13.005924-03:00",
+  "lastValidatedAt": "2026-12-26T14:05:06.935208-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -40108,6 +40108,27 @@
       "shopName": "OnePlatinum",
       "productLink": "https://shopee.com.br/product/973953872/22298808376",
       "addedAt": "2026-12-26"
+    },
+    {
+      "id": "shopee-29993124923",
+      "itemId": "29993124923",
+      "store": "Shopee",
+      "name": "Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 1518 vendas registradas. Avaliação 4.7/5 na loja Loja_da_Economia.br.",
+      "price": "R$ 39,99 a R$ 263,99",
+      "image": "https://cf.shopee.com.br/file/cn-11134207-820l4-miched095p8gad",
+      "affiliateUrl": "https://s.shopee.com.br/3VmuLsHatZ",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 1518,
+      "ratingStar": 4.7,
+      "growthScore": 98.2,
+      "commissionRate": 0.05,
+      "shopName": "Loja_da_Economia.br",
+      "productLink": "https://shopee.com.br/product/1584386106/29993124923",
+      "addedAt": "2026-12-26"
     }
   ],
   "dailyBatches": [
@@ -40141,6 +40162,6 @@
     "2026-12-25",
     "2026-12-26"
   ],
-  "lastDailyAdded": 1,
+  "lastDailyAdded": 2,
   "selectionRule": "Top 200 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

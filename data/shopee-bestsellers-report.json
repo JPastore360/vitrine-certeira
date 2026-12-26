@@ -1,8 +1,8 @@
 {
   "date": "2026-12-26",
   "target": 200,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 200,
+  "alreadyAddedToday": 1,
+  "remainingTarget": 199,
   "mode": "daily",
   "added": 1,
   "searches": [
@@ -51,16 +51,14 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores casa",
@@ -128,9 +126,8 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "serum facial",
@@ -142,9 +139,8 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios moto",
@@ -219,16 +215,14 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
@@ -261,9 +255,8 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "suporte celular",
@@ -338,22 +331,22 @@
   ],
   "selected": [
     {
-      "itemId": "22298808376",
-      "name": "KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas",
-      "sales": 315,
-      "ratingStar": 4.9,
-      "commissionRate": 0.18,
-      "growthScore": 99.4,
+      "itemId": "29993124923",
+      "name": "Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs",
+      "sales": 1518,
+      "ratingStar": 4.7,
+      "commissionRate": 0.05,
+      "growthScore": 98.2,
       "category": "Casa & Cozinha"
     }
   ],
   "rejected": {
-    "duplicate": 2037,
-    "not_enough_sales": 279,
-    "rating_below_4_5_or_missing": 33
+    "duplicate": 1712,
+    "not_enough_sales": 256,
+    "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
+  "searchErrors": 7,
   "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
@@ -363,5 +356,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-26T00:26:13.005924-03:00"
+  "updatedAt": "2026-12-26T14:05:06.935208-03:00"
 }
