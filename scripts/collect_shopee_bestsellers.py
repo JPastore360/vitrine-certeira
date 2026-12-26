@@ -33,7 +33,7 @@ ENDPOINT = "https://open-api.affiliate.shopee.com.br/graphql"
 USER_AGENT = "VitrineCerteiraBestsellers/1.0"
 
 try:
-    DAILY_TARGET = int(os.environ.get("SHOPEE_TARGET_PRODUCTS", "200"))
+    DAILY_TARGET = int(os.environ.get("SHOPEE_TARGET_PRODUCTS", "100"))
 except ValueError as exc:
     raise SystemExit("SHOPEE_TARGET_PRODUCTS precisa ser um número inteiro.") from exc
 
