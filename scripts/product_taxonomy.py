@@ -17,7 +17,7 @@ _RULES: dict[str, tuple[str, ...]] = {
     "games": (
         r"\b(?:playstation|ps[345]|xbox|nintendo|switch|gamepad|controle gamer|"
         r"headset gamer|mouse gamer|teclado gamer|cadeira gamer|console gamer|"
-        r"free fire|jogo para pc|jogos para pc|acessorio gamer)\b",
+        r"free fire|jogo para pc|jogos para pc|acessorio gamer|mobilador gamer|suporte gamer|porta controle videogame|fone de ouvido gamer)\b",
     ),
     "auto": (
         r"\b(?:automotivo|automotiva|acessorios automotivos|veicular|"
@@ -36,7 +36,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"tapete.{0,20}(?:yoga|pilates|exercicio)|corda de pular|pular corda|"
         r"banco supino|barra fixa|luva.{0,15}(?:academia|treino)|"
         r"acessorios fitness|equipamento de treino|kit academia|"
-        r"rolo de liberacao miofascial|rolo miofascial|bola de pilates)\b",
+        r"rolo de liberacao miofascial|rolo miofascial|bola de pilates|bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b",
     ),
     "agro": (
         r"\b(?:rocadeira|motosserra|pulverizador.{0,25}(?:agricola|manual|costal)|"
@@ -110,7 +110,7 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "tools"
     if re.search(r"\b(?:cutelaria|lixa de unha|lixador de pe|esfoliador de pe)\b", normalized) and re.search(r"\b(?:manicure|pedicure|unha|esmalte)\b", normalized):
         return "beauty"
-    if re.search(r"\b(?:suporte|porta) (?:para )?(?:celular|telefone)\b", normalized) and re.search(r"\b(?:moto|motocicleta|carro|veicular)\b", normalized):
+    if re.search(r"\b(?:suporte|porta).{0,35}(?:celular|telefone)\b", normalized) and re.search(r"\b(?:moto|motocicleta|carro|veicular|automotivo)\b", normalized):
         return "auto"
 
     # Main-product evidence near the beginning weighs more than incidental
@@ -131,7 +131,13 @@ def classify_product_category(name: object, current_category: str) -> str:
         return current if current in _VALID else "util"
 
     # Explicit primary nouns resolve frequent mixed-title cases.
-    if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|webcam|projetor)\b", prefix):
+    if re.search(r"\b(?:mobilador gamer|suporte gamer|porta controle videogame|fone de ouvido gamer|free fire|playstation|xbox|nintendo|gamepad)\b", prefix):
+        return "games"
+    if re.search(r"\b(?:kit ferramenta|kit ferramentas|ferramenta para reparo|chave magnetica precisao)\b", prefix):
+        return "tools"
+    if re.search(r"\b(?:automotivo|veicular|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|aspirador.{0,25}carro|suporte.{0,35}(?:celular|telefone).{0,20}(?:moto|carro|veicular))\b", prefix):
+        return "auto"
+    if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
         return "tech"
     if re.search(r"\b(?:liquidificador|cafeteira|panela|air fryer|ventilador|mesa de cabeceira|pote hermetico|marmita|escorredor de louca|cama pet)\b", prefix):
         return "casa"
