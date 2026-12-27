@@ -94,17 +94,17 @@
     const q = " " + normalized + " ";
     // First resolve the product being requested; usage context (e.g. "fone
     // para academia") must not override the actual product category.
-    if (/\\b(?:suporte|porta).{0,30}(?:celular|telefone).{0,25}(?:moto|motocicleta|carro|veicular)|(?:moto|motocicleta|carro).{0,25}(?:suporte|porta).{0,30}(?:celular|telefone)\\b/.test(normalized)) return "auto";
+    if (/\b(?:suporte|porta).{0,30}(?:celular|telefone).{0,25}(?:moto|motocicleta|carro|veicular)|(?:moto|motocicleta|carro).{0,25}(?:suporte|porta).{0,30}(?:celular|telefone)\b/.test(normalized)) return "auto";
     const specific = [
-      ["games", /\\b(?:playstation|ps[45]|xbox|nintendo|switch|gamepad|gamer|free fire|controle gamer)\\b/],
-      ["beauty", /\\b(?:skincare|serum|protetor solar|hidratante facial|maquiagem|batom|manicure|pedicure|esmalte|retinol|niacinamida)\\b/],
-      ["perfume", /\\b(?:perfume|body splash|parfum|colonia|fragrancia)\\b/],
-      ["agro", /\\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|pulverizador agricola|horta|poda)\\b/],
-      ["tools", /\\b(?:furadeira|parafusadeira|lixadeira|esmerilhadeira|chave de impacto|alicate|broca|serra eletrica|pistola de pintura)\\b/],
-      ["fitness", /\\b(?:halter|halteres|anilha|kettlebell|colchonete|tapete yoga|pilates|corda de pular|banco supino|barra fixa|bolsa fitness|treino funcional)\\b/],
-      ["tech", /\\b(?:celular|smartphone|iphone|tablet|notebook|fone|headphone|smartwatch|power bank|carregador|cabo usb|webcam|camera wifi|monitor|ssd|mouse|teclado|projetor|roteador)\\b/],
-      ["auto", /\\b(?:automotivo|automotiva|veicular|acessorios para carro|acessorios automotivos|capacete|pneu|retrovisor|scanner automotivo|carregador veicular|som automotivo)\\b/],
-      ["casa", /\\b(?:panela|air fryer|liquidificador|cafeteira|marmita|potes|ventilador|cortina|tapete|mesa de cabeceira|sofa|escorredor de louca|suporte shampoo|organizacao domestica)\\b/]
+      ["games", /\b(?:playstation|ps[45]|xbox|nintendo|switch|gamepad|gamer|free fire|controle gamer)\b/],
+      ["beauty", /\b(?:skincare|serum|protetor solar|hidratante facial|maquiagem|batom|manicure|pedicure|esmalte|retinol|niacinamida)\b/],
+      ["perfume", /\b(?:perfume|body splash|parfum|colonia|fragrancia)\b/],
+      ["agro", /\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|pulverizador agricola|horta|poda)\b/],
+      ["tools", /\b(?:furadeira|parafusadeira|lixadeira|esmerilhadeira|chave de impacto|alicate|broca|serra eletrica|pistola de pintura)\b/],
+      ["fitness", /\b(?:halter|halteres|anilha|kettlebell|colchonete|tapete yoga|pilates|corda de pular|banco supino|barra fixa|bolsa fitness|treino funcional)\b/],
+      ["tech", /\b(?:celular|smartphone|iphone|tablet|notebook|fone|headphone|smartwatch|power bank|carregador|cabo usb|webcam|camera wifi|monitor|ssd|mouse|teclado|projetor|roteador)\b/],
+      ["auto", /\b(?:automotivo|automotiva|veicular|acessorios para carro|acessorios automotivos|capacete|pneu|retrovisor|scanner automotivo|carregador veicular|som automotivo)\b/],
+      ["casa", /\b(?:panela|air fryer|liquidificador|cafeteira|marmita|potes|ventilador|cortina|tapete|mesa de cabeceira|sofa|escorredor de louca|suporte shampoo|organizacao domestica)\b/]
     ];
     for (const [category, pattern] of specific) {
       if (pattern.test(normalized)) return category;
