@@ -34,18 +34,24 @@ jobs:
         run: |
           python - <<'PY'
           import json
-          from datetime import datetime
+          from datetime import datetime, timedelta
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
           path = Path("data/shopee-products.json")
           feed = json.loads(path.read_text(encoding="utf-8"))
-          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
-          batches = feed.get("dailyBatches", [])
-          if today in batches:
-              feed["dailyBatches"] = [item for item in batches if item != today]
-              path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print("Workspace descartável preparado; nenhum dado da main será alterado.")
+          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+          today_key = today.isoformat()
+          previous_day = (today - timedelta(days=1)).isoformat()
+          # DAILY_TARGET is calculated from products' addedAt, not dailyBatches.
+          # Rewind today's additions only in this disposable runner workspace.
+          moved = 0
+          for product in feed.get("products", []):
+              if isinstance(product, dict) and product.get("addedAt") == today_key:
+                  product["addedAt"] = previous_day
+                  moved += 1
+          path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+          print(f"Workspace descartável preparado: {moved} produtos tiveram addedAt recuado apenas no runner.")
           PY
 
       - name: Testar chamadas reais à API de afiliados Shopee (até 10 produtos)
