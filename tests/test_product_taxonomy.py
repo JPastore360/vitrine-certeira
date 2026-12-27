@@ -48,6 +48,18 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Aromatizador de Carro com Clipe", "casa", "auto"),
             ("Lixador de Pé Elétrico para Pedicure", "tools", "beauty"),
             ("Bolsa Fitness Braçadeira de Celular", "tech", "fitness"),
+            ("Revitalizador de farol remove amarelado", "casa", "auto"),
+            ("Kit Acessórios Banheiro Cabide Toalheiros Papeleira", "agro", "casa"),
+            ("Fita Selante De PVC À Prova D'Água Para Cozinha", "tools", "casa"),
+            ("Cuticle Pusher Nail Oil Pen Portable Ceramic", "perfume", "beauty"),
+            ("Acnezil Gel 20g", "perfume", "beauty"),
+            ("HUAWEI Band 10 Relógio Smartchwatch", "fitness", "tech"),
+            ("Pulverizador de Espuma de Pressão Manual para Lavar Carro e Jardinagem", "casa", "agro"),
+            ("Snow Foam Pulverizador Manual Lavagem Automotiva", "agro", "auto"),
+            ("Mangueira Mágica para Jardim e Lavagem de Carro", "auto", "agro"),
+            ("Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros", "agro", "casa"),
+            ("Suportes Práticos de Controle Remoto, Suportes de Parede", "tech", "casa"),
+            ("Relógio masculino de 2 polegadas com Bluetooth", "fitness", "tech"),
         ]
         for name, current, expected in cases:
             with self.subTest(name=name):
