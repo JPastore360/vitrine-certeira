@@ -48,7 +48,7 @@
 
   const categoryRules = [
     { key: "games", terms: [["playstation", 7], ["ps5", 7], ["ps4", 7], ["xbox", 7], ["nintendo switch", 7], ["gamepad", 7], ["headset gamer", 7], ["mouse gamer", 7], ["teclado gamer", 7], ["gamer", 6], ["videogame", 6]] },
-    { key: "fitness", terms: [["halter", 7], ["halteres", 7], ["anilha", 7], ["kettlebell", 7], ["musculacao", 7], ["academia", 3], ["fitness", 3], ["treino", 3], ["caneleira", 7], ["corda de pular", 7], ["colchonete", 6], ["yoga", 6], ["pilates", 6], ["creatina", 7], ["whey", 7], ["shaker", 6]] },
+    { key: "fitness", terms: [["halter", 7], ["halteres", 7], ["anilha", 7], ["kettlebell", 7], ["musculacao", 7], ["academia", 3], ["fitness", 3], ["treino", 3], ["treinar em casa", 4], ["exercicio", 5], ["esteira", 6], ["bicicleta ergometrica", 7], ["bike spinning", 7], ["eliptico", 6], ["step fitness", 6], ["caneleira", 7], ["corda de pular", 7], ["colchonete", 6], ["yoga", 6], ["pilates", 6], ["creatina", 7], ["whey", 7], ["shaker", 6]] },
     { key: "auto", terms: [["automotivo", 7], ["automotiva", 7], ["carro", 6], ["moto", 6], ["motocicleta", 7], ["veicular", 7], ["pneu", 7], ["capacete", 7], ["scanner automotivo", 7], ["som automotivo", 7]] },
     { key: "agro", terms: [["agro", 6], ["rural", 6], ["fazenda", 6], ["sitio", 6], ["jardinagem", 7], ["irrigacao", 7], ["rocadeira", 7], ["motosserra", 7], ["horta", 6], ["pulverizador agricola", 7]] },
     { key: "tools", terms: [["ferramenta", 6], ["furadeira", 7], ["parafusadeira", 7], ["lixadeira", 7], ["esmerilhadeira", 7], ["chave de impacto", 7], ["broca", 6], ["trena", 6], ["solda eletrica", 7]] },
@@ -112,7 +112,7 @@
 
     const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !stopWords.has(word));
     const categoryOnlyTerms = new Set([
-      "tecnologia", "tech", "academia", "fitness", "treino", "musculacao",
+      "tecnologia", "tech", "academia", "fitness", "treino", "treinar", "exercicio", "exercicios", "musculacao",
       "casa", "cozinha", "games", "gamer", "automotivo", "automotiva",
       "carro", "moto", "agro", "rural", "fazenda", "jardinagem",
       "ferramentas", "ferramenta", "beleza", "skincare", "perfume",
