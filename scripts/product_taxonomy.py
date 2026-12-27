@@ -144,6 +144,8 @@ def classify_product_category(name: object, current_category: str) -> str:
         return current if current in _VALID else "tools"
 
     # Resolve ambiguous sprayers by their actual use before generic wording.
+    if re.search(r"\bpulverizador de espuma.{0,80}lavar carro\b", normalized):
+        return "auto"
     if re.search(r"\b(?:snow foam|lavagem automotiva|pulverizador.{0,30}automotivo)\b", normalized):
         return "auto"
     if re.search(r"\bmangueira\b", normalized) and re.search(r"\b(?:jardim|jardinagem|irrigacao|plantas)\b", normalized):
