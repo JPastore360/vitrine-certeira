@@ -75,18 +75,30 @@
   ]);
 
   const synonyms = {
-    celular: ["smartphone", "telefone"],\n    celulares: ["celular", "smartphones", "telefone"],
+    celular: ["smartphone", "telefone"],
+    celulares: ["celular", "smartphones", "telefone"],
     smartphone: ["celular", "telefone"],
-    fone: ["fone de ouvido", "headphone", "audio"],\n    fones: ["fone", "fone de ouvido", "headphone"],
+    fone: ["fone de ouvido", "headphone", "audio"],
+    fones: ["fone", "fone de ouvido", "headphone"],
     halter: ["halteres", "peso", "musculacao"],
-    halteres: ["halter", "peso", "musculacao"],\n    carregadores: ["carregador", "cabo usb"],
+    halteres: ["halter", "peso", "musculacao"],
+    carregadores: ["carregador", "cabo usb"],
     treino: ["academia", "exercicio", "fitness"],
     tenis: ["calcado esportivo"],
     maquiagem: ["beleza", "cosmetico"],
     furadeira: ["parafusadeira", "ferramenta"],
     moto: ["motocicleta", "veicular"],
     carro: ["automotivo", "veicular"],
-    cozinha: ["panela", "utensilio", "liquidificador"],\n    limpar: ["limpeza", "limpador", "limpa"],\n    lavar: ["lavagem", "limpeza", "limpador"],\n    proteger: ["protecao", "protetor", "capa"],\n    protecao: ["protetor", "capa", "proteger"],\n    organizar: ["organizacao", "organizador"],\n    decorar: ["decoracao", "decorativo"],\n    malhar: ["academia", "treino", "fitness"],\n    correr: ["corrida", "fitness", "esportivo"],\n    exercitar: ["exercicio", "treino", "fitness"]
+    cozinha: ["panela", "utensilio", "liquidificador"],
+    limpar: ["limpeza", "limpador", "limpa"],
+    lavar: ["lavagem", "limpeza", "limpador"],
+    proteger: ["protecao", "protetor", "capa"],
+    protecao: ["protetor", "capa", "proteger"],
+    organizar: ["organizacao", "organizador"],
+    decorar: ["decoracao", "decorativo"],
+    malhar: ["academia", "treino", "fitness"],
+    correr: ["corrida", "fitness", "esportivo"],
+    exercitar: ["exercicio", "treino", "fitness"]
   };
 
   function detectCategory(query) {
