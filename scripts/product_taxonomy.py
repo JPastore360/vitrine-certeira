@@ -83,7 +83,7 @@ _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"kit manicure|kit pedicure|esponjas? para maquiagem|pincel de maquiagem)\b"
     )),
     ("perfume", _rx(
-        r"\b(?:perfume feminino|perfume masculino|perfume importado|"
+        r"\b(?:perfume|perfumes|perfume feminino|perfume masculino|perfume importado|"
         r"eau de parfum|eau de toilette|eau de cologne|body splash|"
         r"parfum|colonia feminina|colonia masculina|fragrancia feminina|"
         r"fragrancia masculina|kit perfume)\b"
@@ -102,7 +102,7 @@ _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         r"\b(?:cozinha|panela|air fryer|fritadeira|liquidificador|batedeira|"
         r"sanduicheira|cafeteira|pipoqueira|pote hermetico|marmita|"
         r"organizador(?:es)?(?: para| de)? (?:casa|cozinha|banheiro|quarto|geladeira)|"
-        r"organizador de maquiagem|necessaire|sapateira|mesa de cabeceira|"
+        r"necessaire|sapateira|mesa de cabeceira|"
         r"esteira para sofa|porta copos para sofa|cama pet|cama para cachorro|"
         r"ventilador|luminaria|cortina|tapete para sala|limpeza domestica|"
         r"escova de limpeza|mop|tira manchas|percarbonato|sabao em po|"
@@ -129,7 +129,7 @@ def classify_product_category(name: object, current_category: str) -> str:
                 r"\b(?:aromatizador|difusor|odorizador|expositor|organizador)\b",
                 normalized,
             ):
-                return current
+                return "util" if re.search(r"\\b(?:expositor|organizador)\\b", normalized) else current
             # Storage/accessory products mentioning makeup are not cosmetic products.
             if category == "beauty" and re.search(
                 r"\b(?:organizador|necessaire|porta maquiagem|expositor|bolsa)\b",
