@@ -7,6 +7,8 @@ on:
       - "scripts/collect_shopee_bestsellers.py"
       - "scripts/build_catalog_pages.py"
       - "scripts/seo_bot_quality_gate.py"
+      - "scripts/sync_shopee_conversions.py"
+      - "tests/test_sync_shopee_conversions.py"
       - ".github/workflows/shopee-live-test.yml"
   workflow_dispatch:
 
@@ -87,6 +89,36 @@ jobs:
           if not successful:
               raise SystemExit("Nenhuma busca de API retornou sucesso; smoke test não pode ser aprovado.")
           print(f"API Shopee respondeu com sucesso em {len(successful)}/{len(searches)} buscas.")
+          PY
+
+      - name: Smoke test real da API de conversões (sem expor dados de pedidos)
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+          start = (today - timedelta(days=7)).isoformat()
+          end = today.isoformat()
+          output = Path(os.environ["RUNNER_TEMP"]) / "private-shopee-conversions"
+          subprocess.run([
+              sys.executable,
+              "scripts/sync_shopee_conversions.py",
+              "--start", start,
+              "--end", end,
+              "--limit", "1",
+              "--max-pages", "1",
+              "--quiet",
+              "--output-dir", str(output),
+          ], check=True, env=os.environ.copy())
+          print("Schema e autenticação do Conversion Report validados; dados ficaram apenas no runner descartável.")
           PY
 
       - name: Gerar páginas estáticas no workspace descartável
