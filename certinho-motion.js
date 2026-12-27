@@ -54,7 +54,7 @@
   const categoryMap = [
     ["games", ["playstation", "ps5", "ps4", "xbox", "nintendo", "switch", "gamepad", "controle gamer", "headset gamer", "mouse gamer", "teclado gamer", "games", "jogos"]],
     ["auto", ["automotivo", "automotiva", "acessorios para carro", "acessorios automotivos", "carro", "moto", "motocicleta", "capacete", "pneu", "suporte para celular de moto", "suporte celular moto", "som automotivo"]],
-    ["fitness", ["academia", "fitness", "musculacao", "halter", "halteres", "anilha", "kettlebell", "faixa elastica de treino", "elastico para treino", "colchonete", "tapete yoga", "yoga", "pilates", "corda de pular", "banco supino", "barra fixa", "luva de academia", "equipamento de treino", "treino", "exercicio", "exercicios"]],
+    ["fitness", ["academia", "fitness", "musculacao", "halter", "halteres", "anilha", "kettlebell", "faixa elastica de treino", "elastico para treino", "colchonete", "tapete yoga", "yoga", "pilates", "corda de pular", "banco supino", "barra fixa", "luva de academia", "equipamento de treino", "treino", "exercicio", "exercicios", "corrida", "correr", "malhar"]],
     ["agro", ["agro", "agricultura", "agricola", "campo", "rural", "fazenda", "jardinagem", "irrigacao", "rocadeira", "motosserra", "pulverizador agricola", "ferramenta de jardim", "poda"]],
     ["tools", ["ferramentas", "furadeira", "parafusadeira", "lixadeira", "esmerilhadeira", "chave de impacto", "alicate", "broca", "serra eletrica", "pistola de pintura", "ferramentas eletricas"]],
     ["beauty", ["beleza", "skincare", "skin care", "protetor solar", "serum", "hidratante facial", "creme facial", "retinol", "niacinamida", "maquiagem", "batom", "manicure", "pedicure", "esmalte"]],
@@ -71,7 +71,7 @@
     "quais", "melhor", "melhores", "barato", "baratos", "barata", "ver",
     "mostra", "opcoes", "opcao", "oi", "ola", "bom", "boa", "dia",
     "tarde", "noite", "tudo", "bem", "obrigado", "obrigada", "sobre",
-    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens", "acessorios"
+    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens", "acessorios", "meu", "minha", "meus", "minhas", "pra", "que", "eu", "gostaria", "preciso", "quero"
   ]);
 
   const synonyms = {
@@ -86,7 +86,7 @@
     furadeira: ["parafusadeira", "ferramenta"],
     moto: ["motocicleta", "veicular"],
     carro: ["automotivo", "veicular"],
-    cozinha: ["panela", "utensilio", "liquidificador"]
+    cozinha: ["panela", "utensilio", "liquidificador"],\n    limpar: ["limpeza", "limpador", "limpa"],\n    lavar: ["lavagem", "limpeza", "limpador"],\n    proteger: ["protecao", "protetor", "capa"],\n    protecao: ["protetor", "capa", "proteger"],\n    organizar: ["organizacao", "organizador"],\n    decorar: ["decoracao", "decorativo"],\n    malhar: ["academia", "treino", "fitness"],\n    correr: ["corrida", "fitness", "esportivo"],\n    exercitar: ["exercicio", "treino", "fitness"]
   };
 
   function detectCategory(query) {
