@@ -60,6 +60,18 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros", "agro", "casa"),
             ("Suportes Práticos de Controle Remoto, Suportes de Parede", "tech", "casa"),
             ("Relógio masculino de 2 polegadas com Bluetooth", "fitness", "tech"),
+            ("Kit Mobilador Completo Gamer Teclado Mouse RGB Free Fire", "tech", "games"),
+            ("Fone de Ouvido Bluetooth Gamer com Microfone", "tech", "games"),
+            ("Y10 Motocicleta Bluetooth Fone de Ouvido Capacete", "tech", "auto"),
+            ("Bolsa Pochete Unissex Esportiva Impermeável Fitness Para Celular", "tech", "fitness"),
+            ("Mini Projetor de Luz Noturna Estrela de Astronauta Decoração Galáxia", "tech", "casa"),
+            ("Lampião LED Solar para Barraca e Acampamento", "tech", "util"),
+            ("Suporte para Botijão de Gás Multiuso com Rodinhas Jardinagem", "agro", "casa"),
+            ("Suporte Porta Papel Higiênico com Suporte para Celular", "tech", "casa"),
+            ("Suporte Magnético para Celular Automotivo para Carro", "tech", "auto"),
+            ("Serrote Podador de Galhos Altos 2em1 Poda e Serra", "tools", "agro"),
+            ("Vassoura Metálica para Grama e Jardim", "casa", "agro"),
+
         ]
         for name, current, expected in cases:
             with self.subTest(name=name):
