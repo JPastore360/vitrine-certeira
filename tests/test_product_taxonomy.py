@@ -75,6 +75,7 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Adaptador de Carro de Carregamento Rápido USB-C", "tech", "auto"),
             ("Casinha Plástica Cachorro N5 e N6 com Colchonete", "fitness", "casa"),
             ("Caneta Rejunte Reparadora Permanente para Banheiro", "tools", "casa"),
+            ("Kit 100 Esponjas + Aplicador metálico De Unha", "tools", "beauty"),
 
 
         ]
