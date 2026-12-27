@@ -215,7 +215,21 @@
       "slot": "afternoon",
       "productId": "shopee-25046330542",
       "preparedAt": "2026-12-27T15:31:25.233544-03:00",
-      "channels": {}
+      "channels": {
+        "instagram": {
+          "status": "published",
+          "mediaId": "18217816591370986",
+          "containerId": "18661414825003032",
+          "publishedAt": "2026-12-27T18:32:36.729285+00:00",
+          "permalink": "https://www.instagram.com/p/DhdlDujIXvV/"
+        },
+        "instagramStory": {
+          "status": "published",
+          "mediaId": "17918839695288785",
+          "containerId": "18661414867003032",
+          "publishedAt": "2026-12-27T18:32:46.323058+00:00"
+        }
+      }
     }
   ],
   "lastRun": null
