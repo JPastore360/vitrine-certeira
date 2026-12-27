@@ -139,8 +139,9 @@
       return Number.isFinite(number) ? number : null;
     };
 
+    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores"]);
     const words = q.split(" ").filter(word =>
-      word.length > 2 && !stopWords.has(word) && !/^\d+$/.test(word)
+      word.length > 2 && !stopWords.has(word) && !categoryIntentWords.has(word) && !/^\d+$/.test(word)
     );
     const expandedWords = new Set(words);
     for (const word of words) {
