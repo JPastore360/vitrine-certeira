@@ -50,7 +50,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"tapete.{0,20}(?:yoga|pilates|exercicio)|corda de pular|pular corda|"
         r"banco supino|barra fixa|luva.{0,15}(?:academia|treino)|"
         r"acessorios fitness|equipamento de treino|kit academia|"
-        r"rolo de liberacao miofascial|rolo miofascial|bola de pilates|bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b",
+        r"rolo de liberacao miofascial|rolo miofascial|bola de pilates|bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia)|esteira.{0,20}(?:eletrica|ergometrica|academia|fitness|corrida|treino)|bicicleta.{0,20}(?:ergometrica|spinning)|bike spinning|eliptico|step fitness|corda naval|treinar em casa)\b",
     ),
     "agro": (
         r"\b(?:rocadeira|motosserra|pulverizador.{0,25}(?:agricola|manual|costal)|"
@@ -72,7 +72,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"retinol|retinal|niacinamida|ampoule|centella|maquiagem|batom|"
         r"base facial|corretivo|esponja de maquiagem|manicure|pedicure|"
         r"lixa de unha|esmalte|cuidados com a pele|renovadores faciais|"
-        r"cosmetico|lixador de pe|esfoliador de pe)\b",
+        r"cosmetico|lixador de pe|esfoliador de pe|esponjas? para maquiagem|pincel de maquiagem)\b",
     ),
     "perfume": (
         r"\b(?:perfume feminino|perfume masculino|perfume unissex|"
