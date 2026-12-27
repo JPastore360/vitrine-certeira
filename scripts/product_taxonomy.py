@@ -103,6 +103,14 @@ def classify_product_category(name: object, current_category: str) -> str:
 
     # Explicit product-level exceptions.
     # Product-first exceptions for gaming, vehicle-specific headsets and household items.
+    # Nail-care tools are beauty products, not general workshop tools.
+    if re.search(r"\b(?:unha|unhas|cuticula|cuticulas|nail|polygel)\b", normalized) and re.search(r"\b(?:lixa|lixadeira|motor|broca|cabine|manicure|pedicure|esmalte|gel|removedor|pincel|alongamento)\b", normalized):
+        return "beauty"
+    # Car-specific chargers and inflators belong to automotive even when they mention USB.
+    if re.search(r"\b(?:adaptador de carro|carregador de carro|carregador carro|tomada de carregador para carro)\b", normalized):
+        return "auto"
+    if re.search(r"\b(?:bomba de ar|compressor|inflator)\b", normalized) and re.search(r"\b(?:carro|pneu|automotivo|veicular)\b", normalized):
+        return "auto"
     if re.search(r"\b(?:serrote|serra|podador).{0,35}(?:poda|galhos|jardim|jardinagem)\b", normalized):
         return "agro"
     if re.search(r"\bvassoura\b", normalized) and re.search(r"\b(?:grama|jardim|jardinagem)\b", normalized):
