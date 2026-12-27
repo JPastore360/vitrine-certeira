@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.product_taxonomy import classify_product_category
+from scripts.product_taxonomy import category_label, classify_product_category
 
 
 class ProductTaxonomyTests(unittest.TestCase):
@@ -60,6 +60,23 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros", "agro", "casa"),
             ("Suportes Práticos de Controle Remoto, Suportes de Parede", "tech", "casa"),
             ("Relógio masculino de 2 polegadas com Bluetooth", "fitness", "tech"),
+            ("Kit Mobilador Completo Gamer Teclado Mouse RGB Free Fire", "tech", "games"),
+            ("Fone de Ouvido Bluetooth Gamer com Microfone", "tech", "games"),
+            ("Y10 Motocicleta Bluetooth Fone de Ouvido Capacete", "tech", "auto"),
+            ("Bolsa Pochete Unissex Esportiva Impermeável Fitness Para Celular", "tech", "fitness"),
+            ("Mini Projetor de Luz Noturna Estrela de Astronauta Decoração Galáxia", "tech", "casa"),
+            ("Lampião LED Solar para Barraca e Acampamento", "tech", "util"),
+            ("Suporte para Botijão de Gás Multiuso com Rodinhas Jardinagem", "agro", "casa"),
+            ("Suporte Porta Papel Higiênico com Suporte para Celular", "tech", "casa"),
+            ("Suporte Magnético para Celular Automotivo para Carro", "tech", "auto"),
+            ("Serrote Podador de Galhos Altos 2em1 Poda e Serra", "tools", "agro"),
+            ("Vassoura Metálica para Grama e Jardim", "casa", "agro"),
+            ("Removedor de Cutículas e Lixa Eletrônica Portátil Lixadeira Unha", "tools", "beauty"),
+            ("Adaptador de Carro de Carregamento Rápido USB-C", "tech", "auto"),
+            ("Casinha Plástica Cachorro N5 e N6 com Colchonete", "fitness", "casa"),
+            ("Caneta Rejunte Reparadora Permanente para Banheiro", "tools", "casa"),
+
+
         ]
         for name, current, expected in cases:
             with self.subTest(name=name):
@@ -78,6 +95,23 @@ class ProductTaxonomyTests(unittest.TestCase):
         for name, current, expected in cases:
             with self.subTest(name=name):
                 self.assertEqual(classify_product_category(name, current), expected)
+
+    def test_corrects_cardio_and_organizer_edge_cases(self):
+        cases = [
+            ("Esteira Elétrica Ergométrica Dobrável", "casa", "fitness"),
+            ("Bicicleta Ergométrica para Treino em Casa", "util", "fitness"),
+            ("Kit com 3 Esponjas para Maquiagem", "casa", "beauty"),
+            ("Organizador de Cosméticos e Maquiagem Acrílico", "beauty", "util"),
+            ("Esteira para Sofá Porta Copos e Organizador", "tech", "casa"),
+        ]
+        for name, current, expected in cases:
+            with self.subTest(name=name):
+                self.assertEqual(classify_product_category(name, current), expected)
+
+    def test_category_labels_are_consistent(self):
+        self.assertEqual(category_label("fitness"), "Academia & Fitness")
+        self.assertEqual(category_label("auto"), "Automotivo")
+        self.assertEqual(category_label("unknown"), "Utilidades")
 
     def test_leaves_unrelated_products_unchanged(self):
         self.assertEqual(classify_product_category("Organizador de cozinha", "casa"), "casa")
