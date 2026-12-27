@@ -60,7 +60,7 @@
     ["beauty", ["beleza", "skincare", "skin care", "protetor solar", "serum", "hidratante facial", "creme facial", "retinol", "niacinamida", "maquiagem", "batom", "manicure", "pedicure", "esmalte"]],
     ["perfume", ["perfume", "perfumes", "fragrancia", "colonia", "body splash", "eau de parfum"]],
     ["tech", ["tecnologia", "eletronicos", "eletronico", "celular", "celulares", "smartphone", "smartphones", "iphone", "tablet", "tablets", "notebook", "notebooks", "fone", "fones", "fone bluetooth", "fone de ouvido", "headphone", "smartwatch", "relogio inteligente", "power bank", "carregador", "cabo usb", "hub usb", "webcam", "camera wifi", "monitor", "ssd", "mouse", "teclado", "projetor", "roteador", "suporte para celular", "tripé"]],
-    ["casa", ["casa", "cozinha", "panela", "air fryer", "liquidificador", "cafeteira", "marmita", "potes", "organizacao domestica", "organizadores para casa", "organizadores de casa", "organizacao de casa", "limpeza domestica", "ventilador", "luminaria", "cortina", "tapete", "mesa", "cadeira", "sofa"]],
+    ["casa", ["casa", "cozinha", "panela", "air fryer", "liquidificador", "cafeteira", "marmita", "potes", "organizacao domestica", "organizadores para casa", "organizadores de casa", "organizacao de casa", "organizador para banheiro", "organizador de banheiro", "organizadores de banheiro", "limpeza domestica", "ventilador", "luminaria", "cortina", "tapete", "mesa", "cadeira", "sofa"]],
     ["util", ["utilidade", "utilidades", "dia a dia", "organizacao", "organizadores", "viagem", "necessaire", "garrafa", "squeeze", "papelaria"]]
   ];
 
@@ -107,13 +107,15 @@
     // First resolve the product being requested; usage context (e.g. "fone
     // para academia") must not override the actual product category.
     if (/\b(?:suporte|porta).{0,30}(?:celular|telefone).{0,25}(?:moto|motocicleta|carro|veicular)|(?:moto|motocicleta|carro).{0,25}(?:suporte|porta).{0,30}(?:celular|telefone)\b/.test(normalized)) return "auto";
+    if (/\b(?:organizador|expositor|necessaire|porta maquiagem).{0,40}(?:maquiagem|cosmeticos?|perfumes?)\b/.test(normalized)) return "util";
+    if (/\besteira.{0,20}(?:sofa|poltrona)\b/.test(normalized)) return "casa";
     const specific = [
       ["games", /\b(?:playstation|ps[45]|xbox|nintendo|switch|gamepad|gamer|free fire|controle gamer)\b/],
       ["beauty", /\b(?:skincare|serum|protetor solar|hidratante facial|maquiagem|batom|manicure|pedicure|esmalte|retinol|niacinamida)\b/],
       ["perfume", /\b(?:perfume|body splash|parfum|colonia|fragrancia)\b/],
-      ["agro", /\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|pulverizador agricola|horta|poda)\b/],
+      ["agro", /\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|pulverizador agricola|horta|poda|ferramentas? de jardinagem|kit ferramentas? de jardim)\b/],
       ["tools", /\b(?:furadeira|parafusadeira|lixadeira|esmerilhadeira|chave de impacto|alicate|broca|serra eletrica|pistola de pintura)\b/],
-      ["fitness", /\b(?:halter|halteres|anilha|kettlebell|colchonete|tapete yoga|pilates|corda de pular|banco supino|barra fixa|bolsa fitness|treino funcional)\b/],
+      ["fitness", /\b(?:halter|halteres|anilha|kettlebell|colchonete|tapete yoga|pilates|corda de pular|banco supino|barra fixa|bolsa fitness|treino funcional|esteira.{0,20}(?:eletrica|ergometrica|academia|corrida|treino)|bicicleta.{0,20}(?:ergometrica|spinning)|bike spinning|eliptico|step fitness|shaker|creatina|whey|treinar em casa)\b/],
       ["tech", /\b(?:celular|celulares|smartphone|smartphones|iphone|tablet|tablets|notebook|notebooks|fone|fones|headphone|smartwatch|smartwatches|power bank|carregador|carregadores|cabo usb|webcam|camera wifi|monitor|ssd|mouse|teclado|projetor|roteador)\b/],
       ["auto", /\b(?:automotivo|automotiva|veicular|acessorios para carro|acessorios automotivos|capacete|pneu|retrovisor|scanner automotivo|carregador veicular|som automotivo)\b/],
       ["casa", /\b(?:panela|air fryer|liquidificador|cafeteira|marmita|potes|ventilador|cortina|tapete|mesa de cabeceira|sofa|escorredor de louca|suporte shampoo|organizacao domestica)\b/]
@@ -139,7 +141,8 @@
     const list = Array.isArray(products) ? products : [];
     const q = normalize(query);
     const category = detectCategory(q);
-    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
+    const budgetSource = String(query || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const budgetMatch = budgetSource.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
       const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
@@ -152,7 +155,7 @@
       return Number.isFinite(number) ? number : null;
     };
 
-    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "treino", "exercicio", "exercicios", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores", "organizacao de casa"]);
+    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "treino", "treinar", "exercicio", "exercicios", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores", "organizador", "organizacao de casa", "domestica", "domestico", "banheiro", "oferta", "ofertas", "promocao", "promocoes", "vendido", "vendidos", "popular", "populares", "recomendacao", "recomendacoes", "categoria", "categorias", "pesquisa", "busca"]);
     const words = q.split(" ").filter(word =>
       word.length > 2 && !stopWords.has(word) && !categoryIntentWords.has(word) && !/^\d+$/.test(word)
     );
@@ -205,8 +208,11 @@
       })
       .sort((a, b) =>
         b.score - a.score ||
-        (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0) ||
-        (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0)
+        (popularIntent
+          ? (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0) ||
+            (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0)
+          : (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0) ||
+            (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0))
       )
       .slice(0, 12)
       .map(item => item.product);
