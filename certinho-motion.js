@@ -107,6 +107,8 @@
     // First resolve the product being requested; usage context (e.g. "fone
     // para academia") must not override the actual product category.
     if (/\b(?:suporte|porta).{0,30}(?:celular|telefone).{0,25}(?:moto|motocicleta|carro|veicular)|(?:moto|motocicleta|carro).{0,25}(?:suporte|porta).{0,30}(?:celular|telefone)\b/.test(normalized)) return "auto";
+    if (/\b(?:carregador|adaptador|tomada).{0,35}(?:carro|moto|veicular|automotivo)\b/.test(normalized)) return "auto";
+    if (/\b(?:fone|headset|intercomunicador).{0,35}(?:moto|motocicleta|capacete)\b/.test(normalized)) return "auto";
     const specific = [
       ["games", /\b(?:playstation|ps[45]|xbox|nintendo|switch|gamepad|gamer|free fire|controle gamer)\b/],
       ["beauty", /\b(?:skincare|serum|protetor solar|hidratante facial|maquiagem|batom|manicure|pedicure|esmalte|retinol|niacinamida)\b/],
