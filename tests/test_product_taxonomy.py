@@ -21,6 +21,8 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Organizador de Cosméticos e Maquiagem Acrílico", "beauty", "util"),
             ("Aromatizador de Carro com Clipe para Ar Condicionado", "perfume", "auto"),
             ("Kit Halteres e Anilhas para Musculação", "casa", "fitness"),
+            ("Esteira Elétrica Ergométrica Dobrável", "casa", "fitness"),
+            ("Bicicleta Ergométrica para Treino em Casa", "util", "fitness"),
             ("Headset Gamer Bluetooth", "tech", "games"),
         ]
         for name, current, expected in cases:
