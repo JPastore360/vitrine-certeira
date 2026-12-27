@@ -26,7 +26,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"aromatizador de carro|perfume automotivo|carregador veicular|"
         r"suporte.{0,25}(?:moto|motocicleta|painel do carro)|"
         r"(?:moto|motocicleta).{0,25}suporte.{0,20}(?:celular|telefone|gps)|"
-        r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto)|relogio de carro|
+        r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto)|relogio de carro|"
         r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|revitalizador de farol|restaurador de farol|polidor de farol|snow foam|lavagem de carro|lavagem automotiva|pulverizador de espuma.{0,25}carro|limpa banco de carro|"
         r"limpador.{0,25}parabrisa|estofado automotivo)\b",
     ),
