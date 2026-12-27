@@ -324,6 +324,43 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertNotIn("/casa-utilidades.html", refreshed)
         self.assertTrue(state["items"][0]["description"].startswith("Casa & Cozinha:"))
 
+    def test_pinterest_batch_drops_historical_direct_marketplace_destinations(self):
+        old_date = (self.now.date() - timedelta(days=3)).isoformat()
+        stale_external = {
+            "guid": f"vitrine-certeira-{old_date}-old-product-999",
+            "date": old_date,
+            "title": "Produto antigo",
+            "description": "Pin antigo",
+            "link": "https://s.shopee.com.br/example",
+            "image": self.product["image"],
+            "productId": "old-product-999",
+        }
+        state = publisher.populate_pinterest_daily_batch(
+            [],
+            {"items": [stale_external], "usedProductIds": ["old-product-999"]},
+            self.now.date().isoformat(),
+        )
+        self.assertEqual(state["items"], [])
+
+    def test_pinterest_batch_refreshes_historical_items_to_our_product_page(self):
+        old_date = (self.now.date() - timedelta(days=3)).isoformat()
+        old_item = {
+            "guid": f"vitrine-certeira-{old_date}-{self.product['id']}",
+            "date": old_date,
+            "title": self.product["name"],
+            "description": "Pin antigo",
+            "link": "https://vitrinecerteira.com.br/casa-utilidades.html",
+            "image": self.product["image"],
+            "productId": self.product["id"],
+        }
+        state = publisher.populate_pinterest_daily_batch(
+            [self.product],
+            {"items": [old_item], "usedProductIds": [self.product["id"]]},
+            self.now.date().isoformat(),
+        )
+        self.assertIn("/produtos/organizador-multiuso-para-cozinha-shopee-123/", state["items"][0]["link"])
+        self.assertTrue(publisher.is_site_landing_url(state["items"][0]["link"]))
+
     def test_pinterest_daily_batch_can_scale_to_80_120_and_200(self):
         date_key = self.now.date().isoformat()
         products = [
