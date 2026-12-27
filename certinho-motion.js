@@ -195,8 +195,11 @@
       })
       .sort((a, b) =>
         b.score - a.score ||
-        (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0) ||
-        (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0)
+        (popularIntent
+          ? (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0) ||
+            (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0)
+          : (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0) ||
+            (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0))
       )
       .slice(0, 12)
       .map(item => item.product);
