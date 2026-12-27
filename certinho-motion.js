@@ -110,7 +110,7 @@
       return raw.includes(",") ? Number(raw.replace(/\./g, "").replace(",", ".")) : Number(raw);
     };
 
-    const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !/^\\d+$/.test(word) && !stopWords.has(word));
+    const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !/^\d+$/.test(word) && !stopWords.has(word));
     const categoryOnlyTerms = new Set([
       "tecnologia", "tech", "academia", "fitness", "treino", "treinar", "exercicio", "exercicios", "musculacao",
       "casa", "cozinha", "games", "gamer", "automotivo", "automotiva",
