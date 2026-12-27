@@ -59,7 +59,7 @@
     ["tools", ["ferramentas", "furadeira", "parafusadeira", "lixadeira", "esmerilhadeira", "chave de impacto", "alicate", "broca", "serra eletrica", "pistola de pintura", "ferramentas eletricas"]],
     ["beauty", ["beleza", "skincare", "skin care", "protetor solar", "serum", "hidratante facial", "creme facial", "retinol", "niacinamida", "maquiagem", "batom", "manicure", "pedicure", "esmalte"]],
     ["perfume", ["perfume", "perfumes", "fragrancia", "colonia", "body splash", "eau de parfum"]],
-    ["tech", ["tecnologia", "eletronicos", "eletronico", "celular", "smartphone", "iphone", "tablet", "notebook", "fone", "fone bluetooth", "fone de ouvido", "headphone", "smartwatch", "relogio inteligente", "power bank", "carregador", "cabo usb", "hub usb", "webcam", "camera wifi", "monitor", "ssd", "mouse", "teclado", "projetor", "roteador", "suporte para celular", "tripé"]],
+    ["tech", ["tecnologia", "eletronicos", "eletronico", "celular", "celulares", "smartphone", "smartphones", "iphone", "tablet", "tablets", "notebook", "notebooks", "fone", "fones", "fone bluetooth", "fone de ouvido", "headphone", "smartwatch", "relogio inteligente", "power bank", "carregador", "cabo usb", "hub usb", "webcam", "camera wifi", "monitor", "ssd", "mouse", "teclado", "projetor", "roteador", "suporte para celular", "tripé"]],
     ["casa", ["casa", "cozinha", "panela", "air fryer", "liquidificador", "cafeteira", "marmita", "potes", "organizacao domestica", "organizadores para casa", "organizadores de casa", "organizacao de casa", "limpeza domestica", "ventilador", "luminaria", "cortina", "tapete", "mesa", "cadeira", "sofa"]],
     ["util", ["utilidade", "utilidades", "dia a dia", "organizacao", "organizadores", "viagem", "necessaire", "garrafa", "squeeze", "papelaria"]]
   ];
@@ -75,11 +75,11 @@
   ]);
 
   const synonyms = {
-    celular: ["smartphone", "telefone"],
+    celular: ["smartphone", "telefone"],\n    celulares: ["celular", "smartphones", "telefone"],
     smartphone: ["celular", "telefone"],
-    fone: ["fone de ouvido", "headphone", "audio"],
+    fone: ["fone de ouvido", "headphone", "audio"],\n    fones: ["fone", "fone de ouvido", "headphone"],
     halter: ["halteres", "peso", "musculacao"],
-    halteres: ["halter", "peso", "musculacao"],
+    halteres: ["halter", "peso", "musculacao"],\n    carregadores: ["carregador", "cabo usb"],
     treino: ["academia", "exercicio", "fitness"],
     tenis: ["calcado esportivo"],
     maquiagem: ["beleza", "cosmetico"],
@@ -130,10 +130,11 @@
     const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
-      const raw = String(value || "").replace(/[^0-9,.]/g, "");
-      if (!raw) return null;
+      const match = String(value || "").replace(/\\s/g, "").match(/(?:R\\$)?([\\d.]+,\\d{2}|\\d+(?:\\.\\d{1,2})?)/i);
+      if (!match) return null;
+      const raw = match[1];
       const normalized = raw.includes(",")
-        ? raw.replace(/\./g, "").replace(",", ".")
+        ? raw.replace(/\\./g, "").replace(",", ".")
         : raw;
       const number = Number(normalized);
       return Number.isFinite(number) ? number : null;
