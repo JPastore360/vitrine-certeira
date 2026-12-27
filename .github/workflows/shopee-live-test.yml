@@ -71,12 +71,11 @@ jobs:
           sys.path.insert(0, str(Path("scripts").resolve()))
           import collect_shopee_bestsellers as collector
 
-          # One representative live API request per category keeps this smoke test short.
-          by_category = {}
-          for search in collector.SEARCHES:
-              by_category.setdefault(search[0], search)
-          collector.SEARCHES = list(by_category.values())
-          print(f"Teste limitado a {len(collector.SEARCHES)} buscas, uma por categoria.")
+          # One representative query proves live authentication without overloading the API.
+          collector.SEARCHES = [
+              next(item for item in collector.SEARCHES if item[2] == "fone bluetooth")
+          ]
+          print("Teste limitado a uma busca representativa da API de ofertas.")
           collector.main()
 
           import json
