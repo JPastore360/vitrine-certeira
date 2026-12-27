@@ -26,7 +26,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"aromatizador de carro|perfume automotivo|carregador veicular|"
         r"suporte.{0,25}(?:moto|motocicleta|painel do carro)|"
         r"(?:moto|motocicleta).{0,25}suporte.{0,20}(?:celular|telefone|gps)|"
-        r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|"
+        r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|lavagem de carro|lavagem de moto|pulverizador.{0,30}(?:carro|moto)|relogio de carro|
         r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|revitalizador de farol|restaurador de farol|polidor de farol|snow foam|lavagem de carro|lavagem automotiva|pulverizador de espuma.{0,25}carro|limpa banco de carro|"
         r"limpador.{0,25}parabrisa|estofado automotivo)\b",
     ),
@@ -67,7 +67,7 @@ _RULES: dict[str, tuple[str, ...]] = {
     "tech": (
         r"\b(?:smartphone|celular|iphone|tablet|notebook|computador|"
         r"fone bluetooth|fone de ouvido|headphone|caixa de som bluetooth|"
-        r"smartwatch|smartchwatch|smart band|pulseira inteligente|relogio inteligente|relogio esportivo|garmin|pelicula.{0,25}garmin|power bank|carregador usb|"
+        r"smartwatch|smartchwatch|smart band|pulseira inteligente|relogio inteligente|relogio esportivo|relogio bluetooth|relogio masculino.{0,20}bluetooth|garmin|pelicula.{0,25}garmin|power bank|carregador usb|"
         r"carregador sem fio|cabo usb|adaptador usb|hub usb|webcam|"
         r"camera wifi|camera de seguranca|camera seguranca|camera lampada|monitor|ssd|memoria ram|"
         r"placa de video|teclado mecanico|mouse sem fio|suporte para celular|"
@@ -102,8 +102,12 @@ def classify_product_category(name: object, current_category: str) -> str:
         return current if current in _VALID else "util"
 
     # Explicit product-level exceptions.
-    # Generic bottle sprayers are household cleaning tools; snow foam is automotive.
-    if re.search(r"\bpulverizador.{0,35}(?:garrafa pet|espuma)\b", normalized) and not re.search(r"\b(?:agricola|costal|jardinagem|horta)\b", normalized):
+    # Resolve ambiguous sprayers by their actual use before generic wording.
+    if re.search(r"\b(?:snow foam|lavagem de carro|lavagem de moto|pulverizador.{0,30}(?:carro|moto))\b", normalized):
+        return "auto"
+    if re.search(r"\bpulverizador.{0,35}(?:jardim|jardinagem|plantas|horta|irrigacao)\b", normalized):
+        return "agro"
+    if re.search(r"\bpulverizador.{0,35}(?:garrafa pet|espuma)\b", normalized) and not re.search(r"\b(?:agricola|costal|jardinagem|horta|carro|moto|automotivo|veicular)\b", normalized):
         return "casa"
     if re.search(r"\bpula corda\b", normalized) and re.search(r"\bbrinquedo infantil\b", normalized):
         return "util"
