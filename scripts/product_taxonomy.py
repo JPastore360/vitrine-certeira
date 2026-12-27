@@ -103,6 +103,10 @@ def classify_product_category(name: object, current_category: str) -> str:
 
     # Explicit product-level exceptions.
     # Product-first exceptions for gaming, vehicle-specific headsets and household items.
+    if re.search(r"\b(?:casinha plastica cachorro|casinha para cachorro|casinha pet|casinha de cachorro)\b", normalized):
+        return "casa"
+    if re.search(r"\brejunte\b", normalized):
+        return "casa"
     # Nail-care tools are beauty products, not general workshop tools.
     if re.search(r"\b(?:unha|unhas|cuticula|cuticulas|nail|polygel)\b", normalized) and re.search(r"\b(?:lixa|lixadeira|motor|broca|cabine|manicure|pedicure|esmalte|gel|removedor|pincel|alongamento)\b", normalized):
         return "beauty"
