@@ -126,8 +126,10 @@ def main() -> None:
     pinterest_state = json.loads(PINTEREST_STATE.read_text(encoding="utf-8")) if PINTEREST_STATE.exists() else {}
     today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
     scheduled_ids = set()
+    # Every URL already exposed in the Pinterest RSS must resolve to a real
+    # first-party product page, including historical items retained in the feed.
     for item in pinterest_state.get("items", []):
-        if not isinstance(item, dict) or str(item.get("date") or "") != today:
+        if not isinstance(item, dict):
             continue
         product_id = str(item.get("productId") or "").strip()
         if not product_id:
