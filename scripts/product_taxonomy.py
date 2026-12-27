@@ -109,6 +109,8 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "casa"
     if re.search(r"\b(?:casinha plastica cachorro|casinha para cachorro|casinha pet|casinha de cachorro)\b", normalized):
         return "casa"
+    if re.search(r"\b(?:colchonete de carrinho|colchonete carrinho|colchao para carrinho)\b", normalized):
+        return "casa"
     if re.search(r"\brejunte\b", normalized):
         return "casa"
     # Nail-care tools are beauty products, not general workshop tools.
