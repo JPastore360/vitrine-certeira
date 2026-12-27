@@ -57,7 +57,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"creme para olhos|gel de limpeza facial|gel de limpeza suave|mascara facial|oleo labial|"
         r"retinol|retinal|niacinamida|ampoule|centella|acnezil|gel acne|anti acne|cuticle|nail|esponja de unha|aplicador de unha|kit facial|tratamento facial|escova facial|massageador facial|gua sha|drenagem linfatica|elastico de cabelo|xuxinha|maquiagem|batom|"
         r"base facial|corretivo|esponja de maquiagem|manicure|pedicure|"
-        r"lixa de unha|esmalte|cuidados com a pele|renovadores faciais|"
+        r"lixa de unha|esponjas? de unha|aplicador.{0,20}unha|esmalte|cuidados com a pele|renovadores faciais|"
         r"cosmetico|lixador de pe|esfoliador de pe)\b",
     ),
     "perfume": (
