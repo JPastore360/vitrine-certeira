@@ -139,10 +139,10 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "auto"
     if re.search(r"\b(?:bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b", prefix):
         return "fitness"
-    if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
-        return "tech"
     if re.search(r"\b(?:liquidificador|cafeteira|panela|air fryer|ventilador|mesa de cabeceira|pote hermetico|marmita|escorredor de louca|cama pet)\b", prefix):
         return "casa"
+    if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
+        return "tech"
     if re.search(r"\b(?:halteres?|anilhas?|kettlebell|colchonete.{0,20}(?:academia|exercicio|yoga|pilates)|tapete.{0,20}(?:yoga|pilates)|corda de pular|banco supino|barra fixa)\b", prefix):
         return "fitness"
     if re.search(r"\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|ferramentas? de jardinagem)\b", prefix):
