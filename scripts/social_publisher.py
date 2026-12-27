@@ -27,8 +27,10 @@ from zoneinfo import ZoneInfo
 
 try:
     from .analytics_tracking import analytics_tracking_script
+    from .product_taxonomy import classify_product_category
 except ImportError:  # Support direct execution as `python scripts/social_publisher.py`.
     from analytics_tracking import analytics_tracking_script
+    from product_taxonomy import classify_product_category
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_PATH = ROOT / "data" / "shopee-products.json"
@@ -78,9 +80,51 @@ CATEGORY_LANDING_PAGES = {
     "util": "casa-utilidades.html",
 }
 
+CATEGORY_DISPLAY_NAMES = {
+    "tech": "Tecnologia",
+    "fitness": "Academia & Fitness",
+    "casa": "Casa & Cozinha",
+    "tools": "Ferramentas",
+    "auto": "Automotivo",
+    "agro": "Agro & Campo",
+    "perfume": "Perfumes",
+    "beauty": "Beleza & Skincare",
+    "games": "Games & Acessórios",
+    "util": "Utilidades",
+}
+
+
 
 def log(message: str) -> None:
     print(f"[Vitrine Certeira] {message}", flush=True)
+
+
+def normalize_product_category(product: dict) -> dict:
+    """Apply the shared product-first taxonomy to every social-facing surface."""
+    normalized = dict(product)
+    category = classify_product_category(
+        normalized.get("name", ""),
+        normalized.get("category", "util"),
+    )
+    normalized["category"] = category
+    normalized["categoryName"] = CATEGORY_DISPLAY_NAMES.get(category, "Utilidades")
+    return normalized
+
+
+def is_site_landing_url(value: object) -> bool:
+    """Reject Pinterest RSS destinations outside the claimed Vitrine Certeira domain."""
+    try:
+        parsed = urllib.parse.urlsplit(str(value or "").strip())
+        return (
+            parsed.scheme.lower() == "https"
+            and (parsed.hostname or "").lower() == "vitrinecerteira.com.br"
+            and parsed.username is None
+            and parsed.password is None
+            and not parsed.query
+            and not parsed.fragment
+        )
+    except ValueError:
+        return False
 
 
 def safe_http_url(value: object) -> bool:
@@ -213,6 +257,11 @@ def choose_product(
     products = feed.get("products")
     if not isinstance(products, list):
         raise ValueError("O feed não contém a lista products.")
+    products = [
+        normalize_product_category(product)
+        for product in products
+        if isinstance(product, dict)
+    ]
     current = (now or datetime.now(ZoneInfo(TIMEZONE))).astimezone(ZoneInfo(TIMEZONE))
     current_date = current.date()
     selected_slot = resolve_slot(current, slot)
@@ -435,6 +484,7 @@ def build_daily_offer_page(products: list[dict] | dict, destination: Path = DAIL
     for product in products:
         if not isinstance(product, dict) or not product_is_publishable(product):
             continue
+        product = normalize_product_category(product)
         product_id = str(product.get("id"))
         if product_id in seen_ids:
             continue
@@ -596,6 +646,14 @@ def populate_pinterest_daily_batch(
     priority_product: dict | None = None,
 ) -> dict:
     """Add a staged daily Pinterest batch, keeping product IDs unique across days."""
+    products = [
+        normalize_product_category(product)
+        for product in products
+        if isinstance(product, dict)
+    ]
+    if isinstance(priority_product, dict):
+        priority_product = normalize_product_category(priority_product)
+
     items = pinterest_state.get("items", [])
     if not isinstance(items, list):
         items = []
@@ -672,8 +730,15 @@ def populate_pinterest_daily_batch(
                 product_id = guid_parts[5]
         product = products_by_id.get(product_id)
         if product and product_is_publishable(product):
+            refreshed_pin = pinterest_item_from_product(
+                product,
+                str(item.get("date") or date_key),
+                str(item.get("image") or product["image"]),
+            )
             item["productId"] = product_id
             item["link"] = pinterest_landing_url(product)
+            item["title"] = refreshed_pin["title"]
+            item["description"] = refreshed_pin["description"]
     items = historical_items + today_items
     daily_count = len(today_items)
 
@@ -733,6 +798,11 @@ def write_pinterest_rss(items: list[dict], destination: Path = PINTEREST_RSS_PAT
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
 
     for entry in sorted(items, key=lambda item: str(item.get("date", "")))[-PINTEREST_RSS_ITEMS:]:
+        if not is_site_landing_url(entry.get("link")):
+            raise ValueError(
+                "Pin bloqueado: o destino precisa ser HTTPS no domínio vitrinecerteira.com.br, "
+                "sem parâmetros de tracking ou redirecionamento externo."
+            )
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = str(entry["title"])
         ET.SubElement(item, "description").text = str(entry["description"])

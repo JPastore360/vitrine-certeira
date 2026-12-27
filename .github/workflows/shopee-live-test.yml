@@ -7,6 +7,8 @@ on:
       - "scripts/collect_shopee_bestsellers.py"
       - "scripts/build_catalog_pages.py"
       - "scripts/seo_bot_quality_gate.py"
+      - "scripts/sync_shopee_conversions.py"
+      - "tests/test_sync_shopee_conversions.py"
       - ".github/workflows/shopee-live-test.yml"
   workflow_dispatch:
 
@@ -34,18 +36,32 @@ jobs:
         run: |
           python - <<'PY'
           import json
-          from datetime import datetime
+          from datetime import datetime, timedelta
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
+          import os
+          import shutil
+
           path = Path("data/shopee-products.json")
+          backup_dir = Path(os.environ["RUNNER_TEMP"])
+          shutil.copy2(path, backup_dir / "shopee-products-original.json")
+          report_path = Path("data/shopee-bestsellers-report.json")
+          if report_path.is_file():
+              shutil.copy2(report_path, backup_dir / "shopee-bestsellers-report-original.json")
           feed = json.loads(path.read_text(encoding="utf-8"))
-          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date().isoformat()
-          batches = feed.get("dailyBatches", [])
-          if today in batches:
-              feed["dailyBatches"] = [item for item in batches if item != today]
-              path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-          print("Workspace descartável preparado; nenhum dado da main será alterado.")
+          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+          today_key = today.isoformat()
+          previous_day = (today - timedelta(days=1)).isoformat()
+          # DAILY_TARGET is calculated from products' addedAt, not dailyBatches.
+          # Rewind today's additions only in this disposable runner workspace.
+          moved = 0
+          for product in feed.get("products", []):
+              if isinstance(product, dict) and product.get("addedAt") == today_key:
+                  product["addedAt"] = previous_day
+                  moved += 1
+          path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Workspace descartável preparado: {moved} produtos tiveram addedAt recuado apenas no runner.")
           PY
 
       - name: Testar chamadas reais à API de afiliados Shopee (até 10 produtos)
@@ -63,17 +79,65 @@ jobs:
           sys.path.insert(0, str(Path("scripts").resolve()))
           import collect_shopee_bestsellers as collector
 
-          # One representative live API request per category keeps this smoke test short.
-          by_category = {}
-          for search in collector.SEARCHES:
-              by_category.setdefault(search[0], search)
-          collector.SEARCHES = list(by_category.values())
-          print(f"Teste limitado a {len(collector.SEARCHES)} buscas, uma por categoria.")
+          # One representative query proves live authentication without overloading the API.
+          collector.SEARCHES = [
+              next(item for item in collector.SEARCHES if item[2] == "fone bluetooth")
+          ]
+          print("Teste limitado a uma busca representativa da API de ofertas.")
           collector.main()
+
+          import json
+          report_path = Path("data/shopee-bestsellers-report.json")
+          if not report_path.is_file():
+              raise SystemExit("A coleta não criou relatório; nenhuma chamada real foi comprovada.")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          searches = report.get("searches", [])
+          successful = [item for item in searches if item.get("status") == "ok"]
+          if not successful:
+              raise SystemExit("Nenhuma busca de API retornou sucesso; smoke test não pode ser aprovado.")
+          print(f"API Shopee respondeu com sucesso em {len(successful)}/{len(searches)} buscas.")
           PY
+
+      - name: Smoke test real da API de conversões (sem expor dados de pedidos)
+        env:
+          SHOPEE_APP_ID: ${{ secrets.SHOPEE_APP_ID }}
+          SHOPEE_APP_SECRET: ${{ secrets.SHOPEE_APP_SECRET }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          from datetime import datetime, timedelta
+          from pathlib import Path
+          from zoneinfo import ZoneInfo
+
+          today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
+          start = (today - timedelta(days=7)).isoformat()
+          end = today.isoformat()
+          output = Path(os.environ["RUNNER_TEMP"]) / "private-shopee-conversions"
+          subprocess.run([
+              sys.executable,
+              "scripts/sync_shopee_conversions.py",
+              "--start", start,
+              "--end", end,
+              "--smoke-test",
+              "--output-dir", str(output),
+          ], check=True, env=os.environ.copy())
+          print("Schema e autenticação do Conversion Report validados; dados ficaram apenas no runner descartável.")
+          PY
+
+      - name: Restaurar catálogo-base antes da validação SEO
+        run: |
+          cp "$RUNNER_TEMP/shopee-products-original.json" data/shopee-products.json
+          if [[ -f "$RUNNER_TEMP/shopee-bestsellers-report-original.json" ]]; then
+            cp "$RUNNER_TEMP/shopee-bestsellers-report-original.json" data/shopee-bestsellers-report.json
+          fi
 
       - name: Gerar páginas estáticas no workspace descartável
         run: python scripts/build_catalog_pages.py
+
+      - name: Sincronizar Growth Bot com o catálogo restaurado
+        run: python scripts/google_growth_bot.py
 
       - name: Validar catálogo gerado e SEO
         run: python scripts/seo_bot_quality_gate.py
