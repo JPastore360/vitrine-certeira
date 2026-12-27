@@ -59,7 +59,7 @@ _RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
         r"gel de limpeza facial|mascara facial|oleo labial|retinol|retinal|"
         r"niacinamida|ampoule|centella|maquiagem|batom|base facial|corretivo|"
         r"esponja de maquiagem|manicure|pedicure|lixa de unha|esmalte|"
-        r"cuidados com a pele|cosmetico)\b",
+        r"cuidados com a pele|renovadores faciais|cosmetico)\b",
     )),
     ("perfume", (
         r"\b(?:perfume feminino|perfume masculino|perfume unissex|"
@@ -101,6 +101,8 @@ def classify_product_category(name: object, current_category: str) -> str:
     # Contextual exclusions prevent common cross-category false positives.
     if re.search(r"\b(?:aromatizador|perfume) de carro\b", normalized):
         return "auto"
+    if re.search(r"\b(?:expositor|organizador|prateleira) de perfumes?\b", normalized):
+        return "util"
     if re.search(r"\b(?:pulverizador|pistola) de tinta\b", normalized):
         return "tools"
     if re.search(r"\b(?:suporte|porta) (?:para )?(?:celular|telefone)\b", normalized) and re.search(r"\b(?:moto|motocicleta|carro|veicular)\b", normalized):
