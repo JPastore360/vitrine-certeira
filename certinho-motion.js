@@ -71,7 +71,7 @@
     "quais", "melhor", "melhores", "barato", "baratos", "barata", "ver",
     "mostra", "opcoes", "opcao", "oi", "ola", "bom", "boa", "dia",
     "tarde", "noite", "tudo", "bem", "obrigado", "obrigada", "sobre",
-    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "bom", "bons", "boa", "boas", "treinar", "academia", "fitness", "musculacao", "treino", "exercicio", "exercicios", "carro", "moto", "automotivo", "automotiva", "tecnologia", "tech", "casa", "cozinha", "games", "gamer", "agro", "rural", "fazenda", "jardinagem", "ferramentas", "ferramenta", "beleza", "skincare", "perfume", "perfumes", "utilidade", "utilidades", "vendido", "vendidos", "oferta", "ofertas", "promocao", "promocoes", "popular", "populares", "recomendacao", "recomendacoes", "algo", "coisa", "itens"
+    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "bom", "bons", "boa", "boas", "treinar", "academia", "fitness", "musculacao", "treino", "exercicio", "exercicios", "carro", "moto", "automotivo", "automotiva", "tecnologia", "tech", "casa", "cozinha", "games", "gamer", "agro", "rural", "fazenda", "jardinagem", "ferramentas", "ferramenta", "beleza", "skincare", "perfume", "perfumes", "utilidade", "utilidades", "vendido", "vendidos", "oferta", "ofertas", "promocao", "promocoes", "popular", "populares", "recomendacao", "recomendacoes", "categoria", "categorias", "pesquisa", "busca", "algo", "coisa", "itens"
   ]);
 
   const synonyms = {
@@ -123,7 +123,8 @@
     const list = Array.isArray(products) ? products : [];
     const q = normalize(query);
     const category = detectCategory(q);
-    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
+    const budgetSource = String(query || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const budgetMatch = budgetSource.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
       const raw = String(value || "").replace(/[^0-9,.]/g, "");
