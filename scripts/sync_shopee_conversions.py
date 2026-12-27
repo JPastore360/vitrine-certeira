@@ -144,6 +144,33 @@ def signed_graphql(app_id: str, secret: str, query: str, timeout: int = 35) -> d
     return payload
 
 
+def smoke_test_conversion_report(
+    app_id: str,
+    secret: str,
+    purchase_time_start: int,
+    purchase_time_end: int,
+    *,
+    request_fn=signed_graphql,
+) -> dict:
+    """Validate live authentication and response shape without storing order data."""
+    query = build_conversion_query(purchase_time_start, purchase_time_end, limit=1)
+    payload = request_fn(app_id, secret, query)
+    connection = ((payload.get("data") or {}).get("conversionReport"))
+    if not isinstance(connection, dict):
+        raise RuntimeError("A Shopee não retornou data.conversionReport como objeto.")
+    nodes = connection.get("nodes")
+    page_info = connection.get("pageInfo")
+    if not isinstance(nodes, list) or not isinstance(page_info, dict):
+        raise RuntimeError("A Shopee retornou uma estrutura incompleta no ConversionReport.")
+    if not isinstance(page_info.get("hasNextPage"), bool):
+        raise RuntimeError("A Shopee não retornou pageInfo.hasNextPage como booleano.")
+    return {
+        "response_valid": True,
+        "records_returned": len(nodes),
+        "has_next_page": page_info["hasNextPage"],
+    }
+
+
 def fetch_conversion_reports(
     app_id: str,
     secret: str,
@@ -336,6 +363,7 @@ def main() -> int:
     parser.add_argument("--max-pages", type=int, default=100, help="Máximo de páginas de cursor.")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data" / "private")
     parser.add_argument("--quiet", action="store_true", help="Não exibe métricas; útil para smoke tests em ambientes públicos.")
+    parser.add_argument("--smoke-test", action="store_true", help="Valida uma resposta real da API sem baixar ou gravar dados de pedidos.")
     args = parser.parse_args()
 
     app_id = os.environ.get("SHOPEE_APP_ID", "").strip()
@@ -345,6 +373,10 @@ def main() -> int:
 
     try:
         start_ts, end_ts = date_range_timestamps(args.start, args.end)
+        if args.smoke_test:
+            smoke_test_conversion_report(app_id, secret, start_ts, end_ts)
+            print("Shopee Conversion API respondeu com estrutura válida; nenhum dado de pedido foi salvo.")
+            return 0
         records, pages = fetch_conversion_reports(
             app_id,
             secret,
@@ -355,7 +387,7 @@ def main() -> int:
         )
         destination = write_private_report(records, args.start, args.end, args.output_dir, pages)
     except (OSError, ValueError, RuntimeError) as exc:
-        parser.exit(2, f"ERRO: {exc}\n")
+        parser.exit(2, f"ERRO: {exc}\\n")
 
     if args.quiet:
         print("Shopee Conversion API respondeu; relatório mantido somente no workspace privado.")
