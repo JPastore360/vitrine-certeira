@@ -8,6 +8,7 @@ from scripts.sync_shopee_conversions import (
     build_conversion_query,
     date_range_timestamps,
     fetch_conversion_reports,
+    smoke_test_conversion_report,
     summarize_conversions,
     write_private_report,
 )
@@ -52,6 +53,30 @@ class ShopeeConversionSyncTests(unittest.TestCase):
         self.assertIn("totalCommission", query)
         self.assertIn("itemTotalCommission", query)
         self.assertIn('scrollId: "cursor\\\"\\nvalue"', query)
+
+    def test_live_smoke_test_checks_schema_without_fetching_or_writing_order_report(self):
+        response = {
+            "data": {
+                "conversionReport": {
+                    "nodes": [],
+                    "pageInfo": {"hasNextPage": True, "scrollId": "next-page"},
+                }
+            }
+        }
+        request = Mock(return_value=response)
+        result = smoke_test_conversion_report("app", "secret", 100, 200, request_fn=request)
+        self.assertEqual(result, {
+            "response_valid": True,
+            "records_returned": 0,
+            "has_next_page": True,
+        })
+        request.assert_called_once()
+        self.assertIn("limit: 1", request.call_args.args[2])
+
+    def test_live_smoke_test_rejects_invalid_conversion_report_shape(self):
+        request = Mock(return_value={"data": {"conversionReport": None}})
+        with self.assertRaisesRegex(RuntimeError, "data.conversionReport"):
+            smoke_test_conversion_report("app", "secret", 100, 200, request_fn=request)
 
     def test_fetches_each_cursor_page_and_deduplicates_conversion_ids(self):
         first = {
