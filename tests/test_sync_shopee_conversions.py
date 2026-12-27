@@ -119,11 +119,11 @@ class ShopeeConversionSyncTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             target = Path(folder) / "private"
             path = write_private_report(records, "2026-12-01", "2026-12-02", target, pages=1)
+            self.assertTrue(path.is_file())
             payload = json.loads(path.read_text(encoding="utf-8"))
-        self.assertTrue(path.is_file())
-        self.assertEqual(payload["summary"]["commission_status"], "estimated_only")
-        self.assertEqual(payload["summary"]["conversions"], 1)
-        self.assertIn("ConversionReport traz comissões estimadas", payload["summary"]["confirmed_commission_note"])
+            self.assertEqual(payload["summary"]["commission_status"], "estimated_only")
+            self.assertEqual(payload["summary"]["conversions"], 1)
+            self.assertIn("ConversionReport traz comissões estimadas", payload["summary"]["confirmed_commission_note"])
 
 
 if __name__ == "__main__":
