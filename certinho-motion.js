@@ -43,10 +43,10 @@
     return String(value || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, " ")
       .trim()
-      .replace(/\\s+/g, " ");
+      .replace(/\s+/g, " ");
   }
 
   // Categorias são identificadas por expressões específicas, evitando que
@@ -109,20 +109,20 @@
     const list = Array.isArray(products) ? products : [];
     const q = normalize(query);
     const category = detectCategory(q);
-    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\\s*r?\\$?\\s*(\\d{1,5}(?:[.,]\\d{1,2})?)/i);
+    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
       const raw = String(value || "").replace(/[^0-9,.]/g, "");
       if (!raw) return null;
       const normalized = raw.includes(",")
-        ? raw.replace(/\\./g, "").replace(",", ".")
+        ? raw.replace(/\./g, "").replace(",", ".")
         : raw;
       const number = Number(normalized);
       return Number.isFinite(number) ? number : null;
     };
 
     const words = q.split(" ").filter(word =>
-      word.length > 2 && !stopWords.has(word) && !/^\\d+$/.test(word)
+      word.length > 2 && !stopWords.has(word) && !/^\d+$/.test(word)
     );
     const expandedWords = new Set(words);
     for (const word of words) {
@@ -133,7 +133,7 @@
       }
     }
     const searchWords = [...expandedWords];
-    const popularIntent = /\\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\\b/.test(q);
+    const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
 
     // Conversa geral não deve devolver produtos aleatórios.
     if (!category && !searchWords.length && !popularIntent) return [];
@@ -141,8 +141,8 @@
     const candidates = list
       .filter(product =>
         product && product.name && product.image && product.affiliateUrl &&
-        /^https:\\/\\//i.test(product.image) &&
-        /^https:\\/\\//i.test(product.affiliateUrl)
+        /^https:\/\//i.test(product.image) &&
+        /^https:\/\//i.test(product.affiliateUrl)
       )
       .map(product => {
         const name = normalize(product.name);
