@@ -38,8 +38,8 @@ def _rx(pattern: str) -> re.Pattern[str]:
 _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("fitness", _rx(
         r"\b(?:halter(?:es)?|anilhas?|kettlebell|caneleiras?|barra fixa|barra de porta|"
-        r"banco supino|banco de musculacao|estacao de musculacao|estacao academia|"
-        r"corda de pular|corda pular|pular corda|colchonete(?: de)? (?:academia|yoga|pilates|exercicio)|"
+        r"banco supino|banco de musculacao|estacao de musculacao|estacao academia|esteira eletrica|esteira ergometrica|bicicleta ergometrica|bike spinning|eliptico|step fitness|bola pilates|"
+        r"corda de pular|corda pular|pular corda|corda naval|exercicios em casa|treinar em casa|colchonete(?: de)? (?:academia|yoga|pilates|exercicio)|"
         r"tapete (?:de )?(?:yoga|pilates)|faixa elastica|elastico (?:de )?(?:treino|musculacao)|"
         r"luvas? (?:de )?(?:academia|musculacao|treino)|munhequeira treino|"
         r"strap(?:s)? musculacao|whey protein|creatina|pre treino|shaker fitness|"
