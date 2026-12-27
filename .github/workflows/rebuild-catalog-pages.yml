@@ -1,0 +1,65 @@
+name: Catalog - rebuild category pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "data/shopee-products.json"
+      - "scripts/product_taxonomy.py"
+      - "scripts/build_catalog_pages.py"
+      - "certinho-motion.js"
+      - ".github/workflows/rebuild-catalog-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-pages-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout do catálogo
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar taxonomia e Certinho
+        run: |
+          python -m unittest discover -s tests -p "test_product_taxonomy.py"
+          node --check certinho-motion.js
+
+      - name: Reconstruir homepage, categorias, guias e sitemap
+        run: python scripts/build_catalog_pages.py
+
+      - name: Publicar páginas corrigidas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/shopee-products.json index.html achados guias sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Catálogo e páginas já estão atualizados."
+            exit 0
+          fi
+          git commit -m "Catalog: rebuild pages with corrected taxonomy"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Páginas corrigidas publicadas."
+              exit 0
+            fi
+            echo "Sincronizando alterações concorrentes (tentativa ${attempt}/4)."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Conflito ao publicar páginas do catálogo; nenhuma alteração foi sobrescrita."
+              exit 1
+            fi
+          done
+          echo "::error::Não foi possível publicar as páginas corrigidas."
+          exit 1
