@@ -103,10 +103,14 @@ def classify_product_category(name: object, current_category: str) -> str:
 
     # Explicit product-level exceptions.
     # Resolve ambiguous sprayers by their actual use before generic wording.
-    if re.search(r"\b(?:snow foam|lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto))\b", normalized):
+    if re.search(r"\b(?:snow foam|lavagem automotiva|pulverizador.{0,30}automotivo)\b", normalized):
         return "auto"
+    if re.search(r"\bmangueira\b", normalized) and re.search(r"\b(?:jardim|jardinagem|irrigacao|plantas)\b", normalized):
+        return "agro"
     if re.search(r"\b(?:pulverizador|borrifador).{0,35}(?:jardim|jardinagem|plantas|horta|irrigacao)\b", normalized):
         return "agro"
+    if re.search(r"\b(?:lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto))\b", normalized):
+        return "auto"
     if re.search(r"\b(?:pulverizador.{0,35}(?:garrafa pet|espuma)|pulverizador portatil borrifador manual alta pressao|borrifador manual multiuso)\b", normalized) and not re.search(r"\b(?:agricola|costal|jardinagem|jardim|horta|irrigacao|plantas|carro|moto|automotivo|veicular)\b", normalized):
         return "casa"
     if re.search(r"\bpula corda\b", normalized) and re.search(r"\bbrinquedo infantil\b", normalized):
