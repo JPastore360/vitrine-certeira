@@ -11,6 +11,20 @@ def _normalize(value: object) -> str:
     return re.sub(r"[^a-z0-9]+", " ", text.lower()).strip()
 
 
+CATEGORY_LABELS = {
+    "tech": "Tecnologia",
+    "fitness": "Academia & Fitness",
+    "casa": "Casa & Cozinha",
+    "tools": "Ferramentas",
+    "auto": "Automotivo",
+    "agro": "Agro & Campo",
+    "perfume": "Perfumes",
+    "beauty": "Beleza & Skincare",
+    "games": "Games & Acessórios",
+    "util": "Utilidades",
+}
+
+
 # Specific product signals. Generic usage words (fitness, academia, carro,
 # mesa, USB) must not override the product's actual identity.
 _RULES: dict[str, tuple[str, ...]] = {
@@ -27,7 +41,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"suporte.{0,25}(?:moto|motocicleta|painel do carro)|"
         r"(?:moto|motocicleta).{0,25}suporte.{0,20}(?:celular|telefone|gps)|"
         r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|"
-        r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|limpa banco de carro|"
+        r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}(?:carro|automotivo)|carregador de bateria automotivo|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|limpa banco de carro|"
         r"limpador.{0,25}parabrisa|estofado automotivo)\b",
     ),
     "fitness": (
@@ -36,7 +50,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"tapete.{0,20}(?:yoga|pilates|exercicio)|corda de pular|pular corda|"
         r"banco supino|barra fixa|luva.{0,15}(?:academia|treino)|"
         r"acessorios fitness|equipamento de treino|kit academia|"
-        r"rolo de liberacao miofascial|rolo miofascial|bola de pilates|bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b",
+        r"rolo de liberacao miofascial|rolo miofascial|bola de pilates|bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia)|esteira.{0,20}(?:eletrica|ergometrica|academia|fitness|corrida|treino)|bicicleta.{0,20}(?:ergometrica|spinning)|bike spinning|eliptico|step fitness|corda naval|treinar em casa)\b",
     ),
     "agro": (
         r"\b(?:rocadeira|motosserra|pulverizador.{0,25}(?:agricola|manual|costal)|"
@@ -58,7 +72,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"retinol|retinal|niacinamida|ampoule|centella|maquiagem|batom|"
         r"base facial|corretivo|esponja de maquiagem|manicure|pedicure|"
         r"lixa de unha|esmalte|cuidados com a pele|renovadores faciais|"
-        r"cosmetico|lixador de pe|esfoliador de pe)\b",
+        r"cosmetico|lixador de pe|esfoliador de pe|esponjas? para maquiagem|pincel de maquiagem)\b",
     ),
     "perfume": (
         r"\b(?:perfume feminino|perfume masculino|perfume unissex|"
@@ -104,6 +118,10 @@ def classify_product_category(name: object, current_category: str) -> str:
     # Explicit product-level exceptions.
     if re.search(r"\b(?:expositor|organizador|prateleira) de perfumes?\b", normalized):
         return "util"
+    if re.search(r"\besteira.{0,20}(?:sofa|poltrona)\b", normalized):
+        return "casa"
+    if re.search(r"\b(?:organizador|expositor|necessaire|porta maquiagem).{0,40}(?:maquiagem|cosmeticos?)\b", normalized):
+        return "util" if current in {"beauty", "casa", "perfume"} else current
     if re.search(r"\b(?:aromatizador|perfume) de carro\b", normalized):
         return "auto"
     if re.search(r"\b(?:pulverizador|pistola) de tinta\b", normalized):
@@ -139,10 +157,10 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "auto"
     if re.search(r"\b(?:bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b", prefix):
         return "fitness"
-    if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
-        return "tech"
     if re.search(r"\b(?:liquidificador|cafeteira|panela|air fryer|ventilador|mesa de cabeceira|pote hermetico|marmita|escorredor de louca|cama pet)\b", prefix):
         return "casa"
+    if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
+        return "tech"
     if re.search(r"\b(?:halteres?|anilhas?|kettlebell|colchonete.{0,20}(?:academia|exercicio|yoga|pilates)|tapete.{0,20}(?:yoga|pilates)|corda de pular|banco supino|barra fixa)\b", prefix):
         return "fitness"
     if re.search(r"\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|ferramentas? de jardinagem)\b", prefix):
@@ -156,3 +174,9 @@ def classify_product_category(name: object, current_category: str) -> str:
     if best_score < 4 or best_score - second_score < 2:
         return current if current in _VALID else "util"
     return best_category
+
+
+def category_label(category: str) -> str:
+    """Return the canonical public label for a catalog category."""
+    key = str(category or "util").strip().lower()
+    return CATEGORY_LABELS.get(key, CATEGORY_LABELS["util"])
