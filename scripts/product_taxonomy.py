@@ -27,7 +27,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"suporte.{0,25}(?:moto|motocicleta|painel do carro)|"
         r"(?:moto|motocicleta).{0,25}suporte.{0,20}(?:celular|telefone|gps)|"
         r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|"
-        r"compressor.{0,35}(?:carro|pneu)|limpa banco de carro|"
+        r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|limpa banco de carro|"
         r"limpador.{0,25}parabrisa|estofado automotivo)\b",
     ),
     "fitness": (
@@ -69,7 +69,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"fone bluetooth|fone de ouvido|headphone|caixa de som bluetooth|"
         r"smartwatch|relogio inteligente|power bank|carregador usb|"
         r"carregador sem fio|cabo usb|adaptador usb|hub usb|webcam|"
-        r"camera wifi|camera de seguranca|monitor|ssd|memoria ram|"
+        r"camera wifi|camera de seguranca|camera seguranca|camera lampada|monitor|ssd|memoria ram|"
         r"placa de video|teclado mecanico|mouse sem fio|suporte para celular|"
         r"suporte de celular|projetor|roteador|microfone usb|"
         r"suporte para smartphone|suporte para tablet)\b",
