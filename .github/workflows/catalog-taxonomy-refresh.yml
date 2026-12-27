@@ -1,0 +1,141 @@
+name: Vitrine Certeira - corrigir categorias e reconstruir catálogo
+
+on:
+  pull_request:
+    paths:
+      - "scripts/product_taxonomy.py"
+      - "scripts/collect_shopee_bestsellers.py"
+      - "scripts/build_catalog_pages.py"
+      - "tests/test_product_taxonomy.py"
+      - "categorias.html"
+      - ".github/workflows/catalog-taxonomy-refresh.yml"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/product_taxonomy.py"
+      - "scripts/collect_shopee_bestsellers.py"
+      - "scripts/build_catalog_pages.py"
+      - "tests/test_product_taxonomy.py"
+      - "categorias.html"
+      - ".github/workflows/catalog-taxonomy-refresh.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vitrine-main-publisher
+  cancel-in-progress: false
+
+jobs:
+  validate-and-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout do catálogo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validar sintaxe e testes de classificação
+        run: |
+          python -m py_compile scripts/product_taxonomy.py scripts/collect_shopee_bestsellers.py scripts/build_catalog_pages.py
+          python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Medir correções previstas
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from scripts.product_taxonomy import classify_product_category
+          feed = json.load(open("data/shopee-products.json", encoding="utf-8"))
+          changes = []
+          for item in feed.get("products", []):
+              old = str(item.get("category") or "util")
+              new = classify_product_category(item.get("name", ""), old)
+              if old != new:
+                  changes.append((old, new, item.get("name", "")))
+          print(f"Produtos no feed: {len(feed.get('products', []))}")
+          print(f"Produtos com categoria a corrigir: {len(changes)}")
+          print("Correções por categoria:", dict(Counter(f"{old} -> {new}" for old, new, _ in changes)))
+          for old, new, name in changes[:30]:
+              print(f"- {old} -> {new}: {name}")
+          PY
+
+      - name: Reconstruir catálogo e páginas públicas
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from scripts.product_taxonomy import category_label, classify_product_category
+          path = Path("data/shopee-products.json")
+          feed = json.loads(path.read_text(encoding="utf-8"))
+          changed = 0
+          for item in feed.get("products", []):
+              old = str(item.get("category") or "util")
+              new = classify_product_category(item.get("name", ""), old)
+              label = category_label(new)
+              if old != new or item.get("categoryName") != label:
+                  item["category"] = new
+                  item["categoryName"] = label
+                  changed += 1
+          path.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"Registros atualizados: {changed}")
+          PY
+          python scripts/build_catalog_pages.py
+          python scripts/seo_bot_quality_gate.py
+
+      - name: Validar páginas de categorias
+        if: github.event_name != 'pull_request'
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          pages = list(Path("achados").glob("*/index.html"))
+          assert len(pages) >= 8, f"Quantidade inesperada de páginas de categoria: {len(pages)}"
+          fitness = Path("achados/academia-fitness/index.html")
+          assert fitness.exists(), "Página Academia & Fitness ausente."
+          assert "Academia &amp; Fitness" in Path("categorias.html").read_text(encoding="utf-8")
+          for page in pages:
+              content = page.read_text(encoding="utf-8")
+              assert "Vitrine Certeira" in content
+              assert "affiliateUrl" not in content or "s.shopee.com.br" in content or "amazon.com" in content or "mercadolivre.com" in content
+          ET.parse("sitemap.xml")
+          print(f"Validação concluída: {len(pages)} páginas de categoria e sitemap válido.")
+          PY
+
+      - name: Publicar catálogo corrigido
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/shopee-products.json index.html sitemap.xml achados/ guias/
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração de catálogo a publicar."
+            exit 0
+          fi
+          git commit -m "Corrige categorias e reconstrói vitrines do catálogo"
+          for attempt in 1 2 3 4; do
+            if git push origin HEAD:main; then
+              echo "Catálogo e páginas de categorias publicados."
+              exit 0
+            fi
+            echo "Publicação concorrente detectada; sincronizando main (tentativa ${attempt}/4)."
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Conflito ao integrar alterações; interrompendo sem sobrescrever dados."
+              exit 1
+            fi
+            sleep 2
+          done
+          echo "::error::Não foi possível publicar após quatro tentativas."
+          exit 1
