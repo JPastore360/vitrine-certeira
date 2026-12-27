@@ -121,6 +121,8 @@ def classify_product_category(name: object, current_category: str) -> str:
         return current if current in _VALID else "tools"
 
     # Resolve ambiguous sprayers by their actual use before generic wording.
+    if re.search(r"\b(?:jardim|jardinagem|horta|irrigacao|plantas)\b", normalized) and re.search(r"\b(?:pulverizador|borrifador|mangueira)\b", normalized):
+        return "agro"
     if re.search(r"\b(?:snow foam|lavagem automotiva|pulverizador.{0,30}automotivo)\b", normalized):
         return "auto"
     if re.search(r"\bmangueira\b", normalized) and re.search(r"\b(?:jardim|jardinagem|irrigacao|plantas)\b", normalized):
@@ -133,6 +135,8 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "casa"
     if re.search(r"\bpula corda\b", normalized) and re.search(r"\bbrinquedo infantil\b", normalized):
         return "util"
+    if re.search(r"\b(?:suportes? praticos de controle remoto|suporte de parede para controle remoto|suporte para controle remoto)\b", normalized):
+        return "casa"
     if re.search(r"\b(?:expositor|organizador|prateleira) de perfumes?\b", normalized):
         return "util"
     if re.search(r"\b(?:organizador|expositor|necessaire|porta maquiagem).{0,40}(?:maquiagem|cosmeticos?)\b", normalized):
