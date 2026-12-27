@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.product_taxonomy import classify_product_category
+from scripts.product_taxonomy import category_label, classify_product_category
 
 
 class ProductTaxonomyTests(unittest.TestCase):
@@ -66,6 +66,23 @@ class ProductTaxonomyTests(unittest.TestCase):
         for name, current, expected in cases:
             with self.subTest(name=name):
                 self.assertEqual(classify_product_category(name, current), expected)
+
+    def test_corrects_cardio_and_organizer_edge_cases(self):
+        cases = [
+            ("Esteira Elétrica Ergométrica Dobrável", "casa", "fitness"),
+            ("Bicicleta Ergométrica para Treino em Casa", "util", "fitness"),
+            ("Kit com 3 Esponjas para Maquiagem", "casa", "beauty"),
+            ("Organizador de Cosméticos e Maquiagem Acrílico", "beauty", "util"),
+            ("Esteira para Sofá Porta Copos e Organizador", "tech", "casa"),
+        ]
+        for name, current, expected in cases:
+            with self.subTest(name=name):
+                self.assertEqual(classify_product_category(name, current), expected)
+
+    def test_category_labels_are_consistent(self):
+        self.assertEqual(category_label("fitness"), "Academia & Fitness")
+        self.assertEqual(category_label("auto"), "Automotivo")
+        self.assertEqual(category_label("unknown"), "Utilidades")
 
     def test_leaves_unrelated_products_unchanged(self):
         self.assertEqual(classify_product_category("Organizador de cozinha", "casa"), "casa")
