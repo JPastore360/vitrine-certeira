@@ -76,6 +76,17 @@ jobs:
           collector.SEARCHES = list(by_category.values())
           print(f"Teste limitado a {len(collector.SEARCHES)} buscas, uma por categoria.")
           collector.main()
+
+          import json
+          report_path = Path("data/shopee-bestsellers-report.json")
+          if not report_path.is_file():
+              raise SystemExit("A coleta não criou relatório; nenhuma chamada real foi comprovada.")
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+          searches = report.get("searches", [])
+          successful = [item for item in searches if item.get("status") == "ok"]
+          if not successful:
+              raise SystemExit("Nenhuma busca de API retornou sucesso; smoke test não pode ser aprovado.")
+          print(f"API Shopee respondeu com sucesso em {len(successful)}/{len(searches)} buscas.")
           PY
 
       - name: Gerar páginas estáticas no workspace descartável
