@@ -26,7 +26,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"aromatizador de carro|perfume automotivo|carregador veicular|"
         r"suporte.{0,25}(?:moto|motocicleta|painel do carro)|"
         r"(?:moto|motocicleta).{0,25}suporte.{0,20}(?:celular|telefone|gps)|"
-        r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|lavagem de carro|lavagem de moto|pulverizador.{0,30}(?:carro|moto)|relogio de carro|
+        r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto)|relogio de carro|
         r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|revitalizador de farol|restaurador de farol|polidor de farol|snow foam|lavagem de carro|lavagem automotiva|pulverizador de espuma.{0,25}carro|limpa banco de carro|"
         r"limpador.{0,25}parabrisa|estofado automotivo)\b",
     ),
@@ -81,7 +81,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"tapete para sala|cama|travesseiro|ventilador|luminaria|lampada|"
         r"mesas? de cabeceira|cadeira|sofa|limpeza domestica|aspirador de po|"
         r"escova de limpeza|prateleira|organizador de armario|"
-        r"organizador domestico|suporte shampoo|porta shampoo|suporte de parede para controle remoto|suporte para controle remoto|acessorios banheiro|cabide toalheiro|toalheiro|papeleira|cabide de banheiro|fita selante|fita dupla face|cama pet|colchonete pet|colchao para carrinho|colchonete carrinho|almofada futon|"
+        r"organizador domestico|suporte shampoo|porta shampoo|suporte de parede para controle remoto|suporte para controle remoto|suportes? praticos de controle remoto|suportes? de parede.{0,25}controle|acessorios banheiro|cabide toalheiro|toalheiro|papeleira|cabide de banheiro|fita selante|fita dupla face|pulverizador portatil borrifador manual alta pressao|borrifador manual multiuso|cama pet|colchonete pet|colchao para carrinho|colchonete carrinho|almofada futon|"
         r"escorredor de louca|vassoura|rodo|saco a vacuo)\b",
     ),
 }
@@ -103,11 +103,11 @@ def classify_product_category(name: object, current_category: str) -> str:
 
     # Explicit product-level exceptions.
     # Resolve ambiguous sprayers by their actual use before generic wording.
-    if re.search(r"\b(?:snow foam|lavagem de carro|lavagem de moto|pulverizador.{0,30}(?:carro|moto))\b", normalized):
+    if re.search(r"\b(?:snow foam|lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto))\b", normalized):
         return "auto"
-    if re.search(r"\bpulverizador.{0,35}(?:jardim|jardinagem|plantas|horta|irrigacao)\b", normalized):
+    if re.search(r"\b(?:pulverizador|borrifador).{0,35}(?:jardim|jardinagem|plantas|horta|irrigacao)\b", normalized):
         return "agro"
-    if re.search(r"\bpulverizador.{0,35}(?:garrafa pet|espuma)\b", normalized) and not re.search(r"\b(?:agricola|costal|jardinagem|horta|carro|moto|automotivo|veicular)\b", normalized):
+    if re.search(r"\b(?:pulverizador.{0,35}(?:garrafa pet|espuma)|pulverizador portatil borrifador manual alta pressao|borrifador manual multiuso)\b", normalized) and not re.search(r"\b(?:agricola|costal|jardinagem|jardim|horta|irrigacao|plantas|carro|moto|automotivo|veicular)\b", normalized):
         return "casa"
     if re.search(r"\bpula corda\b", normalized) and re.search(r"\bbrinquedo infantil\b", normalized):
         return "util"
