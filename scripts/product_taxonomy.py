@@ -54,7 +54,7 @@ _RULES: dict[str, tuple[str, ...]] = {
     "beauty": (
         r"\b(?:skincare|skin care|serum|protetor solar|hidratante facial|"
         r"hidratante labial|hidratante corporal|creme hidratante|creme facial|"
-        r"creme para olhos|gel de limpeza facial|mascara facial|oleo labial|"
+        r"creme para olhos|gel de limpeza facial|gel de limpeza suave|mascara facial|oleo labial|"
         r"retinol|retinal|niacinamida|ampoule|centella|maquiagem|batom|"
         r"base facial|corretivo|esponja de maquiagem|manicure|pedicure|"
         r"lixa de unha|esmalte|cuidados com a pele|renovadores faciais|"
