@@ -387,7 +387,7 @@ def main() -> int:
         )
         destination = write_private_report(records, args.start, args.end, args.output_dir, pages)
     except (OSError, ValueError, RuntimeError) as exc:
-        parser.exit(2, f"ERRO: {exc}\\n")
+        parser.exit(2, f"ERRO: {exc}\n")
 
     if args.quiet:
         print("Shopee Conversion API respondeu; relatório mantido somente no workspace privado.")
