@@ -102,6 +102,10 @@ def classify_product_category(name: object, current_category: str) -> str:
         return current if current in _VALID else "util"
 
     # Explicit product-level exceptions.
+    # Preserve electrical face-care devices in the tools category.
+    if re.search(r"\b(?:limpador facial|massageador facial|escova facial) eletrico\b", normalized) or re.search(r"\bmassagem eletrica.{0,30}massageador facial\b", normalized):
+        return current if current in _VALID else "tools"
+
     # Resolve ambiguous sprayers by their actual use before generic wording.
     if re.search(r"\b(?:snow foam|lavagem automotiva|pulverizador.{0,30}automotivo)\b", normalized):
         return "auto"
