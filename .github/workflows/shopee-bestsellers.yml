@@ -8,6 +8,7 @@ on:
       - "scripts/build_catalog_pages.py"
       - "scripts/seo_bot_quality_gate.py"
       - "scripts/product_taxonomy.py"
+      - "certinho-motion.js"
       - "tests/test_product_taxonomy.py"
       - "scripts/google_growth_bot.py"
       - "tests/test_shopee_deduplication.py"
