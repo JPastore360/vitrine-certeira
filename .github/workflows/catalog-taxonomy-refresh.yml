@@ -45,6 +45,8 @@ jobs:
       - name: Validar sintaxe e testes de classificação
         run: |
           python -m py_compile scripts/product_taxonomy.py scripts/collect_shopee_bestsellers.py scripts/build_catalog_pages.py
+          node --check certinho-motion.js
+          node --check cloudflare/certinho-gemini-worker.js
           python -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Medir correções previstas
