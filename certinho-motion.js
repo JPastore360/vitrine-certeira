@@ -142,7 +142,7 @@
       return Number.isFinite(number) ? number : null;
     };
 
-    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "treino", "treinar", "exercicio", "exercicios", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores", "organizador", "organizacao de casa", "domestica", "domestico", "banheiro", "oferta", "ofertas", "promocao", "promocoes", "vendido", "vendidos", "popular", "populares", "recomendacao", "recomendacoes"]);
+    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "treino", "treinar", "exercicio", "exercicios", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores", "organizador", "organizacao de casa", "domestica", "domestico", "banheiro", "oferta", "ofertas", "promocao", "promocoes", "vendido", "vendidos", "popular", "populares", "recomendacao", "recomendacoes", "categoria", "categorias", "pesquisa", "busca"]);
     const words = q.split(" ").filter(word =>
       word.length > 2 && !stopWords.has(word) && !categoryIntentWords.has(word) && !/^\d+$/.test(word)
     );
