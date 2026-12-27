@@ -17,7 +17,7 @@ from urllib.parse import unquote, urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from build_catalog_pages import COMMERCIAL_GUIDES
+from build_catalog_pages import COMMERCIAL_GUIDES, prepare_products
 
 BASE_URL = "https://vitrinecerteira.com.br"
 FEED_FILE = ROOT / "data" / "shopee-products.json"
@@ -193,8 +193,15 @@ def main() -> int:
 
         category = str(product.get("category") or "").strip()
         if category and category not in CATEGORY_SLUGS:
-            add_error(errors, f"{prefix}: categoria sem página mapeada: {category}.")
-        elif category:
+            add_error(errors, f"{prefix}: categoria original sem mapeamento conhecido: {category}.")
+
+    # Count only the products actually exposed by the catalog builder, including
+    # its shared taxonomy corrections, commercial gate and duplicate removal.
+    for prepared_product in prepare_products(products, []):
+        category = str(prepared_product.get("category") or "").strip()
+        if category not in CATEGORY_SLUGS:
+            add_error(errors, f"Produto elegível com categoria sem página: {category or 'vazia'}.")
+        else:
             category_counts[category] = category_counts.get(category, 0) + 1
 
     try:
