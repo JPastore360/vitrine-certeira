@@ -42,7 +42,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"\b(?:rocadeira|motosserra|pulverizador.{0,25}(?:agricola|manual|costal)|"
         r"irrigacao|jardinagem|mangueira de jardim|ferramentas? de jardim|"
         r"ferramentas? de jardinagem|poda de galhos|podador de galhos|"
-        r"horta|plantio|agricola|agricultura|ordenha|rural|fazenda|"
+        r"horta|plantio|agricola|agricultura|ordenha|rural|fazenda|serrote.{0,30}(?:poda|galhos)|podador de galhos|vassoura.{0,30}(?:grama|jardim)|carregador.{0,60}(?:rocadeira|soprador|motosserra)|"
         r"soprador de folhas)\b",
     ),
     "tools": (
@@ -80,7 +80,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"organizador para cozinha|pote hermetico|potes|marmita|cortina|"
         r"tapete para sala|cama|travesseiro|ventilador|luminaria|lampada|"
         r"mesas? de cabeceira|cadeira|sofa|limpeza domestica|aspirador de po|"
-        r"escova de limpeza|prateleira|organizador de armario|"
+        r"escova de limpeza|prateleira|organizador de armario|suporte porta papel higienico|porta papel higienico|"
         r"organizador domestico|suporte shampoo|porta shampoo|suporte de parede para controle remoto|suporte para controle remoto|suportes? praticos de controle remoto|suportes? de parede.{0,25}controle|acessorios banheiro|cabide toalheiro|toalheiro|papeleira|cabide de banheiro|fita selante|fita dupla face|pulverizador portatil borrifador manual alta pressao|borrifador manual multiuso|cama pet|colchonete pet|colchao para carrinho|colchonete carrinho|almofada futon|"
         r"escorredor de louca|vassoura|rodo|saco a vacuo)\b",
     ),
@@ -102,6 +102,19 @@ def classify_product_category(name: object, current_category: str) -> str:
         return current if current in _VALID else "util"
 
     # Explicit product-level exceptions.
+    # Product-first exceptions for gaming, vehicle-specific headsets and household items.
+    if re.search(r"\bgamer\b|\bfree fire\b", normalized):
+        return "games"
+    if re.search(r"\b(?:fone|headset|intercomunicador).{0,45}(?:moto|motocicleta|capacete)\b|\b(?:moto|motocicleta|capacete).{0,45}(?:fone|headset|intercomunicador)\b", normalized):
+        return "auto"
+    if re.search(r"\b(?:lampiao|lanterna)\b", normalized) and re.search(r"\b(?:barraca|acampamento|camping|pesca)\b", normalized):
+        return "util"
+    if re.search(r"\b(?:projetor de luz noturna|luz noturna estrela|astronauta).{0,50}(?:galaxia|luminaria|decoracao)\b", normalized):
+        return "casa"
+    if re.search(r"\bsuporte para botijao de gas\b", normalized):
+        return "casa"
+    if re.search(r"\b(?:bolsa|pochete).{0,45}fitness\b", normalized):
+        return "fitness"
     # Preserve electrical face-care devices in the tools category.
     if re.search(r"\b(?:limpador facial|massageador facial|escova facial) eletrico\b", normalized) or re.search(r"\bmassagem eletrica.{0,30}massageador facial\b", normalized):
         return current if current in _VALID else "tools"
