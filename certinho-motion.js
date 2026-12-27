@@ -148,9 +148,9 @@
     const category = detectCategory(q);
     // Parse from the original text so Brazilian thousands separators
     // (e.g. "R$ 1.000,00") survive query normalization.
-    const budgetMatch = rawQuery.match(/(?:até|ate|menos de|no máximo|no maximo|maximo|abaixo de)\\s*(?:r\\$\\s*)?(\\d{1,3}(?:\\.\\d{3})*(?:,\\d{1,2})?|\\d+(?:,\\d{1,2})?)/i);
+    const budgetMatch = rawQuery.match(/(?:até|ate|menos de|no máximo|no maximo|maximo|abaixo de)\s*(?:r\$\s*)?(\d{1,3}(?:\.\d{3})*(?:,\d{1,2})?|\d+(?:,\d{1,2})?)/i);
     const budget = budgetMatch
-      ? Number(budgetMatch[1].replace(/\\./g, "").replace(",", "."))
+      ? Number(budgetMatch[1].replace(/\./g, "").replace(",", "."))
       : null;
     const priceNumber = value => {
       const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
