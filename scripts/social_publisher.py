@@ -46,7 +46,10 @@ MAX_FEED_AGE_HOURS = 36
 SLOT_ORDER = ("morning", "afternoon", "evening")
 SLOT_LABELS = {"morning": "Manhã", "afternoon": "Tarde", "evening": "Noite"}
 REUSE_AFTER_DAYS = 21
-PINTEREST_DAILY_PIN_LIMIT = 200
+# Pinterest RSS is intentionally paused while the domain-level spam block is reviewed.
+# Do not add, refresh, or republish affiliate Pins until a compliant relaunch is approved.
+PINTEREST_RSS_PUBLISHING_ENABLED = False
+PINTEREST_DAILY_PIN_LIMIT = 40
 PINTEREST_INITIAL_DAILY_PIN_LIMIT = 40
 PINTEREST_ALLOWED_DAILY_PIN_LIMITS = (40, 80, 120, 200)
 PINTEREST_RSS_ITEMS = 1000  # histórico suficiente para a fila RSS do Pinterest
@@ -902,21 +905,25 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
     save_state(state)
 
     pinterest_state = load_json(PINTEREST_STATE_PATH, {"items": [], "usedProductIds": []})
-    pinterest_state = populate_pinterest_daily_batch(
-        feed.get("products", []),
-        pinterest_state,
-        date_key,
-        priority_product=product,
-    )
-    pinterest_item = next(
-        (
-            item for item in pinterest_state["items"]
-            if item.get("guid") == f"vitrine-certeira-{date_key}-{product['id']}"
-        ),
-        pinterest_item_from_product(product, date_key, image_url),
-    )
-    save_json(PINTEREST_STATE_PATH, pinterest_state)
-    write_pinterest_rss(pinterest_state["items"])
+    pinterest_item = {}
+    if PINTEREST_RSS_PUBLISHING_ENABLED:
+        pinterest_state = populate_pinterest_daily_batch(
+            feed.get("products", []),
+            pinterest_state,
+            date_key,
+            priority_product=product,
+        )
+        pinterest_item = next(
+            (
+                item for item in pinterest_state["items"]
+                if item.get("guid") == f"vitrine-certeira-{date_key}-{product['id']}"
+            ),
+            {},
+        )
+        save_json(PINTEREST_STATE_PATH, pinterest_state)
+        write_pinterest_rss(pinterest_state["items"])
+    else:
+        log("Pinterest pausado: RSS e fila de Pins preservados sem novas entradas.")
 
     # The permanent link-in-bio page contains all unique offers selected today.
     products_by_id = {str(item.get("id")): item for item in feed.get("products", []) if isinstance(item, dict)}
@@ -946,7 +953,7 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
         "pinterestRssPath": str(PINTEREST_RSS_PATH.relative_to(ROOT)),
         "pinterestRssUrl": f"{SITE_BASE}/pinterest-rss.xml",
         "dailyOfferPage": f"{SITE_BASE}/vitrine/",
-        "pinterestLink": pinterest_item["link"],
+        "pinterestLink": pinterest_item.get("link", ""),
         "siteUrl": SITE_URL,
     }
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -954,7 +961,10 @@ def prepare(manifest_path: Path, requested_slot: str = "auto") -> None:
     log(f"Conteúdo preparado para {product['name']} ({SLOT_LABELS[slot]}).")
     log(f"Ofertas de hoje na página /vitrine/: {len(todays_offers)}.")
     log(f"Imagem gerada: {relative_image}")
-    log(f"Feed RSS do Pinterest atualizado: {PINTEREST_RSS_PATH.relative_to(ROOT)}")
+    if PINTEREST_RSS_PUBLISHING_ENABLED:
+        log(f"Feed RSS do Pinterest atualizado: {PINTEREST_RSS_PATH.relative_to(ROOT)}")
+    else:
+        log("Feed RSS do Pinterest mantido congelado durante a revisão do domínio.")
     log(f"Manifesto: {manifest_path}")
 
 
