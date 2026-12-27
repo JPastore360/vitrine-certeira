@@ -79,7 +79,7 @@ _RULES: dict[str, tuple[str, ...]] = {
         r"chaleira|talheres|utensilios domesticos|organizador de cozinha|"
         r"organizador para cozinha|pote hermetico|potes|marmita|cortina|"
         r"tapete para sala|cama|travesseiro|ventilador|luminaria|lampada|"
-        r"mesa de cabeceira|cadeira|sofa|limpeza domestica|aspirador de po|"
+        r"mesas? de cabeceira|cadeira|sofa|limpeza domestica|aspirador de po|"
         r"escova de limpeza|prateleira|organizador de armario|"
         r"organizador domestico|suporte shampoo|porta shampoo|"
         r"escorredor de louca|vassoura|rodo|saco a vacuo)\b",
@@ -139,7 +139,7 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "auto"
     if re.search(r"\b(?:bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b", prefix):
         return "fitness"
-    if re.search(r"\b(?:liquidificador|cafeteira|panela|air fryer|ventilador|mesa de cabeceira|pote hermetico|marmita|escorredor de louca|cama pet)\b", prefix):
+    if re.search(r"\b(?:liquidificador|cafeteira|panela|air fryer|ventilador|mesas? de cabeceira|pote hermetico|marmita|escorredor de louca|cama pet)\b", prefix):
         return "casa"
     if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
         return "tech"
