@@ -40,7 +40,15 @@ jobs:
           from pathlib import Path
           from zoneinfo import ZoneInfo
 
+          import os
+          import shutil
+
           path = Path("data/shopee-products.json")
+          backup_dir = Path(os.environ["RUNNER_TEMP"])
+          shutil.copy2(path, backup_dir / "shopee-products-original.json")
+          report_path = Path("data/shopee-bestsellers-report.json")
+          if report_path.is_file():
+              shutil.copy2(report_path, backup_dir / "shopee-bestsellers-report-original.json")
           feed = json.loads(path.read_text(encoding="utf-8"))
           today = datetime.now(ZoneInfo("America/Sao_Paulo")).date()
           today_key = today.isoformat()
@@ -120,8 +128,18 @@ jobs:
           print("Schema e autenticação do Conversion Report validados; dados ficaram apenas no runner descartável.")
           PY
 
+      - name: Restaurar catálogo-base antes da validação SEO
+        run: |
+          cp "$RUNNER_TEMP/shopee-products-original.json" data/shopee-products.json
+          if [[ -f "$RUNNER_TEMP/shopee-bestsellers-report-original.json" ]]; then
+            cp "$RUNNER_TEMP/shopee-bestsellers-report-original.json" data/shopee-bestsellers-report.json
+          fi
+
       - name: Gerar páginas estáticas no workspace descartável
         run: python scripts/build_catalog_pages.py
+
+      - name: Sincronizar Growth Bot com o catálogo restaurado
+        run: python scripts/google_growth_bot.py
 
       - name: Validar catálogo gerado e SEO
         run: python scripts/seo_bot_quality_gate.py
