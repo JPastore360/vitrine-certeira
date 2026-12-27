@@ -71,7 +71,11 @@
     "quais", "melhor", "melhores", "barato", "baratos", "barata", "ver",
     "mostra", "opcoes", "opcao", "oi", "ola", "bom", "boa", "dia",
     "tarde", "noite", "tudo", "bem", "obrigado", "obrigada", "sobre",
-    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens", "acessorios", "meu", "minha", "meus", "minhas", "pra", "que", "eu", "gostaria", "preciso", "quero"
+    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens",
+    "acessorio", "acessorios", "equipamento", "equipamentos", "aparelho", "aparelhos",
+    "achado", "achados", "oferta", "ofertas", "promocao", "promocoes", "popular", "populares",
+    "recomendacao", "recomendacoes", "vendido", "vendidos", "venda", "vendas",
+    "meu", "minha", "meus", "minhas", "pra", "que", "eu", "gostaria", "preciso", "quero"
   ]);
 
   const synonyms = {
@@ -139,10 +143,15 @@
 
   function selectProducts(query) {
     const list = Array.isArray(products) ? products : [];
-    const q = normalize(query);
+    const rawQuery = String(query || "");
+    const q = normalize(rawQuery);
     const category = detectCategory(q);
-    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
-    const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
+    // Parse from the original text so Brazilian thousands separators
+    // (e.g. "R$ 1.000,00") survive query normalization.
+    const budgetMatch = rawQuery.match(/(?:até|ate|menos de|no máximo|no maximo|maximo|abaixo de)\\s*(?:r\\$\\s*)?(\\d{1,3}(?:\\.\\d{3})*(?:,\\d{1,2})?|\\d+(?:,\\d{1,2})?)/i);
+    const budget = budgetMatch
+      ? Number(budgetMatch[1].replace(/\\./g, "").replace(",", "."))
+      : null;
     const priceNumber = value => {
       const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
       if (!match) return null;
