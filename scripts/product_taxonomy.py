@@ -118,6 +118,10 @@ def classify_product_category(name: object, current_category: str) -> str:
     # Explicit product-level exceptions.
     if re.search(r"\b(?:expositor|organizador|prateleira) de perfumes?\b", normalized):
         return "util"
+    if re.search(r"\besteira.{0,20}(?:sofa|poltrona)\b", normalized):
+        return "casa"
+    if re.search(r"\b(?:organizador|expositor|necessaire|porta maquiagem).{0,40}(?:maquiagem|cosmeticos?)\b", normalized):
+        return "util" if current in {"beauty", "casa", "perfume"} else current
     if re.search(r"\b(?:aromatizador|perfume) de carro\b", normalized):
         return "auto"
     if re.search(r"\b(?:pulverizador|pistola) de tinta\b", normalized):
