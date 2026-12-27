@@ -48,7 +48,7 @@ _RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("auto", _rx(
         r"\b(?:automotivo|automotiva|veicular|carro|moto|motocicleta|"
         r"suporte (?:para )?celular (?:de |para )?(?:moto|motocicleta|carro)|"
-        r"carregador (?:de |para )?(?:carro|veicular)|som automotivo|"
+        r"carregador (?:de |para )?(?:carro|veicular)|carregador de bateria automotivo|som automotivo|"
         r"tapete automotivo|cera automotiva|scanner automotivo|"
         r"bateria automotiva|pneu|retrovisor|capacete|compressor automotivo|"
         r"aspirador automotivo|limpeza automotiva|peca automotiva)\b"
@@ -129,7 +129,7 @@ def classify_product_category(name: object, current_category: str) -> str:
                 r"\b(?:aromatizador|difusor|odorizador|expositor|organizador)\b",
                 normalized,
             ):
-                return "util" if re.search(r"\\b(?:expositor|organizador)\\b", normalized) else current
+                return "util" if re.search(r"\b(?:expositor|organizador)\b", normalized) else current
             # Storage/accessory products mentioning makeup are not cosmetic products.
             if category == "beauty" and re.search(
                 r"\b(?:organizador|necessaire|porta maquiagem|expositor|bolsa)\b",
