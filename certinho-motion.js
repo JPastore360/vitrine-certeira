@@ -114,7 +114,7 @@
       ["agro", /\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|pulverizador agricola|horta|poda)\b/],
       ["tools", /\b(?:furadeira|parafusadeira|lixadeira|esmerilhadeira|chave de impacto|alicate|broca|serra eletrica|pistola de pintura)\b/],
       ["fitness", /\b(?:halter|halteres|anilha|kettlebell|colchonete|tapete yoga|pilates|corda de pular|banco supino|barra fixa|bolsa fitness|treino funcional)\b/],
-      ["tech", /\b(?:celular|smartphone|iphone|tablet|notebook|fone|headphone|smartwatch|power bank|carregador|cabo usb|webcam|camera wifi|monitor|ssd|mouse|teclado|projetor|roteador)\b/],
+      ["tech", /\b(?:celular|celulares|smartphone|smartphones|iphone|tablet|tablets|notebook|notebooks|fone|fones|headphone|smartwatch|smartwatches|power bank|carregador|carregadores|cabo usb|webcam|camera wifi|monitor|ssd|mouse|teclado|projetor|roteador)\b/],
       ["auto", /\b(?:automotivo|automotiva|veicular|acessorios para carro|acessorios automotivos|capacete|pneu|retrovisor|scanner automotivo|carregador veicular|som automotivo)\b/],
       ["casa", /\b(?:panela|air fryer|liquidificador|cafeteira|marmita|potes|ventilador|cortina|tapete|mesa de cabeceira|sofa|escorredor de louca|suporte shampoo|organizacao domestica)\b/]
     ];
