@@ -120,9 +120,7 @@ jobs:
               "scripts/sync_shopee_conversions.py",
               "--start", start,
               "--end", end,
-              "--limit", "1",
-              "--max-pages", "1",
-              "--quiet",
+              "--smoke-test",
               "--output-dir", str(output),
           ], check=True, env=os.environ.copy())
           print("Schema e autenticação do Conversion Report validados; dados ficaram apenas no runner descartável.")
