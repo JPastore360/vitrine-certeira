@@ -71,6 +71,11 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Suporte Magnético para Celular Automotivo para Carro", "tech", "auto"),
             ("Serrote Podador de Galhos Altos 2em1 Poda e Serra", "tools", "agro"),
             ("Vassoura Metálica para Grama e Jardim", "casa", "agro"),
+            ("Removedor de Cutículas e Lixa Eletrônica Portátil Lixadeira Unha", "tools", "beauty"),
+            ("Adaptador de Carro de Carregamento Rápido USB-C", "tech", "auto"),
+            ("Casinha Plástica Cachorro N5 e N6 com Colchonete", "fitness", "casa"),
+            ("Caneta Rejunte Reparadora Permanente para Banheiro", "tools", "casa"),
+
 
         ]
         for name, current, expected in cases:
