@@ -11,6 +11,7 @@ on:
       - "data/shopee-products.json"
       - "index.html"
       - "certinho-motion.js"
+      - "tests/test_certinho_search.js"
       - "sitemap.xml"
       - "robots.txt"
       - "achados/**"
@@ -40,6 +41,7 @@ jobs:
         run: |
           node --check certinho-motion.js
           node --check cloudflare/certinho-gemini-worker.js
+          node tests/test_certinho_search.js
 
       - name: Verificar sintaxe Python
         run: |
