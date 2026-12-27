@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-26",
-  "target": 200,
-  "alreadyAddedToday": 2,
-  "remainingTarget": 198,
+  "date": "2026-12-27",
+  "target": 100,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 0,
+  "added": 3,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -51,9 +51,8 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "liquidificador",
@@ -65,9 +64,8 @@
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "air fryer",
@@ -100,9 +98,8 @@
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -142,9 +139,8 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios moto",
@@ -191,9 +187,8 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "elastico faixa treino",
@@ -247,9 +242,8 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -261,16 +255,14 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "suporte celular",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "panela antiaderente",
@@ -336,15 +328,43 @@
       "status": "ok"
     }
   ],
-  "selected": [],
+  "selected": [
+    {
+      "itemId": "58218231851",
+      "name": "PULVERIZADOR MANUAL DE PLÁSTICO 2L",
+      "sales": 250,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 99.4,
+      "category": "Agro"
+    },
+    {
+      "itemId": "20697639367",
+      "name": "Pulverizador Borrifador Spray Para Jardinagem Multiuso 2 Litros",
+      "sales": 130,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 92.93,
+      "category": "Agro"
+    },
+    {
+      "itemId": "45012282212",
+      "name": "Fritadeira Air Fryer Elgin 4,2L Quad Fry com Tecnologia Air Circuit 360° Preta",
+      "sales": 169,
+      "ratingStar": 4.9,
+      "commissionRate": 0.04,
+      "growthScore": 88.02,
+      "category": "Casa & Cozinha"
+    }
+  ],
   "rejected": {
-    "duplicate": 2034,
-    "not_enough_sales": 283,
-    "rating_below_4_5_or_missing": 33
+    "duplicate": 1675,
+    "not_enough_sales": 241,
+    "rating_below_4_5_or_missing": 31
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 0,
+  "searchErrors": 8,
+  "candidatePool": 3,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -353,5 +373,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-26T23:55:40.911173-03:00"
+  "updatedAt": "2026-12-27T09:38:59.590990-03:00"
 }
