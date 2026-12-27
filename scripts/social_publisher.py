@@ -742,6 +742,34 @@ def populate_pinterest_daily_batch(
     items = historical_items + today_items
     daily_count = len(today_items)
 
+    # Every RSS destination must remain on the Vitrine Certeira domain.
+    # Refresh historical items too when their product is still in the feed;
+    # discard stale external affiliate URLs rather than sending visitors
+    # straight to a marketplace.
+    safe_items = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        product_id = str(item.get("productId") or "").strip()
+        if not product_id:
+            guid_parts = str(item.get("guid") or "").split("-", 5)
+            if len(guid_parts) == 6:
+                product_id = guid_parts[5]
+        product = products_by_id.get(product_id)
+        if product and product_is_publishable(product):
+            refreshed_pin = pinterest_item_from_product(
+                product,
+                str(item.get("date") or date_key),
+                str(item.get("image") or product["image"]),
+            )
+            item["productId"] = product_id
+            item["link"] = refreshed_pin["link"]
+            item["title"] = refreshed_pin["title"]
+            item["description"] = refreshed_pin["description"]
+        if is_site_landing_url(item.get("link")):
+            safe_items.append(item)
+    items = safe_items
+
     candidates = []
     if isinstance(priority_product, dict):
         candidates.append(priority_product)
