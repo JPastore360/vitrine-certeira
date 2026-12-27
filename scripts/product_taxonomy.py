@@ -103,6 +103,12 @@ def classify_product_category(name: object, current_category: str) -> str:
 
     # Explicit product-level exceptions.
     # Product-first exceptions for gaming, vehicle-specific headsets and household items.
+    if re.search(r"\b(?:serrote|serra|podador).{0,35}(?:poda|galhos|jardim|jardinagem)\b", normalized):
+        return "agro"
+    if re.search(r"\bvassoura\b", normalized) and re.search(r"\b(?:grama|jardim|jardinagem)\b", normalized):
+        return "agro"
+    if re.search(r"\bcarregador.{0,60}(?:rocadeira|soprador|motosserra)\b", normalized):
+        return "agro"
     if re.search(r"\bgamer\b|\bfree fire\b", normalized):
         return "games"
     if re.search(r"\b(?:fone|headset|intercomunicador).{0,45}(?:moto|motocicleta|capacete)\b|\b(?:moto|motocicleta|capacete).{0,45}(?:fone|headset|intercomunicador)\b", normalized):
