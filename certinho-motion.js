@@ -43,94 +43,116 @@
     return String(value || "")
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "");
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim()
+      .replace(/\s+/g, " ");
   }
 
-  const categoryRules = [
-    { key: "games", terms: [["playstation", 7], ["ps5", 7], ["ps4", 7], ["xbox", 7], ["nintendo switch", 7], ["gamepad", 7], ["headset gamer", 7], ["mouse gamer", 7], ["teclado gamer", 7], ["gamer", 6], ["videogame", 6]] },
-    { key: "fitness", terms: [["halter", 7], ["halteres", 7], ["anilha", 7], ["kettlebell", 7], ["musculacao", 7], ["academia", 3], ["fitness", 3], ["treino", 3], ["treinar em casa", 4], ["exercicio", 5], ["esteira", 6], ["bicicleta ergometrica", 7], ["bike spinning", 7], ["eliptico", 6], ["step fitness", 6], ["caneleira", 7], ["corda de pular", 7], ["colchonete", 6], ["yoga", 6], ["pilates", 6], ["creatina", 7], ["whey", 7], ["shaker", 6]] },
-    { key: "auto", terms: [["automotivo", 7], ["automotiva", 7], ["carro", 6], ["moto", 6], ["motocicleta", 7], ["veicular", 7], ["pneu", 7], ["capacete", 7], ["scanner automotivo", 7], ["som automotivo", 7]] },
-    { key: "agro", terms: [["agro", 6], ["rural", 6], ["fazenda", 6], ["sitio", 6], ["jardinagem", 7], ["irrigacao", 7], ["rocadeira", 7], ["motosserra", 7], ["horta", 6], ["pulverizador agricola", 7]] },
-    { key: "tools", terms: [["ferramenta", 6], ["furadeira", 7], ["parafusadeira", 7], ["lixadeira", 7], ["esmerilhadeira", 7], ["chave de impacto", 7], ["broca", 6], ["trena", 6], ["solda eletrica", 7]] },
-    { key: "beauty", terms: [["skincare", 7], ["protetor solar", 7], ["serum", 6], ["retinol", 7], ["niacinamida", 7], ["maquiagem", 6], ["batom", 7], ["hidratante facial", 7], ["esmalte", 7], ["beleza", 3]] },
-    { key: "perfume", terms: [["perfume", 6], ["body splash", 7], ["parfum", 7], ["colonia", 6], ["fragrancia", 6]] },
-    { key: "tech", terms: [["celular", 7], ["smartphone", 7], ["iphone", 7], ["tablet", 7], ["notebook", 7], ["smartwatch", 7], ["relogio inteligente", 7], ["fone", 5], ["headphone", 6], ["headset bluetooth", 6], ["earbuds", 6], ["power bank", 7], ["carregador", 5], ["cabo usb", 6], ["camera wifi", 7], ["webcam", 7], ["roteador", 7], ["ssd", 7], ["monitor", 6], ["tecnologia", 3], ["eletronico", 5]] },
-    { key: "casa", terms: [["cozinha", 5], ["panela", 6], ["air fryer", 7], ["liquidificador", 7], ["marmita", 6], ["pote hermetico", 7], ["organizador", 5], ["limpeza domestica", 6], ["ventilador", 6], ["cama", 5], ["mesa", 4], ["casa", 3]] },
-    { key: "util", terms: [["utilidades", 5], ["utilidade", 5], ["dia a dia", 3]] }
+  // Categorias são identificadas por expressões específicas, evitando que
+  // palavras genéricas ("suporte", "equipamento", "fitness") desviem a busca.
+  const categoryMap = [
+    ["games", ["playstation", "ps5", "ps4", "xbox", "nintendo", "switch", "gamepad", "controle gamer", "headset gamer", "mouse gamer", "teclado gamer", "games", "jogos"]],
+    ["auto", ["automotivo", "automotiva", "acessorios para carro", "acessorios automotivos", "carro", "moto", "motocicleta", "capacete", "pneu", "suporte para celular de moto", "suporte celular moto", "som automotivo"]],
+    ["fitness", ["academia", "fitness", "musculacao", "halter", "halteres", "anilha", "kettlebell", "faixa elastica de treino", "elastico para treino", "colchonete", "tapete yoga", "yoga", "pilates", "corda de pular", "banco supino", "barra fixa", "luva de academia", "equipamento de treino"]],
+    ["agro", ["agro", "agricultura", "agricola", "campo", "rural", "fazenda", "jardinagem", "irrigacao", "rocadeira", "motosserra", "pulverizador agricola", "ferramenta de jardim", "poda"]],
+    ["tools", ["ferramentas", "furadeira", "parafusadeira", "lixadeira", "esmerilhadeira", "chave de impacto", "alicate", "broca", "serra eletrica", "pistola de pintura", "ferramentas eletricas"]],
+    ["beauty", ["beleza", "skincare", "skin care", "protetor solar", "serum", "hidratante facial", "creme facial", "retinol", "niacinamida", "maquiagem", "batom", "manicure", "pedicure", "esmalte"]],
+    ["perfume", ["perfume", "perfumes", "fragrancia", "colonia", "body splash", "eau de parfum"]],
+    ["tech", ["tecnologia", "eletronicos", "eletronico", "celular", "smartphone", "iphone", "tablet", "notebook", "fone", "fone bluetooth", "fone de ouvido", "headphone", "smartwatch", "relogio inteligente", "power bank", "carregador", "cabo usb", "hub usb", "webcam", "camera wifi", "monitor", "ssd", "mouse", "teclado", "projetor", "roteador", "suporte para celular", "tripé"]],
+    ["casa", ["casa", "cozinha", "panela", "air fryer", "liquidificador", "cafeteira", "marmita", "potes", "organizacao domestica", "organizadores para casa", "limpeza domestica", "ventilador", "luminaria", "cortina", "tapete", "mesa", "cadeira", "sofa"]],
+    ["util", ["utilidade", "utilidades", "dia a dia", "organizacao", "organizadores", "viagem", "necessaire", "garrafa", "squeeze", "papelaria"]]
   ];
 
   const stopWords = new Set([
     "quero", "mostrar", "mostre", "encontre", "produto", "produtos", "para",
     "com", "uma", "uns", "das", "dos", "mais", "interessantes", "buscar",
     "pesquisar", "por", "favor", "me", "um", "de", "do", "da", "qual",
-    "quais", "melhor", "melhores", "barato", "baratos", "barata", "achado",
-    "achados", "ver", "mostra", "opcoes", "opcao", "oi", "ola", "bom",
-    "boa", "dia", "tarde", "noite", "tudo", "bem", "obrigado", "obrigada",
-    "fale", "sobre", "busco", "procuro", "ate", "menos", "abaixo", "no", "algo", "algum", "alguma", "coisa", "coisas", "oferta", "ofertas", "promocao", "promocoes", "vendidos", "popular", "populares", "recomendacao", "recomendacoes",
-    "maximo", "por", "favor", "um", "uma", "em", "na", "no", "dos", "das"
+    "quais", "melhor", "melhores", "barato", "baratos", "barata", "ver",
+    "mostra", "opcoes", "opcao", "oi", "ola", "bom", "boa", "dia",
+    "tarde", "noite", "tudo", "bem", "obrigado", "obrigada", "sobre",
+    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "bom", "bons", "boa", "boas", "treinar", "academia", "fitness", "musculacao", "treino", "exercicio", "exercicios", "carro", "moto", "automotivo", "automotiva", "tecnologia", "tech", "casa", "cozinha", "games", "gamer", "agro", "rural", "fazenda", "jardinagem", "ferramentas", "ferramenta", "beleza", "skincare", "perfume", "perfumes", "utilidade", "utilidades", "vendido", "vendidos", "oferta", "ofertas", "promocao", "promocoes", "popular", "populares", "recomendacao", "recomendacoes", "algo", "coisa", "itens"
   ]);
 
-  const synonymGroups = [
-    ["fone", "fones", "fone bluetooth", "headphone", "headphones", "earbud", "earbuds", "auricular"],
-    ["halter", "halteres", "peso", "pesos", "anilha", "anilhas", "kettlebell"],
-    ["smartwatch", "relogio inteligente", "relogio esportivo"],
-    ["carregador", "fonte", "adaptador de energia"],
-    ["organizador", "organizadores", "caixa organizadora", "cesto organizador"],
-    ["furadeira", "parafusadeira", "furadeira parafusadeira"],
-    ["controle gamer", "gamepad", "controle ps5", "controle xbox"]
-  ];
+  const synonyms = {
+    celular: ["smartphone", "telefone"],
+    smartphone: ["celular", "telefone"],
+    fone: ["fone de ouvido", "headphone", "audio"],
+    halter: ["halteres", "peso", "musculacao"],
+    halteres: ["halter", "peso", "musculacao"],
+    treino: ["academia", "exercicio", "fitness"],
+    tenis: ["calcado esportivo"],
+    maquiagem: ["beleza", "cosmetico"],
+    furadeira: ["parafusadeira", "ferramenta"],
+    moto: ["motocicleta", "veicular"],
+    carro: ["automotivo", "veicular"],
+    cozinha: ["panela", "utensilio", "liquidificador"]
+  };
+
+  const categoryWeights = {
+    games: [["playstation", 9], ["ps5", 9], ["ps4", 9], ["xbox", 9], ["nintendo", 9], ["switch", 9], ["gamepad", 9], ["controle gamer", 9], ["headset gamer", 9], ["mouse gamer", 9], ["teclado gamer", 9], ["fone de ouvido gamer", 9], ["gamer", 7], ["games", 4], ["jogos", 4]],
+    auto: [["automotivo", 9], ["automotiva", 9], ["veicular", 9], ["motocicleta", 9], ["capacete", 9], ["pneu", 9], ["retrovisor", 9], ["carro", 7], ["moto", 7], ["scanner automotivo", 9], ["som automotivo", 9], ["suporte para celular de moto", 9]],
+    fitness: [["halter", 9], ["halteres", 9], ["anilha", 9], ["kettlebell", 9], ["musculacao", 7], ["caneleira", 8], ["corda de pular", 8], ["banco supino", 9], ["barra fixa", 8], ["colchonete", 8], ["tapete yoga", 8], ["yoga", 6], ["pilates", 6], ["esteira eletrica", 9], ["esteira ergometrica", 9], ["bicicleta ergometrica", 9], ["bike spinning", 9], ["eliptico", 8], ["step fitness", 8], ["creatina", 9], ["whey", 9], ["shaker", 7], ["academia", 3], ["fitness", 3], ["treino", 3], ["treinar em casa", 5], ["exercicio", 5]],
+    agro: [["jardinagem", 9], ["irrigacao", 9], ["rocadeira", 9], ["motosserra", 9], ["mangueira de jardim", 9], ["pulverizador agricola", 9], ["ferramenta de jardim", 8], ["poda", 8], ["horta", 8], ["fazenda", 7], ["agricola", 7], ["rural", 6], ["agro", 6]],
+    tools: [["furadeira", 9], ["parafusadeira", 9], ["lixadeira", 9], ["esmerilhadeira", 9], ["chave de impacto", 9], ["pistola de pintura", 9], ["ferramentas eletricas", 8], ["ferramentas", 7], ["ferramenta", 7], ["broca", 8], ["alicate", 7], ["serra eletrica", 8]],
+    beauty: [["skincare", 9], ["skin care", 9], ["protetor solar", 9], ["serum", 8], ["retinol", 9], ["niacinamida", 9], ["maquiagem", 7], ["batom", 8], ["manicure", 8], ["pedicure", 8], ["esmalte", 8], ["beleza", 3]],
+    perfume: [["body splash", 9], ["eau de parfum", 9], ["perfume", 7], ["fragrancia", 7], ["colonia", 7], ["parfum", 8]],
+    tech: [["smartphone", 9], ["celular", 9], ["iphone", 9], ["tablet", 9], ["notebook", 9], ["smartwatch", 9], ["relogio inteligente", 9], ["fone bluetooth", 7], ["fone de ouvido", 7], ["fone", 6], ["headphone", 7], ["earbuds", 7], ["power bank", 9], ["carregador", 6], ["cabo usb", 7], ["hub usb", 8], ["camera wifi", 9], ["webcam", 9], ["ssd", 8], ["monitor", 7], ["projetor", 8], ["roteador", 8], ["tecnologia", 3], ["eletronico", 5]],
+    casa: [["liquidificador", 9], ["air fryer", 9], ["panela", 8], ["cafeteira", 9], ["marmita", 8], ["pote hermetico", 9], ["potes", 7], ["cozinha", 6], ["organizador", 6], ["ventilador", 8], ["mesa de cabeceira", 9], ["sofa", 8], ["esteira para sofa", 9], ["casa", 3], ["limpeza domestica", 7]],
+    util: [["utilidades", 5], ["utilidade", 5], ["dia a dia", 3], ["necessaire", 4], ["viagem", 4], ["garrafa", 4], ["squeeze", 4]]
+  };
 
   function detectCategory(query) {
-    let best = null;
+    const q = " " + normalize(query) + " ";
+    let bestCategory = null;
     let bestScore = 0;
-    for (const rule of categoryRules) {
+    for (const [category, terms] of Object.entries(categoryWeights)) {
       let score = 0;
-      for (const [term, weight] of rule.terms) {
-        if (query.includes(normalize(term))) score = Math.max(score, weight);
+      for (const [term, weight] of terms) {
+        if (q.includes(" " + normalize(term) + " ")) score = Math.max(score, weight);
       }
       if (score > bestScore) {
-        best = rule.key;
+        bestCategory = category;
         bestScore = score;
       }
     }
-    return best;
+    return bestCategory;
   }
 
   function selectProducts(query) {
     const list = Array.isArray(products) ? products : [];
     const q = normalize(query);
     const category = detectCategory(q);
-    const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
-    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|por ate|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
+    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
-      const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
-      if (!match) return null;
-      const raw = match[1];
-      return raw.includes(",") ? Number(raw.replace(/\./g, "").replace(",", ".")) : Number(raw);
+      const raw = String(value || "").replace(/[^0-9,.]/g, "");
+      if (!raw) return null;
+      const normalized = raw.includes(",")
+        ? raw.replace(/\./g, "").replace(",", ".")
+        : raw;
+      const number = Number(normalized);
+      return Number.isFinite(number) ? number : null;
     };
 
-    const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !/^\d+$/.test(word) && !stopWords.has(word));
-    const categoryOnlyTerms = new Set([
-      "tecnologia", "tech", "academia", "fitness", "treino", "treinar", "exercicio", "exercicios", "musculacao",
-      "casa", "cozinha", "games", "gamer", "automotivo", "automotiva",
-      "carro", "moto", "agro", "rural", "fazenda", "jardinagem",
-      "ferramentas", "ferramenta", "beleza", "skincare", "perfume",
-      "perfumes", "utilidade", "utilidades"
-    ]);
-    const queryTerms = rawTerms.filter(word => !categoryOnlyTerms.has(word));
-    const expandedGroups = synonymGroups.filter(group =>
-      group.some(term => q.includes(normalize(term)))
+    const words = q.split(" ").filter(word =>
+      word.length > 2 && !stopWords.has(word) && !/^\d+$/.test(word)
     );
-    const expandedTerms = [...new Set([
-      ...queryTerms,
-      ...expandedGroups.flat().map(normalize)
-    ])];
+    const expandedWords = new Set(words);
+    for (const word of words) {
+      for (const synonym of synonyms[word] || []) {
+        for (const part of normalize(synonym).split(" ")) {
+          if (part.length > 2) expandedWords.add(part);
+        }
+      }
+    }
+    const searchWords = [...expandedWords];
+    const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
 
-    // Category-only questions show that category; greetings never trigger random products.
-    if (!category && !expandedTerms.length && !popularIntent) return [];
+    // Conversa geral não deve devolver produtos aleatórios.
+    if (!category && !searchWords.length && !popularIntent) return [];
 
-    return list
+    const candidates = list
       .filter(product =>
         product && product.name && product.image && product.affiliateUrl &&
         /^https:\/\//i.test(product.image) &&
@@ -138,26 +160,25 @@
       )
       .map(product => {
         const name = normalize(product.name);
-        const haystack = normalize([
-          product.name, product.categoryName, product.description, product.category
-        ].join(" "));
-        let score = category && product.category === category ? 8 : 0;
-        if (expandedTerms.length) {
-          const uniqueGroups = expandedGroups.length ? expandedGroups : [];
-          for (const term of expandedTerms) {
-            if (name.includes(term)) score += 4;
-            else if (haystack.includes(term)) score += 2;
-          }
-          // A synonym family counts as one concept, avoiding a fake score boost.
-          for (const group of uniqueGroups) {
-            if (group.some(term => name.includes(normalize(term)))) score += 3;
+        const description = normalize(product.description);
+        const haystack = name + " " + description;
+        let score = 0;
+        if (category && product.category === category) score += 30;
+        let matched = 0;
+        for (const word of searchWords) {
+          if ((" " + name + " ").includes(" " + word + " ")) {
+            score += 8;
+            matched++;
+          } else if ((" " + description + " ").includes(" " + word + " ")) {
+            score += 3;
+            matched++;
           }
         }
-        return { product, score };
+        return { product, score, matched };
       })
       .filter(item => {
         if (category && item.product.category !== category) return false;
-        if (expandedTerms.length && item.score <= (category ? 8 : 0)) return false;
+        if (searchWords.length && item.matched === 0) return false;
         if (budget !== null) {
           const price = priceNumber(item.product.price);
           if (price === null || price > budget) return false;
@@ -169,8 +190,10 @@
         (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0) ||
         (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0)
       )
-      .slice(0, 8)
+      .slice(0, 12)
       .map(item => item.product);
+
+    return candidates;
   }
 
   function showProductCards(items) {
@@ -187,7 +210,7 @@
     const results = document.createElement("div");
     results.className = "ai-results";
 
-    for (const product of items) {
+    for (const product of items.slice(0, 8)) {
       const card = document.createElement("article");
       card.className = "ai-result";
 
