@@ -130,11 +130,11 @@
     const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
-      const match = String(value || "").replace(/\\s/g, "").match(/(?:R\\$)?([\\d.]+,\\d{2}|\\d+(?:\\.\\d{1,2})?)/i);
+      const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
       if (!match) return null;
       const raw = match[1];
       const normalized = raw.includes(",")
-        ? raw.replace(/\\./g, "").replace(",", ".")
+        ? raw.replace(/\./g, "").replace(",", ".")
         : raw;
       const number = Number(normalized);
       return Number.isFinite(number) ? number : null;
