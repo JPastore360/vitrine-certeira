@@ -322,6 +322,7 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertIn("/produtos/organizador-multiuso-para-cozinha-shopee-123/", refreshed)
         self.assertNotIn("?", refreshed)
         self.assertNotIn("/casa-utilidades.html", refreshed)
+        self.assertTrue(state["items"][0]["description"].startswith("Casa & Cozinha:"))
 
     def test_pinterest_daily_batch_can_scale_to_80_120_and_200(self):
         date_key = self.now.date().isoformat()
