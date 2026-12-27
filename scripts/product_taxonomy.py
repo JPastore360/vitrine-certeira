@@ -137,6 +137,8 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "tools"
     if re.search(r"\b(?:automotivo|veicular|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|aspirador.{0,25}carro|suporte.{0,35}(?:celular|telefone).{0,20}(?:moto|carro|veicular))\b", prefix):
         return "auto"
+    if re.search(r"\b(?:bolsa fitness|pochete.{0,20}fitness|bracadeira de celular.{0,20}(?:corrida|treino|academia))\b", prefix):
+        return "fitness"
     if re.search(r"\b(?:smartphone|celular|iphone|fone bluetooth|fone de ouvido|headphone|smartwatch|camera wifi|camera de seguranca|camera seguranca|camera lampada|webcam|projetor)\b", prefix):
         return "tech"
     if re.search(r"\b(?:liquidificador|cafeteira|panela|air fryer|ventilador|mesa de cabeceira|pote hermetico|marmita|escorredor de louca|cama pet)\b", prefix):
