@@ -103,6 +103,8 @@ def classify_product_category(name: object, current_category: str) -> str:
 
     # Explicit product-level exceptions.
     # Product-first exceptions for gaming, vehicle-specific headsets and household items.
+    if re.search(r"\b(?:suportes? praticos de controle remoto|suportes? de parede.{0,25}controle|suporte porta papel higienico|porta papel higienico)\b", normalized):
+        return "casa"
     if re.search(r"\bsuportes? praticos de controle remoto\b", normalized):
         return "casa"
     if re.search(r"\b(?:suporte porta papel higienico|porta papel higienico)\b", normalized):
