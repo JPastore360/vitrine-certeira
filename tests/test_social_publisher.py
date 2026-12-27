@@ -186,6 +186,44 @@ class SocialPublisherTests(unittest.TestCase):
         self.assertNotIn("?", link)
         self.assertNotIn("affiliateUrl", link)
 
+    def test_social_surfaces_reclassify_products_with_the_shared_taxonomy(self):
+        misplaced = dict(
+            self.product,
+            name="Fone Bluetooth OWS Sem Fio para Academia",
+            category="fitness",
+            categoryName="Academia & Fitness",
+        )
+        normalized = publisher.normalize_product_category(misplaced)
+        self.assertEqual(normalized["category"], "tech")
+        self.assertEqual(normalized["categoryName"], "Tecnologia")
+
+        pin = publisher.pinterest_item_from_product(
+            normalized,
+            self.now.date().isoformat(),
+            normalized["image"],
+        )
+        self.assertTrue(pin["description"].startswith("Tecnologia:"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "vitrine" / "index.html"
+            publisher.build_daily_offer_page([normalized], path)
+            page = path.read_text(encoding="utf-8")
+        self.assertIn("Tecnologia", page)
+        self.assertNotIn("Academia &amp; Fitness", page)
+
+    def test_pinterest_rss_rejects_external_affiliate_destinations(self):
+        item = publisher.pinterest_item_from_product(
+            self.product,
+            self.now.date().isoformat(),
+            self.product["image"],
+        )
+        item["link"] = self.product["affiliateUrl"]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "pinterest-rss.xml"
+            with self.assertRaisesRegex(ValueError, "Pin bloqueado"):
+                publisher.write_pinterest_rss([item], path)
+            self.assertFalse(path.exists())
+
     def test_daily_offer_page_shows_all_daily_products_with_separate_affiliate_buttons(self):
         offers = [
             dict(self.product, slot="afternoon"),
