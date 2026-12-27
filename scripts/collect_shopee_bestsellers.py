@@ -23,7 +23,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from product_taxonomy import classify_product_category
+from product_taxonomy import category_label, classify_product_category
 
 ROOT = Path(__file__).resolve().parents[1]
 FEED_FILE = ROOT / "data" / "shopee-products.json"
@@ -564,9 +564,7 @@ def main():
                     continue
 
                 resolved_category = classify_product_category(name, category)
-                resolved_category_name = (
-                    "Beleza & Skincare" if resolved_category == "beauty" else category_name
-                )
+                resolved_category_name = category_label(resolved_category)
                 candidate = {
                     "itemId": item_id,
                     "name": name,
