@@ -111,7 +111,7 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "auto"
     if re.search(r"\bmangueira\b", normalized) and re.search(r"\b(?:jardim|jardinagem|irrigacao|plantas)\b", normalized):
         return "agro"
-    if re.search(r"\b(?:pulverizador|borrifador).{0,35}(?:jardim|jardinagem|plantas|horta|irrigacao)\b", normalized):
+    if re.search(r"\b(?:pulverizador|borrifador)\b", normalized) and re.search(r"\b(?:jardim|jardinagem|plantas|horta|irrigacao)\b", normalized):
         return "agro"
     if re.search(r"\b(?:lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto))\b", normalized):
         return "auto"
