@@ -54,13 +54,13 @@
   const categoryMap = [
     ["games", ["playstation", "ps5", "ps4", "xbox", "nintendo", "switch", "gamepad", "controle gamer", "headset gamer", "mouse gamer", "teclado gamer", "games", "jogos"]],
     ["auto", ["automotivo", "automotiva", "acessorios para carro", "acessorios automotivos", "carro", "moto", "motocicleta", "capacete", "pneu", "suporte para celular de moto", "suporte celular moto", "som automotivo"]],
-    ["fitness", ["academia", "fitness", "musculacao", "halter", "halteres", "anilha", "kettlebell", "faixa elastica de treino", "elastico para treino", "colchonete", "tapete yoga", "yoga", "pilates", "corda de pular", "banco supino", "barra fixa", "luva de academia", "equipamento de treino"]],
+    ["fitness", ["academia", "fitness", "musculacao", "halter", "halteres", "anilha", "kettlebell", "faixa elastica de treino", "elastico para treino", "colchonete", "tapete yoga", "yoga", "pilates", "corda de pular", "banco supino", "barra fixa", "luva de academia", "equipamento de treino", "treino", "exercicio", "exercicios"]],
     ["agro", ["agro", "agricultura", "agricola", "campo", "rural", "fazenda", "jardinagem", "irrigacao", "rocadeira", "motosserra", "pulverizador agricola", "ferramenta de jardim", "poda"]],
     ["tools", ["ferramentas", "furadeira", "parafusadeira", "lixadeira", "esmerilhadeira", "chave de impacto", "alicate", "broca", "serra eletrica", "pistola de pintura", "ferramentas eletricas"]],
     ["beauty", ["beleza", "skincare", "skin care", "protetor solar", "serum", "hidratante facial", "creme facial", "retinol", "niacinamida", "maquiagem", "batom", "manicure", "pedicure", "esmalte"]],
     ["perfume", ["perfume", "perfumes", "fragrancia", "colonia", "body splash", "eau de parfum"]],
     ["tech", ["tecnologia", "eletronicos", "eletronico", "celular", "smartphone", "iphone", "tablet", "notebook", "fone", "fone bluetooth", "fone de ouvido", "headphone", "smartwatch", "relogio inteligente", "power bank", "carregador", "cabo usb", "hub usb", "webcam", "camera wifi", "monitor", "ssd", "mouse", "teclado", "projetor", "roteador", "suporte para celular", "tripé"]],
-    ["casa", ["casa", "cozinha", "panela", "air fryer", "liquidificador", "cafeteira", "marmita", "potes", "organizacao domestica", "organizadores para casa", "limpeza domestica", "ventilador", "luminaria", "cortina", "tapete", "mesa", "cadeira", "sofa"]],
+    ["casa", ["casa", "cozinha", "panela", "air fryer", "liquidificador", "cafeteira", "marmita", "potes", "organizacao domestica", "organizadores para casa", "organizadores de casa", "organizacao de casa", "limpeza domestica", "ventilador", "luminaria", "cortina", "tapete", "mesa", "cadeira", "sofa"]],
     ["util", ["utilidade", "utilidades", "dia a dia", "organizacao", "organizadores", "viagem", "necessaire", "garrafa", "squeeze", "papelaria"]]
   ];
 
@@ -71,7 +71,7 @@
     "quais", "melhor", "melhores", "barato", "baratos", "barata", "ver",
     "mostra", "opcoes", "opcao", "oi", "ola", "bom", "boa", "dia",
     "tarde", "noite", "tudo", "bem", "obrigado", "obrigada", "sobre",
-    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens"
+    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens", "acessorios"
   ]);
 
   const synonyms = {
@@ -139,7 +139,7 @@
       return Number.isFinite(number) ? number : null;
     };
 
-    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores"]);
+    const categoryIntentWords = new Set(["academia", "fitness", "musculacao", "treino", "exercicio", "exercicios", "tecnologia", "tech", "games", "jogos", "automotivo", "automotiva", "carro", "moto", "motocicleta", "agro", "agricultura", "jardinagem", "ferramentas", "beleza", "casa", "cozinha", "utilidade", "utilidades", "organizacao", "organizadores", "organizacao de casa"]);
     const words = q.split(" ").filter(word =>
       word.length > 2 && !stopWords.has(word) && !categoryIntentWords.has(word) && !/^\d+$/.test(word)
     );
