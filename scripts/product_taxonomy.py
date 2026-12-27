@@ -166,7 +166,7 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "tools"
     if re.search(r"\b(?:cutelaria|lixa de unha|lixador de pe|esfoliador de pe)\b", normalized) and re.search(r"\b(?:manicure|pedicure|unha|esmalte)\b", normalized):
         return "beauty"
-    if re.search(r"\b(?:suporte|porta).{0,35}(?:celular|telefone)\b", normalized) and re.search(r"\b(?:motos?|motocicletas?|carros?|veicular|automotivo)\b", normalized):
+    if re.search(r"\b(?:suporte|porta).{0,90}(?:celular|telefone)\b", normalized) and re.search(r"\b(?:motos?|motocicletas?|carros?|veicular|automotivo)\b", normalized):
         return "auto"
 
     # Main-product evidence near the beginning weighs more than incidental
