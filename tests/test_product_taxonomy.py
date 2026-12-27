@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.product_taxonomy import classify_product_category
+from scripts.product_taxonomy import category_label, classify_product_category
 
 
 class ProductTaxonomyTests(unittest.TestCase):
@@ -66,6 +66,30 @@ class ProductTaxonomyTests(unittest.TestCase):
         for name, current, expected in cases:
             with self.subTest(name=name):
                 self.assertEqual(classify_product_category(name, current), expected)
+
+    def test_corrects_additional_misclassified_products(self):
+        cases = [
+            ("Kit Halteres e Anilhas para Musculação", "casa", "fitness"),
+            ("Esteira Elétrica Ergométrica Dobrável", "casa", "fitness"),
+            ("Bicicleta Ergométrica para Treino em Casa", "util", "fitness"),
+            ("Escova de Limpeza Ajustável para Janela, Banheiro e Cozinha", "tools", "casa"),
+            ("Kit Potes de Vidro Herméticos para Marmita Fitness", "fitness", "casa"),
+            ("Esteira para Sofá Porta Copos e Organizador", "tech", "casa"),
+            ("Kit com 3 Esponjas para Maquiagem", "casa", "beauty"),
+            ("Organizador de Cosméticos e Maquiagem Acrílico", "beauty", "util"),
+            ("Expositor de Perfumes e Cosméticos 3 Andares", "perfume", "util"),
+            ("Carregador de Bateria Automotivo 12V", "tech", "auto"),
+            ("Aspirador Automotivo Portátil", "tech", "auto"),
+            ("Headset Gamer Bluetooth", "tech", "games"),
+        ]
+        for name, current, expected in cases:
+            with self.subTest(name=name):
+                self.assertEqual(classify_product_category(name, current), expected)
+
+    def test_category_labels_are_consistent(self):
+        self.assertEqual(category_label("fitness"), "Academia & Fitness")
+        self.assertEqual(category_label("auto"), "Automotivo")
+        self.assertEqual(category_label("unknown"), "Utilidades")
 
     def test_leaves_unrelated_products_unchanged(self):
         self.assertEqual(classify_product_category("Organizador de cozinha", "casa"), "casa")
