@@ -46,81 +46,118 @@
       .replace(/[\u0300-\u036f]/g, "");
   }
 
-  const categoryMap = [
-    ["tech", ["tecnologia", "tech", "celular", "fone", "fone bluetooth", "power bank", "projetor", "eletronico", "acessorio"]],
-    ["casa", ["casa", "cozinha", "decoracao", "panela", "garrafa", "marmita", "organizacao", "limpeza"]],
-    ["games", ["game", "games", "gamer", "controle", "ps5", "playstation", "gta", "jogo"]],
-    ["fitness", ["academia", "fitness", "treino", "musculacao", "faixa elastica", "halter", "luva de treino"]],
-    ["tools", ["ferramenta", "lavadora", "kit ferramentas", "equipamento", "chave de impacto"]],
-    ["auto", ["automotivo", "carro", "moto", "som automotivo", "compressor", "bateria"]],
-    ["agro", ["agro", "campo", "rural", "fazenda"]],
-    ["perfume", ["perfume", "fragrancia", "colonia"]],
-    ["beauty", ["skincare", "skin care", "protetor solar", "serum", "hidratante", "retinol", "beleza"]],
-    ["util", ["utilidade", "utilidades", "dia a dia", "infusor", "saco de lixo"]]
+  const categoryRules = [
+    { key: "games", terms: [["playstation", 7], ["ps5", 7], ["ps4", 7], ["xbox", 7], ["nintendo switch", 7], ["gamepad", 7], ["headset gamer", 7], ["mouse gamer", 7], ["teclado gamer", 7], ["gamer", 6], ["videogame", 6]] },
+    { key: "fitness", terms: [["halter", 7], ["halteres", 7], ["anilha", 7], ["kettlebell", 7], ["musculacao", 7], ["academia", 3], ["fitness", 3], ["treino", 3], ["caneleira", 7], ["corda de pular", 7], ["colchonete", 6], ["yoga", 6], ["pilates", 6], ["creatina", 7], ["whey", 7], ["shaker", 6]] },
+    { key: "auto", terms: [["automotivo", 7], ["automotiva", 7], ["carro", 6], ["moto", 6], ["motocicleta", 7], ["veicular", 7], ["pneu", 7], ["capacete", 7], ["scanner automotivo", 7], ["som automotivo", 7]] },
+    { key: "agro", terms: [["agro", 6], ["rural", 6], ["fazenda", 6], ["sitio", 6], ["jardinagem", 7], ["irrigacao", 7], ["rocadeira", 7], ["motosserra", 7], ["horta", 6], ["pulverizador agricola", 7]] },
+    { key: "tools", terms: [["ferramenta", 6], ["furadeira", 7], ["parafusadeira", 7], ["lixadeira", 7], ["esmerilhadeira", 7], ["chave de impacto", 7], ["broca", 6], ["trena", 6], ["solda eletrica", 7]] },
+    { key: "beauty", terms: [["skincare", 7], ["protetor solar", 7], ["serum", 6], ["retinol", 7], ["niacinamida", 7], ["maquiagem", 6], ["batom", 7], ["hidratante facial", 7], ["esmalte", 7], ["beleza", 3]] },
+    { key: "perfume", terms: [["perfume", 6], ["body splash", 7], ["parfum", 7], ["colonia", 6], ["fragrancia", 6]] },
+    { key: "tech", terms: [["celular", 7], ["smartphone", 7], ["iphone", 7], ["tablet", 7], ["notebook", 7], ["smartwatch", 7], ["relogio inteligente", 7], ["fone", 5], ["headphone", 6], ["headset bluetooth", 6], ["earbuds", 6], ["power bank", 7], ["carregador", 5], ["cabo usb", 6], ["camera wifi", 7], ["webcam", 7], ["roteador", 7], ["ssd", 7], ["monitor", 6], ["tecnologia", 3], ["eletronico", 5]] },
+    { key: "casa", terms: [["cozinha", 5], ["panela", 6], ["air fryer", 7], ["liquidificador", 7], ["marmita", 6], ["pote hermetico", 7], ["organizador", 5], ["limpeza domestica", 6], ["ventilador", 6], ["cama", 5], ["mesa", 4], ["casa", 3]] },
+    { key: "util", terms: [["utilidades", 5], ["utilidade", 5], ["dia a dia", 3]] }
   ];
 
   const stopWords = new Set([
-    "quero", "quero", "mostrar", "mostre", "encontre", "produto", "produtos",
-    "para", "com", "uma", "uns", "das", "dos", "mais", "interessantes",
-    "buscar", "pesquisar", "por", "favor", "me", "um", "de", "do", "da",
-    "qual", "quais", "melhor", "melhores", "barato", "baratos", "barata",
-    "achado", "achados", "ver", "mostra", "opcoes", "opcao",
-    "oi", "ola", "bom", "boa", "dia", "tarde", "noite", "tudo", "bem",
-    "obrigado", "obrigada", "fale", "sobre", "busco", "procuro"
+    "quero", "mostrar", "mostre", "encontre", "produto", "produtos", "para",
+    "com", "uma", "uns", "das", "dos", "mais", "interessantes", "buscar",
+    "pesquisar", "por", "favor", "me", "um", "de", "do", "da", "qual",
+    "quais", "melhor", "melhores", "barato", "baratos", "barata", "achado",
+    "achados", "ver", "mostra", "opcoes", "opcao", "oi", "ola", "bom",
+    "boa", "dia", "tarde", "noite", "tudo", "bem", "obrigado", "obrigada",
+    "fale", "sobre", "busco", "procuro", "ate", "menos", "abaixo", "no",
+    "maximo", "por", "favor", "um", "uma", "em", "na", "no", "dos", "das"
   ]);
+
+  const synonymGroups = [
+    ["fone", "fones", "fone bluetooth", "headphone", "headphones", "earbud", "earbuds", "auricular"],
+    ["halter", "halteres", "peso", "pesos", "anilha", "anilhas", "kettlebell"],
+    ["smartwatch", "relogio inteligente", "relogio esportivo"],
+    ["carregador", "fonte", "adaptador de energia"],
+    ["organizador", "organizadores", "caixa organizadora", "cesto organizador"],
+    ["furadeira", "parafusadeira", "furadeira parafusadeira"],
+    ["controle", "controle gamer", "gamepad", "controle ps5", "controle xbox"]
+  ];
+
+  function detectCategory(query) {
+    let best = null;
+    let bestScore = 0;
+    for (const rule of categoryRules) {
+      let score = 0;
+      for (const [term, weight] of rule.terms) {
+        if (query.includes(normalize(term))) score = Math.max(score, weight);
+      }
+      if (score > bestScore) {
+        best = rule.key;
+        bestScore = score;
+      }
+    }
+    return best;
+  }
 
   function selectProducts(query) {
     const list = Array.isArray(products) ? products : [];
     const q = normalize(query);
-    const category = categoryMap.find(([, terms]) =>
-      terms.some(term => q.includes(normalize(term)))
-    )?.[0] || null;
-
-    const words = q.split(/\s+/).filter(word => word.length > 2 && !stopWords.has(word));
-    const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
-    const budgetMatch = q.match(/(?:ate|até|menos de|no maximo|maximo|por ate|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
+    const category = detectCategory(q);
+    const popularIntent = /\\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\\b/.test(q);
+    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|por ate|abaixo de)\\s*r?\\$?\\s*(\\d{1,5}(?:[.,]\\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
-      const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
+      const match = String(value || "").replace(/\\s/g, "").match(/(?:R\\$)?([\\d.]+,\\d{2}|\\d+(?:\\.\\d{1,2})?)/i);
       if (!match) return null;
       const raw = match[1];
-      return raw.includes(",") ? Number(raw.replace(/\./g, "").replace(",", ".")) : Number(raw);
+      return raw.includes(",") ? Number(raw.replace(/\\./g, "").replace(",", ".")) : Number(raw);
     };
 
-    // Cumprimentos e conversa geral não devem disparar uma lista aleatória de produtos.
-    if (!category && words.length === 0 && !popularIntent) return [];
+    const rawTerms = q.split(/\\s+/).filter(word => word.length > 2 && !stopWords.has(word));
+    const categoryOnlyTerms = new Set([
+      "tecnologia", "tech", "academia", "fitness", "treino", "musculacao",
+      "casa", "cozinha", "games", "gamer", "automotivo", "automotiva",
+      "carro", "moto", "agro", "rural", "fazenda", "jardinagem",
+      "ferramentas", "ferramenta", "beleza", "skincare", "perfume",
+      "perfumes", "utilidade", "utilidades"
+    ]);
+    const queryTerms = rawTerms.filter(word => !categoryOnlyTerms.has(word));
+    const expandedGroups = synonymGroups.filter(group =>
+      group.some(term => q.includes(normalize(term)))
+    );
+    const expandedTerms = [...new Set([
+      ...queryTerms,
+      ...expandedGroups.flat().map(normalize)
+    ])];
 
-    const candidates = list
+    // Category-only questions show that category; greetings never trigger random products.
+    if (!category && !expandedTerms.length && !popularIntent) return [];
+
+    return list
       .filter(product =>
-        product &&
-        product.name &&
-        product.image &&
-        product.affiliateUrl &&
-        /^https:\/\//i.test(product.image) &&
-        /^https:\/\//i.test(product.affiliateUrl)
+        product && product.name && product.image && product.affiliateUrl &&
+        /^https:\\/\\//i.test(product.image) &&
+        /^https:\\/\\//i.test(product.affiliateUrl)
       )
       .map(product => {
+        const name = normalize(product.name);
         const haystack = normalize([
-          product.name,
-          product.categoryName,
-          product.description,
-          product.category
+          product.name, product.categoryName, product.description, product.category
         ].join(" "));
-        let score = 0;
-
-        if (category && product.category === category) score += 10;
-        if (words.length) {
-          for (const word of words) {
-            if (haystack.includes(word)) score += 3;
+        let score = category && product.category === category ? 8 : 0;
+        if (expandedTerms.length) {
+          const uniqueGroups = expandedGroups.length ? expandedGroups : [];
+          for (const term of expandedTerms) {
+            if (name.includes(term)) score += 4;
+            else if (haystack.includes(term)) score += 2;
+          }
+          // A synonym family counts as one concept, avoiding a fake score boost.
+          for (const group of uniqueGroups) {
+            if (group.some(term => name.includes(normalize(term)))) score += 3;
           }
         }
-        if (!category && !words.length) score += 1;
-
         return { product, score };
       })
       .filter(item => {
         if (category && item.product.category !== category) return false;
-        if (words.length && item.score === (category ? 10 : 0)) return false;
+        if (expandedTerms.length && item.score <= (category ? 8 : 0)) return false;
         if (budget !== null) {
           const price = priceNumber(item.product.price);
           if (price === null || price > budget) return false;
@@ -129,13 +166,11 @@
       })
       .sort((a, b) =>
         b.score - a.score ||
-        (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0) ||
-        (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0)
+        (Number(b.product.ratingStar) || 0) - (Number(a.product.ratingStar) || 0) ||
+        (Number(b.product.sales) || 0) - (Number(a.product.sales) || 0)
       )
       .slice(0, 8)
       .map(item => item.product);
-
-    return candidates;
   }
 
   function showProductCards(items) {
