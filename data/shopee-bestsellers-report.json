@@ -37,8 +37,9 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera wifi",
@@ -85,8 +86,9 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
@@ -112,8 +114,9 @@
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "skincare",
@@ -125,8 +128,9 @@
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "serum facial",
@@ -194,8 +198,9 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -235,8 +240,9 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios fitness",
@@ -248,8 +254,9 @@
     {
       "keyword": "caixa de som bluetooth",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "hub usb adaptador",
@@ -261,8 +268,9 @@
     {
       "keyword": "suporte celular",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "panela antiaderente",
@@ -330,12 +338,12 @@
   ],
   "selected": [],
   "rejected": {
-    "duplicate": 1699,
-    "not_enough_sales": 232,
-    "rating_below_4_5_or_missing": 19
+    "duplicate": 2034,
+    "not_enough_sales": 283,
+    "rating_below_4_5_or_missing": 33
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 8,
+  "searchErrors": 0,
   "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
@@ -345,5 +353,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-26T18:10:59.212165-03:00"
+  "updatedAt": "2026-12-26T23:55:40.911173-03:00"
 }
