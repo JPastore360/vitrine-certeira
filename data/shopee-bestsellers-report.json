@@ -1,10 +1,10 @@
 {
   "date": "2026-12-27",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 3,
+  "remainingTarget": 97,
   "mode": "daily",
-  "added": 3,
+  "added": 97,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -51,8 +51,9 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
@@ -64,8 +65,9 @@
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "air fryer",
@@ -98,8 +100,9 @@
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -139,8 +142,9 @@
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios moto",
@@ -187,8 +191,9 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "elastico faixa treino",
@@ -214,23 +219,20 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "banco supino",
@@ -242,8 +244,9 @@
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -255,14 +258,23 @@
     {
       "keyword": "hub usb adaptador",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
-      "keyword": "suporte celular",
+      "keyword": "suporte celular mesa",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
+    },
+    {
+      "keyword": "camera seguranca wifi",
+      "category": "Tecnologia",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "panela antiaderente",
@@ -286,7 +298,26 @@
       "status": "ok"
     },
     {
+      "keyword": "potes hermeticos",
+      "category": "Casa & Cozinha",
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
+    },
+    {
+      "keyword": "organizadores banheiro",
+      "category": "Casa & Cozinha",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
+    },
+    {
       "keyword": "parafusadeira bateria",
+      "category": "Ferramentas",
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
+    },
+    {
+      "keyword": "kit ferramentas eletricas",
       "category": "Ferramentas",
       "returned": 50,
       "sort": "sales_desc",
@@ -294,6 +325,12 @@
     },
     {
       "keyword": "headset gamer",
+      "category": "Games",
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
+    },
+    {
+      "keyword": "acessorios gamer celular",
       "category": "Games",
       "returned": 50,
       "sort": "sales_desc",
@@ -309,12 +346,46 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
+    },
+    {
+      "keyword": "suporte celular moto",
+      "category": "Automotivo",
       "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
     },
     {
-      "keyword": "pulverizador manual",
+      "keyword": "carregador veicular",
+      "category": "Automotivo",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
+    },
+    {
+      "keyword": "lampada farol moto",
+      "category": "Automotivo",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
+    },
+    {
+      "keyword": "pulverizador agricola",
+      "category": "Agro",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
+    },
+    {
+      "keyword": "mangueira jardim",
+      "category": "Agro",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
+    },
+    {
+      "keyword": "rocadeira",
       "category": "Agro",
       "returned": 50,
       "sort": "sales_desc",
@@ -326,45 +397,899 @@
       "returned": 50,
       "sort": "sales_desc",
       "status": "ok"
+    },
+    {
+      "keyword": "bolsa fitness",
+      "category": "Academia & Fitness",
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     }
   ],
   "selected": [
     {
-      "itemId": "58218231851",
-      "name": "PULVERIZADOR MANUAL DE PLÁSTICO 2L",
-      "sales": 250,
+      "itemId": "53108597653",
+      "name": "Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino",
+      "sales": 9849,
       "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 99.4,
-      "category": "Agro"
-    },
-    {
-      "itemId": "20697639367",
-      "name": "Pulverizador Borrifador Spray Para Jardinagem Multiuso 2 Litros",
-      "sales": 130,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 92.93,
-      "category": "Agro"
-    },
-    {
-      "itemId": "45012282212",
-      "name": "Fritadeira Air Fryer Elgin 4,2L Quad Fry com Tecnologia Air Circuit 360° Preta",
-      "sales": 169,
-      "ratingStar": 4.9,
-      "commissionRate": 0.04,
-      "growthScore": 88.02,
+      "commissionRate": 0.14,
+      "growthScore": 93.53,
       "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58266329333",
+      "name": "Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta",
+      "sales": 5351,
+      "ratingStar": 4.8,
+      "commissionRate": 0.09,
+      "growthScore": 86.02,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22099719497",
+      "name": "Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m",
+      "sales": 2492,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 84.06,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22497317265",
+      "name": "Suporte Tripé Celular Mesa Selfie Ajustável Vídeo",
+      "sales": 3129,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "growthScore": 82.86,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "18176926091",
+      "name": "Pochete Impermeável Slim Doleira Cinta Fitness Celular 7 Polegadas Corrida Academia 19368",
+      "sales": 2709,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 82.55,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23194697110",
+      "name": "Kit 5/10/20 Ganchos Adesivos Parede Universais Autocolante Cozinha Quarto Banheiro Multi Organizador",
+      "sales": 1689,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 81.73,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58263573730",
+      "name": "Kit 3 Porta Shampoo De Canto Luxo Prateleira Vidro Para Cozinha Ou Banheiro Organizador De Box",
+      "sales": 2582,
+      "ratingStar": 4.9,
+      "commissionRate": 0.08,
+      "growthScore": 81.61,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22192884554",
+      "name": "Chave de Impacto Sem Fio 350Nm 3200RPM Kit Completo Com Maleta e Soquetes + 2 Baterias Hagra",
+      "sales": 1163,
+      "ratingStar": 4.8,
+      "commissionRate": 0.16,
+      "growthScore": 81.46,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "20119955668",
+      "name": "Pochete Fitness Corrida Academia Bike Caminhada Porta Celular E Agua Slim impermeável YD001",
+      "sales": 920,
+      "ratingStar": 4.9,
+      "commissionRate": 0.17,
+      "growthScore": 81.31,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23698819562",
+      "name": "06 Luvas de Dedo Gamer Anti-Suor Profissional Pro-Player para Celular Jogos Free Fire Fortnite e FPS",
+      "sales": 1848,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "growthScore": 80.97,
+      "category": "Games"
+    },
+    {
+      "itemId": "49469121130",
+      "name": "Mangueira de Jardim Trançada 3 Camadas de 05 a 40 Metros Pronta para Uso.",
+      "sales": 3408,
+      "ratingStar": 4.6,
+      "commissionRate": 0.07,
+      "growthScore": 80.82,
+      "category": "Agro"
+    },
+    {
+      "itemId": "43609274504",
+      "name": "Kit-13PCS/Caixa Conjunto De Brocas Para Unhas De Diamante , Arquivo Elétrico Removedor De Cutícula Gel E Acrílico",
+      "sales": 477,
+      "ratingStar": 5.0,
+      "commissionRate": 0.21,
+      "growthScore": 80.6,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22898847552",
+      "name": "Suporte de Celular Veicular 360° Universal Ajustável para Painel e Para-brisa",
+      "sales": 1368,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 80.47,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58262990828",
+      "name": "Porta-Rolo de Papel Higiênico Multifuncional para Banheiro – Organizador Prático e Elegante",
+      "sales": 2345,
+      "ratingStar": 4.8,
+      "commissionRate": 0.08,
+      "growthScore": 80.44,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58250066433",
+      "name": "Luvinha de dedo Gamer Profissional Anti-suor respirável luva telefone para jogar free fire PUBG JOGOS MOBILES",
+      "sales": 1458,
+      "ratingStar": 4.8,
+      "commissionRate": 0.12,
+      "growthScore": 80.2,
+      "category": "Games"
+    },
+    {
+      "itemId": "58264812477",
+      "name": "Kit Pulverizador De Alta Pressão 2L Borrifador jardim Regador Agricola",
+      "sales": 3431,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 80.05,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58207817776",
+      "name": "Auxiliar de Partida Carregador Bateria Com Compressor de Ar Emergência Portátil Veicular Automotivo",
+      "sales": 3338,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 79.89,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23493907428",
+      "name": "Electro Nest Suporte Magnetico de Celular mini Suporte Celular Carro Veicular Forte adsorção CJ-50",
+      "sales": 1083,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 79.68,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22499533305",
+      "name": "Carregador Veicular Universal Turbo com 3 USB e 1 Porta QC3.0, Carregamento Rápido para Celulares",
+      "sales": 3205,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 79.64,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22799512020",
+      "name": "Saboneteira Drenável Banheiro Unico ou Dupla Camada Organizador De Parede De Armazenamento",
+      "sales": 3316,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 79.25,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "18851676374",
+      "name": "Suporte de Celular para Moto e Bicicleta Bike à Prova D'água Capa Impermeável para Guidão",
+      "sales": 1231,
+      "ratingStar": 4.6,
+      "commissionRate": 0.13,
+      "growthScore": 78.64,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23294688278",
+      "name": "Suporte Celular Universal Moto – Bicicleta Elétrica, Anti-Vibração",
+      "sales": 1928,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 78.61,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23399519039",
+      "name": "Roçadeira Nakasaki Profissional 75cc 3,6HP Gasolina 2 Tempos Kit 1 ou 2 Unidades Com Brinde",
+      "sales": 789,
+      "ratingStar": 4.8,
+      "commissionRate": 0.15,
+      "growthScore": 78.49,
+      "category": "Agro"
+    },
+    {
+      "itemId": "46715393263",
+      "name": "Suporte Para Mangueira De Jardim Piscina Quintal Garagem Area Externa Parede Fixo Resistente Com 2 Parafusos E 2 Buchas",
+      "sales": 2441,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 78.01,
+      "category": "Agro"
+    },
+    {
+      "itemId": "19929645539",
+      "name": "Bolsa Mala viagem feminina de mão super grande capacidade leve bolsa fitness portátil BH-11682",
+      "sales": 2398,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 77.91,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "19298984502",
+      "name": "Kit Ferro De Solda Soldar Soldador 60w + Estanho",
+      "sales": 980,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 77.88,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "23493174538",
+      "name": "Roçadeira Aparador Cortador De Grama Elétrico Recarregável Com Rodas 2 Baterias de Lítio kit completo",
+      "sales": 973,
+      "ratingStar": 4.7,
+      "commissionRate": 0.13,
+      "growthScore": 77.84,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58205050743",
+      "name": "Suporte De Celular P/ Moto Fixação Magnética Imã Extra Forte",
+      "sales": 2360,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 77.81,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22495005405",
+      "name": "Mangueira de Jardim Chata Siliconada 11mm Anti Torção Enrola Fácil Com Esguicho Lavar Carro Quintal",
+      "sales": 3135,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 77.71,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58217736153",
+      "name": "Porta Pincel 3 Divisorias Diamante Organizador De Mesa Acrílico Maquiagem Batom Banheiro Quarto Escritório",
+      "sales": 2296,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 77.65,
+      "category": "Beleza & Skincare"
+    },
+    {
+      "itemId": "58267454324",
+      "name": "Suporte de Celular para Moto e Bicicleta em Metal Universal para Guidão",
+      "sales": 1046,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "growthScore": 77.57,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "14370073177",
+      "name": "Suporte de Celular para Pescoço Mesa Flexivel Articado MS212",
+      "sales": 836,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 77.53,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23994127200",
+      "name": "Refrigerador Portátil Gamer para Celular Resfriamento Rápido e Eficiente",
+      "sales": 1156,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "growthScore": 77.51,
+      "category": "Games"
+    },
+    {
+      "itemId": "22793414530",
+      "name": "Câmera de Segurança Wi-Fi Externa Lente Dupla 360° 6MP PTZ com Sirene para Escolas-G1",
+      "sales": 1034,
+      "ratingStar": 4.8,
+      "commissionRate": 0.11,
+      "growthScore": 77.5,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58268722673",
+      "name": "Estante Prateleira Multiuso 4 Níveis Organizador Vertical para Cozinha Banheiro e Escritório",
+      "sales": 2221,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 77.45,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58207551093",
+      "name": "Carregador Veicular Turbo 60W Porta Dupla USB e Tipo-C Carregamento Rápido Com Cabo Lighting e Cabo Tipo C",
+      "sales": 926,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 77.44,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22395949424",
+      "name": "Suporte de Celular 6 Imãs Para Moto Extra Forte",
+      "sales": 424,
+      "ratingStar": 4.9,
+      "commissionRate": 0.18,
+      "growthScore": 77.34,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22398967716",
+      "name": "Carretel Automático Carga Fácil Garden P/ Roçadeira - Profissional novo",
+      "sales": 803,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 77.29,
+      "category": "Agro"
+    },
+    {
+      "itemId": "19797416287",
+      "name": "Suporte Celular E Gps Veicular Para Carro Saida de Ar condicionado Grampo Ajustável 360° H'MASTON",
+      "sales": 804,
+      "ratingStar": 4.9,
+      "commissionRate": 0.12,
+      "growthScore": 77.25,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23194688362",
+      "name": "Suporte Celular Moto – Específico Ciclismo, Anti-Vibração Impermeável",
+      "sales": 1688,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 77.22,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23494248731",
+      "name": "Luva de Dedo Gamer Anti Suor Para Jogos Free Fire PubgCall Of Duty Fortnite MOBILE Celular",
+      "sales": 1089,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "growthScore": 77.15,
+      "category": "Games"
+    },
+    {
+      "itemId": "24196869611",
+      "name": "Suporte Celular Magnético KEEDI com Ventosa Universal Carro Mesa Vidro Ajustável",
+      "sales": 775,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 77.08,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58260399841",
+      "name": "Estante Prateleira, Sapateira Organizadora Multiuso 2 a 7 Preta, Moderna, Banheiro, Cozinha, Quarto, Lavanderia, casa",
+      "sales": 2082,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 77.06,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23598176329",
+      "name": "Gocase Bolsa Moove - Essencial Dia a Dia Academia Fitness",
+      "sales": 631,
+      "ratingStar": 5.0,
+      "commissionRate": 0.13,
+      "growthScore": 77.05,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "23898551191",
+      "name": "Suporte Para Celular Articulado Flexivel Universal De Mesa Cama Garra Pescoço Ganso Ajustável",
+      "sales": 1036,
+      "ratingStar": 4.6,
+      "commissionRate": 0.12,
+      "growthScore": 76.96,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58205695325",
+      "name": "Máscara De Proteção Facial Completa Anti Poeira Transparente Óculos De proteção Airsoft Roçadeira",
+      "sales": 2242,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 76.91,
+      "category": "Agro"
+    },
+    {
+      "itemId": "5886655742",
+      "name": "suporte Ergonômico dobravel Portátil Celular/tablet - Ajustável Mesa/SUPORTE",
+      "sales": 1122,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "growthScore": 76.73,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23493249646",
+      "name": "Bolsa Térmica Para Marmita Oxford Impermeável Lancheira Refeição Trabalho Escola Viagem",
+      "sales": 1908,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 76.54,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "49005667455",
+      "name": "Cesto de Roupa Suja com Tampa 72L Grande Rattan Plástico Resistente Organizador Lavanderia Banheiro Quarto Família Alças",
+      "sales": 1857,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 76.38,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23594547248",
+      "name": "Suporte Celular Moto E Bike Gps Com carregamento USB 2.1A Aluminio Anti Queda",
+      "sales": 445,
+      "ratingStar": 4.8,
+      "commissionRate": 0.17,
+      "growthScore": 76.38,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23994910307",
+      "name": "Lâmina Disco Serra 80 Dentes Roçadeira Universal Corte Preciso Madeira",
+      "sales": 688,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 76.37,
+      "category": "Agro"
+    },
+    {
+      "itemId": "21498660574",
+      "name": "KIT 5 Gancho Adesivo Suporta 10 KG Parede Multifuncional Autocolante Casa Cozinha Quarto Banheiro Organizado 1 Peça",
+      "sales": 2009,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 76.25,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "2934125379",
+      "name": "Suporte Para Celular E Tablet Ajustável Apoio Mesa",
+      "sales": 1417,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 76.17,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23597134260",
+      "name": "Suporte Celular Magnético 6 Imãs Para Moto",
+      "sales": 1130,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 76.02,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "18197809736",
+      "name": "⭐ Suporte De Celular ⭐ Guidão Articulado Para Moto Bike Bicicleta Tela de Até 6,7\" Polegadas",
+      "sales": 2046,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 75.76,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23398148248",
+      "name": "Organizador Bambu Kit com 3 Tamanhos e Individual Forrado Retangular Quarto Mesa Copa Banheiro",
+      "sales": 1207,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 75.76,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "22192842652",
+      "name": "Suporte Anti Queda Pra Celular Veicular 360 ajustável carro painel vidro parabrisa universal mesa gravação anti queda GPS ventosa",
+      "sales": 2483,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 75.72,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22399162535",
+      "name": "Babá Eletrônica Câmera De Seguraca Wi-Fi 1080p Pet Giratória Visão Noturna Infravermelho Microfone",
+      "sales": 1065,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 75.67,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "20124484819",
+      "name": "Bolsa Térmica Masculino e Feiminina Portátil Fitness Marmita Viagem Necessário",
+      "sales": 681,
+      "ratingStar": 4.9,
+      "commissionRate": 0.11,
+      "growthScore": 75.6,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "29092784622",
+      "name": "Shorts Duplo Feminino Fitness Gym Sports Yoga Poliamida Elástica Com Bolsa",
+      "sales": 613,
+      "ratingStar": 5.0,
+      "commissionRate": 0.11,
+      "growthScore": 75.57,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58270128289",
+      "name": "Mangueira De LED Solar Pisca Pisca Impermeável Cordão Luz Para Jardim Quintal Natal 300LED",
+      "sales": 1028,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 75.45,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22699194471",
+      "name": "Suporte de Celular Moto/Bicicleta Elétrica – Anti-Vibração, Impermeável, Navegação",
+      "sales": 1324,
+      "ratingStar": 4.7,
+      "commissionRate": 0.06,
+      "growthScore": 75.11,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23792790344",
+      "name": "Suporte Veicular Para Celular Banco Traseiro Do Carro Viagens Passeios",
+      "sales": 1479,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 75.02,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23212654851",
+      "name": "Kit Unha Gel Completo Lixadeira Elétrica Cabine Sun 5  Alongamento Unhas Tips Copo Dappen Fibra Prep",
+      "sales": 1631,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 75.0,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "21499702915",
+      "name": "Lixa Massa Kit 5 Unidades Parede Reboco Massa Corrida Gesso 60 A 220 - Lixas Tatu",
+      "sales": 762,
+      "ratingStar": 5.0,
+      "commissionRate": 0.08,
+      "growthScore": 74.92,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "50665147904",
+      "name": "Roçadeira à Gasolina Profissional 8 em 1 75cc 3.6Hp Nakasaki 2 Tempos Completa Motopoda",
+      "sales": 430,
+      "ratingStar": 4.8,
+      "commissionRate": 0.15,
+      "growthScore": 74.87,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58260536052",
+      "name": "KIT Com 4 Prateleiras Suporte De Banheiro Organizador Alta Qualidade Premium Porta Shampo",
+      "sales": 1759,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 74.86,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58268284149",
+      "name": "240W Cabo Tipo C para Tipo C Carregamento Rápido com Suporte Dobrável para Celular de Mesa",
+      "sales": 1571,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 74.78,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23899438948",
+      "name": "Cesto Organizador de Roupa Suja Infantil Dinossauro 60L Grande Capacidade para Brinquedos Lavanderia Banheiro",
+      "sales": 740,
+      "ratingStar": 5.0,
+      "commissionRate": 0.08,
+      "growthScore": 74.74,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "23998531720",
+      "name": "Suporte de Celular Carro 360º Giratório Universal Multifuncional Ventilacao Ar Condicionado Veicular",
+      "sales": 980,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 74.57,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22291691145",
+      "name": "Cinto Colete Duplo Alça Sustentação Para Roçadeiras Sthil, Toyama, Vulcan, Nakasaki e outros",
+      "sales": 441,
+      "ratingStar": 4.8,
+      "commissionRate": 0.143,
+      "growthScore": 74.56,
+      "category": "Agro"
+    },
+    {
+      "itemId": "23899149767",
+      "name": "Câmera A9 Mini HD - Conexão Wi-Fi, Sensor de Movimento, 110V, Gravação em Cartão + Envio Imediato",
+      "sales": 1976,
+      "ratingStar": 4.5,
+      "commissionRate": 0.03,
+      "growthScore": 74.35,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22094189636",
+      "name": "Carregador de bateria automotivo inteligente 12V com Display Digital Automático Energia Reparação Puls",
+      "sales": 1313,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 74.31,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58270926176",
+      "name": "Cabo USB Para Tipo C 60W Carregamento Rápido 1,5m Com Suporte Dobrável De Mesa Para Celular",
+      "sales": 1311,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 74.3,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "23899538850",
+      "name": "Suporte Celular Moto LM Race Aço Reforçado Fixação Retrovisor Universal Preto",
+      "sales": 487,
+      "ratingStar": 4.8,
+      "commissionRate": 0.13,
+      "growthScore": 74.3,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "21599889153",
+      "name": "Suporte Celular Moto/Bike | Aluminio Resistente | Ideal para GPS Bicicleta",
+      "sales": 840,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 74.25,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "10923867894",
+      "name": "Kit Manicure Alongamento de Unhas Cabine Sun 5 + Lixa Lixadeira Elétrica de Unha Caneta Tips",
+      "sales": 1399,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 74.09,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "18899245952",
+      "name": "Lampada Led Super Forte Farol H4 Efeito Xenon 8000K Carro Moto Stallion",
+      "sales": 1265,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 74.09,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "22998822477",
+      "name": "Suporte Ajustável Dobrável para Celular Tablet e Livros Universal",
+      "sales": 1533,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 74.03,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22596650060",
+      "name": "Kit Unha Gel Acrigel Fibra Para Iniciantes Completo Cabine estufa de Unhas e lixadeira elétrica Manicure Profissional",
+      "sales": 1524,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 74.0,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "22092649967",
+      "name": "Suporte Garra De Celular Para Motos Com Elástico de Proteção E Carregador USB Conectado a Bateria",
+      "sales": 1518,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 73.97,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58250771638",
+      "name": "Carregador Veicular Turbo USB 3.0 USB-c USB 3.1A Carregamento Rapido 55w-Inclui cabo de carregamento",
+      "sales": 1372,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 73.97,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23898132463",
+      "name": "PAR  DE Perneira De Proteção (polaina/caneleira) Cobra E Rocadeira",
+      "sales": 1500,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 73.9,
+      "category": "Agro"
+    },
+    {
+      "itemId": "18397808004",
+      "name": "Bolsa feminina fitness Esportiva yoga Bolsa de viagem Impermeável unissex Academia",
+      "sales": 1213,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 73.83,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "21499192109",
+      "name": "Roçadeira Aparador Cortador de Grama 48V a Bateria Portatil 1580w Bipartido Multifunção Completo Com Carrinho",
+      "sales": 1194,
+      "ratingStar": 4.8,
+      "commissionRate": 0.04,
+      "growthScore": 73.79,
+      "category": "Agro"
+    },
+    {
+      "itemId": "28404460676",
+      "name": "[B J R W] Kit Afiador Elétrico De Correntes De Motosserra , 10Pc Rodas Afiadoras De Diamante Revestidas De Titânio , Arquivos De 3/16 Polegadas De Alta Dureza",
+      "sales": 945,
+      "ratingStar": 4.7,
+      "commissionRate": 0.07,
+      "growthScore": 73.75,
+      "category": "Ferramentas"
+    },
+    {
+      "itemId": "25616946799",
+      "name": "Suporte Para Celular Multifuncional Coelho/De Mesa Com Preguiçosa/Acessórios Telefone",
+      "sales": 765,
+      "ratingStar": 4.9,
+      "commissionRate": 0.07,
+      "growthScore": 73.69,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "43833749925",
+      "name": "Lâmpada Led H4 Moto Farol Alto Baixo 6500K Super Branca Projetor 1500 Lúmens",
+      "sales": 851,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 73.67,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "21010152655",
+      "name": "Bolsa de viagem impermeavel de grande capacidade, bolsa de ombro de fitness esportiva ANJGG",
+      "sales": 1288,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 73.59,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "58265582876",
+      "name": "Câmera de Segurança WiFi Externa 1080P PTZ 355° Visão Noturna IP66 Áudio Bidirecional Yoosee",
+      "sales": 1152,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 73.53,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "58258948420",
+      "name": "Suporte de Celular para Moto com Mini Capacete Viseira Trava Automática GPS Guidão para Motoboy",
+      "sales": 1144,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 73.48,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58211921422",
+      "name": "Roçadeira Aparador Cortador De Grama Elétrico Recarregável Com Rodas 2 Baterias 48v Laminas",
+      "sales": 808,
+      "ratingStar": 4.7,
+      "commissionRate": 0.08,
+      "growthScore": 73.47,
+      "category": "Agro"
+    },
+    {
+      "itemId": "22131894532",
+      "name": "Chapa Para Suporte Magnético Celular Para Moto",
+      "sales": 552,
+      "ratingStar": 4.8,
+      "commissionRate": 0.105,
+      "growthScore": 73.42,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58200649057",
+      "name": "Suporte Celular Impermeável Bicicleta Elétrica – Moto, Estável Sem Balanço",
+      "sales": 786,
+      "ratingStar": 4.8,
+      "commissionRate": 0.07,
+      "growthScore": 73.25,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "58219171653",
+      "name": "Suporte para Mangueira de Parede Plástico Resistente Preto Jardim Quintal Organizador",
+      "sales": 1089,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 73.19,
+      "category": "Agro"
+    },
+    {
+      "itemId": "56268590117",
+      "name": "Roçadeira Gasolina 75cc 3.6HP Nakasaki 2 Tempos Profissional + Nylon + Lâmina + Disco Motosserra",
+      "sales": 364,
+      "ratingStar": 4.9,
+      "commissionRate": 0.13,
+      "growthScore": 73.17,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58217791023",
+      "name": "Bico Esguicho de Alta Pressão 1/2\" para Mangueira com Conector Engate Rápido em Latão Jardim e Limpeza",
+      "sales": 611,
+      "ratingStar": 4.7,
+      "commissionRate": 0.1,
+      "growthScore": 73.1,
+      "category": "Agro"
     }
   ],
   "rejected": {
-    "duplicate": 1675,
-    "not_enough_sales": 241,
-    "rating_below_4_5_or_missing": 31
+    "duplicate": 1915,
+    "not_enough_sales": 299,
+    "rating_below_4_5_or_missing": 43,
+    "duplicate_api_result": 1
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 8,
-  "candidatePool": 3,
+  "searchErrors": 7,
+  "candidatePool": 292,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -373,5 +1298,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-27T09:38:59.590990-03:00"
+  "updatedAt": "2026-12-27T13:00:14.481067-03:00"
 }

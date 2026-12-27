@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-27T09:39:01.687766-03:00",
+  "generated_at": "2026-12-27T13:00:18.982349-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "disabled_by_project_scope",
   "catalog": {
-    "total_records": 1979,
-    "valid_cards_with_image_price_and_affiliate_link": 1979,
-    "products_meeting_sales_rating_and_commission_rules": 1974,
-    "products_eligible_for_public_listing": 1974,
+    "total_records": 2076,
+    "valid_cards_with_image_price_and_affiliate_link": 2076,
+    "products_meeting_sales_rating_and_commission_rules": 2071,
+    "products_eligible_for_public_listing": 2071,
     "products_excluded_from_public_listing": 5,
     "public_listing_rules": {
       "minimum_sales": 100,
@@ -17,16 +17,16 @@
       "image_and_affiliate_link": "valid_https"
     },
     "category_counts": {
-      "Academia & Fitness": 294,
-      "Agro": 130,
-      "Automotivo": 118,
-      "Beleza & Skincare": 128,
-      "Casa & Cozinha": 445,
-      "Ferramentas": 145,
-      "Games": 143,
-      "Perfumes": 105,
-      "Tecnologia": 421,
-      "Utilidades": 50
+      "Academia & Fitness": 282,
+      "Agro": 143,
+      "Automotivo": 174,
+      "Beleza & Skincare": 140,
+      "Casa & Cozinha": 502,
+      "Ferramentas": 144,
+      "Games": 117,
+      "Perfumes": 104,
+      "Tecnologia": 447,
+      "Utilidades": 23
     },
     "quality_issues": {
       "nota_abaixo_de_4_5_ou_nao_informada": 5,
@@ -325,7 +325,7 @@
       {
         "id": "19798129665",
         "name": "Fita Selante De Pvc À Prova D 'Água Para Cozinha / Banheiro / Banheira",
-        "category": "Ferramentas",
+        "category": "Casa & Cozinha",
         "price": "R$ 10,00 a R$ 19,00",
         "sales": 19002,
         "rating": 4.7,
@@ -455,6 +455,17 @@
         "image_valid": true
       },
       {
+        "id": "53108597653",
+        "name": "Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino",
+        "category": "Casa & Cozinha",
+        "price": "R$ 7,99 a R$ 12,99",
+        "sales": 9849,
+        "rating": 4.9,
+        "growth_score": 80.54,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
         "id": "23292858291",
         "name": "Principia Gel de Limpeza GL-02 350g",
         "category": "Beleza & Skincare",
@@ -572,17 +583,6 @@
         "sales": 7968,
         "rating": 4.9,
         "growth_score": 79.82,
-        "affiliate_link_valid": true,
-        "image_valid": true
-      },
-      {
-        "id": "22099046331",
-        "name": "1/2 Peças Suporte de Canto e Reta Porta Shampoo Prateleira Para Banheiro Organizador com Adesivo",
-        "category": "Casa & Cozinha",
-        "price": "R$ 11,45 a R$ 19,99",
-        "sales": 22664,
-        "rating": 4.7,
-        "growth_score": 79.69,
         "affiliate_link_valid": true,
         "image_valid": true
       }
