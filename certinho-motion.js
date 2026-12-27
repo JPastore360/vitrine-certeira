@@ -66,7 +66,7 @@
     "quais", "melhor", "melhores", "barato", "baratos", "barata", "achado",
     "achados", "ver", "mostra", "opcoes", "opcao", "oi", "ola", "bom",
     "boa", "dia", "tarde", "noite", "tudo", "bem", "obrigado", "obrigada",
-    "fale", "sobre", "busco", "procuro", "ate", "menos", "abaixo", "no",
+    "fale", "sobre", "busco", "procuro", "ate", "menos", "abaixo", "no", "algo", "algum", "alguma", "coisa", "coisas", "oferta", "ofertas", "promocao", "promocoes", "vendidos", "popular", "populares", "recomendacao", "recomendacoes",
     "maximo", "por", "favor", "um", "uma", "em", "na", "no", "dos", "das"
   ]);
 
@@ -77,7 +77,7 @@
     ["carregador", "fonte", "adaptador de energia"],
     ["organizador", "organizadores", "caixa organizadora", "cesto organizador"],
     ["furadeira", "parafusadeira", "furadeira parafusadeira"],
-    ["controle", "controle gamer", "gamepad", "controle ps5", "controle xbox"]
+    ["controle gamer", "gamepad", "controle ps5", "controle xbox"]
   ];
 
   function detectCategory(query) {
@@ -110,7 +110,7 @@
       return raw.includes(",") ? Number(raw.replace(/\./g, "").replace(",", ".")) : Number(raw);
     };
 
-    const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !stopWords.has(word));
+    const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !/^\\d+$/.test(word) && !stopWords.has(word));
     const categoryOnlyTerms = new Set([
       "tecnologia", "tech", "academia", "fitness", "treino", "treinar", "exercicio", "exercicios", "musculacao",
       "casa", "cozinha", "games", "gamer", "automotivo", "automotiva",
