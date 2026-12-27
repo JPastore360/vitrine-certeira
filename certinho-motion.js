@@ -71,7 +71,7 @@
     "quais", "melhor", "melhores", "barato", "baratos", "barata", "ver",
     "mostra", "opcoes", "opcao", "oi", "ola", "bom", "boa", "dia",
     "tarde", "noite", "tudo", "bem", "obrigado", "obrigada", "sobre",
-    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais"
+    "busco", "procuro", "tem", "algum", "alguma", "ate", "reais", "algo", "coisa", "itens"
   ]);
 
   const synonyms = {
@@ -90,18 +90,36 @@
   };
 
   function detectCategory(query) {
-    const q = " " + normalize(query) + " ";
+    const normalized = normalize(query);
+    const q = " " + normalized + " ";
+    // First resolve the product being requested; usage context (e.g. "fone
+    // para academia") must not override the actual product category.
+    if (/\\b(?:suporte|porta).{0,30}(?:celular|telefone).{0,25}(?:moto|motocicleta|carro|veicular)|(?:moto|motocicleta|carro).{0,25}(?:suporte|porta).{0,30}(?:celular|telefone)\\b/.test(normalized)) return "auto";
+    const specific = [
+      ["games", /\\b(?:playstation|ps[45]|xbox|nintendo|switch|gamepad|gamer|free fire|controle gamer)\\b/],
+      ["beauty", /\\b(?:skincare|serum|protetor solar|hidratante facial|maquiagem|batom|manicure|pedicure|esmalte|retinol|niacinamida)\\b/],
+      ["perfume", /\\b(?:perfume|body splash|parfum|colonia|fragrancia)\\b/],
+      ["agro", /\\b(?:rocadeira|motosserra|mangueira de jardim|irrigacao|jardinagem|pulverizador agricola|horta|poda)\\b/],
+      ["tools", /\\b(?:furadeira|parafusadeira|lixadeira|esmerilhadeira|chave de impacto|alicate|broca|serra eletrica|pistola de pintura)\\b/],
+      ["fitness", /\\b(?:halter|halteres|anilha|kettlebell|colchonete|tapete yoga|pilates|corda de pular|banco supino|barra fixa|bolsa fitness|treino funcional)\\b/],
+      ["tech", /\\b(?:celular|smartphone|iphone|tablet|notebook|fone|headphone|smartwatch|power bank|carregador|cabo usb|webcam|camera wifi|monitor|ssd|mouse|teclado|projetor|roteador)\\b/],
+      ["auto", /\\b(?:automotivo|automotiva|veicular|acessorios para carro|acessorios automotivos|capacete|pneu|retrovisor|scanner automotivo|carregador veicular|som automotivo)\\b/],
+      ["casa", /\\b(?:panela|air fryer|liquidificador|cafeteira|marmita|potes|ventilador|cortina|tapete|mesa de cabeceira|sofa|escorredor de louca|suporte shampoo|organizacao domestica)\\b/]
+    ];
+    for (const [category, pattern] of specific) {
+      if (pattern.test(normalized)) return category;
+    }
+
     const matches = [];
     for (const [category, terms] of categoryMap) {
       const found = terms
         .map(term => normalize(term))
         .filter(term => term && q.includes(" " + term + " "))
-        .sort((a, b) => b.length - a.length);
-      if (found.length) matches.push({ category, phrase: found[0], length: found[0].length });
+        .sort((x, y) => y.length - x.length);
+      if (found.length) matches.push({ category, length: found[0].length });
     }
     if (!matches.length) return null;
-    // A more specific multiword request takes precedence over generic words.
-    matches.sort((a, b) => b.length - a.length);
+    matches.sort((x, y) => y.length - x.length);
     return matches[0].category;
   }
 
