@@ -43,7 +43,7 @@ _RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     )),
     ("agro", (
         r"\b(?:rocadeira|motosserra|pulverizador.{0,25}(?:agricola|manual|costal)|"
-        r"irrigacao|jardinagem|ferramentas? de jardim|ferramentas? de jardinagem|"
+        r"irrigacao|jardinagem|mangueira de jardim|ferramentas? de jardim|ferramentas? de jardinagem|"
         r"poda de galhos|podador de galhos|horta|plantio|agricola|agricultura|"
         r"ordenha|rural|fazenda|soprador de folhas)\b",
     )),
@@ -55,7 +55,7 @@ _RULES: tuple[tuple[str, tuple[str, ...]], ...] = (
     )),
     ("beauty", (
         r"\b(?:skincare|skin care|serum|protetor solar|hidratante facial|"
-        r"hidratante labial|hidratante corporal|creme facial|creme para olhos|"
+        r"hidratante labial|hidratante corporal|creme hidratante|creme facial|creme para olhos|"
         r"gel de limpeza facial|mascara facial|oleo labial|retinol|retinal|"
         r"niacinamida|ampoule|centella|maquiagem|batom|base facial|corretivo|"
         r"esponja de maquiagem|manicure|pedicure|lixa de unha|esmalte|"
