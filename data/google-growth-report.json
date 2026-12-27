@@ -1,14 +1,47 @@
 {
-  "generated_at": "2026-12-27T14:29:53.009587-03:00",
+  "generated_at": "2026-12-27T14:45:39.634413-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
-  "social_networks": "disabled_by_project_scope",
+  "social_networks": "configured_in_repository",
+  "social_channel_details": {
+    "instagram": {
+      "configured_in_repository": true,
+      "required_secret_names": [
+        "META_IG_ACCESS_TOKEN",
+        "META_IG_USER_ID"
+      ],
+      "repository_status": "configured",
+      "runtime_delivery_verified": false
+    },
+    "pinterest": {
+      "configured_in_repository": true,
+      "mode": "RSS",
+      "repository_status": "configured",
+      "runtime_delivery_verified": false
+    },
+    "telegram": {
+      "configured_in_repository": true,
+      "required_secret_names": [
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_CHAT_ID"
+      ],
+      "repository_status": "configured",
+      "runtime_delivery_verified": false
+    }
+  },
+  "promotion_channels": [
+    "Google orgânico (SEO)",
+    "Instagram",
+    "Pinterest",
+    "Telegram"
+  ],
   "catalog": {
     "total_records": 2076,
     "valid_cards_with_image_price_and_affiliate_link": 2076,
-    "products_meeting_sales_rating_and_commission_rules": 2071,
-    "products_eligible_for_public_listing": 2071,
-    "products_excluded_from_public_listing": 5,
+    "products_meeting_sales_rating_and_commission_rules": 2066,
+    "products_eligible_for_public_listing": 2066,
+    "products_excluded_from_public_listing": 10,
+    "exclusion_note": "Inclui produtos fora dos critérios comerciais e duplicatas removidas pelo construtor público.",
     "public_listing_rules": {
       "minimum_sales": 100,
       "minimum_rating": 4.5,
@@ -17,15 +50,15 @@
       "image_and_affiliate_link": "valid_https"
     },
     "category_counts": {
-      "Academia & Fitness": 275,
+      "Academia & Fitness": 273,
       "Agro & Campo": 130,
       "Automotivo": 195,
       "Beleza & Skincare": 164,
-      "Casa & Cozinha": 514,
-      "Ferramentas": 118,
+      "Casa & Cozinha": 513,
+      "Ferramentas": 117,
       "Games & Acessórios": 147,
       "Perfumes": 101,
-      "Tecnologia": 405,
+      "Tecnologia": 399,
       "Utilidades": 27
     },
     "quality_issues": {
@@ -608,6 +641,7 @@
   "next_actions": [
     "Acompanhar indexação, consultas e páginas no Google Search Console.",
     "Comparar cliques affiliate_click com pedidos e comissões confirmados no painel da rede afiliada.",
-    "Atualizar conteúdos editoriais úteis; não criar páginas em massa apenas para palavras-chave."
+    "Atualizar conteúdos editoriais úteis; não criar páginas em massa apenas para palavras-chave.",
+    "Confirmar a entrega real das publicações em Instagram, Pinterest e Telegram por logs de cada canal."
   ]
 }
