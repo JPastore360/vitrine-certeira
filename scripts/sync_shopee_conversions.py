@@ -13,7 +13,7 @@ import json
 import os
 import urllib.error
 import urllib.request
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -335,6 +335,7 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=100, help="Registros por página (máximo 500).")
     parser.add_argument("--max-pages", type=int, default=100, help="Máximo de páginas de cursor.")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data" / "private")
+    parser.add_argument("--quiet", action="store_true", help="Não exibe métricas; útil para smoke tests em ambientes públicos.")
     args = parser.parse_args()
 
     app_id = os.environ.get("SHOPEE_APP_ID", "").strip()
@@ -356,12 +357,15 @@ def main() -> int:
     except (OSError, ValueError, RuntimeError) as exc:
         parser.exit(2, f"ERRO: {exc}\n")
 
-    summary = summarize_conversions(records)
-    print("Relatório privado de conversões gerado.")
-    print(f"Período: {args.start} a {args.end} | Páginas lidas: {pages}")
-    print(f"Conversões: {summary['conversions']} | Pedidos únicos: {summary['orders']} | Itens: {summary['items_sold']}")
-    print("Comissão exibida como estimada, nunca como comissão confirmada.")
-    print(f"Arquivo privado: {destination}")
+    if args.quiet:
+        print("Shopee Conversion API respondeu; relatório mantido somente no workspace privado.")
+    else:
+        summary = summarize_conversions(records)
+        print("Relatório privado de conversões gerado.")
+        print(f"Período: {args.start} a {args.end} | Páginas lidas: {pages}")
+        print(f"Conversões: {summary['conversions']} | Pedidos únicos: {summary['orders']} | Itens: {summary['items_sold']}")
+        print("Comissão exibida como estimada, nunca como comissão confirmada.")
+        print(f"Arquivo privado: {destination}")
     return 0
 
 
