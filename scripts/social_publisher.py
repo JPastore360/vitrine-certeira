@@ -730,8 +730,15 @@ def populate_pinterest_daily_batch(
                 product_id = guid_parts[5]
         product = products_by_id.get(product_id)
         if product and product_is_publishable(product):
+            refreshed_pin = pinterest_item_from_product(
+                product,
+                str(item.get("date") or date_key),
+                str(item.get("image") or product["image"]),
+            )
             item["productId"] = product_id
             item["link"] = pinterest_landing_url(product)
+            item["title"] = refreshed_pin["title"]
+            item["description"] = refreshed_pin["description"]
     items = historical_items + today_items
     daily_count = len(today_items)
 
