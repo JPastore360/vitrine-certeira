@@ -47,6 +47,7 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Câmera de Segurança Wi-Fi IP", "casa", "tech"),
             ("Aromatizador de Carro com Clipe", "casa", "auto"),
             ("Lixador de Pé Elétrico para Pedicure", "tools", "beauty"),
+            ("Bolsa Fitness Braçadeira de Celular", "tech", "fitness"),
         ]
         for name, current, expected in cases:
             with self.subTest(name=name):
