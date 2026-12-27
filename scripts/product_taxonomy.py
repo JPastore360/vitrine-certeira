@@ -21,13 +21,13 @@ _RULES: dict[str, tuple[str, ...]] = {
     ),
     "auto": (
         r"\b(?:automotivo|automotiva|acessorios automotivos|veicular|"
-        r"motocicleta|capacete|pneu|retrovisor|scanner automotivo|"
+        r"motocicleta|motos?|carro|carros|capacete|pneu|retrovisor|scanner automotivo|"
         r"tapete automotivo|som automotivo|limpeza automotiva|"
         r"aromatizador de carro|perfume automotivo|carregador veicular|"
         r"suporte.{0,25}(?:moto|motocicleta|painel do carro)|"
         r"(?:moto|motocicleta).{0,25}suporte.{0,20}(?:celular|telefone|gps)|"
         r"auxiliar de partida|bomba de ar.{0,35}(?:carro|pneu)|lavagem de carro|lavagem de moto|lavar carro|pulverizador.{0,30}(?:carro|moto)|relogio de carro|"
-        r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,15}moto|revitalizador de farol|restaurador de farol|polidor de farol|snow foam|lavagem de carro|lavagem automotiva|pulverizador de espuma.{0,25}carro|limpa banco de carro|"
+        r"compressor.{0,35}(?:carro|pneu)|aspirador.{0,25}carro|farol led|lampada de farol|lampada farol|lampada.{0,20}farol|farol.{0,20}lampada|farol h[1-7]|lampada.{0,15}moto|revitalizador de farol|restaurador de farol|polidor de farol|snow foam|lavagem de carro|lavagem automotiva|pulverizador de espuma.{0,25}carro|limpa banco de carro|"
         r"limpador.{0,25}parabrisa|estofado automotivo)\b",
     ),
     "fitness": (
@@ -162,7 +162,7 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "tools"
     if re.search(r"\b(?:cutelaria|lixa de unha|lixador de pe|esfoliador de pe)\b", normalized) and re.search(r"\b(?:manicure|pedicure|unha|esmalte)\b", normalized):
         return "beauty"
-    if re.search(r"\b(?:suporte|porta).{0,35}(?:celular|telefone)\b", normalized) and re.search(r"\b(?:moto|motocicleta|carro|veicular|automotivo)\b", normalized):
+    if re.search(r"\b(?:suporte|porta).{0,35}(?:celular|telefone)\b", normalized) and re.search(r"\b(?:motos?|motocicletas?|carros?|veicular|automotivo)\b", normalized):
         return "auto"
 
     # Main-product evidence near the beginning weighs more than incidental
