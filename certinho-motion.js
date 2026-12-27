@@ -100,17 +100,17 @@
     const list = Array.isArray(products) ? products : [];
     const q = normalize(query);
     const category = detectCategory(q);
-    const popularIntent = /\\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\\b/.test(q);
-    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|por ate|abaixo de)\\s*r?\\$?\\s*(\\d{1,5}(?:[.,]\\d{1,2})?)/i);
+    const popularIntent = /\b(achado|achados|oferta|ofertas|promocao|promocoes|mais vendidos|populares|recomendacao|recomendacoes)\b/.test(q);
+    const budgetMatch = q.match(/(?:ate|menos de|no maximo|maximo|por ate|abaixo de)\s*r?\$?\s*(\d{1,5}(?:[.,]\d{1,2})?)/i);
     const budget = budgetMatch ? Number(budgetMatch[1].replace(",", ".")) : null;
     const priceNumber = value => {
-      const match = String(value || "").replace(/\\s/g, "").match(/(?:R\\$)?([\\d.]+,\\d{2}|\\d+(?:\\.\\d{1,2})?)/i);
+      const match = String(value || "").replace(/\s/g, "").match(/(?:R\$)?([\d.]+,\d{2}|\d+(?:\.\d{1,2})?)/i);
       if (!match) return null;
       const raw = match[1];
-      return raw.includes(",") ? Number(raw.replace(/\\./g, "").replace(",", ".")) : Number(raw);
+      return raw.includes(",") ? Number(raw.replace(/\./g, "").replace(",", ".")) : Number(raw);
     };
 
-    const rawTerms = q.split(/\\s+/).filter(word => word.length > 2 && !stopWords.has(word));
+    const rawTerms = q.split(/\s+/).filter(word => word.length > 2 && !stopWords.has(word));
     const categoryOnlyTerms = new Set([
       "tecnologia", "tech", "academia", "fitness", "treino", "musculacao",
       "casa", "cozinha", "games", "gamer", "automotivo", "automotiva",
@@ -133,8 +133,8 @@
     return list
       .filter(product =>
         product && product.name && product.image && product.affiliateUrl &&
-        /^https:\\/\\//i.test(product.image) &&
-        /^https:\\/\\//i.test(product.affiliateUrl)
+        /^https:\/\//i.test(product.image) &&
+        /^https:\/\//i.test(product.affiliateUrl)
       )
       .map(product => {
         const name = normalize(product.name);
