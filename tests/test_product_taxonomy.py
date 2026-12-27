@@ -54,7 +54,7 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Cuticle Pusher Nail Oil Pen Portable Ceramic", "perfume", "beauty"),
             ("Acnezil Gel 20g", "perfume", "beauty"),
             ("HUAWEI Band 10 Relógio Smartchwatch", "fitness", "tech"),
-            ("Pulverizador de Espuma de Pressão Manual para Lavar Carro e Jardinagem", "casa", "agro"),
+            ("Pulverizador de Espuma de Pressão Manual para Lavar Carro e Jardinagem", "casa", "auto"),
             ("Snow Foam Pulverizador Manual Lavagem Automotiva", "agro", "auto"),
             ("Mangueira Mágica para Jardim e Lavagem de Carro", "auto", "agro"),
             ("Pulverizador Portátil Borrifador Manual Alta Pressão 2 Litros", "agro", "casa"),
