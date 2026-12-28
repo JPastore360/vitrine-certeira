@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T18:35:17.919602-03:00",
+  "generated_at": "2026-12-28T00:26:28.791650-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "configured_in_repository",
@@ -36,10 +36,10 @@
     "Telegram"
   ],
   "catalog": {
-    "total_records": 2076,
-    "valid_cards_with_image_price_and_affiliate_link": 2076,
-    "products_meeting_sales_rating_and_commission_rules": 2066,
-    "products_eligible_for_public_listing": 2066,
+    "total_records": 2176,
+    "valid_cards_with_image_price_and_affiliate_link": 2176,
+    "products_meeting_sales_rating_and_commission_rules": 2166,
+    "products_eligible_for_public_listing": 2166,
     "products_excluded_from_public_listing": 10,
     "exclusion_note": "Inclui produtos fora dos critérios comerciais e duplicatas removidas pelo construtor público.",
     "public_listing_rules": {
@@ -50,15 +50,15 @@
       "image_and_affiliate_link": "valid_https"
     },
     "category_counts": {
-      "Academia & Fitness": 273,
-      "Agro & Campo": 130,
-      "Automotivo": 195,
-      "Beleza & Skincare": 164,
-      "Casa & Cozinha": 513,
-      "Ferramentas": 117,
-      "Games & Acessórios": 147,
+      "Academia & Fitness": 279,
+      "Agro & Campo": 147,
+      "Automotivo": 217,
+      "Beleza & Skincare": 168,
+      "Casa & Cozinha": 550,
+      "Ferramentas": 122,
+      "Games & Acessórios": 148,
       "Perfumes": 101,
-      "Tecnologia": 399,
+      "Tecnologia": 407,
       "Utilidades": 27
     },
     "quality_issues": {
@@ -587,6 +587,17 @@
         "image_valid": true
       },
       {
+        "id": "58267485793",
+        "name": "Kit Potes Mantimentos Vidro Herméticos Com Tampa Bambu Alta Resistência Epsilon Transparente",
+        "category": "Casa & Cozinha",
+        "price": "R$ 98,90",
+        "sales": 7396,
+        "rating": 4.8,
+        "growth_score": 79.89,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
         "id": "40673390454",
         "name": "Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto",
         "category": "Beleza & Skincare",
@@ -605,17 +616,6 @@
         "sales": 5191,
         "rating": 4.8,
         "growth_score": 79.86,
-        "affiliate_link_valid": true,
-        "image_valid": true
-      },
-      {
-        "id": "12016728643",
-        "name": "Cesto De Roupa Grande 40x70/30x50CM Caixa Cesto Dobrável Para Roupas E Brinquedos Cesto Infantil Casa Caixa Organizado",
-        "category": "Casa & Cozinha",
-        "price": "R$ 14,99 a R$ 21,98",
-        "sales": 7968,
-        "rating": 4.9,
-        "growth_score": 79.82,
         "affiliate_link_valid": true,
         "image_valid": true
       }
