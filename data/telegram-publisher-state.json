@@ -89,6 +89,13 @@
       "productId": "shopee-23394744769",
       "error": "HTTP Error 400: Bad Request",
       "attemptedAt": "2026-12-29T20:54:55.794823+00:00"
+    },
+    "2026-12-29:evening": {
+      "status": "published",
+      "productId": "shopee-58217601055",
+      "messageId": 17,
+      "chatId": "-1005690929255",
+      "publishedAt": "2026-12-29T21:09:38.307973+00:00"
     }
   }
 }
