@@ -4,7 +4,7 @@
   "alreadyAddedToday": 53,
   "remainingTarget": 47,
   "mode": "daily",
-  "added": 0,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -23,9 +23,8 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "carregador usb c",
@@ -37,15 +36,15 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utensilios cozinha",
@@ -57,9 +56,8 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores casa",
@@ -92,15 +90,15 @@
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -119,35 +117,34 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "serum facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "jardinagem ferramentas",
@@ -194,8 +191,9 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -220,9 +218,8 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "garrafa shaker",
@@ -234,8 +231,9 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios fitness",
@@ -309,8 +307,9 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas eletricas",
@@ -369,9 +368,8 @@
     {
       "keyword": "pulverizador agricola",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "mangueira jardim",
@@ -397,19 +395,30 @@
     {
       "keyword": "bolsa fitness",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     }
   ],
-  "selected": [],
+  "selected": [
+    {
+      "itemId": "58201947056",
+      "name": "ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo",
+      "sales": 394,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 99.4,
+      "category": "Ferramentas"
+    }
+  ],
   "rejected": {
-    "duplicate": 1943,
-    "not_enough_sales": 314,
-    "rating_below_4_5_or_missing": 43
+    "duplicate": 1888,
+    "not_enough_sales": 323,
+    "rating_below_4_5_or_missing": 38
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 12,
-  "candidatePool": 0,
+  "searchErrors": 13,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -418,5 +427,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-30T09:44:32.110089-03:00"
+  "updatedAt": "2026-12-30T15:50:29.159543-03:00"
 }

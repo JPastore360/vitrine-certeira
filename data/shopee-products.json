@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-30T09:44:32.110089-03:00",
+  "lastValidatedAt": "2026-12-30T15:50:29.159543-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -47542,6 +47542,27 @@
       "shopName": "MARANATA MOTO PARTS",
       "productLink": "https://shopee.com.br/product/389340562/22226952017",
       "addedAt": "2026-12-30"
+    },
+    {
+      "id": "shopee-58201947056",
+      "itemId": "58201947056",
+      "store": "Shopee",
+      "name": "ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo",
+      "category": "tools",
+      "categoryName": "Ferramentas",
+      "description": "Mais vendido na Shopee: 394 vendas registradas. Avaliação 4.9/5 na loja zxzxc432.",
+      "price": "R$ 169,00",
+      "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-mi9wmb5yczcze0",
+      "affiliateUrl": "https://s.shopee.com.br/6VQcQ7YxZj",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 394,
+      "ratingStar": 4.9,
+      "growthScore": 99.4,
+      "commissionRate": 0.03,
+      "shopName": "zxzxc432",
+      "productLink": "https://shopee.com.br/product/1665161052/58201947056",
+      "addedAt": "2026-12-30"
     }
   ],
   "dailyBatches": [
@@ -47579,6 +47600,6 @@
     "2026-12-29",
     "2026-12-30"
   ],
-  "lastDailyAdded": 53,
+  "lastDailyAdded": 54,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }
