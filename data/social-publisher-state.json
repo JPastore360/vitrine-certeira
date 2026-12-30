@@ -347,6 +347,13 @@
           "publishedAt": "2026-12-30T20:22:21.793877+00:00"
         }
       }
+    },
+    {
+      "date": "2026-12-30",
+      "slot": "evening",
+      "productId": "shopee-22698516620",
+      "preparedAt": "2026-12-30T18:05:20.943094-03:00",
+      "channels": {}
     }
   ],
   "lastRun": null
