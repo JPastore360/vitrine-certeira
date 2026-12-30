@@ -1,10 +1,10 @@
 {
   "date": "2026-12-30",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 53,
+  "remainingTarget": 47,
   "mode": "daily",
-  "added": 53,
+  "added": 0,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -37,9 +37,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -93,9 +92,8 @@
     {
       "keyword": "kit ferramentas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "controle gamer",
@@ -135,16 +133,14 @@
     {
       "keyword": "serum facial",
       "category": "Beleza & Skincare",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios automotivos",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios moto",
@@ -198,9 +194,8 @@
     {
       "keyword": "elastico faixa treino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "barra de porta musculacao",
@@ -212,9 +207,8 @@
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luvas academia",
@@ -240,9 +234,8 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios fitness",
@@ -268,9 +261,8 @@
     {
       "keyword": "suporte celular mesa",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera seguranca wifi",
@@ -317,9 +309,8 @@
     {
       "keyword": "parafusadeira bateria",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas eletricas",
@@ -352,16 +343,14 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "suporte celular moto",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "carregador veicular",
@@ -408,498 +397,19 @@
     {
       "keyword": "bolsa fitness",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     }
   ],
-  "selected": [
-    {
-      "itemId": "22996863133",
-      "name": "Organizador de cabos e fios guia de cabos tipo canaleta p/ cabos - Abc Fixadores",
-      "sales": 507,
-      "ratingStar": 4.9,
-      "commissionRate": 0.13,
-      "growthScore": 90.4,
-      "category": "Games"
-    },
-    {
-      "itemId": "23599160175",
-      "name": "Kit Mantimento Conjunto 5 Potes Com Tampa BPA FREE Organizador De Alimentos Pote Hermético",
-      "sales": 983,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 87.2,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "40878862524",
-      "name": "Kit com Halteres Ajustáveis 15kg ou 20kg para Musculação Treino de Força Exercícios Academia em Casa",
-      "sales": 420,
-      "ratingStar": 4.9,
-      "commissionRate": 0.11,
-      "growthScore": 86.7,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23597988983",
-      "name": "Kit 02 Cameras A9 HD Visão Noturna Wifi Câmera 1080P Sem Fio Vigilância e Segurança",
-      "sales": 1719,
-      "ratingStar": 4.5,
-      "commissionRate": 0.04,
-      "growthScore": 86.62,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "41305140623",
-      "name": "Escova De Aço Para Roçadeira Profissional 15cm",
-      "sales": 401,
-      "ratingStar": 4.8,
-      "commissionRate": 0.07,
-      "growthScore": 81.15,
-      "category": "Agro"
-    },
-    {
-      "itemId": "10610631443",
-      "name": "Suporte para Celular de Mesa universal",
-      "sales": 468,
-      "ratingStar": 4.6,
-      "commissionRate": 0.06,
-      "growthScore": 79.93,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "29638049087",
-      "name": "Acessório Para Roçadeira Profissional Escova Em Aço Universal Limpa Tudo ML-8796",
-      "sales": 516,
-      "ratingStar": 4.8,
-      "commissionRate": 0.04,
-      "growthScore": 79.54,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22095006503",
-      "name": "Estante 6 Prateleiras Cozinha de Aço Multiuso Panelas Casa Sala organizadora estante para sapateira banheiro rack",
-      "sales": 511,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 77.12,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22398542343",
-      "name": "Kit 2 Suportes Veicular Carro para celular 360 Ventilacao de Ar Suporte Celular GPS",
-      "sales": 434,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 77.11,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22999147942",
-      "name": "Lâmpada Farol Moto H4 35/35w Halógena Original Magnetron",
-      "sales": 347,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 76.07,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22397981132",
-      "name": "Luminária Abajur de Mesa  Sensor Led 3 Modos",
-      "sales": 352,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 74.37,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "19899862886",
-      "name": "Cooler Portátil para Celular Gamer, Ventilador Turbo 5500 RPM, LED Azul, Resfriamento Instantâneo USB 5V Original",
-      "sales": 112,
-      "ratingStar": 4.9,
-      "commissionRate": 0.08,
-      "growthScore": 73.53,
-      "category": "Games"
-    },
-    {
-      "itemId": "23394960765",
-      "name": "Pulverizador Agrícola Costal Manual 20 litros Qualitex",
-      "sales": 101,
-      "ratingStar": 4.8,
-      "commissionRate": 0.09,
-      "growthScore": 73.33,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58200705443",
-      "name": "Máquina de Cortar de Grama Aparador de Grama Roçadeira Elétrico Profissional 21V",
-      "sales": 199,
-      "ratingStar": 4.7,
-      "commissionRate": 0.05,
-      "growthScore": 73.08,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22089022080",
-      "name": "Novas Lâmpadas De Farol De Motocicleta-H4/H6 CSP 12V LED Brilhante",
-      "sales": 106,
-      "ratingStar": 4.5,
-      "commissionRate": 0.1,
-      "growthScore": 73.04,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22993894880",
-      "name": "Lâmpada Farol Moto H4 8500K Super Branca Efeito Xenon Alta Potência Economia Envio Rápido 35/35",
-      "sales": 277,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 72.61,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "21599252417",
-      "name": "Lampada Farol Led Moto H4 Eliptico Projetor 6500k Shocklight",
-      "sales": 135,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 72.59,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58250257004",
-      "name": "Pulverizador Costal Agrícola 20 Litros VILA com 3 Bicos e Jogo de Reparos",
-      "sales": 105,
-      "ratingStar": 4.8,
-      "commissionRate": 0.08,
-      "growthScore": 72.46,
-      "category": "Agro"
-    },
-    {
-      "itemId": "20998963780",
-      "name": "Enxada Rotativa Capinadeira Para Roçadeira 9 estrias 28mm - DEFFER",
-      "sales": 225,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 72.28,
-      "category": "Agro"
-    },
-    {
-      "itemId": "22398990143",
-      "name": "Placa Térmica Para Cooler Gamer Celular Dissipação Alumínio",
-      "sales": 206,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 72.23,
-      "category": "Games"
-    },
-    {
-      "itemId": "22294468677",
-      "name": "par de lâmpadas led super brancas 6500k 7200lm 12v-24v farol drl nevoeiro carro e moto",
-      "sales": 223,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 72.21,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "23997627088",
-      "name": "Bolsa Pochete Unissex Esportiva Impermeável Fitness Para Celular Objetos e Águabela casa",
-      "sales": 203,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 72.12,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "18897523848",
-      "name": "Kit 10 ou 5 Potes Vidro Hermético 370ml Retangular Premium Marmita Fitness",
-      "sales": 200,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 72.01,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58204770329",
-      "name": "Ultra Led Lampada Farol Carro Moto Mini H4 Projetor 30000LM 6500k Super Branca Alta ou Baixa Canbus 1/2 unidades",
-      "sales": 212,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 71.84,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "23793045074",
-      "name": "Kit 10 ou 5 Potes Vidro Hermético 450ml Retangular Mantimentos Marmita Premium",
-      "sales": 182,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 71.32,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "22397780690",
-      "name": "Cooler Celular Gamer 5.500RPM RGB Ventilador Evita Aquecimento em Jogos",
-      "sales": 190,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 71.04,
-      "category": "Games"
-    },
-    {
-      "itemId": "22593727477",
-      "name": "Kit unha para iniciantes gel completo cabine Sun 5 Led Uv 48w lixadeira elétrica unha unhas",
-      "sales": 187,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 70.92,
-      "category": "Beleza & Skincare"
-    },
-    {
-      "itemId": "58265815438",
-      "name": "Fio Nylon 3,0  2,7 e 1,8 mm Quad/Red Roçadeira Bobina Rolo Aparador Grama Jardim compativel Stihl Toyama Garthen Trapp",
-      "sales": 172,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 70.91,
-      "category": "Agro"
-    },
-    {
-      "itemId": "25274851347",
-      "name": "Bico Pulverizador De Pesticidas De Alta Pressão , De Pulverização De Ar Para Irrigação , Jardinagem Agrícola , Controle",
-      "sales": 199,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 70.78,
-      "category": "Agro"
-    },
-    {
-      "itemId": "47668593902",
-      "name": "Roçadeira Aparador Cortador De Grama Mato A Gasolina Multifuncional Com 75cc Cilindradas 3.5 Hp",
-      "sales": 154,
-      "ratingStar": 4.8,
-      "commissionRate": 0.04,
-      "growthScore": 70.65,
-      "category": "Agro"
-    },
-    {
-      "itemId": "20874695582",
-      "name": "Bolsa Térmica Fitness Marmita Viagem Nécessaire",
-      "sales": 179,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 70.6,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "23798819608",
-      "name": "Kit Luvas de Dedo Gamer Profissional Anti Suor Celular Jogos Free Fire PUBG COD Mobile FPS Pro",
-      "sales": 178,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 70.56,
-      "category": "Games"
-    },
-    {
-      "itemId": "23092880092",
-      "name": "Kit Mobilador de Celular Completo  6 items Teclado Gamer + Mouse Para Jogos+ Hub usb 4 Portas",
-      "sales": 119,
-      "ratingStar": 4.7,
-      "commissionRate": 0.06,
-      "growthScore": 70.47,
-      "category": "Games"
-    },
-    {
-      "itemId": "22598952464",
-      "name": "Carregador de Bateria de Carro Inteligente 12V Display Digital Automático Reparo de Pulso de Energia - Envie Agora",
-      "sales": 156,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 70.19,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58217860504",
-      "name": "Carburador Roçadeira Toyama Tekna Vulcan Brutatec Kawashima Terra 42/43/45/52/58/63/65cc Boca 15mm Universal 2 Tempos",
-      "sales": 154,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 70.09,
-      "category": "Agro"
-    },
-    {
-      "itemId": "20997172397",
-      "name": "Par de Lâmpadas s14 Mini Shocklight 6000K 7.200 lumens h1 h3 h4 h7 h8 h9 h11 hb3 hb4 h27 h16",
-      "sales": 144,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 69.6,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58270506529",
-      "name": "Pulverizador Costal Manual 12L Vila Bomba de Veneno Agrícola Jardim Compressão Leve Resistente Alta Pressão",
-      "sales": 143,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 69.55,
-      "category": "Agro"
-    },
-    {
-      "itemId": "23298512268",
-      "name": "Pochete doleira fitness esportiva cabe celular corrida impermeável promoção  Yobel",
-      "sales": 138,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 69.29,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "17775709332",
-      "name": "Lâmpada Strobo Led H4 6500k Pisca Pisca Moto Forte Stallion Cavalinho",
-      "sales": 134,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 69.07,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "21418735278",
-      "name": "Lampada Farol Led 3d Titan Fan 125 150 Moto Twister 250 Bi-xenon 6500k",
-      "sales": 145,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 69.05,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "58218118235",
-      "name": "Leitor de Cartão USB 2.0 2 em 1 SD Micro SD TF Adaptador Portátil Para PC Notebook",
-      "sales": 132,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 68.96,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22994339081",
-      "name": "KZ Bag Case para Fone De Ouvido Forrada Fibra Nylon Couro Qkz Pro Ak6 CK9 EDX ZSN Gamer Dj In Ear",
-      "sales": 119,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 68.21,
-      "category": "Games"
-    },
-    {
-      "itemId": "58201148733",
-      "name": "SUPORTE CELULAR PARA MOTO ANTI-FURTO EM AÇO COM REGULAGEM FACIL MOTOBOY DELIVERY",
-      "sales": 127,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 68.08,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "19329645914",
-      "name": "Mala de Viagem Academia Fitness Transversal Casual feminina Unissex BH-11682",
-      "sales": 117,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 68.08,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "22098398639",
-      "name": "Pulverizador Manual Borrifador Costal Jardim Veneno Agrícola 20 Litros Resistente 3Bicos Jogo Reparo",
-      "sales": 124,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 67.91,
-      "category": "Agro"
-    },
-    {
-      "itemId": "18897125988",
-      "name": "Lâmina Serra Circular para Roçadeira Videa, 40 dentes 255x25.4mm ELITOP",
-      "sales": 122,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 67.79,
-      "category": "Agro"
-    },
-    {
-      "itemId": "18699913791",
-      "name": "2pcs Holofote Externo De Motocicleta Com Interruptor faróis de moto e lâmpada de nevoeiro Farol Auxiliar De Led",
-      "sales": 128,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 67.54,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22498396850",
-      "name": "HUB 3 EM 1 Adaptador Tipo C Hdmi Usb Dex Compatível com S8 S9 S10 Note 8 9 10 Macbook",
-      "sales": 118,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 67.54,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58200020067",
-      "name": "Bolsa Térmica Fitness Trabalho Viagem 2,2 Litros Academia Picnic Lancheira Com Alça Alta Capacidade",
-      "sales": 108,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 67.5,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "40866801015",
-      "name": "Suporte de Mesa Ajustável Dobrável para Celular e Tablet Altura Regulável Portátil Universal",
-      "sales": 117,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 67.48,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "58215323119",
-      "name": "Imã Suporte De Celular Para Moto Magnético Universal MO-CM213",
-      "sales": 106,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 67.36,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22995061562",
-      "name": "🏍️ 🧲 Suporte Celular Moto Magnético 6 Imãs Extra Forte Imã Super Forte Resistente Impacto E Vibrações",
-      "sales": 105,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 67.29,
-      "category": "Automotivo"
-    },
-    {
-      "itemId": "22226952017",
-      "name": "Lâmpada Farol Led H4 Moto / Carro 8000k Super Branca",
-      "sales": 104,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 67.22,
-      "category": "Automotivo"
-    }
-  ],
+  "selected": [],
   "rejected": {
-    "duplicate": 2424,
-    "not_enough_sales": 378,
-    "rating_below_4_5_or_missing": 45
+    "duplicate": 1943,
+    "not_enough_sales": 314,
+    "rating_below_4_5_or_missing": 43
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 53,
+  "searchErrors": 12,
+  "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -908,5 +418,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-30T00:50:32.831202-03:00"
+  "updatedAt": "2026-12-30T09:44:32.110089-03:00"
 }

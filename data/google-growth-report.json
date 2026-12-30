@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T00:50:39.155858-03:00",
+  "generated_at": "2026-12-30T09:44:37.602756-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "configured_in_repository",
@@ -53,11 +53,11 @@
       "Academia & Fitness": 294,
       "Agro & Campo": 187,
       "Automotivo": 267,
-      "Beleza & Skincare": 169,
+      "Beleza & Skincare": 170,
       "Casa & Cozinha": 565,
       "Ferramentas": 131,
       "Games & Acessórios": 161,
-      "Perfumes": 102,
+      "Perfumes": 101,
       "Tecnologia": 416,
       "Utilidades": 27
     },
@@ -281,7 +281,7 @@
       {
         "id": "25046330542",
         "name": "Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml",
-        "category": "Perfumes",
+        "category": "Beleza & Skincare",
         "price": "R$ 134,99",
         "sales": 5269,
         "rating": 5.0,
