@@ -4,7 +4,7 @@
   "alreadyAddedToday": 0,
   "remainingTarget": 100,
   "mode": "daily",
-  "added": 0,
+  "added": 5,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -37,9 +37,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -51,16 +50,14 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores casa",
@@ -72,9 +69,8 @@
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza",
@@ -86,9 +82,8 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "kit ferramentas",
@@ -107,9 +102,8 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "perfume feminino",
@@ -212,9 +206,8 @@
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "luvas academia",
@@ -268,9 +261,8 @@
     {
       "keyword": "suporte celular mesa",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera seguranca wifi",
@@ -324,9 +316,8 @@
     {
       "keyword": "kit ferramentas eletricas",
       "category": "Ferramentas",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "headset gamer",
@@ -366,9 +357,8 @@
     {
       "keyword": "carregador veicular",
       "category": "Automotivo",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "lampada farol moto",
@@ -413,15 +403,61 @@
       "status": "ok"
     }
   ],
-  "selected": [],
+  "selected": [
+    {
+      "itemId": "51959319635",
+      "name": "Kit 5 Potes Herméticos Com Tampas De Vedação Para Frezzer E Micro-ondas Retangular Pote Transparente",
+      "sales": 1607,
+      "ratingStar": 4.9,
+      "commissionRate": 0.06,
+      "growthScore": 93.4,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "3797254932",
+      "name": "Pulverizador Costal 20 Litros Manual Agrícola 4 Bicos Tp20",
+      "sales": 495,
+      "ratingStar": 4.8,
+      "commissionRate": 0.1,
+      "growthScore": 90.04,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58203084272",
+      "name": "Tela Galvanizada Fio 23 1,50 + Brinde Kit Completo - Escolha Entre 50, 30, 25 e 20 Metros",
+      "sales": 522,
+      "ratingStar": 4.7,
+      "commissionRate": 0.03,
+      "growthScore": 79.33,
+      "category": "Agro"
+    },
+    {
+      "itemId": "58201810072",
+      "name": "Luva Ciclismo Meio Dedo Antiderrapante Luva Ciclista Academia Crossfit Bike Masculino e Feminino",
+      "sales": 343,
+      "ratingStar": 4.9,
+      "commissionRate": 0.03,
+      "growthScore": 77.41,
+      "category": "Academia & Fitness"
+    },
+    {
+      "itemId": "51658863523",
+      "name": "Câmeras WiFi Sem Fio Monitor De Segurança Doméstica 1080p HD Visão Noturna Monitoramento Remoto Móvel Em Cores",
+      "sales": 111,
+      "ratingStar": 4.6,
+      "commissionRate": 0.06,
+      "growthScore": 71.75,
+      "category": "Tecnologia"
+    }
+  ],
   "rejected": {
-    "duplicate": 2468,
-    "not_enough_sales": 387,
-    "rating_below_4_5_or_missing": 45
+    "duplicate": 1992,
+    "not_enough_sales": 368,
+    "rating_below_4_5_or_missing": 35
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 0,
+  "searchErrors": 10,
+  "candidatePool": 5,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -430,5 +466,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-31T00:58:05.376702-03:00"
+  "updatedAt": "2026-12-31T16:08:16.152817-03:00"
 }
