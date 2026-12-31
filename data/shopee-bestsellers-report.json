@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-30",
+  "date": "2026-12-31",
   "target": 100,
-  "alreadyAddedToday": 53,
-  "remainingTarget": 47,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 1,
+  "added": 0,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -23,8 +23,9 @@
     {
       "keyword": "smartwatch",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "carregador usb c",
@@ -43,8 +44,9 @@
     {
       "keyword": "camera wifi",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utensilios cozinha",
@@ -56,8 +58,9 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -97,8 +100,9 @@
     {
       "keyword": "controle gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "mouse teclado gamer",
@@ -117,14 +121,16 @@
     {
       "keyword": "skincare",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "protetor solar facial",
       "category": "Beleza & Skincare",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "serum facial",
@@ -143,8 +149,9 @@
     {
       "keyword": "acessorios moto",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "jardinagem ferramentas",
@@ -205,8 +212,9 @@
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luvas academia",
@@ -218,8 +226,9 @@
     {
       "keyword": "corda pular",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "garrafa shaker",
@@ -259,8 +268,9 @@
     {
       "keyword": "suporte celular mesa",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera seguranca wifi",
@@ -342,14 +352,16 @@
     {
       "keyword": "limpeza automotiva",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "suporte celular moto",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "carregador veicular",
@@ -368,8 +380,9 @@
     {
       "keyword": "pulverizador agricola",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "mangueira jardim",
@@ -400,25 +413,15 @@
       "status": "ok"
     }
   ],
-  "selected": [
-    {
-      "itemId": "58201947056",
-      "name": "ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo",
-      "sales": 394,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 99.4,
-      "category": "Ferramentas"
-    }
-  ],
+  "selected": [],
   "rejected": {
-    "duplicate": 1888,
-    "not_enough_sales": 323,
-    "rating_below_4_5_or_missing": 38
+    "duplicate": 2468,
+    "not_enough_sales": 387,
+    "rating_below_4_5_or_missing": 45
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 13,
-  "candidatePool": 1,
+  "searchErrors": 0,
+  "candidatePool": 0,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -427,5 +430,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-30T15:50:29.159543-03:00"
+  "updatedAt": "2026-12-31T00:58:05.376702-03:00"
 }
