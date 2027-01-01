@@ -145,6 +145,13 @@
       "messageId": 24,
       "chatId": "-1005690929255",
       "publishedAt": "2027-01-01T03:23:23.881785+00:00"
+    },
+    "2027-01-01:afternoon": {
+      "status": "published",
+      "productId": "shopee-58256439593",
+      "messageId": 25,
+      "chatId": "-1005690929255",
+      "publishedAt": "2027-01-01T20:58:11.799292+00:00"
     }
   }
 }
