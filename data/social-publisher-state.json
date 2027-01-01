@@ -419,7 +419,15 @@
       "slot": "morning",
       "productId": "shopee-55865986117",
       "preparedAt": "2027-01-01T00:21:57.652263-03:00",
-      "channels": {}
+      "channels": {
+        "instagram": {
+          "status": "published",
+          "mediaId": "18481153006187380",
+          "containerId": "18663653446003032",
+          "publishedAt": "2027-01-01T03:23:22.088989+00:00",
+          "permalink": "https://www.instagram.com/p/Dho0-bIDAR8/"
+        }
+      }
     }
   ],
   "lastRun": null
