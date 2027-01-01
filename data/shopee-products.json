@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2026-12-31T16:08:16.152817-03:00",
+  "lastValidatedAt": "2027-01-01T01:06:57.500400-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -47668,6 +47668,27 @@
       "shopName": "WANMEI1.br",
       "productLink": "https://shopee.com.br/product/1692930441/51658863523",
       "addedAt": "2026-12-31"
+    },
+    {
+      "id": "shopee-18698294171",
+      "itemId": "18698294171",
+      "store": "Shopee",
+      "name": "Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL",
+      "category": "games",
+      "categoryName": "Games",
+      "description": "Mais vendido na Shopee: 101 vendas registradas. Avaliação 4.9/5 na loja WYL Top Comércio.",
+      "price": "R$ 11,99 a R$ 19,99",
+      "image": "https://cf.shopee.com.br/file/sg-11134201-7rdyp-mcxp328iasvrea",
+      "affiliateUrl": "https://s.shopee.com.br/40jJeh15Qk",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 101,
+      "ratingStar": 4.9,
+      "growthScore": 99.4,
+      "commissionRate": 0.03,
+      "shopName": "WYL Top Comércio",
+      "productLink": "https://shopee.com.br/product/1334088625/18698294171",
+      "addedAt": "2027-01-01"
     }
   ],
   "dailyBatches": [
@@ -47704,8 +47725,9 @@
     "2026-12-28",
     "2026-12-29",
     "2026-12-30",
-    "2026-12-31"
+    "2026-12-31",
+    "2027-01-01"
   ],
-  "lastDailyAdded": 5,
+  "lastDailyAdded": 1,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

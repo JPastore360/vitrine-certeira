@@ -1,10 +1,10 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "target": 100,
   "alreadyAddedToday": 0,
   "remainingTarget": 100,
   "mode": "daily",
-  "added": 5,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -37,8 +37,9 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera wifi",
@@ -56,8 +57,9 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -82,8 +84,9 @@
     {
       "keyword": "ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "kit ferramentas",
@@ -102,8 +105,9 @@
     {
       "keyword": "mouse teclado gamer",
       "category": "Games",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "perfume feminino",
@@ -206,8 +210,9 @@
     {
       "keyword": "tapete yoga",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "luvas academia",
@@ -261,8 +266,9 @@
     {
       "keyword": "suporte celular mesa",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "camera seguranca wifi",
@@ -316,8 +322,9 @@
     {
       "keyword": "kit ferramentas eletricas",
       "category": "Ferramentas",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "headset gamer",
@@ -357,8 +364,9 @@
     {
       "keyword": "carregador veicular",
       "category": "Automotivo",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "lampada farol moto",
@@ -405,59 +413,23 @@
   ],
   "selected": [
     {
-      "itemId": "51959319635",
-      "name": "Kit 5 Potes Herméticos Com Tampas De Vedação Para Frezzer E Micro-ondas Retangular Pote Transparente",
-      "sales": 1607,
-      "ratingStar": 4.9,
-      "commissionRate": 0.06,
-      "growthScore": 93.4,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "3797254932",
-      "name": "Pulverizador Costal 20 Litros Manual Agrícola 4 Bicos Tp20",
-      "sales": 495,
-      "ratingStar": 4.8,
-      "commissionRate": 0.1,
-      "growthScore": 90.04,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58203084272",
-      "name": "Tela Galvanizada Fio 23 1,50 + Brinde Kit Completo - Escolha Entre 50, 30, 25 e 20 Metros",
-      "sales": 522,
-      "ratingStar": 4.7,
-      "commissionRate": 0.03,
-      "growthScore": 79.33,
-      "category": "Agro"
-    },
-    {
-      "itemId": "58201810072",
-      "name": "Luva Ciclismo Meio Dedo Antiderrapante Luva Ciclista Academia Crossfit Bike Masculino e Feminino",
-      "sales": 343,
+      "itemId": "18698294171",
+      "name": "Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL",
+      "sales": 101,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 77.41,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "51658863523",
-      "name": "Câmeras WiFi Sem Fio Monitor De Segurança Doméstica 1080p HD Visão Noturna Monitoramento Remoto Móvel Em Cores",
-      "sales": 111,
-      "ratingStar": 4.6,
-      "commissionRate": 0.06,
-      "growthScore": 71.75,
-      "category": "Tecnologia"
+      "growthScore": 99.4,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 1992,
-    "not_enough_sales": 368,
-    "rating_below_4_5_or_missing": 35
+    "duplicate": 2362,
+    "not_enough_sales": 392,
+    "rating_below_4_5_or_missing": 45
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 10,
-  "candidatePool": 5,
+  "searchErrors": 2,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -466,5 +438,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2026-12-31T16:08:16.152817-03:00"
+  "updatedAt": "2027-01-01T01:06:57.500400-03:00"
 }
