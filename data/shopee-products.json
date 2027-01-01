@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2027-01-01T01:06:57.500400-03:00",
+  "lastValidatedAt": "2027-01-01T16:09:42.408505-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -47689,6 +47689,69 @@
       "shopName": "WYL Top Comércio",
       "productLink": "https://shopee.com.br/product/1334088625/18698294171",
       "addedAt": "2027-01-01"
+    },
+    {
+      "id": "shopee-8453957335",
+      "itemId": "8453957335",
+      "store": "Shopee",
+      "name": "Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs",
+      "category": "auto",
+      "categoryName": "Automotivo",
+      "description": "Mais vendido na Shopee: 1008 vendas registradas. Avaliação 4.8/5 na loja Sportbay.",
+      "price": "R$ 162,00",
+      "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-meeomoddiz9fbb",
+      "affiliateUrl": "https://s.shopee.com.br/7KzmcWISvz",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 1008,
+      "ratingStar": 4.8,
+      "growthScore": 98.8,
+      "commissionRate": 0.03,
+      "shopName": "Sportbay",
+      "productLink": "https://shopee.com.br/product/436682589/8453957335",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "shopee-23194354372",
+      "itemId": "23194354372",
+      "store": "Shopee",
+      "name": "Smartphone Xiaomi POCO C85 4G Versão Global | Octa-Core Android 15 | Tela 6.9” 120Hz | Bateria 6000mAh",
+      "category": "tech",
+      "categoryName": "Tecnologia",
+      "description": "Mais vendido na Shopee: 206 vendas registradas. Avaliação 4.9/5 na loja Loja Oficial Ouro.",
+      "price": "R$ 1.296,00 a R$ 1.566,00",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820m9-mub4lc9ov4e9f3",
+      "affiliateUrl": "https://s.shopee.com.br/115j4gCIHi",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 206,
+      "ratingStar": 4.9,
+      "growthScore": 86.8,
+      "commissionRate": 0.03,
+      "shopName": "Loja Oficial Ouro",
+      "productLink": "https://shopee.com.br/product/1263417865/23194354372",
+      "addedAt": "2027-01-01"
+    },
+    {
+      "id": "shopee-22094298604",
+      "itemId": "22094298604",
+      "store": "Shopee",
+      "name": "Mini Ventilador 20cm Turbo 2 em 1 Mesa/Parede Portátil 3 Pás 110/220V Branco Preto Escritório Maeto",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 187 vendas registradas. Avaliação 4.6/5 na loja Loja Maeto.",
+      "price": "R$ 99,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-81z1k-mia2x3i0737qab",
+      "affiliateUrl": "https://s.shopee.com.br/3LTdrNAqIv",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 187,
+      "ratingStar": 4.6,
+      "growthScore": 84.24,
+      "commissionRate": 0.03,
+      "shopName": "Loja Maeto",
+      "productLink": "https://shopee.com.br/product/1512913858/22094298604",
+      "addedAt": "2027-01-01"
     }
   ],
   "dailyBatches": [
@@ -47728,6 +47791,6 @@
     "2026-12-31",
     "2027-01-01"
   ],
-  "lastDailyAdded": 1,
+  "lastDailyAdded": 4,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

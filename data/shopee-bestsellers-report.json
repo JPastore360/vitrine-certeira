@@ -1,10 +1,10 @@
 {
   "date": "2027-01-01",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 1,
+  "remainingTarget": 99,
   "mode": "daily",
-  "added": 1,
+  "added": 3,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -57,9 +57,8 @@
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores casa",
@@ -71,8 +70,9 @@
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "limpeza",
@@ -161,9 +161,8 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utilidades domesticas",
@@ -238,9 +237,8 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios fitness",
@@ -301,16 +299,14 @@
     {
       "keyword": "potes hermeticos",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizadores banheiro",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -413,23 +409,41 @@
   ],
   "selected": [
     {
-      "itemId": "18698294171",
-      "name": "Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL",
-      "sales": 101,
+      "itemId": "8453957335",
+      "name": "Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs",
+      "sales": 1008,
+      "ratingStar": 4.8,
+      "commissionRate": 0.03,
+      "growthScore": 98.8,
+      "category": "Automotivo"
+    },
+    {
+      "itemId": "23194354372",
+      "name": "Smartphone Xiaomi POCO C85 4G Versão Global | Octa-Core Android 15 | Tela 6.9” 120Hz | Bateria 6000mAh",
+      "sales": 206,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 99.4,
-      "category": "Games"
+      "growthScore": 86.8,
+      "category": "Tecnologia"
+    },
+    {
+      "itemId": "22094298604",
+      "name": "Mini Ventilador 20cm Turbo 2 em 1 Mesa/Parede Portátil 3 Pás 110/220V Branco Preto Escritório Maeto",
+      "sales": 187,
+      "ratingStar": 4.6,
+      "commissionRate": 0.03,
+      "growthScore": 84.24,
+      "category": "Casa & Cozinha"
     }
   ],
   "rejected": {
-    "duplicate": 2362,
-    "not_enough_sales": 392,
-    "rating_below_4_5_or_missing": 45
+    "duplicate": 2215,
+    "not_enough_sales": 339,
+    "rating_below_4_5_or_missing": 43
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 2,
-  "candidatePool": 1,
+  "searchErrors": 6,
+  "candidatePool": 3,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -438,5 +452,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2027-01-01T01:06:57.500400-03:00"
+  "updatedAt": "2027-01-01T16:09:42.408505-03:00"
 }
