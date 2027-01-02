@@ -6,6 +6,7 @@ import html
 import json
 import math
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from datetime import date
@@ -328,6 +329,21 @@ def valid_https(value: object) -> bool:
         return False
 
 
+def product_detail_url(product: dict, root: Path = ROOT) -> str:
+    """Return a first-party detail URL only when its generated page exists."""
+    def slug_part(value: object) -> str:
+        normalized = unicodedata.normalize("NFKD", str(value or ""))
+        ascii_value = normalized.encode("ascii", "ignore").decode("ascii")
+        slug = re.sub(r"[^a-zA-Z0-9]+", "-", ascii_value.lower()).strip("-")
+        return slug[:72].strip("-") or "produto"
+
+    name = str(product.get("name") or "").strip()
+    identifier = str(product.get("itemId") or product.get("id") or "").strip()
+    slug = slug_part(name) + "-" + slug_part(identifier)[-18:]
+    page = root / "produtos" / slug / "index.html"
+    return f"/produtos/{slug}/" if page.is_file() else ""
+
+
 def normal_name(value: object) -> str:
     text = re.sub(r"[^a-z0-9]+", " ", str(value or "").lower())
     return re.sub(r"\s+", " ", text).strip()
@@ -459,6 +475,7 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
 def card_html(p: dict, compact: bool = False) -> str:
     rating = float(p.get("ratingStar") or 0)
     sales = int(float(p.get("sales") or 0))
+    detail_url = product_detail_url(p)
     parts = []
     parts.append(
         f'<span class="proof-rating">★ {rating:.1f}/5</span>'
@@ -469,15 +486,28 @@ def card_html(p: dict, compact: bool = False) -> str:
         if sales > 0 else '<span>Vendas não informadas</span>'
     )
     proof = '<div class="card-proof">' + "".join(parts) + "</div>"
+    if detail_url:
+        photo_link = (
+            f'<a class="product-photo" href="{esc(detail_url)}" '
+            f'aria-label="Ver análise e detalhes de {esc(p["name"])}">'
+        )
+        product_title = f'<h2><a href="{esc(detail_url)}">{esc(p["name"])}</a></h2>'
+    else:
+        photo_link = (
+            f'<a class="product-photo" href="{esc(p["affiliateUrl"])}" '
+            f'target="_blank" rel="nofollow sponsored noopener" '
+            f'aria-label="Ver {esc(p["name"])} na loja">'
+        )
+        product_title = f'<h2>{esc(p["name"])}</h2>'
     return f"""
 <article class="product-card" data-vc-product-id="{esc(p.get('itemId') or p.get('id'))}" data-vc-product-category="{esc(p.get('category'))}" data-vc-product-name="{esc(p['name'])}" data-vc-product-sales="{sales}" data-vc-product-rating="{rating:.1f}">
-  <a class="product-photo" href="{esc(p['affiliateUrl'])}" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver {esc(p['name'])} na loja">
+  {photo_link}
     <img src="{esc(p['image'])}" alt="{esc(p['name'])}" loading="lazy" decoding="async">
     <span class="product-tag">{esc(p.get('tag') or 'ACHADO SELECIONADO')}</span>
   </a>
   <div class="product-body">
     <p class="product-category">{esc(p.get('categoryName'))}</p>
-    <h2>{esc(p['name'])}</h2>
+    {product_title}
     <p class="product-description">{esc(p.get('description'))}</p>
     {proof}
     <p class="product-price">{esc(p.get('price'))}</p>
