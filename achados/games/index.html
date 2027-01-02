@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <li>Confira garantia e política de troca para periféricos.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/games.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>163 itens com imagem e link de oferta</p></div><div class="products">
 <article class="product-card" data-vc-product-id="43050661409" data-vc-product-category="games" data-vc-product-name="Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion" data-vc-product-sales="1223" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/9V3KsLuKCq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion na loja">
+  <a class="product-photo" href="/produtos/mousepad-gamer-apex-control-mouse-pad-grande-49x42-mouse-pad-branco-pret-43050661409/" aria-label="Ver análise e detalhes de Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mvw6vvglcglc88" alt="Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Games &amp; Acessórios</p>
-    <h2>Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion</h2>
+    <h2><a href="/produtos/mousepad-gamer-apex-control-mouse-pad-grande-49x42-mouse-pad-branco-pret-43050661409/">Mousepad Gamer APEX Control Mouse pad Grande 49x42 Mouse Pad Branco Preto Blade Red Girl Titorion</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1223 vendas registradas. Avaliação 5.0/5 na loja Shop Borges.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>1.223 vendas</span></div>
     <p class="product-price">R$ 63,79 a R$ 69,90</p>
@@ -2290,13 +2303,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58267850147" data-vc-product-category="games" data-vc-product-name="Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6" data-vc-product-sales="192" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9pgoZNxduZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6 na loja">
+  <a class="product-photo" href="/produtos/suporte-para-controle-ps5-xbox-e-headset-gamer-base-organizadora-para-co-58267850147/" aria-label="Ver análise e detalhes de Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-msxidirga878a2" alt="Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Games &amp; Acessórios</p>
-    <h2>Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6</h2>
+    <h2><a href="/produtos/suporte-para-controle-ps5-xbox-e-headset-gamer-base-organizadora-para-co-58267850147/">Suporte para Controle PS5 XBOX e Headset Gamer | Base Organizadora para Controle e Fone | Decoração GTA 6</a></h2>
     <p class="product-description">Mais vendido na Shopee: 192 vendas registradas. Avaliação 4.8/5 na loja Vortek Lab3D.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>192 vendas</span></div>
     <p class="product-price">R$ 46,95</p>
@@ -2530,13 +2543,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18698294171" data-vc-product-category="games" data-vc-product-name="Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL" data-vc-product-sales="101" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/40jJeh15Qk" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL na loja">
+  <a class="product-photo" href="/produtos/luvas-de-dedo-gamer-antissuor-para-celular-fps-free-fire-pubg-cod-fortni-18698294171/" aria-label="Ver análise e detalhes de Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdyp-mcxp328iasvrea" alt="Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Games &amp; Acessórios</p>
-    <h2>Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL</h2>
+    <h2><a href="/produtos/luvas-de-dedo-gamer-antissuor-para-celular-fps-free-fire-pubg-cod-fortni-18698294171/">Luvas de Dedo Gamer Antissuor Para Celular – FPS/ Free Fire/ PUBG/ COD/ Fortnite/ Alta Sensibilidade Touch - WYL</a></h2>
     <p class="product-description">Mais vendido na Shopee: 101 vendas registradas. Avaliação 4.9/5 na loja WYL Top Comércio.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>101 vendas</span></div>
     <p class="product-price">R$ 11,99 a R$ 19,99</p>

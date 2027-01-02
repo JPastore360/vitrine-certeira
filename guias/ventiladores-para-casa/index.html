@@ -37,10 +37,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -64,25 +66,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'guide',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <section><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:28px 0 14px"><h2 style="margin:0">Produtos selecionados para comparar</h2><span class="note">12 opções com dados comerciais e link de afiliado</span></div>
 <div class="products">
 <article class="product-card" data-vc-product-id="19697980846" data-vc-product-category="casa" data-vc-product-name="Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt" data-vc-product-sales="14199" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/3qPIQARvtW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt na loja">
+  <a class="product-photo" href="/produtos/ventilador-luminaria-led-6-ou-5-pas-lampada-soquete-bocal-e27-teto-3-cor-19697980846/" aria-label="Ver análise e detalhes de Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhqkzkrt4w03ba" alt="Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt</h2>
+    <h2><a href="/produtos/ventilador-luminaria-led-6-ou-5-pas-lampada-soquete-bocal-e27-teto-3-cor-19697980846/">Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt</a></h2>
     <p class="product-description">Mais vendido na Shopee: 14199 vendas registradas. Avaliação 4.8/5 na loja SKY MALL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>14.199 vendas</span></div>
     <p class="product-price">R$ 43,99 a R$ 149,99</p>
@@ -145,13 +158,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="15848213372" data-vc-product-category="casa" data-vc-product-name="Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial" data-vc-product-sales="5542" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1LhxRbadrj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial na loja">
+  <a class="product-photo" href="/produtos/ventilador-de-mesa-30-cm-6-pas-com-3-velocidades-vsp-30-b-mondial-15848213372/" aria-label="Ver análise e detalhes de Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825a1-mtxw00fm6fwl7c" alt="Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial</h2>
+    <h2><a href="/produtos/ventilador-de-mesa-30-cm-6-pas-com-3-velocidades-vsp-30-b-mondial-15848213372/">Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5542 vendas registradas. Avaliação 4.9/5 na loja Dutra Máquinas.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.542 vendas</span></div>
     <p class="product-price">R$ 133,90 a R$ 154,76</p>
@@ -160,13 +173,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58206129432" data-vc-product-category="casa" data-vc-product-name="Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico" data-vc-product-sales="5185" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7KzAabEbnJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico na loja">
+  <a class="product-photo" href="/produtos/luminaria-80w-52cm-42cm-60w-ventilador-de-teto-6-helices-luz-ajustavel-c-58206129432/" aria-label="Ver análise e detalhes de Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8262k-mld2gm8ly4gf84" alt="Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico</h2>
+    <h2><a href="/produtos/luminaria-80w-52cm-42cm-60w-ventilador-de-teto-6-helices-luz-ajustavel-c-58206129432/">Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5185 vendas registradas. Avaliação 4.8/5 na loja T&amp;T Acessorios.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.185 vendas</span></div>
     <p class="product-price">R$ 49,90 a R$ 63,90</p>

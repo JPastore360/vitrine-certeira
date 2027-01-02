@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <li>Para produtos de aplicação, siga o rótulo e as orientações técnicas do fabricante.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/guia-produtos-rurais.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>189 itens com imagem e link de oferta</p></div><div class="products">
 <article class="product-card" data-vc-product-id="20098032388" data-vc-product-category="agro" data-vc-product-name="Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas" data-vc-product-sales="6017" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7pv4qKhPJV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas na loja">
+  <a class="product-photo" href="/produtos/mangueira-magica-expansivel-elastica-flexivel-tamanhos-15m-30m-metros-ja-20098032388/" aria-label="Ver análise e detalhes de Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-msvlad4hbuh2ad" alt="Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Agro &amp; Campo</p>
-    <h2>Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas</h2>
+    <h2><a href="/produtos/mangueira-magica-expansivel-elastica-flexivel-tamanhos-15m-30m-metros-ja-20098032388/">Mangueira Mágica Expansível Elástica Flexível Tamanhos 15m /30m Metros Jardim Retrátil Multiuso Plantas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6017 vendas registradas. Avaliação 4.8/5 na loja Veryshopi.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>6.017 vendas</span></div>
     <p class="product-price">R$ 29,90 a R$ 51,90</p>
@@ -115,13 +128,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22099719497" data-vc-product-category="agro" data-vc-product-name="Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m" data-vc-product-sales="2492" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1qehtDI1NC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m na loja">
+  <a class="product-photo" href="/produtos/mangueira-de-jardim-trancada-reforcada-7-16-verde-com-esguicho-e-conecto-22099719497/" aria-label="Ver análise e detalhes de Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ly-msojjwybammcdf" alt="Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Agro &amp; Campo</p>
-    <h2>Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m</h2>
+    <h2><a href="/produtos/mangueira-de-jardim-trancada-reforcada-7-16-verde-com-esguicho-e-conecto-22099719497/">Mangueira de Jardim Trançada Reforçada 7/16 Verde com Esguicho e Conector 5 a 50m</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2492 vendas registradas. Avaliação 4.8/5 na loja JB Mangueiras.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.492 vendas</span></div>
     <p class="product-price">R$ 18,80 a R$ 106,00</p>
@@ -250,13 +263,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="13239354529" data-vc-product-category="agro" data-vc-product-name="Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime" data-vc-product-sales="870" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/70M1UJH1fD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime na loja">
+  <a class="product-photo" href="/produtos/suporte-mangueira-jardim-plastico-parede-reforcado-parafuso-e-bucha-pret-13239354529/" aria-label="Ver análise e detalhes de Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime">
     <img src="https://cf.shopee.com.br/file/br-11134207-820li-mujpqrbogf0jf7" alt="Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Agro &amp; Campo</p>
-    <h2>Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime</h2>
+    <h2><a href="/produtos/suporte-mangueira-jardim-plastico-parede-reforcado-parafuso-e-bucha-pret-13239354529/">Suporte Mangueira Jardim Plastico Parede Reforçado + Parafuso e Bucha - Preto Overtime</a></h2>
     <p class="product-description">Mais vendido na Shopee: 870 vendas registradas. Avaliação 4.9/5 na loja CORREA CENTER II.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>870 vendas</span></div>
     <p class="product-price">R$ 11,90 a R$ 45,90</p>
@@ -2170,13 +2183,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58218231851" data-vc-product-category="agro" data-vc-product-name="PULVERIZADOR MANUAL DE PLÁSTICO 2L" data-vc-product-sales="250" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4B2cRmI2Nh" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver PULVERIZADOR MANUAL DE PLÁSTICO 2L na loja">
+  <a class="product-photo" href="/produtos/pulverizador-manual-de-plastico-2l-58218231851/" aria-label="Ver análise e detalhes de PULVERIZADOR MANUAL DE PLÁSTICO 2L">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82583-mt6wm96oiayy04" alt="PULVERIZADOR MANUAL DE PLÁSTICO 2L" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Agro &amp; Campo</p>
-    <h2>PULVERIZADOR MANUAL DE PLÁSTICO 2L</h2>
+    <h2><a href="/produtos/pulverizador-manual-de-plastico-2l-58218231851/">PULVERIZADOR MANUAL DE PLÁSTICO 2L</a></h2>
     <p class="product-description">Mais vendido na Shopee: 250 vendas registradas. Avaliação 4.9/5 na loja VirtualShopSP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>250 vendas</span></div>
     <p class="product-price">R$ 31,86</p>

@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <li>Considere que a percepção e a duração da fragrância variam conforme pele, clima e uso.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/perfumes.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>102 itens com imagem e link de oferta</p></div><div class="products">
 <article class="product-card" data-vc-product-id="22094238842" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL" data-vc-product-sales="6240" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/70LxqmyBQT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL na loja">
+  <a class="product-photo" href="/produtos/body-splash-feminino-arabe-ayra-100ml-primacial-perfume-floral-22094238842/" aria-label="Ver análise e detalhes de BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mukoqlfdn280c5" alt="BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL</h2>
+    <h2><a href="/produtos/body-splash-feminino-arabe-ayra-100ml-primacial-perfume-floral-22094238842/">BODY SPLASH FEMININO ARABE AYRA 100ML - PRIMACIAL PERFUME FLORAL</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6240 vendas registradas. Avaliação 4.8/5 na loja Primacial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>6.240 vendas</span></div>
     <p class="product-price">R$ 24,90</p>
@@ -130,13 +143,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="29776165755" data-vc-product-category="perfume" data-vc-product-name="CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml" data-vc-product-sales="2605" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/5LE9nQfKIY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml na loja">
+  <a class="product-photo" href="/produtos/celimax-pore-dark-spot-brightening-cream-35ml-60ml-29776165755/" aria-label="Ver análise e detalhes de CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ba-mvr04p8rtyq2c4" alt="CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml</h2>
+    <h2><a href="/produtos/celimax-pore-dark-spot-brightening-cream-35ml-60ml-29776165755/">CELIMAX Pore+Dark Spot Brightening Cream 35ml, 60ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2605 vendas registradas. Avaliação 5.0/5 na loja GLORY OF SEOUL.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>2.605 vendas</span></div>
     <p class="product-price">R$ 135,85 a R$ 192,73</p>
@@ -280,13 +293,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23898574979" data-vc-product-category="perfume" data-vc-product-name="Sabonete Granado Enxofre 90G" data-vc-product-sales="3690" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7VIbOeJ4jI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sabonete Granado Enxofre 90G na loja">
+  <a class="product-photo" href="/produtos/sabonete-granado-enxofre-90g-23898574979/" aria-label="Ver análise e detalhes de Sabonete Granado Enxofre 90G">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-ms1cw9ameccn0e" alt="Sabonete Granado Enxofre 90G" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>Sabonete Granado Enxofre 90G</h2>
+    <h2><a href="/produtos/sabonete-granado-enxofre-90g-23898574979/">Sabonete Granado Enxofre 90G</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3690 vendas registradas. Avaliação 4.9/5 na loja Perfumaria Sumirê.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.690 vendas</span></div>
     <p class="product-price">R$ 17,90</p>
@@ -325,13 +338,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22798783041" data-vc-product-category="perfume" data-vc-product-name="Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty" data-vc-product-sales="3683" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/70M0iNYAgb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty na loja">
+  <a class="product-photo" href="/produtos/clareador-de-axilas-e-virilhas-creme-clareador-partes-intimas-clear-beau-22798783041/" aria-label="Ver análise e detalhes de Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mt40v57k2mtia8" alt="Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty</h2>
+    <h2><a href="/produtos/clareador-de-axilas-e-virilhas-creme-clareador-partes-intimas-clear-beau-22798783041/">Clareador De Axilas e Virilhas Creme Clareador Partes Intimas - Clear Beauty</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3683 vendas registradas. Avaliação 4.8/5 na loja Vision Express.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.683 vendas</span></div>
     <p class="product-price">R$ 23,99</p>
@@ -355,13 +368,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22894246754" data-vc-product-category="perfume" data-vc-product-name="BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO" data-vc-product-sales="2796" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/115Advoqs6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO na loja">
+  <a class="product-photo" href="/produtos/body-splash-masculino-barbarius-200ml-primacial-perfume-amadeirado-22894246754/" aria-label="Ver análise e detalhes de BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mukmdt0eigw203" alt="BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO</h2>
+    <h2><a href="/produtos/body-splash-masculino-barbarius-200ml-primacial-perfume-amadeirado-22894246754/">BODY SPLASH MASCULINO BARBARIUS 200ML - PRIMACIAL PERFUME AMADEIRADO</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2796 vendas registradas. Avaliação 4.7/5 na loja Primacial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.796 vendas</span></div>
     <p class="product-price">R$ 39,48</p>
@@ -430,13 +443,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22895058213" data-vc-product-category="perfume" data-vc-product-name="Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados" data-vc-product-sales="2679" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/6AmqrG1M7O" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados na loja">
+  <a class="product-photo" href="/produtos/kit-body-splash-feminino-arabe-60ml-shakan-coroa-amber-sereia-rubi-amety-22895058213/" aria-label="Ver análise e detalhes de Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m3-mpnvskafmdc004" alt="Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados</h2>
+    <h2><a href="/produtos/kit-body-splash-feminino-arabe-60ml-shakan-coroa-amber-sereia-rubi-amety-22895058213/">Kit Body Splash Feminino Arabe 60ml Shakan Coroa Amber Sereia Rubi Ametysta Presente Bolsa Ambarados</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2679 vendas registradas. Avaliação 4.6/5 na loja Cosmetic.Plus.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>2.679 vendas</span></div>
     <p class="product-price">R$ 15,89 a R$ 36,79</p>
@@ -460,13 +473,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58211442575" data-vc-product-category="perfume" data-vc-product-name="Deo Colônia Kaiak Miniatura Masculino 25ml" data-vc-product-sales="1528" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/1qeSesgG0W" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Deo Colônia Kaiak Miniatura Masculino 25ml na loja">
+  <a class="product-photo" href="/produtos/deo-colonia-kaiak-miniatura-masculino-25ml-58211442575/" aria-label="Ver análise e detalhes de Deo Colônia Kaiak Miniatura Masculino 25ml">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823pk-mopv3g8qnk7h17" alt="Deo Colônia Kaiak Miniatura Masculino 25ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>Deo Colônia Kaiak Miniatura Masculino 25ml</h2>
+    <h2><a href="/produtos/deo-colonia-kaiak-miniatura-masculino-25ml-58211442575/">Deo Colônia Kaiak Miniatura Masculino 25ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1528 vendas registradas. Avaliação 5.0/5 na loja NATURA.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>1.528 vendas</span></div>
     <p class="product-price">R$ 65,70</p>
@@ -475,13 +488,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="48309779813" data-vc-product-category="perfume" data-vc-product-name="Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante" data-vc-product-sales="1704" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/gS12Yzrd6" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante na loja">
+  <a class="product-photo" href="/produtos/body-splash-spoiler-cheiro-de-riqueza-200ml-feminino-corporal-fragrancia-48309779813/" aria-label="Ver análise e detalhes de Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l6-mts7h1wkj4znbe" alt="Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante</h2>
+    <h2><a href="/produtos/body-splash-spoiler-cheiro-de-riqueza-200ml-feminino-corporal-fragrancia-48309779813/">Body Splash Spoiler Cheiro de Riqueza 200ml Feminino Corporal Fragrância Marcante e Elegante</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1704 vendas registradas. Avaliação 4.9/5 na loja Spoiler.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.704 vendas</span></div>
     <p class="product-price">R$ 69,90</p>
@@ -490,13 +503,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58251807217" data-vc-product-category="perfume" data-vc-product-name="Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite" data-vc-product-sales="1588" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5fqcJJQNY5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite na loja">
+  <a class="product-photo" href="/produtos/body-splash-cheiro-de-perigo-200ml-spoiler-fragrancia-feminina-perfumada-58251807217/" aria-label="Ver análise e detalhes de Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mts5mch6xtz64f" alt="Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite</h2>
+    <h2><a href="/produtos/body-splash-cheiro-de-perigo-200ml-spoiler-fragrancia-feminina-perfumada-58251807217/">Body Splash Cheiro de Perigo 200ml Spoiler Fragrância Feminina Perfumada Marcante para Dia e Noite</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1588 vendas registradas. Avaliação 4.9/5 na loja Spoiler.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.588 vendas</span></div>
     <p class="product-price">R$ 69,89</p>
@@ -520,13 +533,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58268023974" data-vc-product-category="perfume" data-vc-product-name="KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL" data-vc-product-sales="1465" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7fc4aBPTLm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL na loja">
+  <a class="product-photo" href="/produtos/kit-com-3-body-splash-masculino-barbarius-midtown-enigma-200ml-primacial-58268023974/" aria-label="Ver análise e detalhes de KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259n-mt1pbyd2hm2t5d" alt="KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Perfumes</p>
-    <h2>KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL</h2>
+    <h2><a href="/produtos/kit-com-3-body-splash-masculino-barbarius-midtown-enigma-200ml-primacial-58268023974/">KIT COM 3 BODY SPLASH MASCULINO BARBARIUS + MIDTOWN + ENIGMA 200ML - PRIMACIAL</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1465 vendas registradas. Avaliação 4.8/5 na loja HYPER_GLOWPERF.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>1.465 vendas</span></div>
     <p class="product-price">R$ 87,99</p>

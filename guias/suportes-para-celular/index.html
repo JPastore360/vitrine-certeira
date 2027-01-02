@@ -37,10 +37,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -64,25 +66,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'guide',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <section><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:28px 0 14px"><h2 style="margin:0">Produtos selecionados para comparar</h2><span class="note">12 opções com dados comerciais e link de afiliado</span></div>
 <div class="products">
 <article class="product-card" data-vc-product-id="58266329333" data-vc-product-category="tech" data-vc-product-name="Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta" data-vc-product-sales="5351" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/4fytG6bJPP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta na loja">
+  <a class="product-photo" href="/produtos/suporte-para-celular-e-tablet-de-mesa-com-regulagem-ergonomica-para-post-58266329333/" aria-label="Ver análise e detalhes de Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259z-mrzm3htf0ah187" alt="Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta</h2>
+    <h2><a href="/produtos/suporte-para-celular-e-tablet-de-mesa-com-regulagem-ergonomica-para-post-58266329333/">Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5351 vendas registradas. Avaliação 4.8/5 na loja topdescontos1.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.351 vendas</span></div>
     <p class="product-price">R$ 10,99 a R$ 27,99</p>
@@ -115,13 +128,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18698799993" data-vc-product-category="tech" data-vc-product-name="Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports" data-vc-product-sales="2387" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/1CdRwILx9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports na loja">
+  <a class="product-photo" href="/produtos/bolsa-suporte-para-celular-bike-bicicleta-quadro-sports-18698799993/" aria-label="Ver análise e detalhes de Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports">
     <img src="https://cf.shopee.com.br/file/br-11134207-7qukw-ljzrtbjj8co667" alt="Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports</h2>
+    <h2><a href="/produtos/bolsa-suporte-para-celular-bike-bicicleta-quadro-sports-18698799993/">Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2387 vendas registradas. Avaliação 4.7/5 na loja F Sports Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.387 vendas</span></div>
     <p class="product-price">R$ 17,33</p>

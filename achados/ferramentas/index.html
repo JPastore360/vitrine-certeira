@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -175,13 +188,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21799836330" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo" data-vc-product-sales="8073" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2gDL25LTdb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo na loja">
+  <a class="product-photo" href="/produtos/parafusadeira-furadeira-de-impacto-com-2-bateria-recarregavel-sem-fio-48-21799836330/" aria-label="Ver análise e detalhes de Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823oc-moipjw1uysr064" alt="Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo</h2>
+    <h2><a href="/produtos/parafusadeira-furadeira-de-impacto-com-2-bateria-recarregavel-sem-fio-48-21799836330/">Parafusadeira Furadeira de Impacto Com 2 Bateria Recarregável Sem Fio 48v Com Maleta Completo</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8073 vendas registradas. Avaliação 4.9/5 na loja Link&amp;LinkShop_Brasil.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.073 vendas</span></div>
     <p class="product-price">R$ 120,99</p>
@@ -220,13 +233,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19999249755" data-vc-product-category="tools" data-vc-product-name="Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias" data-vc-product-sales="4439" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/AKcTSNRwzA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias na loja">
+  <a class="product-photo" href="/produtos/kit-jogo-de-alicates-p-corte-eletronico-artesanato-bijuterias-19999249755/" aria-label="Ver análise e detalhes de Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd73-lv3eggtotyveb0" alt="Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias</h2>
+    <h2><a href="/produtos/kit-jogo-de-alicates-p-corte-eletronico-artesanato-bijuterias-19999249755/">Kit Jogo de Alicates p/ Corte Eletrônico Artesanato &amp; Bijuterias</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4439 vendas registradas. Avaliação 4.9/5 na loja ADS-store.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.439 vendas</span></div>
     <p class="product-price">R$ 22,05</p>
@@ -250,13 +263,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19498596268" data-vc-product-category="tools" data-vc-product-name="Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção" data-vc-product-sales="2716" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7fc4Zdhfvw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção na loja">
+  <a class="product-photo" href="/produtos/kit-1-2-5-chuveirinho-bico-retratil-giratoria-360-filtro-de-agua-arejado-19498596268/" aria-label="Ver análise e detalhes de Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mwju1z1s0fsyb3" alt="Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção</h2>
+    <h2><a href="/produtos/kit-1-2-5-chuveirinho-bico-retratil-giratoria-360-filtro-de-agua-arejado-19498596268/">Kit 1/2/5 Chuveirinho Bico Retrátil Giratória 360° Filtro De Água Arejador Torneira Promoção</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2716 vendas registradas. Avaliação 4.8/5 na loja FAST MO.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.716 vendas</span></div>
     <p class="product-price">R$ 10,59 a R$ 23,99</p>
@@ -265,13 +278,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="49969743245" data-vc-product-category="tools" data-vc-product-name="Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha" data-vc-product-sales="2744" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/W8XkJ3Nwj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha na loja">
+  <a class="product-photo" href="/produtos/kit-4-de-ferramentas-de-beleza-extrator-de-acne-removedor-de-cravo-espin-49969743245/" aria-label="Ver análise e detalhes de Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-mum8kqu9zu2p2a" alt="Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha</h2>
+    <h2><a href="/produtos/kit-4-de-ferramentas-de-beleza-extrator-de-acne-removedor-de-cravo-espin-49969743245/">Kit 4 de Ferramentas de Beleza Extrator de Acne Removedor de Cravo Espinha</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2744 vendas registradas. Avaliação 4.9/5 na loja TotalMixx.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.744 vendas</span></div>
     <p class="product-price">R$ 10,98 a R$ 35,98</p>
@@ -280,13 +293,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="11622193353" data-vc-product-category="tools" data-vc-product-name="Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira" data-vc-product-sales="2709" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1Lhejq0DFm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira na loja">
+  <a class="product-photo" href="/produtos/kit-completo-papel-de-parede-liquido-ecocollor-diversas-cores-desempenad-11622193353/" aria-label="Ver análise e detalhes de Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m177yl1suudqbd" alt="Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira</h2>
+    <h2><a href="/produtos/kit-completo-papel-de-parede-liquido-ecocollor-diversas-cores-desempenad-11622193353/">Kit Completo Papel de Parede Líquido Ecocollor diversas cores + Desempenadeira</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2709 vendas registradas. Avaliação 4.9/5 na loja Ecocollor.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.709 vendas</span></div>
     <p class="product-price">R$ 62,89 a R$ 67,90</p>
@@ -295,13 +308,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22898987217" data-vc-product-category="tools" data-vc-product-name="Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente" data-vc-product-sales="3370" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/BVdiDbrv4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente na loja">
+  <a class="product-photo" href="/produtos/ferro-de-solda-com-estanho-60w-soldador-40w-30w-110v-220v-resistente-22898987217/" aria-label="Ver análise e detalhes de Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfklij1431tz7b" alt="Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente</h2>
+    <h2><a href="/produtos/ferro-de-solda-com-estanho-60w-soldador-40w-30w-110v-220v-resistente-22898987217/">Ferro De Solda Com Estanho 60W Soldador 40W 30W 110v 220v Resistente</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3370 vendas registradas. Avaliação 4.9/5 na loja LJS.ecommerce.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.370 vendas</span></div>
     <p class="product-price">R$ 20,99 a R$ 26,99</p>
@@ -325,13 +338,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23198100568" data-vc-product-category="tools" data-vc-product-name="Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico" data-vc-product-sales="2817" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/qlO8v27Gl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico na loja">
+  <a class="product-photo" href="/produtos/kit-pintura-parede-13-pecas-rolo-de-la-lixa-pincel-e-lona-plastica-compl-23198100568/" aria-label="Ver análise e detalhes de Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259j-msztw80565u06a" alt="Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico</h2>
+    <h2><a href="/produtos/kit-pintura-parede-13-pecas-rolo-de-la-lixa-pincel-e-lona-plastica-compl-23198100568/">Kit Pintura Parede 13 Peças – Rolo de Lã, Lixa, Pincel e Lona Plástica | Completo e Econômico</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2817 vendas registradas. Avaliação 4.8/5 na loja Fort Construção.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.817 vendas</span></div>
     <p class="product-price">R$ 39,89</p>
@@ -340,13 +353,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21698201803" data-vc-product-category="tools" data-vc-product-name="Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto" data-vc-product-sales="2514" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/6VQ7BUzJdY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto na loja">
+  <a class="product-photo" href="/produtos/kit-reparo-salva-abas-tomadas-caixinha-luz-4x2-expansivel-compacto-21698201803/" aria-label="Ver análise e detalhes de Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mt9tl7map7gi8a" alt="Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto</h2>
+    <h2><a href="/produtos/kit-reparo-salva-abas-tomadas-caixinha-luz-4x2-expansivel-compacto-21698201803/">Kit Reparo Salva Abas Tomadas Caixinha Luz 4x2 Expansível Compacto</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2514 vendas registradas. Avaliação 4.7/5 na loja Nuvora.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.514 vendas</span></div>
     <p class="product-price">R$ 8,78 a R$ 18,29</p>
@@ -370,13 +383,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23495589062" data-vc-product-category="tools" data-vc-product-name="Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex" data-vc-product-sales="2914" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/4LLCfsM0Sz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex na loja">
+  <a class="product-photo" href="/produtos/fio-eletrico-cabo-flexivel-2-5mm-rolo-de-100-metros-certificado-inmetro-23495589062/" aria-label="Ver análise e detalhes de Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhm0n8ly9qf51b" alt="Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex</h2>
+    <h2><a href="/produtos/fio-eletrico-cabo-flexivel-2-5mm-rolo-de-100-metros-certificado-inmetro-23495589062/">Fio Elétrico Cabo Flexível 2,5mm Rolo de 100 metros – Certificado INMETRO | Anti-chamas | Ampex</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2914 vendas registradas. Avaliação 4.8/5 na loja AMPEX.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.914 vendas</span></div>
     <p class="product-price">R$ 58,45</p>
@@ -415,13 +428,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="57863165599" data-vc-product-category="tools" data-vc-product-name="Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios" data-vc-product-sales="3001" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/80EuykTx9D" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios na loja">
+  <a class="product-photo" href="/produtos/parafusadeira-furadeira-48v-ion-litio-sem-fio-2-baterias-maleta-resisten-57863165599/" aria-label="Ver análise e detalhes de Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-mq4gc0bwb1flde" alt="Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios</h2>
+    <h2><a href="/produtos/parafusadeira-furadeira-48v-ion-litio-sem-fio-2-baterias-maleta-resisten-57863165599/">Parafusadeira Furadeira 48V Íon-Lítio Sem Fio, 2 Baterias, Maleta Resistente e Kit Completo de Acessórios</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3001 vendas registradas. Avaliação 4.8/5 na loja jialian2.br.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.001 vendas</span></div>
     <p class="product-price">R$ 99,99</p>
@@ -430,13 +443,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22694069772" data-vc-product-category="tools" data-vc-product-name="Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha" data-vc-product-sales="2284" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/3LSfU2PoUt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha na loja">
+  <a class="product-photo" href="/produtos/amolador-afiador-de-faca-eletrico-tesoura-ferramentas-alicate-amolador-e-22694069772/" aria-label="Ver análise e detalhes de Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdx6-mdl9t8sxuafp32" alt="Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha</h2>
+    <h2><a href="/produtos/amolador-afiador-de-faca-eletrico-tesoura-ferramentas-alicate-amolador-e-22694069772/">Amolador Afiador de Faca Eletrico Tesoura Ferramentas Alicate Amolador Elétrico de Facas Á Pilha</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2284 vendas registradas. Avaliação 4.6/5 na loja Rio Shop Bazar.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>2.284 vendas</span></div>
     <p class="product-price">R$ 29,00</p>
@@ -625,13 +638,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="41857265827" data-vc-product-category="tools" data-vc-product-name="Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em" data-vc-product-sales="2491" data-vc-product-rating="4.5">
-  <a class="product-photo" href="https://s.shopee.com.br/2gDVH7dpsQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em na loja">
+  <a class="product-photo" href="/produtos/haste-de-solda-baixa-temperatura-para-aluminio-cobre-e-ferro-kit-de-repa-41857265827/" aria-label="Ver análise e detalhes de Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em">
     <img src="https://cf.shopee.com.br/file/cn-11134211-820l4-mwl7dm8ll4p0f6" alt="Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em</h2>
+    <h2><a href="/produtos/haste-de-solda-baixa-temperatura-para-aluminio-cobre-e-ferro-kit-de-repa-41857265827/">Haste de Solda Baixa Temperatura para Alumínio, Cobre e Ferro, Kit de Reparo com Agente Fusível, 3 Unidades, Uso em</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2491 vendas registradas. Avaliação 4.5/5 na loja Só Vitória-3.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.5/5</span><span>2.491 vendas</span></div>
     <p class="product-price">R$ 12,49 a R$ 36,99</p>
@@ -670,13 +683,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58270813462" data-vc-product-category="tools" data-vc-product-name="Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS" data-vc-product-sales="1289" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5VXi087DXv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS na loja">
+  <a class="product-photo" href="/produtos/chave-de-impacto-profissional-sem-fio-brushless-3-em-1-parafusadeira-e-f-58270813462/" aria-label="Ver análise e detalhes de Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mw5fsb52ups381" alt="Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS</h2>
+    <h2><a href="/produtos/chave-de-impacto-profissional-sem-fio-brushless-3-em-1-parafusadeira-e-f-58270813462/">Chave de Impacto Profissional Sem Fio Brushless 3 EM 1 Parafusadeira e Furadeira 68V Com 1 ou 2 Baterias 28 ACESSÓRIOS</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1289 vendas registradas. Avaliação 4.9/5 na loja FR Ferramentas Relâmpago.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.289 vendas</span></div>
     <p class="product-price">R$ 228,00 a R$ 279,00</p>
@@ -1780,13 +1793,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58201947056" data-vc-product-category="tools" data-vc-product-name="ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo" data-vc-product-sales="394" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6VQcQ7YxZj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo na loja">
+  <a class="product-photo" href="/produtos/zper-furadeira-parafusadeira-a-bateria-21v-com-duas-bateria-maleta-kit-f-58201947056/" aria-label="Ver análise e detalhes de ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mi9wmb5yczcze0" alt="ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Ferramentas</p>
-    <h2>ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo</h2>
+    <h2><a href="/produtos/zper-furadeira-parafusadeira-a-bateria-21v-com-duas-bateria-maleta-kit-f-58201947056/">ZPER Furadeira Parafusadeira A Bateria 21V Com Duas Bateria Maleta Kit Ferramentas Completo</a></h2>
     <p class="product-description">Mais vendido na Shopee: 394 vendas registradas. Avaliação 4.9/5 na loja zxzxc432.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>394 vendas</span></div>
     <p class="product-price">R$ 169,00</p>

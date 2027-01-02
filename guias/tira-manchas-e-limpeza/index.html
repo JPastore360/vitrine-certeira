@@ -37,10 +37,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -64,25 +66,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'guide',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <section><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:28px 0 14px"><h2 style="margin:0">Produtos selecionados para comparar</h2><span class="note">12 opções com dados comerciais e link de afiliado</span></div>
 <div class="products">
 <article class="product-card" data-vc-product-id="58256439593" data-vc-product-category="casa" data-vc-product-name="Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas" data-vc-product-sales="56020" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4Vefjjw1yQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas na loja">
+  <a class="product-photo" href="/produtos/percarbonato-100-puro-tira-manchas-roupas-brancas-e-coloridas-58256439593/" aria-label="Ver análise e detalhes de Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mqdb9tob0xdu3d" alt="Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas</h2>
+    <h2><a href="/produtos/percarbonato-100-puro-tira-manchas-roupas-brancas-e-coloridas-58256439593/">Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 56020 vendas registradas. Avaliação 4.9/5 na loja Papel fotografico e Papelaria.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>56.020 vendas</span></div>
     <p class="product-price">R$ 16,49 a R$ 52,99</p>
@@ -115,13 +128,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22494391164" data-vc-product-category="casa" data-vc-product-name="Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg" data-vc-product-sales="30028" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/4LLFXQwfJP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg na loja">
+  <a class="product-photo" href="/produtos/percarbonato-de-sodio-100-puro-limpeza-em-geral-tira-manchas-roupas-bran-22494391164/" aria-label="Ver análise e detalhes de Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824j0-medc35ydcm4m9c" alt="Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg</h2>
+    <h2><a href="/produtos/percarbonato-de-sodio-100-puro-limpeza-em-geral-tira-manchas-roupas-bran-22494391164/">Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg</a></h2>
     <p class="product-description">Mais vendido na Shopee: 30028 vendas registradas. Avaliação 4.8/5 na loja Encanto de Beleza.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>30.028 vendas</span></div>
     <p class="product-price">R$ 10,00 a R$ 27,90</p>
@@ -130,13 +143,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20698275228" data-vc-product-category="casa" data-vc-product-name="Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】" data-vc-product-sales="16959" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/2gD1YN30hB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】 na loja">
+  <a class="product-photo" href="/produtos/kit-limpador-pastilha-de-maquina-de-lavar-roupa-comprimido-efervescente-20698275228/" aria-label="Ver análise e detalhes de Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdwt-mcjqjjrew9uu86" alt="Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】</h2>
+    <h2><a href="/produtos/kit-limpador-pastilha-de-maquina-de-lavar-roupa-comprimido-efervescente-20698275228/">Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】</a></h2>
     <p class="product-description">Mais vendido na Shopee: 16959 vendas registradas. Avaliação 4.8/5 na loja DUSKS STORE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>16.959 vendas</span></div>
     <p class="product-price">R$ 8,59 a R$ 31,99</p>
@@ -145,13 +158,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23794938691" data-vc-product-category="casa" data-vc-product-name="Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca" data-vc-product-sales="19369" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1Lhy3EDm0C" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca na loja">
+  <a class="product-photo" href="/produtos/mini-mop-dobravel-de-pva-para-mesa-e-uso-interno-com-esponja-absorvente-23794938691/" aria-label="Ver análise e detalhes de Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820on-mnekgkzm0ow47b" alt="Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca</h2>
+    <h2><a href="/produtos/mini-mop-dobravel-de-pva-para-mesa-e-uso-interno-com-esponja-absorvente-23794938691/">Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca</a></h2>
     <p class="product-description">Mais vendido na Shopee: 19369 vendas registradas. Avaliação 4.8/5 na loja Vencedora .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>19.369 vendas</span></div>
     <p class="product-price">R$ 15,99</p>

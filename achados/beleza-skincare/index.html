@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -115,13 +128,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="55865986117" data-vc-product-category="beauty" data-vc-product-name="JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea" data-vc-product-sales="35717" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/AUwH8PttcT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea na loja">
+  <a class="product-photo" href="/produtos/jbsara-revive-spicule-shot-102-ampoule-serum-1g-1ea-55865986117/" aria-label="Ver análise e detalhes de JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8258w-mrv26l1j53igaa" alt="JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea</h2>
+    <h2><a href="/produtos/jbsara-revive-spicule-shot-102-ampoule-serum-1g-1ea-55865986117/">JBSARA Revive Spicule Shot 102 Ampoule Serum 1g 1ea</a></h2>
     <p class="product-description">Mais vendido na Shopee: 35717 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>35.717 vendas</span></div>
     <p class="product-price">R$ 3,49</p>
@@ -130,13 +143,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58214668571" data-vc-product-category="beauty" data-vc-product-name="Hidrabene Protetor Solar Clareador Facial 70 FPS" data-vc-product-sales="29686" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1gKUMZsTV2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Hidrabene Protetor Solar Clareador Facial 70 FPS na loja">
+  <a class="product-photo" href="/produtos/hidrabene-protetor-solar-clareador-facial-70-fps-58214668571/" aria-label="Ver análise e detalhes de Hidrabene Protetor Solar Clareador Facial 70 FPS">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mvp0dwbg6jgg0a" alt="Hidrabene Protetor Solar Clareador Facial 70 FPS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Hidrabene Protetor Solar Clareador Facial 70 FPS</h2>
+    <h2><a href="/produtos/hidrabene-protetor-solar-clareador-facial-70-fps-58214668571/">Hidrabene Protetor Solar Clareador Facial 70 FPS</a></h2>
     <p class="product-description">Mais vendido na Shopee: 29686 vendas registradas. Avaliação 4.9/5 na loja Hidrabene .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>29.686 vendas</span></div>
     <p class="product-price">R$ 32,90 a R$ 139,90</p>
@@ -145,13 +158,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23994387054" data-vc-product-category="beauty" data-vc-product-name="Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa" data-vc-product-sales="10461" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2VtbM6pIoH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa na loja">
+  <a class="product-photo" href="/produtos/kit-dupla-renovadores-faciais-kokeshi-pele-porcelana-olhos-gueixa-23994387054/" aria-label="Ver análise e detalhes de Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mv7qrwedl8n5f6" alt="Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa</h2>
+    <h2><a href="/produtos/kit-dupla-renovadores-faciais-kokeshi-pele-porcelana-olhos-gueixa-23994387054/">Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 10461 vendas registradas. Avaliação 4.9/5 na loja KOKESHI OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>10.461 vendas</span></div>
     <p class="product-price">R$ 31,90</p>
@@ -160,13 +173,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21678240017" data-vc-product-category="beauty" data-vc-product-name="Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g" data-vc-product-sales="9115" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/20xKlBrCpC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g na loja">
+  <a class="product-photo" href="/produtos/creme-gel-regenerador-facial-gota-de-colageno-kokeshi-45g-21678240017/" aria-label="Ver análise e detalhes de Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mrvgs50iy8zr1f" alt="Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g</h2>
+    <h2><a href="/produtos/creme-gel-regenerador-facial-gota-de-colageno-kokeshi-45g-21678240017/">Creme Gel Regenerador Facial Gota de Colágeno Kokeshi 45g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 9115 vendas registradas. Avaliação 4.9/5 na loja KOKESHI OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>9.115 vendas</span></div>
     <p class="product-price">R$ 31,90</p>
@@ -175,13 +188,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="43852360893" data-vc-product-category="beauty" data-vc-product-name="Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g" data-vc-product-sales="8756" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8KrOIpT5yT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g na loja">
+  <a class="product-photo" href="/produtos/creme-hidratante-facial-5-manteiga-de-karite-5-glicerina-2-niacinamida-c-43852360893/" aria-label="Ver análise e detalhes de Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-maa1iap089dl6d" alt="Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g</h2>
+    <h2><a href="/produtos/creme-hidratante-facial-5-manteiga-de-karite-5-glicerina-2-niacinamida-c-43852360893/">Creme Hidratante Facial 5% Manteiga de Karité + 5% Glicerina + 2% Niacinamida CH-01Principia - 50g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8756 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.756 vendas</span></div>
     <p class="product-price">R$ 39,00</p>
@@ -190,13 +203,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58262387632" data-vc-product-category="beauty" data-vc-product-name="Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi" data-vc-product-sales="11298" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1CTrvOlmq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi na loja">
+  <a class="product-photo" href="/produtos/kit-renovadores-gota-de-colageno-e-rosa-mosqueta-kokeshi-58262387632/" aria-label="Ver análise e detalhes de Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mume7ufalreo72" alt="Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi</h2>
+    <h2><a href="/produtos/kit-renovadores-gota-de-colageno-e-rosa-mosqueta-kokeshi-58262387632/">Kit Renovadores Gota de Colágeno e Rosa Mosqueta Kokeshi</a></h2>
     <p class="product-description">Mais vendido na Shopee: 11298 vendas registradas. Avaliação 4.9/5 na loja KOKESHI OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>11.298 vendas</span></div>
     <p class="product-price">R$ 74,90</p>
@@ -205,13 +218,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22999553517" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g" data-vc-product-sales="8955" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8VAoV8SSdU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-l-oreal-paris-solar-expertise-efeito-make-up-fps-7-22999553517/" aria-label="Ver análise e detalhes de Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l6-mpjgwmltkzy87b" alt="Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-l-oreal-paris-solar-expertise-efeito-make-up-fps-7-22999553517/">Protetor Solar Facial L&#x27;Oréal Paris Solar Expertise Efeito Make-Up FPS 70 - 30g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8955 vendas registradas. Avaliação 4.9/5 na loja L&#x27;Oréal Paris - Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.955 vendas</span></div>
     <p class="product-price">R$ 44,90 a R$ 60,99</p>
@@ -220,13 +233,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58270243088" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g" data-vc-product-sales="16657" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1qduYsrqA5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-hidrabene-fps-70-toque-seco-50g-58270243088/" aria-label="Ver análise e detalhes de Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lb-mvp0dwbgkl4we0" alt="Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-hidrabene-fps-70-toque-seco-50g-58270243088/">Protetor Solar Facial Hidrabene FPS 70 Toque Seco - 50g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 16657 vendas registradas. Avaliação 4.9/5 na loja Hidrabene .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>16.657 vendas</span></div>
     <p class="product-price">R$ 29,90</p>
@@ -235,13 +248,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22494941454" data-vc-product-category="beauty" data-vc-product-name="Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno" data-vc-product-sales="10469" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2LaB9npw9E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno na loja">
+  <a class="product-photo" href="/produtos/kit-facial-kokeshi-completo-3-passos-hidratacao-e-colageno-22494941454/" aria-label="Ver análise e detalhes de Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mqbygibr40sg7a" alt="Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno</h2>
+    <h2><a href="/produtos/kit-facial-kokeshi-completo-3-passos-hidratacao-e-colageno-22494941454/">Kit Facial Kokeshi Completo 3 Passos Hidratação e Colágeno</a></h2>
     <p class="product-description">Mais vendido na Shopee: 10469 vendas registradas. Avaliação 4.9/5 na loja KOKESHI OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>10.469 vendas</span></div>
     <p class="product-price">R$ 59,90</p>
@@ -250,13 +263,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="25046330542" data-vc-product-category="beauty" data-vc-product-name="Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml" data-vc-product-sales="5269" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/5fqd7vdFOD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml na loja">
+  <a class="product-photo" href="/produtos/celimax-brightening-pore-dark-spot-cream-35ml-7ml-25046330542/" aria-label="Ver análise e detalhes de Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a4-mr9pzqvf632f09" alt="Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml</h2>
+    <h2><a href="/produtos/celimax-brightening-pore-dark-spot-cream-35ml-7ml-25046330542/">Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5269 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>5.269 vendas</span></div>
     <p class="product-price">R$ 134,99</p>
@@ -265,13 +278,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18866975811" data-vc-product-category="beauty" data-vc-product-name="beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]" data-vc-product-sales="5669" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/9fMltHO1Gr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original] na loja">
+  <a class="product-photo" href="/produtos/beauty-of-joseon-revive-eye-serum-ginseng-retinal-10ml-mini-30ml-origina-18866975811/" aria-label="Ver análise e detalhes de beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259u-mrqkxrp0z85if5" alt="beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]</h2>
+    <h2><a href="/produtos/beauty-of-joseon-revive-eye-serum-ginseng-retinal-10ml-mini-30ml-origina-18866975811/">beauty of joseon revive eye serum ginseng + retinal 10ml [mini] / 30ml [original]</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5669 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>5.669 vendas</span></div>
     <p class="product-price">R$ 38,99 a R$ 78,99</p>
@@ -280,13 +293,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58209769278" data-vc-product-category="beauty" data-vc-product-name="Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa" data-vc-product-sales="7466" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1gKoRvfHYl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa na loja">
+  <a class="product-photo" href="/produtos/kit-glow-kokeshi-colageno-anti-olheiras-hidratacao-completa-58209769278/" aria-label="Ver análise e detalhes de Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mqby2sqnc54w5c" alt="Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa</h2>
+    <h2><a href="/produtos/kit-glow-kokeshi-colageno-anti-olheiras-hidratacao-completa-58209769278/">Kit Glow Kokeshi Colágeno Anti Olheiras Hidratação Completa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7466 vendas registradas. Avaliação 4.9/5 na loja KOKESHI OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>7.466 vendas</span></div>
     <p class="product-price">R$ 124,90</p>
@@ -310,13 +323,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22995057755" data-vc-product-category="beauty" data-vc-product-name="Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g" data-vc-product-sales="3967" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4LLFXTiK6L" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g na loja">
+  <a class="product-photo" href="/produtos/gel-creme-hidratante-facial-antimanchas-toque-seco-vitamina-c-controla-a-22995057755/" aria-label="Ver análise e detalhes de Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mpmmalx2jda990" alt="Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g</h2>
+    <h2><a href="/produtos/gel-creme-hidratante-facial-antimanchas-toque-seco-vitamina-c-controla-a-22995057755/">Gel Creme Hidratante Facial Antimanchas Toque Seco Vitamina C, Controla a Oleosidade e Uniformiza a Pele, Garnier, 85g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3967 vendas registradas. Avaliação 4.9/5 na loja Garnier - Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.967 vendas</span></div>
     <p class="product-price">R$ 27,90</p>
@@ -325,13 +338,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58262787945" data-vc-product-category="beauty" data-vc-product-name="Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g" data-vc-product-sales="4075" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8VAxWI2FCD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g na loja">
+  <a class="product-photo" href="/produtos/hidratante-facial-antiacne-toque-seco-com-acido-salicilico-reduz-imperfe-58262787945/" aria-label="Ver análise e detalhes de Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mrvvfk1zwtfqc8" alt="Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g</h2>
+    <h2><a href="/produtos/hidratante-facial-antiacne-toque-seco-com-acido-salicilico-reduz-imperfe-58262787945/">Hidratante Facial Antiacne Toque Seco com Ácido Salicílico, Reduz Imperfeições e Controla a Oleosidade, Garnier, 85g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4075 vendas registradas. Avaliação 4.9/5 na loja Garnier - Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.075 vendas</span></div>
     <p class="product-price">R$ 34,90</p>
@@ -340,13 +353,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="44074380649" data-vc-product-category="beauty" data-vc-product-name="Principia Gel de Limpeza Suave - GL-02 c/ 200g" data-vc-product-sales="6965" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7pv7hrjLDm" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Gel de Limpeza Suave - GL-02 c/ 200g na loja">
+  <a class="product-photo" href="/produtos/principia-gel-de-limpeza-suave-gl-02-c-200g-44074380649/" aria-label="Ver análise e detalhes de Principia Gel de Limpeza Suave - GL-02 c/ 200g">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfvjjhfmqcjp5b" alt="Principia Gel de Limpeza Suave - GL-02 c/ 200g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Gel de Limpeza Suave - GL-02 c/ 200g</h2>
+    <h2><a href="/produtos/principia-gel-de-limpeza-suave-gl-02-c-200g-44074380649/">Principia Gel de Limpeza Suave - GL-02 c/ 200g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6965 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>6.965 vendas</span></div>
     <p class="product-price">R$ 38,70</p>
@@ -355,13 +368,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="49512792618" data-vc-product-category="beauty" data-vc-product-name="[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL" data-vc-product-sales="3432" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/5VXCvcdsjC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL na loja">
+  <a class="product-photo" href="/produtos/new-celimax-retinal-shot-tightening-dual-cream-50ml-49512792618/" aria-label="Ver análise e detalhes de [NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259f-mrid3qhecl502d" alt="[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL</h2>
+    <h2><a href="/produtos/new-celimax-retinal-shot-tightening-dual-cream-50ml-49512792618/">[NEW] Celimax Retinal Shot Tightening Dual Cream, 50mL</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3432 vendas registradas. Avaliação 5.0/5 na loja GLORY OF SEOUL.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>3.432 vendas</span></div>
     <p class="product-price">R$ 193,05</p>
@@ -370,13 +383,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="54359629558" data-vc-product-category="beauty" data-vc-product-name="Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi" data-vc-product-sales="5054" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7Kyr6zWu0l" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi na loja">
+  <a class="product-photo" href="/produtos/serum-roll-on-area-dos-olhos-adeus-olheiras-10ml-kokeshi-54359629558/" aria-label="Ver análise e detalhes de Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m6-mrk8zl0quccnf3" alt="Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi</h2>
+    <h2><a href="/produtos/serum-roll-on-area-dos-olhos-adeus-olheiras-10ml-kokeshi-54359629558/">Sérum Roll-On Área dos Olhos Adeus Olheiras 10ml Kokeshi</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5054 vendas registradas. Avaliação 4.9/5 na loja KOKESHI OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.054 vendas</span></div>
     <p class="product-price">R$ 24,90</p>
@@ -385,13 +398,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22898980977" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60" data-vc-product-sales="5336" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/9zzcHtMkb1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60 na loja">
+  <a class="product-photo" href="/produtos/principia-kit-duo-c-2-protetores-solares-faciais-ps-01-fps-60-22898980977/" aria-label="Ver análise e detalhes de Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mm1wtgtq87408a" alt="Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60</h2>
+    <h2><a href="/produtos/principia-kit-duo-c-2-protetores-solares-faciais-ps-01-fps-60-22898980977/">Principia Kit Duo c/ 2 Protetores Solares Faciais - PS-01 FPS 60</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5336 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.336 vendas</span></div>
     <p class="product-price">R$ 80,99</p>
@@ -400,13 +413,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="42363772189" data-vc-product-category="beauty" data-vc-product-name="Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo" data-vc-product-sales="4419" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/6AmtiqbLNO" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo na loja">
+  <a class="product-photo" href="/produtos/numudin-no-9-nad-bio-lifting-creme-para-olhos-10ml-20ml-conjunto-duplo-42363772189/" aria-label="Ver análise e detalhes de Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825ab-mr9l65fd66mkf6" alt="Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo</h2>
+    <h2><a href="/produtos/numudin-no-9-nad-bio-lifting-creme-para-olhos-10ml-20ml-conjunto-duplo-42363772189/">Numudin No . 9 NAD Bio Lifting Creme Para Olhos 10ml/20ml/Conjunto Duplo</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4419 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>4.419 vendas</span></div>
     <p class="product-price">R$ 107,89 a R$ 191,00</p>
@@ -415,13 +428,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23292858291" data-vc-product-category="beauty" data-vc-product-name="Principia Gel de Limpeza GL-02 350g" data-vc-product-sales="4269" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7AfQugXXLc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Gel de Limpeza GL-02 350g na loja">
+  <a class="product-photo" href="/produtos/principia-gel-de-limpeza-gl-02-350g-23292858291/" aria-label="Ver análise e detalhes de Principia Gel de Limpeza GL-02 350g">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-miaixmipe8ld15" alt="Principia Gel de Limpeza GL-02 350g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Gel de Limpeza GL-02 350g</h2>
+    <h2><a href="/produtos/principia-gel-de-limpeza-gl-02-350g-23292858291/">Principia Gel de Limpeza GL-02 350g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4269 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.269 vendas</span></div>
     <p class="product-price">R$ 49,00</p>
@@ -430,13 +443,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23893966960" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70" data-vc-product-sales="4879" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/9KjvUfPHwp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70 na loja">
+  <a class="product-photo" href="/produtos/principia-kit-essencial-gl-03-ch-vc-ps-01-fps-60-ou-ps-05-fps-70-23893966960/" aria-label="Ver análise e detalhes de Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-mseerrdpq0w615" alt="Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70</h2>
+    <h2><a href="/produtos/principia-kit-essencial-gl-03-ch-vc-ps-01-fps-60-ou-ps-05-fps-70-23893966960/">Principia Kit Essencial GL-03 + CH + VC + PS-01 FPS 60 ou PS-05 FPS 70</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4879 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.879 vendas</span></div>
     <p class="product-price">R$ 163,08</p>
@@ -445,13 +458,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22691297138" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml" data-vc-product-sales="3904" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/2qWRkio28w" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml na loja">
+  <a class="product-photo" href="/produtos/official-skin1004-madagascar-centella-ampoule-30ml-55ml-100ml-120ml-22691297138/" aria-label="Ver análise e detalhes de [OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823qv-mp97g79bqk8w0d" alt="[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml</h2>
+    <h2><a href="/produtos/official-skin1004-madagascar-centella-ampoule-30ml-55ml-100ml-120ml-22691297138/">[OFFICIAL] SKIN1004 madagascar centella ampoule 30ml,55ml,100ml,120ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3904 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>3.904 vendas</span></div>
     <p class="product-price">R$ 47,98 a R$ 169,98</p>
@@ -460,13 +473,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="40673390454" data-vc-product-category="beauty" data-vc-product-name="Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto" data-vc-product-sales="5312" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/AAJ2UCM7G2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto na loja">
+  <a class="product-photo" href="/produtos/dolomita-clareadora-200g-pote-mais-oleo-de-rosa-mosqueta-30ml-axila-viri-40673390454/" aria-label="Ver análise e detalhes de Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mqlbeqvetslf88" alt="Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto</h2>
+    <h2><a href="/produtos/dolomita-clareadora-200g-pote-mais-oleo-de-rosa-mosqueta-30ml-axila-viri-40673390454/">Dolomita Clareadora 200g Pote mais Óleo de Rosa Mosqueta 30ml Axila, Virilha e Rosto</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5312 vendas registradas. Avaliação 4.9/5 na loja DaEssência Naturais.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.312 vendas</span></div>
     <p class="product-price">R$ 20,89</p>
@@ -475,13 +488,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22097296846" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial PS-01 FPS 60 Principia" data-vc-product-sales="3507" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/60TVrhacLv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial PS-01 FPS 60 Principia na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-ps-01-fps-60-principia-22097296846/" aria-label="Ver análise e detalhes de Protetor Solar Facial PS-01 FPS 60 Principia">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mibo3qlzh3peb9" alt="Protetor Solar Facial PS-01 FPS 60 Principia" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial PS-01 FPS 60 Principia</h2>
+    <h2><a href="/produtos/protetor-solar-facial-ps-01-fps-60-principia-22097296846/">Protetor Solar Facial PS-01 FPS 60 Principia</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3507 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.507 vendas</span></div>
     <p class="product-price">R$ 49,00</p>
@@ -490,13 +503,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58208444702" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom" data-vc-product-sales="4223" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6L6Jv9ai2P" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom na loja">
+  <a class="product-photo" href="/produtos/principia-kit-protetor-solar-ps-01-fps-60-ps-05-fps-70-escolha-seu-tom-58208444702/" aria-label="Ver análise e detalhes de Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-mmt07g0rint06e" alt="Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom</h2>
+    <h2><a href="/produtos/principia-kit-protetor-solar-ps-01-fps-60-ps-05-fps-70-escolha-seu-tom-58208444702/">Principia Kit Protetor Solar PS-01 FPS 60 + PS-05 FPS 70- escolha seu tom</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4223 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.223 vendas</span></div>
     <p class="product-price">R$ 75,59</p>
@@ -505,13 +518,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="47050299220" data-vc-product-category="beauty" data-vc-product-name="CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options" data-vc-product-sales="2363" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/3LSiLdm887" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options na loja">
+  <a class="product-photo" href="/produtos/celimax-pore-dark-spot-brightening-serum-mask-2-options-47050299220/" aria-label="Ver análise e detalhes de CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options">
     <img src="https://cf.shopee.com.br/file/sg-11134207-825a6-mgdfmxypi619b0" alt="CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options</h2>
+    <h2><a href="/produtos/celimax-pore-dark-spot-brightening-serum-mask-2-options-47050299220/">CELIMAX Pore+Dark Spot Brightening Serum Mask 2 Options</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2363 vendas registradas. Avaliação 5.0/5 na loja GLORY OF SEOUL.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>2.363 vendas</span></div>
     <p class="product-price">R$ 39,65 a R$ 198,25</p>
@@ -625,13 +638,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23394690451" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60" data-vc-product-sales="4375" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6L6rRpgXra" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60 na loja">
+  <a class="product-photo" href="/produtos/principia-kit-completo-peles-sensiveis-c-gel-de-limpeza-gl-02-creme-hidr-23394690451/" aria-label="Ver análise e detalhes de Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mh9d339f89af1c" alt="Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60</h2>
+    <h2><a href="/produtos/principia-kit-completo-peles-sensiveis-c-gel-de-limpeza-gl-02-creme-hidr-23394690451/">Principia Kit Completo Peles Sensíveis c/ Gel de Limpeza GL-02 + Creme Hidratante CH-01 + Protetor Solar PS-01 FPS 60</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4375 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.375 vendas</span></div>
     <p class="product-price">R$ 105,68</p>
@@ -655,13 +668,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19598142136" data-vc-product-category="beauty" data-vc-product-name="Ollie Protetor Solar em Bastão Com Cor FPS 95" data-vc-product-sales="3387" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/6AnRFWhBCX" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ollie Protetor Solar em Bastão Com Cor FPS 95 na loja">
+  <a class="product-photo" href="/produtos/ollie-protetor-solar-em-bastao-com-cor-fps-95-19598142136/" aria-label="Ver análise e detalhes de Ollie Protetor Solar em Bastão Com Cor FPS 95">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rfg0-m9517ntc6nc2e8" alt="Ollie Protetor Solar em Bastão Com Cor FPS 95" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Ollie Protetor Solar em Bastão Com Cor FPS 95</h2>
+    <h2><a href="/produtos/ollie-protetor-solar-em-bastao-com-cor-fps-95-19598142136/">Ollie Protetor Solar em Bastão Com Cor FPS 95</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3387 vendas registradas. Avaliação 5.0/5 na loja meuollie.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>3.387 vendas</span></div>
     <p class="product-price">R$ 139,00</p>
@@ -670,13 +683,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23399276688" data-vc-product-category="beauty" data-vc-product-name="Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional" data-vc-product-sales="9547" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/70M1UFedkK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional na loja">
+  <a class="product-photo" href="/produtos/kit-100-esponjas-aplicador-metalico-de-unha-cubo-coloridas-e-brancas-com-23399276688/" aria-label="Ver análise e detalhes de Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mjhdq12qdslf4d" alt="Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional</h2>
+    <h2><a href="/produtos/kit-100-esponjas-aplicador-metalico-de-unha-cubo-coloridas-e-brancas-com-23399276688/">Kit 100 Esponjas + Aplicador metálico De Unha Cubo Coloridas E Brancas Com Ferramenta Profissional</a></h2>
     <p class="product-description">Mais vendido na Shopee: 9547 vendas registradas. Avaliação 5.0/5 na loja BX BAZAR.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>9.547 vendas</span></div>
     <p class="product-price">R$ 11,40 a R$ 11,90</p>
@@ -685,13 +698,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18297619389" data-vc-product-category="beauty" data-vc-product-name="Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil" data-vc-product-sales="11896" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1gKRUyW9sD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil na loja">
+  <a class="product-photo" href="/produtos/lixador-de-pe-eletrico-esfoliador-tira-calos-pedicure-portatil-18297619389/" aria-label="Ver análise e detalhes de Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lr68nerol2joe0" alt="Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil</h2>
+    <h2><a href="/produtos/lixador-de-pe-eletrico-esfoliador-tira-calos-pedicure-portatil-18297619389/">Lixador de Pé Elétrico - Esfoliador Tira Calos Pedicure Portátil</a></h2>
     <p class="product-description">Mais vendido na Shopee: 11896 vendas registradas. Avaliação 4.8/5 na loja Lily Space.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>11.896 vendas</span></div>
     <p class="product-price">R$ 15,99 a R$ 17,99</p>
@@ -745,13 +758,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="40229158245" data-vc-product-category="beauty" data-vc-product-name="[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções" data-vc-product-sales="2128" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/7VIopzg6ES" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções na loja">
+  <a class="product-photo" href="/produtos/mini-colecao-avancada-em-miniatura-dr-reju-all-3-opcoes-40229158245/" aria-label="Ver análise e detalhes de [MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8260f-mln2r38cofeqc4" alt="[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções</h2>
+    <h2><a href="/produtos/mini-colecao-avancada-em-miniatura-dr-reju-all-3-opcoes-40229158245/">[MINI] Coleção Avançada Em Miniatura Dr.Reju-All 3 Opções</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2128 vendas registradas. Avaliação 5.0/5 na loja GLORY OF SEOUL.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>2.128 vendas</span></div>
     <p class="product-price">R$ 59,82</p>
@@ -760,13 +773,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="29564832567" data-vc-product-category="beauty" data-vc-product-name="Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml" data-vc-product-sales="2001" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/7pvfEbepYY" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml na loja">
+  <a class="product-photo" href="/produtos/medicube-pdrn-pink-peptide-serum-30ml-ultra-light-30ml-mini-10ml-refill-29564832567/" aria-label="Ver análise e detalhes de Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259g-mrfasnpryjus9a" alt="Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml</h2>
+    <h2><a href="/produtos/medicube-pdrn-pink-peptide-serum-30ml-ultra-light-30ml-mini-10ml-refill-29564832567/">Medicube PDRN Pink Peptide Serum 30ml / Ultra Light 30ml / Mini 10ml / Refill 50ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2001 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>2.001 vendas</span></div>
     <p class="product-price">R$ 109,19 a R$ 124,97</p>
@@ -775,13 +788,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="56751860116" data-vc-product-category="beauty" data-vc-product-name="Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool" data-vc-product-sales="9000" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/6VPk7Sa4hQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool na loja">
+  <a class="product-photo" href="/produtos/cuticle-pusher-nail-oil-pen-portable-ceramic-dead-skin-remover-tool-56751860116/" aria-label="Ver análise e detalhes de Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool">
     <img src="https://cf.shopee.com.br/file/sg-11134201-821ga-mhbcnolwii2y9f" alt="Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool</h2>
+    <h2><a href="/produtos/cuticle-pusher-nail-oil-pen-portable-ceramic-dead-skin-remover-tool-56751860116/">Cuticle Pusher Nail Oil Pen Portable Ceramic Dead Skin Remover Tool</a></h2>
     <p class="product-description">Mais vendido na Shopee: 9000 vendas registradas. Avaliação 4.6/5 na loja Tianna.br.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>9.000 vendas</span></div>
     <p class="product-price">R$ 11,90 a R$ 29,00</p>
@@ -790,13 +803,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="13432704835" data-vc-product-category="beauty" data-vc-product-name="NIVEA Creme Hidratante Lata 145g" data-vc-product-sales="6234" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/9V3LgyOebq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver NIVEA Creme Hidratante Lata 145g na loja">
+  <a class="product-photo" href="/produtos/nivea-creme-hidratante-lata-145g-13432704835/" aria-label="Ver análise e detalhes de NIVEA Creme Hidratante Lata 145g">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meeb6o4j241s19" alt="NIVEA Creme Hidratante Lata 145g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>NIVEA Creme Hidratante Lata 145g</h2>
+    <h2><a href="/produtos/nivea-creme-hidratante-lata-145g-13432704835/">NIVEA Creme Hidratante Lata 145g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6234 vendas registradas. Avaliação 5.0/5 na loja NIVEA OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>6.234 vendas</span></div>
     <p class="product-price">R$ 29,90</p>
@@ -820,13 +833,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="26915439031" data-vc-product-category="beauty" data-vc-product-name="[NEW] JBSARA Skin Softening Serum 30ml" data-vc-product-sales="1087" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/7pvqNl0FN7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [NEW] JBSARA Skin Softening Serum 30ml na loja">
+  <a class="product-photo" href="/produtos/new-jbsara-skin-softening-serum-30ml-26915439031/" aria-label="Ver análise e detalhes de [NEW] JBSARA Skin Softening Serum 30ml">
     <img src="https://cf.shopee.com.br/file/sg-11134207-8259s-mv6t3x71qu4i5a" alt="[NEW] JBSARA Skin Softening Serum 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>[NEW] JBSARA Skin Softening Serum 30ml</h2>
+    <h2><a href="/produtos/new-jbsara-skin-softening-serum-30ml-26915439031/">[NEW] JBSARA Skin Softening Serum 30ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1087 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>1.087 vendas</span></div>
     <p class="product-price">R$ 64,99</p>
@@ -880,13 +893,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58264038982" data-vc-product-category="beauty" data-vc-product-name="Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow" data-vc-product-sales="5649" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/AUvssoKqa4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow na loja">
+  <a class="product-photo" href="/produtos/escova-facial-drenagem-linfatica-massageador-anti-inchaco-lifting-skinca-58264038982/" aria-label="Ver análise e detalhes de Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8257z-mqhxl7ssw0svcb" alt="Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow</h2>
+    <h2><a href="/produtos/escova-facial-drenagem-linfatica-massageador-anti-inchaco-lifting-skinca-58264038982/">Escova Facial Drenagem Linfática Massageador Anti Inchaço Lifting Skincare Rosto Pele Gua Sha Glow</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5649 vendas registradas. Avaliação 4.9/5 na loja M&amp;D Brasil Atacadista.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.649 vendas</span></div>
     <p class="product-price">R$ 10,00 a R$ 18,88</p>
@@ -895,13 +908,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="8786125317" data-vc-product-category="beauty" data-vc-product-name="NIVEA Creme Hidratante Lata 29g" data-vc-product-sales="6044" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1BOpsgSZ8h" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver NIVEA Creme Hidratante Lata 29g na loja">
+  <a class="product-photo" href="/produtos/nivea-creme-hidratante-lata-29g-8786125317/" aria-label="Ver análise e detalhes de NIVEA Creme Hidratante Lata 29g">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mea2rye0piwz82" alt="NIVEA Creme Hidratante Lata 29g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>NIVEA Creme Hidratante Lata 29g</h2>
+    <h2><a href="/produtos/nivea-creme-hidratante-lata-29g-8786125317/">NIVEA Creme Hidratante Lata 29g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6044 vendas registradas. Avaliação 4.9/5 na loja NIVEA OFICIAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>6.044 vendas</span></div>
     <p class="product-price">R$ 17,49</p>
@@ -1075,13 +1088,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58268233715" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g" data-vc-product-sales="3435" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/70MNmUYyuy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-anasol-clareador-fps-90-anti-manchas-oil-free-60g-58268233715/" aria-label="Ver análise e detalhes de Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lz-mt6s5eywqn7p9b" alt="Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-anasol-clareador-fps-90-anti-manchas-oil-free-60g-58268233715/">Protetor Solar Facial Anasol Clareador FPS 90 Anti-Manchas Oil Free 60g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3435 vendas registradas. Avaliação 4.9/5 na loja Anasol Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.435 vendas</span></div>
     <p class="product-price">R$ 49,90 a R$ 129,70</p>
@@ -1165,13 +1178,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58203832002" data-vc-product-category="beauty" data-vc-product-name="Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde" data-vc-product-sales="1619" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5Auu3hoyyJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde na loja">
+  <a class="product-photo" href="/produtos/cicatribem-clareamento-total-serum-clareador-clareador-dermico-60g-firma-58203832002/" aria-label="Ver análise e detalhes de Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mt9ls90xgete65" alt="Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde</h2>
+    <h2><a href="/produtos/cicatribem-clareamento-total-serum-clareador-clareador-dermico-60g-firma-58203832002/">Cicatribem Clareamento Total Sérum Clareador &amp; Clareador Dérmico 60g + Firmador Íntimo de Brinde</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1619 vendas registradas. Avaliação 4.9/5 na loja Cicatribem oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.619 vendas</span></div>
     <p class="product-price">R$ 273,42</p>
@@ -1180,13 +1193,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58200183117" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3" data-vc-product-sales="1704" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4B2Mrrsn09" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3 na loja">
+  <a class="product-photo" href="/produtos/principia-kit-antissinais-dia-e-noite-c-vitamina-vc-10-serum-retinol-rn-58200183117/" aria-label="Ver análise e detalhes de Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mmsy97ndvhmp77" alt="Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3</h2>
+    <h2><a href="/produtos/principia-kit-antissinais-dia-e-noite-c-vitamina-vc-10-serum-retinol-rn-58200183117/">Principia Kit Antissinais Dia e Noite c/ Vitamina VC-10 + Sérum Retinol Rn-0,3</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1704 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.704 vendas</span></div>
     <p class="product-price">R$ 121,59</p>
@@ -1195,13 +1208,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="49463815651" data-vc-product-category="beauty" data-vc-product-name="Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo" data-vc-product-sales="2479" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/BW3dvyzn5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo na loja">
+  <a class="product-photo" href="/produtos/kit-36-100-adesivo-seca-espinha-antiacne-transparente-invisivel-dia-noit-49463815651/" aria-label="Ver análise e detalhes de Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mqi5cfbuigw3a1" alt="Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo</h2>
+    <h2><a href="/produtos/kit-36-100-adesivo-seca-espinha-antiacne-transparente-invisivel-dia-noit-49463815651/">Kit 36/100 Adesivo Seca Espinha, Anti‑acne, Transparente Invisível Dia/Noite Secativo</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2479 vendas registradas. Avaliação 4.7/5 na loja PUFF IMPORTS .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.479 vendas</span></div>
     <p class="product-price">R$ 6,99 a R$ 16,49</p>
@@ -1225,13 +1238,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58218169635" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g" data-vc-product-sales="1858" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4LLn49o9vH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-anasol-fps-70-clareador-anti-manchas-toque-seco-60-58218169635/" aria-label="Ver análise e detalhes de Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m2-mt5m3hxuij9g5b" alt="Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-anasol-fps-70-clareador-anti-manchas-toque-seco-60-58218169635/">Protetor Solar Facial Anasol FPS 70 Clareador Anti-Manchas Toque Seco 60g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1858 vendas registradas. Avaliação 4.9/5 na loja Anasol Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.858 vendas</span></div>
     <p class="product-price">R$ 44,90 a R$ 119,70</p>
@@ -1240,13 +1253,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58256247007" data-vc-product-category="beauty" data-vc-product-name="EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml" data-vc-product-sales="1645" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/4fydSlmtFN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml na loja">
+  <a class="product-photo" href="/produtos/eucerin-protetor-solar-facial-oil-control-fps-60-50ml-58256247007/" aria-label="Ver análise e detalhes de EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m9-munlp5xh534020" alt="EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml</h2>
+    <h2><a href="/produtos/eucerin-protetor-solar-facial-oil-control-fps-60-50ml-58256247007/">EUCERIN Protetor Solar Facial Oil Control FPS 60 50ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1645 vendas registradas. Avaliação 5.0/5 na loja Eucerin Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>1.645 vendas</span></div>
     <p class="product-price">R$ 114,90</p>
@@ -1255,13 +1268,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58215825145" data-vc-product-category="beauty" data-vc-product-name="Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml" data-vc-product-sales="1835" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7KzOdggjZR" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml na loja">
+  <a class="product-photo" href="/produtos/oleo-vegetal-de-rosa-mosqueta-100-puro-natural-prensado-a-frio-30ml-58215825145/" aria-label="Ver análise e detalhes de Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8257x-mrm86g5vp05gc2" alt="Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml</h2>
+    <h2><a href="/produtos/oleo-vegetal-de-rosa-mosqueta-100-puro-natural-prensado-a-frio-30ml-58215825145/">Óleo Vegetal De Rosa Mosqueta 100% Puro Natural Prensado a Frio 30ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1835 vendas registradas. Avaliação 4.9/5 na loja EssênciaFeminina__.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.835 vendas</span></div>
     <p class="product-price">R$ 11,80</p>
@@ -1270,13 +1283,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58218259415" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade" data-vc-product-sales="1831" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2gDZ55uVJ3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-anasol-todo-santo-dia-fps-70-clareador-40g-acao-an-58218259415/" aria-label="Ver análise e detalhes de Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mt7a89romk91b1" alt="Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade</h2>
+    <h2><a href="/produtos/protetor-solar-facial-anasol-todo-santo-dia-fps-70-clareador-40g-acao-an-58218259415/">Protetor Solar Facial Anasol Todo Santo Dia FPS 70 Clareador 40g - Ação Anti-Manchas - Antioleosidade</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1831 vendas registradas. Avaliação 4.9/5 na loja Anasol Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.831 vendas</span></div>
     <p class="product-price">R$ 39,90 a R$ 99,90</p>
@@ -1330,13 +1343,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58220641124" data-vc-product-category="beauty" data-vc-product-name="Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG" data-vc-product-sales="2251" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1gL1tFyJL1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG na loja">
+  <a class="product-photo" href="/produtos/mascara-de-solda-automatica-escurecimento-solar-2-em-1-oculos-de-solda-e-58220641124/" aria-label="Ver análise e detalhes de Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mc-mwikqorxmfb5f7" alt="Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG</h2>
+    <h2><a href="/produtos/mascara-de-solda-automatica-escurecimento-solar-2-em-1-oculos-de-solda-e-58220641124/">Máscara de Solda Automática Escurecimento Solar 2 em 1 Óculos de Solda e Protetor Facial Filtro de Luz Eletrodo MIG TIG</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2251 vendas registradas. Avaliação 4.8/5 na loja TECHLAR .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.251 vendas</span></div>
     <p class="product-price">R$ 53,99</p>
@@ -1345,13 +1358,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="15449866381" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare" data-vc-product-sales="1214" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4LLn4As9fC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare na loja">
+  <a class="product-photo" href="/produtos/serum-principia-retinol-0-3-vitamina-e-rn-0-3-skincare-15449866381/" aria-label="Ver análise e detalhes de Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m8-mvnbsfk3d5hfd2" alt="Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare</h2>
+    <h2><a href="/produtos/serum-principia-retinol-0-3-vitamina-e-rn-0-3-skincare-15449866381/">Sérum Principia Retinol 0,3% + Vitamina E - Rn-0,3 Skincare</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1214 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.214 vendas</span></div>
     <p class="product-price">R$ 69,16</p>
@@ -1375,13 +1388,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58212627183" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g" data-vc-product-sales="1178" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/115L620qh5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-fps-60-com-hialuronico-antirrugas-toque-seco-solar-58212627183/" aria-label="Ver análise e detalhes de Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lg-mpjsu9dzkiyo25" alt="Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-fps-60-com-hialuronico-antirrugas-toque-seco-solar-58212627183/">Protetor Solar Facial FPS 60 com Hialurônico, Antirrugas, Toque Seco, Solar Expertise Antirrugas L&#x27;Oréal Paris 40g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1178 vendas registradas. Avaliação 4.9/5 na loja L&#x27;Oréal Paris - Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.178 vendas</span></div>
     <p class="product-price">R$ 42,90</p>
@@ -1390,13 +1403,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="4993804853" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Vitamina C VC-10 30ml" data-vc-product-sales="1175" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/gSUhR676W" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Vitamina C VC-10 30ml na loja">
+  <a class="product-photo" href="/produtos/serum-principia-vitamina-c-vc-10-30ml-4993804853/" aria-label="Ver análise e detalhes de Sérum Principia Vitamina C VC-10 30ml">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mibovvs629s2e2" alt="Sérum Principia Vitamina C VC-10 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Principia Vitamina C VC-10 30ml</h2>
+    <h2><a href="/produtos/serum-principia-vitamina-c-vc-10-30ml-4993804853/">Sérum Principia Vitamina C VC-10 30ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1175 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.175 vendas</span></div>
     <p class="product-price">R$ 69,16</p>
@@ -1435,13 +1448,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20085741266" data-vc-product-category="beauty" data-vc-product-name="[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea" data-vc-product-sales="801" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/gSUhQ27Mz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver [OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea na loja">
+  <a class="product-photo" href="/produtos/official-skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-15m-20085741266/" aria-label="Ver análise e detalhes de [OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823r7-mp99hghiq1hc94" alt="[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea</h2>
+    <h2><a href="/produtos/official-skin1004-madagascar-centella-hyalu-cica-water-fit-sun-serum-15m-20085741266/">[OFFICIAL] SKIN1004 Madagascar Centella Hyalu-Cica Water-Fit Sun Serum 15ml/50ml/100ml/50ml*2ea</a></h2>
     <p class="product-description">Mais vendido na Shopee: 801 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>801 vendas</span></div>
     <p class="product-price">R$ 40,59 a R$ 162,99</p>
@@ -1450,13 +1463,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58269629179" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g" data-vc-product-sales="1568" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/40j2142ZQq" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-hidrabene-fps-60-efeito-invisivel-acido-hialuronic-58269629179/" aria-label="Ver análise e detalhes de Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m1-mtty6ka8az2a45" alt="Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-hidrabene-fps-60-efeito-invisivel-acido-hialuronic-58269629179/">Protetor Solar Facial Hidrabene FPS 60 Efeito Invisível Ácido Hialurônico Alistin Toque Seco 50g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1568 vendas registradas. Avaliação 4.9/5 na loja Hidrabene .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.568 vendas</span></div>
     <p class="product-price">R$ 29,90 a R$ 109,90</p>
@@ -1465,13 +1478,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="16271693872" data-vc-product-category="beauty" data-vc-product-name="Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1" data-vc-product-sales="977" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/1qeS5Yxg02" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1 na loja">
+  <a class="product-photo" href="/produtos/beauty-of-joseon-relief-sun-rice-probiotics-niacinamide-sun-cream-protet-16271693872/" aria-label="Ver análise e detalhes de Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1">
     <img src="https://cf.shopee.com.br/file/sg-11134207-823rd-mp8ti5rbw9og98" alt="Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1</h2>
+    <h2><a href="/produtos/beauty-of-joseon-relief-sun-rice-probiotics-niacinamide-sun-cream-protet-16271693872/">Beauty Of Joseon relief sun rice probiotics / niacinamide  sun cream protetor solar SPF50+ PA++10ml,50ml,50ml 1+1</a></h2>
     <p class="product-description">Mais vendido na Shopee: 977 vendas registradas. Avaliação 5.0/5 na loja koksara.kbeauty.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>977 vendas</span></div>
     <p class="product-price">R$ 29,98 a R$ 147,00</p>
@@ -1495,13 +1508,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="3039379996" data-vc-product-category="beauty" data-vc-product-name="Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)" data-vc-product-sales="1076" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/115L634qQc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico) na loja">
+  <a class="product-photo" href="/produtos/serum-principia-mix-01-niacinamida-glicolico-acido-tranexamico-acido-sal-3039379996/" aria-label="Ver análise e detalhes de Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-miag8jh1d2pud1" alt="Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)</h2>
+    <h2><a href="/produtos/serum-principia-mix-01-niacinamida-glicolico-acido-tranexamico-acido-sal-3039379996/">Sérum Principia Mix-01 (Niacinamida + Glicólico + Ácido Tranexâmico + Ácido Salicílico)</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1076 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.076 vendas</span></div>
     <p class="product-price">R$ 74,62</p>
@@ -1510,13 +1523,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58263573164" data-vc-product-category="beauty" data-vc-product-name="Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05" data-vc-product-sales="1314" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3Vmg4crKcG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05 na loja">
+  <a class="product-photo" href="/produtos/principia-kit-limpeza-protecao-e-hidratacao-com-gl-02-ch-01-ps-05-58263573164/" aria-label="Ver análise e detalhes de Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-mq6gwjyd5fr7d5" alt="Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05</h2>
+    <h2><a href="/produtos/principia-kit-limpeza-protecao-e-hidratacao-com-gl-02-ch-01-ps-05-58263573164/">Principia Kit Limpeza, proteção e Hidratação com: GL-02, CH-01, PS-05</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1314 vendas registradas. Avaliação 4.9/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.314 vendas</span></div>
     <p class="product-price">R$ 105,68</p>
@@ -1615,13 +1628,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23093406328" data-vc-product-category="beauty" data-vc-product-name="Principia Kit 2 Protetores Solares Facial PS-01 FPS 60" data-vc-product-sales="1058" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/7VIuBUpFKj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Principia Kit 2 Protetores Solares Facial PS-01 FPS 60 na loja">
+  <a class="product-photo" href="/produtos/principia-kit-2-protetores-solares-facial-ps-01-fps-60-23093406328/" aria-label="Ver análise e detalhes de Principia Kit 2 Protetores Solares Facial PS-01 FPS 60">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m12tbtk56c2be4" alt="Principia Kit 2 Protetores Solares Facial PS-01 FPS 60" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Principia Kit 2 Protetores Solares Facial PS-01 FPS 60</h2>
+    <h2><a href="/produtos/principia-kit-2-protetores-solares-facial-ps-01-fps-60-23093406328/">Principia Kit 2 Protetores Solares Facial PS-01 FPS 60</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1058 vendas registradas. Avaliação 5.0/5 na loja Principia Skincare.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>1.058 vendas</span></div>
     <p class="product-price">R$ 75,59</p>
@@ -1645,13 +1658,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58261587690" data-vc-product-category="beauty" data-vc-product-name="Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial" data-vc-product-sales="1103" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2qWzHPxrhl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial na loja">
+  <a class="product-photo" href="/produtos/serum-peptideo-de-cobre-ghk-cu-reduz-rugas-linhas-finas-firmeza-e-hidrat-58261587690/" aria-label="Ver análise e detalhes de Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mosqg5nsr6yt8c" alt="Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial</h2>
+    <h2><a href="/produtos/serum-peptideo-de-cobre-ghk-cu-reduz-rugas-linhas-finas-firmeza-e-hidrat-58261587690/">Sérum Peptídeo de Cobre GHK-Cu Reduz Rugas Linhas Finas Firmeza e Hidratação Facial Zencial</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1103 vendas registradas. Avaliação 4.9/5 na loja Zencial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.103 vendas</span></div>
     <p class="product-price">R$ 137,90</p>
@@ -1720,13 +1733,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22999526564" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g" data-vc-product-sales="914" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3B9pg0sbIA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-antioleosidade-fps60-efeito-matte-sem-cor-solar-ex-22999526564/" aria-label="Ver análise e detalhes de Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lk-mpjtq7vvdnnk3a" alt="Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-antioleosidade-fps60-efeito-matte-sem-cor-solar-ex-22999526564/">Protetor Solar Facial Antioleosidade FPS60, Efeito Matte Sem Cor, Solar Expertise L&#x27;Oreal Paris, 40g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 914 vendas registradas. Avaliação 4.9/5 na loja L&#x27;Oréal Paris - Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>914 vendas</span></div>
     <p class="product-price">R$ 45,90</p>
@@ -1825,13 +1838,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22193849980" data-vc-product-category="beauty" data-vc-product-name="Sérum Clareador de Manchas Facial - Hidratante 30ml" data-vc-product-sales="779" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1BOlIM4D5f" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Clareador de Manchas Facial - Hidratante 30ml na loja">
+  <a class="product-photo" href="/produtos/serum-clareador-de-manchas-facial-hidratante-30ml-22193849980/" aria-label="Ver análise e detalhes de Sérum Clareador de Manchas Facial - Hidratante 30ml">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mtd0czcsu8030c" alt="Sérum Clareador de Manchas Facial - Hidratante 30ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Clareador de Manchas Facial - Hidratante 30ml</h2>
+    <h2><a href="/produtos/serum-clareador-de-manchas-facial-hidratante-30ml-22193849980/">Sérum Clareador de Manchas Facial - Hidratante 30ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 779 vendas registradas. Avaliação 4.8/5 na loja jessiemporio.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>779 vendas</span></div>
     <p class="product-price">R$ 21,90</p>
@@ -1840,13 +1853,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58268769932" data-vc-product-category="beauty" data-vc-product-name="Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g" data-vc-product-sales="1056" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/2Vu8smv8eE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g na loja">
+  <a class="product-photo" href="/produtos/protetor-solar-facial-anasol-todo-santo-dia-antioleosidade-antibrilho-fp-58268769932/" aria-label="Ver análise e detalhes de Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m0-mtfx86iam80155" alt="Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g</h2>
+    <h2><a href="/produtos/protetor-solar-facial-anasol-todo-santo-dia-antioleosidade-antibrilho-fp-58268769932/">Protetor Solar Facial Anasol Todo Santo Dia Antioleosidade + Antibrilho FPS 60 - 40g</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1056 vendas registradas. Avaliação 5.0/5 na loja Anasol Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>1.056 vendas</span></div>
     <p class="product-price">R$ 39,90 a R$ 99,90</p>
@@ -1945,13 +1958,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58206254096" data-vc-product-category="beauty" data-vc-product-name="EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml" data-vc-product-sales="826" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/30qPThtEd9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml na loja">
+  <a class="product-photo" href="/produtos/eucerin-protetor-solar-facial-antimanchas-fps-60-50ml-58206254096/" aria-label="Ver análise e detalhes de EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-mtzchlarjrb517" alt="EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml</h2>
+    <h2><a href="/produtos/eucerin-protetor-solar-facial-antimanchas-fps-60-50ml-58206254096/">EUCERIN Protetor Solar Facial Antimanchas FPS 60 50ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 826 vendas registradas. Avaliação 4.9/5 na loja Eucerin Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>826 vendas</span></div>
     <p class="product-price">R$ 129,90</p>
@@ -2215,13 +2228,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22094074235" data-vc-product-category="beauty" data-vc-product-name="Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz" data-vc-product-sales="663" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/LpgSW3Btb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz na loja">
+  <a class="product-photo" href="/produtos/serum-redutor-instantaneo-de-linhas-lifting-efeito-botox-le-moritz-22094074235/" aria-label="Ver análise e detalhes de Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mcw92rakcfsxe0" alt="Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Beleza &amp; Skincare</p>
-    <h2>Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz</h2>
+    <h2><a href="/produtos/serum-redutor-instantaneo-de-linhas-lifting-efeito-botox-le-moritz-22094074235/">Sérum Redutor Instantâneo De Linhas Lifting Efeito Botox Le Moritz</a></h2>
     <p class="product-description">Mais vendido na Shopee: 663 vendas registradas. Avaliação 4.7/5 na loja Le Moritz.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>663 vendas</span></div>
     <p class="product-price">R$ 131,00</p>

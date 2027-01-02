@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <li>Compare o preço final com frete e condições de entrega.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/casa-utilidades.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>568 itens com imagem e link de oferta</p></div><div class="products">
 <article class="product-card" data-vc-product-id="58256439593" data-vc-product-category="casa" data-vc-product-name="Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas" data-vc-product-sales="56020" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4Vefjjw1yQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas na loja">
+  <a class="product-photo" href="/produtos/percarbonato-100-puro-tira-manchas-roupas-brancas-e-coloridas-58256439593/" aria-label="Ver análise e detalhes de Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mqdb9tob0xdu3d" alt="Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas</h2>
+    <h2><a href="/produtos/percarbonato-100-puro-tira-manchas-roupas-brancas-e-coloridas-58256439593/">Percarbonato 100% Puro Tira Manchas Roupas Brancas e Coloridas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 56020 vendas registradas. Avaliação 4.9/5 na loja Papel fotografico e Papelaria.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>56.020 vendas</span></div>
     <p class="product-price">R$ 16,49 a R$ 52,99</p>
@@ -115,13 +128,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22494391164" data-vc-product-category="casa" data-vc-product-name="Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg" data-vc-product-sales="30028" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/4LLFXQwfJP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg na loja">
+  <a class="product-photo" href="/produtos/percarbonato-de-sodio-100-puro-limpeza-em-geral-tira-manchas-roupas-bran-22494391164/" aria-label="Ver análise e detalhes de Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824j0-medc35ydcm4m9c" alt="Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg</h2>
+    <h2><a href="/produtos/percarbonato-de-sodio-100-puro-limpeza-em-geral-tira-manchas-roupas-bran-22494391164/">Percarbonato de Sódio 100% Puro Limpeza Em Geral Tira Manchas Roupas Brancas 500g/1kg /2kg</a></h2>
     <p class="product-description">Mais vendido na Shopee: 30028 vendas registradas. Avaliação 4.8/5 na loja Encanto de Beleza.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>30.028 vendas</span></div>
     <p class="product-price">R$ 10,00 a R$ 27,90</p>
@@ -130,13 +143,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20698275228" data-vc-product-category="casa" data-vc-product-name="Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】" data-vc-product-sales="16959" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/2gD1YN30hB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】 na loja">
+  <a class="product-photo" href="/produtos/kit-limpador-pastilha-de-maquina-de-lavar-roupa-comprimido-efervescente-20698275228/" aria-label="Ver análise e detalhes de Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdwt-mcjqjjrew9uu86" alt="Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】</h2>
+    <h2><a href="/produtos/kit-limpador-pastilha-de-maquina-de-lavar-roupa-comprimido-efervescente-20698275228/">Kit Limpador Pastilha de máquina de lavar roupa, comprimido efervescente sólido para remover manchas【】</a></h2>
     <p class="product-description">Mais vendido na Shopee: 16959 vendas registradas. Avaliação 4.8/5 na loja DUSKS STORE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>16.959 vendas</span></div>
     <p class="product-price">R$ 8,59 a R$ 31,99</p>
@@ -145,13 +158,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23096150316" data-vc-product-category="casa" data-vc-product-name="1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa" data-vc-product-sales="8639" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4VefjiwR2M" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa na loja">
+  <a class="product-photo" href="/produtos/1-2-5-suporte-de-parede-multifuncional-caixa-de-armazenamento-casa-para-23096150316/" aria-label="Ver análise e detalhes de 1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258x-msf4mu1o9q1124" alt="1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa</h2>
+    <h2><a href="/produtos/1-2-5-suporte-de-parede-multifuncional-caixa-de-armazenamento-casa-para-23096150316/">1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8639 vendas registradas. Avaliação 4.9/5 na loja P&amp;H  Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.639 vendas</span></div>
     <p class="product-price">R$ 9,89 a R$ 19,87</p>
@@ -160,13 +173,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23794938691" data-vc-product-category="casa" data-vc-product-name="Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca" data-vc-product-sales="19369" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1Lhy3EDm0C" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca na loja">
+  <a class="product-photo" href="/produtos/mini-mop-dobravel-de-pva-para-mesa-e-uso-interno-com-esponja-absorvente-23794938691/" aria-label="Ver análise e detalhes de Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820on-mnekgkzm0ow47b" alt="Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca</h2>
+    <h2><a href="/produtos/mini-mop-dobravel-de-pva-para-mesa-e-uso-interno-com-esponja-absorvente-23794938691/">Mini Mop Dobrável de PVA para Mesa e Uso Interno com Esponja Absorvente para Limpeza Úmida e Seca</a></h2>
     <p class="product-description">Mais vendido na Shopee: 19369 vendas registradas. Avaliação 4.8/5 na loja Vencedora .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>19.369 vendas</span></div>
     <p class="product-price">R$ 15,99</p>
@@ -175,13 +188,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19697980846" data-vc-product-category="casa" data-vc-product-name="Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt" data-vc-product-sales="14199" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/3qPIQARvtW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt na loja">
+  <a class="product-photo" href="/produtos/ventilador-luminaria-led-6-ou-5-pas-lampada-soquete-bocal-e27-teto-3-cor-19697980846/" aria-label="Ver análise e detalhes de Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhqkzkrt4w03ba" alt="Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt</h2>
+    <h2><a href="/produtos/ventilador-luminaria-led-6-ou-5-pas-lampada-soquete-bocal-e27-teto-3-cor-19697980846/">Ventilador Luminária Led 6 ou 5 Pás Lâmpada Soquete Bocal E27 Teto 3 Cores Luz Branco Amarelo Bivolt</a></h2>
     <p class="product-description">Mais vendido na Shopee: 14199 vendas registradas. Avaliação 4.8/5 na loja SKY MALL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>14.199 vendas</span></div>
     <p class="product-price">R$ 43,99 a R$ 149,99</p>
@@ -265,13 +278,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="53108597653" data-vc-product-category="casa" data-vc-product-name="Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino" data-vc-product-sales="9849" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/50bjengLDv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino na loja">
+  <a class="product-photo" href="/produtos/suporte-para-lamina-de-barbear-parede-com-fita-3m-organizador-banheiro-b-53108597653/" aria-label="Ver análise e detalhes de Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino">
     <img src="https://cf.shopee.com.br/file/br-11134207-820le-mmwl722oawox34" alt="Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino</h2>
+    <h2><a href="/produtos/suporte-para-lamina-de-barbear-parede-com-fita-3m-organizador-banheiro-b-53108597653/">Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino</a></h2>
     <p class="product-description">Mais vendido na Shopee: 9849 vendas registradas. Avaliação 4.9/5 na loja Modas Bella.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>9.849 vendas</span></div>
     <p class="product-price">R$ 7,99 a R$ 12,99</p>
@@ -310,13 +323,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20199206047" data-vc-product-category="casa" data-vc-product-name="Air Fryer Britânia 4,2L Dura Mais 1500W BFR38" data-vc-product-sales="4685" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2BGi5shRhE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Air Fryer Britânia 4,2L Dura Mais 1500W BFR38 na loja">
+  <a class="product-photo" href="/produtos/air-fryer-britania-4-2l-dura-mais-1500w-bfr38-20199206047/" aria-label="Ver análise e detalhes de Air Fryer Britânia 4,2L Dura Mais 1500W BFR38">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258f-mudi8zi45c034a" alt="Air Fryer Britânia 4,2L Dura Mais 1500W BFR38" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Air Fryer Britânia 4,2L Dura Mais 1500W BFR38</h2>
+    <h2><a href="/produtos/air-fryer-britania-4-2l-dura-mais-1500w-bfr38-20199206047/">Air Fryer Britânia 4,2L Dura Mais 1500W BFR38</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4685 vendas registradas. Avaliação 4.9/5 na loja Britânia Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.685 vendas</span></div>
     <p class="product-price">R$ 199,00</p>
@@ -355,13 +368,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22697063003" data-vc-product-category="casa" data-vc-product-name="1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção" data-vc-product-sales="5191" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/6fjTnNH997" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção na loja">
+  <a class="product-photo" href="/produtos/1-2-3-unidades-luminarias-solares-impermeaveis-prova-de-chuva-100-led-se-22697063003/" aria-label="Ver análise e detalhes de 1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825ab-mvo62enquarrf9" alt="1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção</h2>
+    <h2><a href="/produtos/1-2-3-unidades-luminarias-solares-impermeaveis-prova-de-chuva-100-led-se-22697063003/">1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5191 vendas registradas. Avaliação 4.8/5 na loja INFINITY COMERCIO DE VARIEDADES.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.191 vendas</span></div>
     <p class="product-price">R$ 22,99 a R$ 54,99</p>
@@ -475,13 +488,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23892379352" data-vc-product-category="casa" data-vc-product-name="1/2/4 PCS Luminária Parede Solar  100 Leds Com Sensor de Movimento Jardim Externa Prova D&#x27;água Casa" data-vc-product-sales="4717" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7pvRBWChmQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/4 PCS Luminária Parede Solar  100 Leds Com Sensor de Movimento Jardim Externa Prova D&#x27;água Casa na loja">
+  <a class="product-photo" href="/produtos/1-2-4-pcs-luminaria-parede-solar-100-leds-com-sensor-de-movimento-jardim-23892379352/" aria-label="Ver análise e detalhes de 1/2/4 PCS Luminária Parede Solar  100 Leds Com Sensor de Movimento Jardim Externa Prova D&#x27;água Casa">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825b9-msuv9j38rl6t71" alt="1/2/4 PCS Luminária Parede Solar  100 Leds Com Sensor de Movimento Jardim Externa Prova D&#x27;água Casa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>1/2/4 PCS Luminária Parede Solar  100 Leds Com Sensor de Movimento Jardim Externa Prova D&#x27;água Casa</h2>
+    <h2><a href="/produtos/1-2-4-pcs-luminaria-parede-solar-100-leds-com-sensor-de-movimento-jardim-23892379352/">1/2/4 PCS Luminária Parede Solar  100 Leds Com Sensor de Movimento Jardim Externa Prova D&#x27;água Casa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4717 vendas registradas. Avaliação 4.8/5 na loja NEW WORD MAGAZINE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>4.717 vendas</span></div>
     <p class="product-price">R$ 22,99 a R$ 68,99</p>
@@ -655,13 +668,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21797631048" data-vc-product-category="casa" data-vc-product-name="Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos" data-vc-product-sales="20597" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/4qHW8KvAMK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos na loja">
+  <a class="product-photo" href="/produtos/sapateira-4-ou-5-andares-multiuso-desmontavel-organizadora-multiuso-sapa-21797631048/" aria-label="Ver análise e detalhes de Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m275pnv5hbnq94" alt="Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos</h2>
+    <h2><a href="/produtos/sapateira-4-ou-5-andares-multiuso-desmontavel-organizadora-multiuso-sapa-21797631048/">Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos</a></h2>
     <p class="product-description">Mais vendido na Shopee: 20597 vendas registradas. Avaliação 4.6/5 na loja DonaLarana_Casa.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>20.597 vendas</span></div>
     <p class="product-price">R$ 18,98 a R$ 25,98</p>
@@ -700,13 +713,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21899049199" data-vc-product-category="casa" data-vc-product-name="1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta" data-vc-product-sales="15375" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7pv8TmbT3R" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta na loja">
+  <a class="product-photo" href="/produtos/1-2-fita-dupla-face-1-3-5-10-metro-extra-forte-transparente-nanogel-sili-21899049199/" aria-label="Ver análise e detalhes de 1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lyy34vwbez394d" alt="1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta</h2>
+    <h2><a href="/produtos/1-2-fita-dupla-face-1-3-5-10-metro-extra-forte-transparente-nanogel-sili-21899049199/">1/2 Fita Dupla Face 1/3/5/10 Metro Extra Forte Transparente NanoGel Silicone Adesiva Cola na Parede Móvel Porta</a></h2>
     <p class="product-description">Mais vendido na Shopee: 15375 vendas registradas. Avaliação 4.8/5 na loja STAR BAZAR ECOMMERCE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>15.375 vendas</span></div>
     <p class="product-price">R$ 10,00 a R$ 38,51</p>
@@ -835,13 +848,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22694204664" data-vc-product-category="casa" data-vc-product-name="Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v" data-vc-product-sales="6955" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1qeWkReSDH" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v na loja">
+  <a class="product-photo" href="/produtos/cozedor-de-ovos-portatil-eletrico-cozinha-a-vapor-110v-220v-22694204664/" aria-label="Ver análise e detalhes de Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mbxi2wd1amvtfc" alt="Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v</h2>
+    <h2><a href="/produtos/cozedor-de-ovos-portatil-eletrico-cozinha-a-vapor-110v-220v-22694204664/">Cozedor De Ovos Portátil Elétrico Cozinha A Vapor 110v/220v</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6955 vendas registradas. Avaliação 4.9/5 na loja PENGFA TECH LTDA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>6.955 vendas</span></div>
     <p class="product-price">R$ 29,98 a R$ 37,97</p>
@@ -940,13 +953,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23694425028" data-vc-product-category="casa" data-vc-product-name="Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a" data-vc-product-sales="10603" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5AuMWwttgQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a na loja">
+  <a class="product-photo" href="/produtos/prateleira-sapateira-9-andares-de-metal-e-plastico-organizador-multiuso-23694425028/" aria-label="Ver análise e detalhes de Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdvo-mcb1mf1khcohec" alt="Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a</h2>
+    <h2><a href="/produtos/prateleira-sapateira-9-andares-de-metal-e-plastico-organizador-multiuso-23694425028/">Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a</a></h2>
     <p class="product-description">Mais vendido na Shopee: 10603 vendas registradas. Avaliação 4.9/5 na loja Bom DMS Brasil.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>10.603 vendas</span></div>
     <p class="product-price">R$ 39,99 a R$ 65,98</p>
@@ -1015,13 +1028,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58252841983" data-vc-product-category="casa" data-vc-product-name="1/2/3 Cola Calçados Cola Pra Conserto De Sapatos Cola Para Conserto De Sapatos Resistente A Altas Temperaturas" data-vc-product-sales="13324" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/2BGkxS4ui8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/3 Cola Calçados Cola Pra Conserto De Sapatos Cola Para Conserto De Sapatos Resistente A Altas Temperaturas na loja">
+  <a class="product-photo" href="/produtos/1-2-3-cola-calcados-cola-pra-conserto-de-sapatos-cola-para-conserto-de-s-58252841983/" aria-label="Ver análise e detalhes de 1/2/3 Cola Calçados Cola Pra Conserto De Sapatos Cola Para Conserto De Sapatos Resistente A Altas Temperaturas">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-mte02sz6uarl0e" alt="1/2/3 Cola Calçados Cola Pra Conserto De Sapatos Cola Para Conserto De Sapatos Resistente A Altas Temperaturas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>1/2/3 Cola Calçados Cola Pra Conserto De Sapatos Cola Para Conserto De Sapatos Resistente A Altas Temperaturas</h2>
+    <h2><a href="/produtos/1-2-3-cola-calcados-cola-pra-conserto-de-sapatos-cola-para-conserto-de-s-58252841983/">1/2/3 Cola Calçados Cola Pra Conserto De Sapatos Cola Para Conserto De Sapatos Resistente A Altas Temperaturas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 13324 vendas registradas. Avaliação 4.7/5 na loja RIven Bazar.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>13.324 vendas</span></div>
     <p class="product-price">R$ 10,00 a R$ 19,00</p>
@@ -1030,13 +1043,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23197759025" data-vc-product-category="casa" data-vc-product-name="Escova De Limpeza Ajustável Janela Banheiro e Cozinha Ferramenta 9 EM 1 Recarregável" data-vc-product-sales="10356" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/114nZJ9M55" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Escova De Limpeza Ajustável Janela Banheiro e Cozinha Ferramenta 9 EM 1 Recarregável na loja">
+  <a class="product-photo" href="/produtos/escova-de-limpeza-ajustavel-janela-banheiro-e-cozinha-ferramenta-9-em-1-23197759025/" aria-label="Ver análise e detalhes de Escova De Limpeza Ajustável Janela Banheiro e Cozinha Ferramenta 9 EM 1 Recarregável">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdnnrqywav9t35" alt="Escova De Limpeza Ajustável Janela Banheiro e Cozinha Ferramenta 9 EM 1 Recarregável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Escova De Limpeza Ajustável Janela Banheiro e Cozinha Ferramenta 9 EM 1 Recarregável</h2>
+    <h2><a href="/produtos/escova-de-limpeza-ajustavel-janela-banheiro-e-cozinha-ferramenta-9-em-1-23197759025/">Escova De Limpeza Ajustável Janela Banheiro e Cozinha Ferramenta 9 EM 1 Recarregável</a></h2>
     <p class="product-description">Mais vendido na Shopee: 10356 vendas registradas. Avaliação 4.9/5 na loja lucky chegou.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>10.356 vendas</span></div>
     <p class="product-price">R$ 67,99</p>
@@ -1060,13 +1073,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58256443198" data-vc-product-category="casa" data-vc-product-name="Pastilha Limpa Lavadora: Limpeza Profunda, Remove Manchas e Bactérias  Fácil e Rápido--Mwei Store" data-vc-product-sales="11093" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/1qduYq6BOA" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pastilha Limpa Lavadora: Limpeza Profunda, Remove Manchas e Bactérias  Fácil e Rápido--Mwei Store na loja">
+  <a class="product-photo" href="/produtos/pastilha-limpa-lavadora-limpeza-profunda-remove-manchas-e-bacterias-faci-58256443198/" aria-label="Ver análise e detalhes de Pastilha Limpa Lavadora: Limpeza Profunda, Remove Manchas e Bactérias  Fácil e Rápido--Mwei Store">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8260c-mli7iku1hgqp50" alt="Pastilha Limpa Lavadora: Limpeza Profunda, Remove Manchas e Bactérias  Fácil e Rápido--Mwei Store" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Pastilha Limpa Lavadora: Limpeza Profunda, Remove Manchas e Bactérias  Fácil e Rápido--Mwei Store</h2>
+    <h2><a href="/produtos/pastilha-limpa-lavadora-limpeza-profunda-remove-manchas-e-bacterias-faci-58256443198/">Pastilha Limpa Lavadora: Limpeza Profunda, Remove Manchas e Bactérias  Fácil e Rápido--Mwei Store</a></h2>
     <p class="product-description">Mais vendido na Shopee: 11093 vendas registradas. Avaliação 4.8/5 na loja Mwei Store.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>11.093 vendas</span></div>
     <p class="product-price">R$ 6,88 a R$ 20,99</p>
@@ -1150,13 +1163,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="8020679826" data-vc-product-category="casa" data-vc-product-name="Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades" data-vc-product-sales="7597" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/114khjlt3v" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades na loja">
+  <a class="product-photo" href="/produtos/liquidificador-mondial-l99-turbo-550-w-3-velocidades-8020679826/" aria-label="Ver análise e detalhes de Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mc83lzgst4gw71" alt="Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades</h2>
+    <h2><a href="/produtos/liquidificador-mondial-l99-turbo-550-w-3-velocidades-8020679826/">Liquidificador Mondial L‑99 Turbo 550 W 3 Velocidades</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7597 vendas registradas. Avaliação 4.9/5 na loja LOI BRASIL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>7.597 vendas</span></div>
     <p class="product-price">R$ 112,99</p>
@@ -1180,13 +1193,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58204411791" data-vc-product-category="casa" data-vc-product-name="PERCARBONATO de sódio 100% PURO Tira Manchas de Roupas Branca 1kg/2kg OXIGÊNIO ATIVO  Limpeza Calisul" data-vc-product-sales="9108" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/AUvsslZBo2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver PERCARBONATO de sódio 100% PURO Tira Manchas de Roupas Branca 1kg/2kg OXIGÊNIO ATIVO  Limpeza Calisul na loja">
+  <a class="product-photo" href="/produtos/percarbonato-de-sodio-100-puro-tira-manchas-de-roupas-branca-1kg-2kg-oxi-58204411791/" aria-label="Ver análise e detalhes de PERCARBONATO de sódio 100% PURO Tira Manchas de Roupas Branca 1kg/2kg OXIGÊNIO ATIVO  Limpeza Calisul">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mk4h8dqkclj759" alt="PERCARBONATO de sódio 100% PURO Tira Manchas de Roupas Branca 1kg/2kg OXIGÊNIO ATIVO  Limpeza Calisul" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>PERCARBONATO de sódio 100% PURO Tira Manchas de Roupas Branca 1kg/2kg OXIGÊNIO ATIVO  Limpeza Calisul</h2>
+    <h2><a href="/produtos/percarbonato-de-sodio-100-puro-tira-manchas-de-roupas-branca-1kg-2kg-oxi-58204411791/">PERCARBONATO de sódio 100% PURO Tira Manchas de Roupas Branca 1kg/2kg OXIGÊNIO ATIVO  Limpeza Calisul</a></h2>
     <p class="product-description">Mais vendido na Shopee: 9108 vendas registradas. Avaliação 4.9/5 na loja Essenza Mutaff &amp; Lopes.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>9.108 vendas</span></div>
     <p class="product-price">R$ 29,99 a R$ 111,99</p>
@@ -1195,13 +1208,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23098579259" data-vc-product-category="casa" data-vc-product-name="Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas Automático  110V- 220V" data-vc-product-sales="6865" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2qWOt6euLQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas Automático  110V- 220V na loja">
+  <a class="product-photo" href="/produtos/mini-maquina-de-waffles-eletrica-portatil-casa-cozinha-fazer-waffle-panq-23098579259/" aria-label="Ver análise e detalhes de Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas Automático  110V- 220V">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-maobqugm0s8p2a" alt="Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas Automático  110V- 220V" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas Automático  110V- 220V</h2>
+    <h2><a href="/produtos/mini-maquina-de-waffles-eletrica-portatil-casa-cozinha-fazer-waffle-panq-23098579259/">Mini Máquina de Waffles Elétrica Portátil Casa Cozinha Fazer Waffle Panquecas Automático  110V- 220V</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6865 vendas registradas. Avaliação 4.9/5 na loja JZHANG.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>6.865 vendas</span></div>
     <p class="product-price">R$ 39,89</p>
@@ -1225,13 +1238,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58262088152" data-vc-product-category="casa" data-vc-product-name="2 em 1 Escova de Silicone para Vaso Sanitário - Base de Banheiro Privada, Alta Eficiênci" data-vc-product-sales="7009" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7VIHJFkbtg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 2 em 1 Escova de Silicone para Vaso Sanitário - Base de Banheiro Privada, Alta Eficiênci na loja">
+  <a class="product-photo" href="/produtos/2-em-1-escova-de-silicone-para-vaso-sanitario-base-de-banheiro-privada-a-58262088152/" aria-label="Ver análise e detalhes de 2 em 1 Escova de Silicone para Vaso Sanitário - Base de Banheiro Privada, Alta Eficiênci">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lt-mpdqayw02nlyf3" alt="2 em 1 Escova de Silicone para Vaso Sanitário - Base de Banheiro Privada, Alta Eficiênci" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>2 em 1 Escova de Silicone para Vaso Sanitário - Base de Banheiro Privada, Alta Eficiênci</h2>
+    <h2><a href="/produtos/2-em-1-escova-de-silicone-para-vaso-sanitario-base-de-banheiro-privada-a-58262088152/">2 em 1 Escova de Silicone para Vaso Sanitário - Base de Banheiro Privada, Alta Eficiênci</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7009 vendas registradas. Avaliação 4.8/5 na loja OCASA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>7.009 vendas</span></div>
     <p class="product-price">R$ 13,99 a R$ 14,99</p>
@@ -1240,13 +1253,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58213432141" data-vc-product-category="casa" data-vc-product-name="Mini Lâmpada Led USB De Mesa Com Clipe Flexível UV Para Unhas Luminária LED" data-vc-product-sales="8188" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3g5sDrSZEV" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mini Lâmpada Led USB De Mesa Com Clipe Flexível UV Para Unhas Luminária LED na loja">
+  <a class="product-photo" href="/produtos/mini-lampada-led-usb-de-mesa-com-clipe-flexivel-uv-para-unhas-luminaria-58213432141/" aria-label="Ver análise e detalhes de Mini Lâmpada Led USB De Mesa Com Clipe Flexível UV Para Unhas Luminária LED">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825a7-mq3lxrzpckjl44" alt="Mini Lâmpada Led USB De Mesa Com Clipe Flexível UV Para Unhas Luminária LED" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Mini Lâmpada Led USB De Mesa Com Clipe Flexível UV Para Unhas Luminária LED</h2>
+    <h2><a href="/produtos/mini-lampada-led-usb-de-mesa-com-clipe-flexivel-uv-para-unhas-luminaria-58213432141/">Mini Lâmpada Led USB De Mesa Com Clipe Flexível UV Para Unhas Luminária LED</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8188 vendas registradas. Avaliação 4.9/5 na loja Casa Quentinho.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.188 vendas</span></div>
     <p class="product-price">R$ 17,99 a R$ 37,90</p>
@@ -1255,13 +1268,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="14743161697" data-vc-product-category="casa" data-vc-product-name="Pano Reutilizável Scott Duramax Kit 3 Unidade Branco" data-vc-product-sales="7784" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/8KrOImhRCp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pano Reutilizável Scott Duramax Kit 3 Unidade Branco na loja">
+  <a class="product-photo" href="/produtos/pano-reutilizavel-scott-duramax-kit-3-unidade-branco-14743161697/" aria-label="Ver análise e detalhes de Pano Reutilizável Scott Duramax Kit 3 Unidade Branco">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m3-msg0j04pcm4k9b" alt="Pano Reutilizável Scott Duramax Kit 3 Unidade Branco" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Pano Reutilizável Scott Duramax Kit 3 Unidade Branco</h2>
+    <h2><a href="/produtos/pano-reutilizavel-scott-duramax-kit-3-unidade-branco-14743161697/">Pano Reutilizável Scott Duramax Kit 3 Unidade Branco</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7784 vendas registradas. Avaliação 5.0/5 na loja MUNDO DA LELE.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>7.784 vendas</span></div>
     <p class="product-price">R$ 29,99</p>
@@ -1285,13 +1298,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23497580371" data-vc-product-category="casa" data-vc-product-name="Max Tira Ferrugem 120ml Remove Oxidação Ferros Metais Cobres Inox Portões Portas Janelas" data-vc-product-sales="7756" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/907E79RwV0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Max Tira Ferrugem 120ml Remove Oxidação Ferros Metais Cobres Inox Portões Portas Janelas na loja">
+  <a class="product-photo" href="/produtos/max-tira-ferrugem-120ml-remove-oxidacao-ferros-metais-cobres-inox-portoe-23497580371/" aria-label="Ver análise e detalhes de Max Tira Ferrugem 120ml Remove Oxidação Ferros Metais Cobres Inox Portões Portas Janelas">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rd3r-lw4s4dtxtaqg34" alt="Max Tira Ferrugem 120ml Remove Oxidação Ferros Metais Cobres Inox Portões Portas Janelas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Max Tira Ferrugem 120ml Remove Oxidação Ferros Metais Cobres Inox Portões Portas Janelas</h2>
+    <h2><a href="/produtos/max-tira-ferrugem-120ml-remove-oxidacao-ferros-metais-cobres-inox-portoe-23497580371/">Max Tira Ferrugem 120ml Remove Oxidação Ferros Metais Cobres Inox Portões Portas Janelas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7756 vendas registradas. Avaliação 4.7/5 na loja GMB COMÉRCIO.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>7.756 vendas</span></div>
     <p class="product-price">R$ 23,65</p>
@@ -1300,13 +1313,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19999844971" data-vc-product-category="casa" data-vc-product-name="Suporte De Parede Banheiro Caixa Organizadora De Papel Higiênico Sem Furar Parede" data-vc-product-sales="7586" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/40iP8nyL3F" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte De Parede Banheiro Caixa Organizadora De Papel Higiênico Sem Furar Parede na loja">
+  <a class="product-photo" href="/produtos/suporte-de-parede-banheiro-caixa-organizadora-de-papel-higienico-sem-fur-19999844971/" aria-label="Ver análise e detalhes de Suporte De Parede Banheiro Caixa Organizadora De Papel Higiênico Sem Furar Parede">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdapuoptm52q5b" alt="Suporte De Parede Banheiro Caixa Organizadora De Papel Higiênico Sem Furar Parede" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Suporte De Parede Banheiro Caixa Organizadora De Papel Higiênico Sem Furar Parede</h2>
+    <h2><a href="/produtos/suporte-de-parede-banheiro-caixa-organizadora-de-papel-higienico-sem-fur-19999844971/">Suporte De Parede Banheiro Caixa Organizadora De Papel Higiênico Sem Furar Parede</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7586 vendas registradas. Avaliação 4.7/5 na loja HEXUN SHOP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>7.586 vendas</span></div>
     <p class="product-price">R$ 23,49 a R$ 50,98</p>
@@ -1330,13 +1343,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58204705757" data-vc-product-category="casa" data-vc-product-name="Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B" data-vc-product-sales="7408" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/W8U6onn4k" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B na loja">
+  <a class="product-photo" href="/produtos/air-fryer-oven-philco-11l-8-funcoes-visor-1800w-paf11b-58204705757/" aria-label="Ver análise e detalhes de Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825bb-muw81q77356v3f" alt="Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B</h2>
+    <h2><a href="/produtos/air-fryer-oven-philco-11l-8-funcoes-visor-1800w-paf11b-58204705757/">Air Fryer Oven Philco 11L 8 Funções Visor 1800W PAF11B</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7408 vendas registradas. Avaliação 5.0/5 na loja Philco Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>7.408 vendas</span></div>
     <p class="product-price">R$ 349,90</p>
@@ -1420,13 +1433,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22396087815" data-vc-product-category="casa" data-vc-product-name="kit lava azulejo esfregão rodo abrasivo esponja piso esfregao  limpeza pesada rodo esfregões limpa chão" data-vc-product-sales="8138" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8fUEhOgAWn" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit lava azulejo esfregão rodo abrasivo esponja piso esfregao  limpeza pesada rodo esfregões limpa chão na loja">
+  <a class="product-photo" href="/produtos/kit-lava-azulejo-esfregao-rodo-abrasivo-esponja-piso-esfregao-limpeza-pe-22396087815/" aria-label="Ver análise e detalhes de kit lava azulejo esfregão rodo abrasivo esponja piso esfregao  limpeza pesada rodo esfregões limpa chão">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mlgnr3nc8551fc" alt="kit lava azulejo esfregão rodo abrasivo esponja piso esfregao  limpeza pesada rodo esfregões limpa chão" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>kit lava azulejo esfregão rodo abrasivo esponja piso esfregao  limpeza pesada rodo esfregões limpa chão</h2>
+    <h2><a href="/produtos/kit-lava-azulejo-esfregao-rodo-abrasivo-esponja-piso-esfregao-limpeza-pe-22396087815/">kit lava azulejo esfregão rodo abrasivo esponja piso esfregao  limpeza pesada rodo esfregões limpa chão</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8138 vendas registradas. Avaliação 4.9/5 na loja CASA UTILIDADES E VARIEDADES.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.138 vendas</span></div>
     <p class="product-price">R$ 12,90 a R$ 26,00</p>
@@ -1450,13 +1463,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="24740902631" data-vc-product-category="casa" data-vc-product-name="Cozedor de Ovos Elétrico 110V – Portátil a Vapor para Cozinha Envio Imediato" data-vc-product-sales="7983" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1qdrhGiiN8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cozedor de Ovos Elétrico 110V – Portátil a Vapor para Cozinha Envio Imediato na loja">
+  <a class="product-photo" href="/produtos/cozedor-de-ovos-eletrico-110v-portatil-a-vapor-para-cozinha-envio-imedia-24740902631/" aria-label="Ver análise e detalhes de Cozedor de Ovos Elétrico 110V – Portátil a Vapor para Cozinha Envio Imediato">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdg66onj1vipad" alt="Cozedor de Ovos Elétrico 110V – Portátil a Vapor para Cozinha Envio Imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Cozedor de Ovos Elétrico 110V – Portátil a Vapor para Cozinha Envio Imediato</h2>
+    <h2><a href="/produtos/cozedor-de-ovos-eletrico-110v-portatil-a-vapor-para-cozinha-envio-imedia-24740902631/">Cozedor de Ovos Elétrico 110V – Portátil a Vapor para Cozinha Envio Imediato</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7983 vendas registradas. Avaliação 4.9/5 na loja HOMEFULL66.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>7.983 vendas</span></div>
     <p class="product-price">R$ 28,18</p>
@@ -1480,13 +1493,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20398185214" data-vc-product-category="casa" data-vc-product-name="Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black" data-vc-product-sales="5834" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/8pnetgfwFU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black na loja">
+  <a class="product-photo" href="/produtos/sapateira-organizadora-com-9-prateleiras-para-organizar-sapatos-calcados-20398185214/" aria-label="Ver análise e detalhes de Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7ratk-ma318jb4a6ng62" alt="Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black</h2>
+    <h2><a href="/produtos/sapateira-organizadora-com-9-prateleiras-para-organizar-sapatos-calcados-20398185214/">Sapateira Organizadora com 9 Prateleiras para Organizar Sapatos Calçados Chinelos Roupas Objetos 24 Pares - Black</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5834 vendas registradas. Avaliação 4.8/5 na loja ZSZ_brasil.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.834 vendas</span></div>
     <p class="product-price">R$ 57,98 a R$ 62,49</p>
@@ -1510,13 +1523,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="49108107903" data-vc-product-category="casa" data-vc-product-name="Kit 10 Pote Hermético Empilháveis Porta Mantimento Cozinha Organizador Rebirth" data-vc-product-sales="5905" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/9zzcHpbUsr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Pote Hermético Empilháveis Porta Mantimento Cozinha Organizador Rebirth na loja">
+  <a class="product-photo" href="/produtos/kit-10-pote-hermetico-empilhaveis-porta-mantimento-cozinha-organizador-r-49108107903/" aria-label="Ver análise e detalhes de Kit 10 Pote Hermético Empilháveis Porta Mantimento Cozinha Organizador Rebirth">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l4-mmje77j1jpc068" alt="Kit 10 Pote Hermético Empilháveis Porta Mantimento Cozinha Organizador Rebirth" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 10 Pote Hermético Empilháveis Porta Mantimento Cozinha Organizador Rebirth</h2>
+    <h2><a href="/produtos/kit-10-pote-hermetico-empilhaveis-porta-mantimento-cozinha-organizador-r-49108107903/">Kit 10 Pote Hermético Empilháveis Porta Mantimento Cozinha Organizador Rebirth</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5905 vendas registradas. Avaliação 4.9/5 na loja EM CASA ENCONTRA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.905 vendas</span></div>
     <p class="product-price">R$ 79,40</p>
@@ -1525,13 +1538,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58256596821" data-vc-product-category="casa" data-vc-product-name="Kit 50 Cabides Veludo De Roupa Antideslizante Slim Adulto  Gancho 360°" data-vc-product-sales="6821" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/90755zfIuZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 50 Cabides Veludo De Roupa Antideslizante Slim Adulto  Gancho 360° na loja">
+  <a class="product-photo" href="/produtos/kit-50-cabides-veludo-de-roupa-antideslizante-slim-adulto-gancho-360-58256596821/" aria-label="Ver análise e detalhes de Kit 50 Cabides Veludo De Roupa Antideslizante Slim Adulto  Gancho 360°">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-mlmd9hzb3bie1b" alt="Kit 50 Cabides Veludo De Roupa Antideslizante Slim Adulto  Gancho 360°" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 50 Cabides Veludo De Roupa Antideslizante Slim Adulto  Gancho 360°</h2>
+    <h2><a href="/produtos/kit-50-cabides-veludo-de-roupa-antideslizante-slim-adulto-gancho-360-58256596821/">Kit 50 Cabides Veludo De Roupa Antideslizante Slim Adulto  Gancho 360°</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6821 vendas registradas. Avaliação 5.0/5 na loja NAGATO.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>6.821 vendas</span></div>
     <p class="product-price">R$ 59,89</p>
@@ -1540,13 +1553,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23897335313" data-vc-product-category="casa" data-vc-product-name="Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha" data-vc-product-sales="6091" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9AQVIIefZa" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha na loja">
+  <a class="product-photo" href="/produtos/organizador-movel-com-4-prateleiras-para-diversos-itens-com-rodinha-23897335313/" aria-label="Ver análise e detalhes de Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lx-mrpvpm4qg3k65b" alt="Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha</h2>
+    <h2><a href="/produtos/organizador-movel-com-4-prateleiras-para-diversos-itens-com-rodinha-23897335313/">Organizador Móvel Com 4 Prateleiras Para Diversos Itens Com Rodinha</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6091 vendas registradas. Avaliação 4.8/5 na loja NOVASHOP_BRASIL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>6.091 vendas</span></div>
     <p class="product-price">R$ 33,99 a R$ 135,89</p>
@@ -1555,13 +1568,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58211427133" data-vc-product-category="casa" data-vc-product-name="Percarbonato de Sodio Original Limpeza Remove Manchas Desinfeta e Clareia Roupas Brancas Oxy Power" data-vc-product-sales="6386" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/7AfQudlsZi" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Percarbonato de Sodio Original Limpeza Remove Manchas Desinfeta e Clareia Roupas Brancas Oxy Power na loja">
+  <a class="product-photo" href="/produtos/percarbonato-de-sodio-original-limpeza-remove-manchas-desinfeta-e-clarei-58211427133/" aria-label="Ver análise e detalhes de Percarbonato de Sodio Original Limpeza Remove Manchas Desinfeta e Clareia Roupas Brancas Oxy Power">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mopnxiwt9p1i1b" alt="Percarbonato de Sodio Original Limpeza Remove Manchas Desinfeta e Clareia Roupas Brancas Oxy Power" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Percarbonato de Sodio Original Limpeza Remove Manchas Desinfeta e Clareia Roupas Brancas Oxy Power</h2>
+    <h2><a href="/produtos/percarbonato-de-sodio-original-limpeza-remove-manchas-desinfeta-e-clarei-58211427133/">Percarbonato de Sodio Original Limpeza Remove Manchas Desinfeta e Clareia Roupas Brancas Oxy Power</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6386 vendas registradas. Avaliação 4.7/5 na loja Marca Texto e Papel Fotográfico.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>6.386 vendas</span></div>
     <p class="product-price">R$ 7,99 a R$ 27,89</p>
@@ -1570,13 +1583,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21799492435" data-vc-product-category="casa" data-vc-product-name="Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro" data-vc-product-sales="5720" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7AfkOIFF8E" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro na loja">
+  <a class="product-photo" href="/produtos/luminaria-painel-plafon-led-12w-18w-24w-sobrepor-quadrado-redondo-branco-21799492435/" aria-label="Ver análise e detalhes de Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m0t0j7cpbtsw0a" alt="Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro</h2>
+    <h2><a href="/produtos/luminaria-painel-plafon-led-12w-18w-24w-sobrepor-quadrado-redondo-branco-21799492435/">Luminária Painel Plafon Led 12W 18W 24W Sobrepor Quadrado Redondo Branco Frio Quente Neutro</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5720 vendas registradas. Avaliação 4.9/5 na loja TEX COMERCIO VIRTUAL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.720 vendas</span></div>
     <p class="product-price">R$ 18,79 a R$ 35,59</p>
@@ -1585,13 +1598,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19599212641" data-vc-product-category="casa" data-vc-product-name="Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular" data-vc-product-sales="6091" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/AUvsskZary" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular na loja">
+  <a class="product-photo" href="/produtos/cesto-de-roupa-suja-bambu-72l-dobravel-organizador-forrado-banheiro-60cm-19599212641/" aria-label="Ver análise e detalhes de Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lsf2ra3r2fwt16" alt="Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular</h2>
+    <h2><a href="/produtos/cesto-de-roupa-suja-bambu-72l-dobravel-organizador-forrado-banheiro-60cm-19599212641/">Cesto De Roupa Suja Bambu 72L Dobravel Organizador Forrado Banheiro 60cm Grande Cesto Retangular</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6091 vendas registradas. Avaliação 4.9/5 na loja ROMALIZ.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>6.091 vendas</span></div>
     <p class="product-price">R$ 57,99</p>
@@ -1600,13 +1613,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23094877853" data-vc-product-category="casa" data-vc-product-name="Kit Marmita Pote 350ml 500ml com Tampa Freezer Microondas Fitness Marmitex Organizador" data-vc-product-sales="5235" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6VPk7OoozK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Marmita Pote 350ml 500ml com Tampa Freezer Microondas Fitness Marmitex Organizador na loja">
+  <a class="product-photo" href="/produtos/kit-marmita-pote-350ml-500ml-com-tampa-freezer-microondas-fitness-marmit-23094877853/" aria-label="Ver análise e detalhes de Kit Marmita Pote 350ml 500ml com Tampa Freezer Microondas Fitness Marmitex Organizador">
     <img src="https://cf.shopee.com.br/file/br-11134201-820ls-mqxytoach9tx55" alt="Kit Marmita Pote 350ml 500ml com Tampa Freezer Microondas Fitness Marmitex Organizador" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit Marmita Pote 350ml 500ml com Tampa Freezer Microondas Fitness Marmitex Organizador</h2>
+    <h2><a href="/produtos/kit-marmita-pote-350ml-500ml-com-tampa-freezer-microondas-fitness-marmit-23094877853/">Kit Marmita Pote 350ml 500ml com Tampa Freezer Microondas Fitness Marmitex Organizador</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5235 vendas registradas. Avaliação 4.9/5 na loja Marca Texto e Papel Fotográfico.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.235 vendas</span></div>
     <p class="product-price">R$ 21,99 a R$ 64,99</p>
@@ -1630,13 +1643,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="15848213372" data-vc-product-category="casa" data-vc-product-name="Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial" data-vc-product-sales="5542" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1LhxRbadrj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial na loja">
+  <a class="product-photo" href="/produtos/ventilador-de-mesa-30-cm-6-pas-com-3-velocidades-vsp-30-b-mondial-15848213372/" aria-label="Ver análise e detalhes de Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial">
     <img src="https://cf.shopee.com.br/file/sg-11134201-825a1-mtxw00fm6fwl7c" alt="Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial</h2>
+    <h2><a href="/produtos/ventilador-de-mesa-30-cm-6-pas-com-3-velocidades-vsp-30-b-mondial-15848213372/">Ventilador de mesa 30 cm 6 pás com 3 velocidades - VSP-30-B - Mondial</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5542 vendas registradas. Avaliação 4.9/5 na loja Dutra Máquinas.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.542 vendas</span></div>
     <p class="product-price">R$ 133,90 a R$ 154,76</p>
@@ -1660,13 +1673,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="52809373757" data-vc-product-category="casa" data-vc-product-name="Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco" data-vc-product-sales="6502" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/2qX5YGrgUG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco na loja">
+  <a class="product-photo" href="/produtos/porta-ovos-organizador-de-geladeira-suporte-dispenser-rolante-4-andares-52809373757/" aria-label="Ver análise e detalhes de Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mwzvncgttjb588" alt="Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco</h2>
+    <h2><a href="/produtos/porta-ovos-organizador-de-geladeira-suporte-dispenser-rolante-4-andares-52809373757/">Porta Ovos Organizador de Geladeira Suporte Dispenser Rolante 4 Andares Plástico Branco</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6502 vendas registradas. Avaliação 4.7/5 na loja URSOKRON.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>6.502 vendas</span></div>
     <p class="product-price">R$ 13,90</p>
@@ -1705,13 +1718,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21999578406" data-vc-product-category="casa" data-vc-product-name="4 lED À Prova D&#x27;água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção" data-vc-product-sales="5783" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/6q2tzgGVo8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 4 lED À Prova D&#x27;água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção na loja">
+  <a class="product-photo" href="/produtos/4-led-a-prova-d-agua-para-jardim-muro-e-varanda-luminaria-solar-de-pared-21999578406/" aria-label="Ver análise e detalhes de 4 lED À Prova D&#x27;água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção">
     <img src="https://cf.shopee.com.br/file/br-11134201-7r98o-m4tyl6444nlxc8" alt="4 lED À Prova D&#x27;água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>4 lED À Prova D&#x27;água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção</h2>
+    <h2><a href="/produtos/4-led-a-prova-d-agua-para-jardim-muro-e-varanda-luminaria-solar-de-pared-21999578406/">4 lED À Prova D&#x27;água Para Jardim Muro e Varanda Luminária Solar De Parede Promoção</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5783 vendas registradas. Avaliação 4.6/5 na loja IDEAL LIFE.br.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>5.783 vendas</span></div>
     <p class="product-price">R$ 22,59 a R$ 39,90</p>
@@ -1720,13 +1733,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23998353125" data-vc-product-category="casa" data-vc-product-name="Frigideira Ceramica Antiaderente Fogão Cooktop Indução Gás Elétrico Grande Profissional Premium" data-vc-product-sales="4966" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/907OZdMGnL" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Frigideira Ceramica Antiaderente Fogão Cooktop Indução Gás Elétrico Grande Profissional Premium na loja">
+  <a class="product-photo" href="/produtos/frigideira-ceramica-antiaderente-fogao-cooktop-inducao-gas-eletrico-gran-23998353125/" aria-label="Ver análise e detalhes de Frigideira Ceramica Antiaderente Fogão Cooktop Indução Gás Elétrico Grande Profissional Premium">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mbqcjg9mgehl97" alt="Frigideira Ceramica Antiaderente Fogão Cooktop Indução Gás Elétrico Grande Profissional Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Frigideira Ceramica Antiaderente Fogão Cooktop Indução Gás Elétrico Grande Profissional Premium</h2>
+    <h2><a href="/produtos/frigideira-ceramica-antiaderente-fogao-cooktop-inducao-gas-eletrico-gran-23998353125/">Frigideira Ceramica Antiaderente Fogão Cooktop Indução Gás Elétrico Grande Profissional Premium</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4966 vendas registradas. Avaliação 4.9/5 na loja Vyrox Store - A Sua Loja Online.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.966 vendas</span></div>
     <p class="product-price">R$ 57,99 a R$ 59,99</p>
@@ -1765,13 +1778,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22319639419" data-vc-product-category="casa" data-vc-product-name="Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água" data-vc-product-sales="5473" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7KyoFPjJKQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água na loja">
+  <a class="product-photo" href="/produtos/pulverizador-e-borrifador-pressao-manual-para-garrafa-pet-adaptavel-pulv-22319639419/" aria-label="Ver análise e detalhes de Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água">
     <img src="https://cf.shopee.com.br/file/sg-11134201-23010-d9jrkqt7hlmv40" alt="Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água</h2>
+    <h2><a href="/produtos/pulverizador-e-borrifador-pressao-manual-para-garrafa-pet-adaptavel-pulv-22319639419/">Pulverizador E Borrifador Pressão Manual Para Garrafa Pet Adaptável Pulverizador De Espuma Borrifador De Água</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5473 vendas registradas. Avaliação 4.8/5 na loja Tem de tudo@Joyce.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.473 vendas</span></div>
     <p class="product-price">R$ 12,15 a R$ 18,25</p>
@@ -1825,13 +1838,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="41234837860" data-vc-product-category="casa" data-vc-product-name="Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira" data-vc-product-sales="4235" data-vc-product-rating="5.0">
-  <a class="product-photo" href="https://s.shopee.com.br/5LDmjMqVIl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira na loja">
+  <a class="product-photo" href="/produtos/kit-10-pote-vidro-hermetico-marmita-370ml-micro-ondas-freezer-forno-orga-41234837860/" aria-label="Ver análise e detalhes de Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mtoomzh1ksu9b7" alt="Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira</h2>
+    <h2><a href="/produtos/kit-10-pote-vidro-hermetico-marmita-370ml-micro-ondas-freezer-forno-orga-41234837860/">Kit 10 Pote Vidro Hermético Marmita 370ml Micro-ondas Freezer Forno Organização Geladeira</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4235 vendas registradas. Avaliação 5.0/5 na loja Usual Mix.</p>
     <div class="card-proof"><span class="proof-rating">★ 5.0/5</span><span>4.235 vendas</span></div>
     <p class="product-price">R$ 89,90</p>
@@ -1870,13 +1883,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23998316312" data-vc-product-category="casa" data-vc-product-name="155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas" data-vc-product-sales="4259" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/60TTWTqj0D" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas na loja">
+  <a class="product-photo" href="/produtos/155l-180l-195l-caixa-multifuncional-de-armazenamento-de-grande-capacidad-23998316312/" aria-label="Ver análise e detalhes de 155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mskyp8zm718k5a" alt="155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas</h2>
+    <h2><a href="/produtos/155l-180l-195l-caixa-multifuncional-de-armazenamento-de-grande-capacidad-23998316312/">155L/180L/195L Caixa Multifuncional De Armazenamento De Grande Capacidade Para Colchas E Roupas Domésticas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4259 vendas registradas. Avaliação 4.7/5 na loja Jonny Home.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>4.259 vendas</span></div>
     <p class="product-price">R$ 23,89 a R$ 74,90</p>
@@ -1885,13 +1898,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="51357135187" data-vc-product-category="casa" data-vc-product-name="Pano de Chão Microfibra 60x80cm Super Absorvente Não Solta Fiapos Seca Rápido KIT COM 3, 5 E 10!" data-vc-product-sales="4240" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/AUwCy4esPg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pano de Chão Microfibra 60x80cm Super Absorvente Não Solta Fiapos Seca Rápido KIT COM 3, 5 E 10! na loja">
+  <a class="product-photo" href="/produtos/pano-de-chao-microfibra-60x80cm-super-absorvente-nao-solta-fiapos-seca-r-51357135187/" aria-label="Ver análise e detalhes de Pano de Chão Microfibra 60x80cm Super Absorvente Não Solta Fiapos Seca Rápido KIT COM 3, 5 E 10!">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-msoxkbd2c9ae53" alt="Pano de Chão Microfibra 60x80cm Super Absorvente Não Solta Fiapos Seca Rápido KIT COM 3, 5 E 10!" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Pano de Chão Microfibra 60x80cm Super Absorvente Não Solta Fiapos Seca Rápido KIT COM 3, 5 E 10!</h2>
+    <h2><a href="/produtos/pano-de-chao-microfibra-60x80cm-super-absorvente-nao-solta-fiapos-seca-r-51357135187/">Pano de Chão Microfibra 60x80cm Super Absorvente Não Solta Fiapos Seca Rápido KIT COM 3, 5 E 10!</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4240 vendas registradas. Avaliação 4.7/5 na loja JOIS TÊXTIL.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>4.240 vendas</span></div>
     <p class="product-price">R$ 28,90 a R$ 69,90</p>
@@ -1915,13 +1928,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="12237278339" data-vc-product-category="casa" data-vc-product-name="Liquidificador 3 velocidades 550W Turbo Power - L-99-FB - Mondial" data-vc-product-sales="4936" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3B9FHiddfW" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Liquidificador 3 velocidades 550W Turbo Power - L-99-FB - Mondial na loja">
+  <a class="product-photo" href="/produtos/liquidificador-3-velocidades-550w-turbo-power-l-99-fb-mondial-12237278339/" aria-label="Ver análise e detalhes de Liquidificador 3 velocidades 550W Turbo Power - L-99-FB - Mondial">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259e-muwhbdhd4s1v8b" alt="Liquidificador 3 velocidades 550W Turbo Power - L-99-FB - Mondial" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Liquidificador 3 velocidades 550W Turbo Power - L-99-FB - Mondial</h2>
+    <h2><a href="/produtos/liquidificador-3-velocidades-550w-turbo-power-l-99-fb-mondial-12237278339/">Liquidificador 3 velocidades 550W Turbo Power - L-99-FB - Mondial</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4936 vendas registradas. Avaliação 4.9/5 na loja Dutra Máquinas.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.936 vendas</span></div>
     <p class="product-price">R$ 121,42</p>
@@ -2005,13 +2018,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22098082869" data-vc-product-category="casa" data-vc-product-name="Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande" data-vc-product-sales="3869" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8pnetndBCc" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande na loja">
+  <a class="product-photo" href="/produtos/kit-saco-a-vacuo-grande-organizador-edredom-coberto-mala-roupa-viagem-de-22098082869/" aria-label="Ver análise e detalhes de Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mnxmb48q96o1d1" alt="Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande</h2>
+    <h2><a href="/produtos/kit-saco-a-vacuo-grande-organizador-edredom-coberto-mala-roupa-viagem-de-22098082869/">Kit Saco A Vácuo Grande Organizador Edredom Coberto Mala Roupa Viagem De Cama com Bomba Manual Tamanho Grande</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3869 vendas registradas. Avaliação 4.9/5 na loja Panda Max Brasil.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.869 vendas</span></div>
     <p class="product-price">R$ 30,95 a R$ 53,95</p>
@@ -2065,13 +2078,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58206129432" data-vc-product-category="casa" data-vc-product-name="Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico" data-vc-product-sales="5185" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7KzAabEbnJ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico na loja">
+  <a class="product-photo" href="/produtos/luminaria-80w-52cm-42cm-60w-ventilador-de-teto-6-helices-luz-ajustavel-c-58206129432/" aria-label="Ver análise e detalhes de Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8262k-mld2gm8ly4gf84" alt="Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico</h2>
+    <h2><a href="/produtos/luminaria-80w-52cm-42cm-60w-ventilador-de-teto-6-helices-luz-ajustavel-c-58206129432/">Luminária 80W 52CM 42CM 60W Ventilador De Teto 6 Hélices Luz Ajustável Controle Remoto Silencioso E Econômico</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5185 vendas registradas. Avaliação 4.8/5 na loja T&amp;T Acessorios.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.185 vendas</span></div>
     <p class="product-price">R$ 49,90 a R$ 63,90</p>
@@ -2080,13 +2093,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58261970452" data-vc-product-category="casa" data-vc-product-name="Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D&#x27;água Decoração Externa" data-vc-product-sales="3390" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/8AYLB0CrVz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D&#x27;água Decoração Externa na loja">
+  <a class="product-photo" href="/produtos/luminaria-solar-espeto-jardim-led-cazinha-kit-2-4-6-unidades-a-prova-d-a-58261970452/" aria-label="Ver análise e detalhes de Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D&#x27;água Decoração Externa">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m3-mp0607w5z0ue11" alt="Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D&#x27;água Decoração Externa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D&#x27;água Decoração Externa</h2>
+    <h2><a href="/produtos/luminaria-solar-espeto-jardim-led-cazinha-kit-2-4-6-unidades-a-prova-d-a-58261970452/">Luminária Solar Espeto Jardim Led Cazinha | Kit 2/4 /6 Unidades À Prova D&#x27;água Decoração Externa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3390 vendas registradas. Avaliação 4.8/5 na loja UNORE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.390 vendas</span></div>
     <p class="product-price">R$ 59,99 a R$ 79,99</p>
@@ -2095,13 +2108,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18398159764" data-vc-product-category="casa" data-vc-product-name="Cooktop Itatiaia Essencial 5 Bocas Preto – Bivolt 127V/220V com Acendimento Automático" data-vc-product-sales="4485" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2gCygnfXgP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cooktop Itatiaia Essencial 5 Bocas Preto – Bivolt 127V/220V com Acendimento Automático na loja">
+  <a class="product-photo" href="/produtos/cooktop-itatiaia-essencial-5-bocas-preto-bivolt-127v-220v-com-acendiment-18398159764/" aria-label="Ver análise e detalhes de Cooktop Itatiaia Essencial 5 Bocas Preto – Bivolt 127V/220V com Acendimento Automático">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m9aj2vda8dmqe3" alt="Cooktop Itatiaia Essencial 5 Bocas Preto – Bivolt 127V/220V com Acendimento Automático" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Cooktop Itatiaia Essencial 5 Bocas Preto – Bivolt 127V/220V com Acendimento Automático</h2>
+    <h2><a href="/produtos/cooktop-itatiaia-essencial-5-bocas-preto-bivolt-127v-220v-com-acendiment-18398159764/">Cooktop Itatiaia Essencial 5 Bocas Preto – Bivolt 127V/220V com Acendimento Automático</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4485 vendas registradas. Avaliação 4.9/5 na loja BESTBYBRASILGOLD.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.485 vendas</span></div>
     <p class="product-price">R$ 399,00</p>
@@ -2155,13 +2168,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19597455368" data-vc-product-category="casa" data-vc-product-name="Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio" data-vc-product-sales="3277" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9pgZA46W8P" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio na loja">
+  <a class="product-photo" href="/produtos/kit-3-luminaria-de-emergencia-30-leds-2w-branco-frio-19597455368/" aria-label="Ver análise e detalhes de Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-mu3sumfeuio007" alt="Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio</h2>
+    <h2><a href="/produtos/kit-3-luminaria-de-emergencia-30-leds-2w-branco-frio-19597455368/">Kit 3 Luminaria de emergencia 30 leds 2W Branco Frio</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3277 vendas registradas. Avaliação 4.8/5 na loja Fábrica De Led.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.277 vendas</span></div>
     <p class="product-price">R$ 41,90</p>
@@ -2230,13 +2243,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58261933498" data-vc-product-category="casa" data-vc-product-name="KIT 50/100/200/300 Fio Dental Infantil em Formato de Arco Ultra Fino para uma Limpeza Eficaz" data-vc-product-sales="4331" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4B29QR2zG1" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT 50/100/200/300 Fio Dental Infantil em Formato de Arco Ultra Fino para uma Limpeza Eficaz na loja">
+  <a class="product-photo" href="/produtos/kit-50-100-200-300-fio-dental-infantil-em-formato-de-arco-ultra-fino-par-58261933498/" aria-label="Ver análise e detalhes de KIT 50/100/200/300 Fio Dental Infantil em Formato de Arco Ultra Fino para uma Limpeza Eficaz">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823qf-mp1oi9wl1rtbab" alt="KIT 50/100/200/300 Fio Dental Infantil em Formato de Arco Ultra Fino para uma Limpeza Eficaz" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>KIT 50/100/200/300 Fio Dental Infantil em Formato de Arco Ultra Fino para uma Limpeza Eficaz</h2>
+    <h2><a href="/produtos/kit-50-100-200-300-fio-dental-infantil-em-formato-de-arco-ultra-fino-par-58261933498/">KIT 50/100/200/300 Fio Dental Infantil em Formato de Arco Ultra Fino para uma Limpeza Eficaz</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4331 vendas registradas. Avaliação 4.9/5 na loja lojamegas.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.331 vendas</span></div>
     <p class="product-price">R$ 9,97 a R$ 29,99</p>
@@ -2245,13 +2258,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23898906209" data-vc-product-category="casa" data-vc-product-name="Kit 2 ou 4 Ganchos Adesivos Para Varão de Cortina Sem Furar Suporte de Parede" data-vc-product-sales="3616" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/5fqd7rrzgF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 2 ou 4 Ganchos Adesivos Para Varão de Cortina Sem Furar Suporte de Parede na loja">
+  <a class="product-photo" href="/produtos/kit-2-ou-4-ganchos-adesivos-para-varao-de-cortina-sem-furar-suporte-de-p-23898906209/" aria-label="Ver análise e detalhes de Kit 2 ou 4 Ganchos Adesivos Para Varão de Cortina Sem Furar Suporte de Parede">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meufdn0r0hkx9a" alt="Kit 2 ou 4 Ganchos Adesivos Para Varão de Cortina Sem Furar Suporte de Parede" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 2 ou 4 Ganchos Adesivos Para Varão de Cortina Sem Furar Suporte de Parede</h2>
+    <h2><a href="/produtos/kit-2-ou-4-ganchos-adesivos-para-varao-de-cortina-sem-furar-suporte-de-p-23898906209/">Kit 2 ou 4 Ganchos Adesivos Para Varão de Cortina Sem Furar Suporte de Parede</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3616 vendas registradas. Avaliação 4.7/5 na loja Richineze Mega Variedades.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>3.616 vendas</span></div>
     <p class="product-price">R$ 10,90 a R$ 14,76</p>
@@ -2260,13 +2273,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22599021469" data-vc-product-category="casa" data-vc-product-name="Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome" data-vc-product-sales="3505" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/9pgZ9Wbv4A" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome na loja">
+  <a class="product-photo" href="/produtos/chaleira-eletrica-termica-moderno-1-5-l-preta-e-branca-110v-220v-oliverh-22599021469/" aria-label="Ver análise e detalhes de Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mfo9olq88g7950" alt="Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome</h2>
+    <h2><a href="/produtos/chaleira-eletrica-termica-moderno-1-5-l-preta-e-branca-110v-220v-oliverh-22599021469/">Chaleira Elétrica Térmica Moderno 1.5 L preta e branca 110V/220v OliverHome</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3505 vendas registradas. Avaliação 4.9/5 na loja Jacartta .</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.505 vendas</span></div>
     <p class="product-price">R$ 47,89 a R$ 54,88</p>
@@ -2275,13 +2288,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="51665428662" data-vc-product-category="casa" data-vc-product-name="Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade" data-vc-product-sales="3186" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7fc4ZZwUSD" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade na loja">
+  <a class="product-photo" href="/produtos/suporte-organizador-multiuso-para-micro-ondas-e-impressora-com-alta-dura-51665428662/" aria-label="Ver análise e detalhes de Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ma-mrhzgsup4nba05" alt="Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade</h2>
+    <h2><a href="/produtos/suporte-organizador-multiuso-para-micro-ondas-e-impressora-com-alta-dura-51665428662/">Suporte Organizador Multiuso para Micro-ondas e Impressora com Alta Durabilidade</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3186 vendas registradas. Avaliação 4.8/5 na loja Frio Variedades.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.186 vendas</span></div>
     <p class="product-price">R$ 19,90</p>
@@ -2320,13 +2333,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="54557028525" data-vc-product-category="casa" data-vc-product-name="Chaleira Elétrica Inox 1,8L 1000W ou 1200W Desligamento Automático - Bule Jarra Cafeteira Elétrica Aquece Água Rápido" data-vc-product-sales="3625" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3LSgp9pKAw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Chaleira Elétrica Inox 1,8L 1000W ou 1200W Desligamento Automático - Bule Jarra Cafeteira Elétrica Aquece Água Rápido na loja">
+  <a class="product-photo" href="/produtos/chaleira-eletrica-inox-1-8l-1000w-ou-1200w-desligamento-automatico-bule-54557028525/" aria-label="Ver análise e detalhes de Chaleira Elétrica Inox 1,8L 1000W ou 1200W Desligamento Automático - Bule Jarra Cafeteira Elétrica Aquece Água Rápido">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mreq8encuolh62" alt="Chaleira Elétrica Inox 1,8L 1000W ou 1200W Desligamento Automático - Bule Jarra Cafeteira Elétrica Aquece Água Rápido" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Chaleira Elétrica Inox 1,8L 1000W ou 1200W Desligamento Automático - Bule Jarra Cafeteira Elétrica Aquece Água Rápido</h2>
+    <h2><a href="/produtos/chaleira-eletrica-inox-1-8l-1000w-ou-1200w-desligamento-automatico-bule-54557028525/">Chaleira Elétrica Inox 1,8L 1000W ou 1200W Desligamento Automático - Bule Jarra Cafeteira Elétrica Aquece Água Rápido</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3625 vendas registradas. Avaliação 4.9/5 na loja Pratitudo Essencial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.625 vendas</span></div>
     <p class="product-price">R$ 43,90 a R$ 44,98</p>
@@ -2335,13 +2348,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58250184742" data-vc-product-category="casa" data-vc-product-name="Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza" data-vc-product-sales="3557" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9pgC5X6vft" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza na loja">
+  <a class="product-photo" href="/produtos/kit-100-200-300-forro-de-papel-descartavel-para-airfryer-antiaderente-qu-58250184742/" aria-label="Ver análise e detalhes de Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza">
     <img src="https://cf.shopee.com.br/file/sg-11134201-821ee-mggvnhpoe5n07f" alt="Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza</h2>
+    <h2><a href="/produtos/kit-100-200-300-forro-de-papel-descartavel-para-airfryer-antiaderente-qu-58250184742/">Kit 100/200/300 Forro de Papel Descartável para Airfryer Antiaderente,Quadrado,Anti-Óleo Sem Limpeza</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3557 vendas registradas. Avaliação 4.8/5 na loja VidaBem.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.557 vendas</span></div>
     <p class="product-price">R$ 14,99 a R$ 45,99</p>
@@ -2395,13 +2408,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="13111211968" data-vc-product-category="casa" data-vc-product-name="Frigideira Panquequeira Antiaderente 22Cm Nacional" data-vc-product-sales="3294" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1gKrR1pc8Z" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Frigideira Panquequeira Antiaderente 22Cm Nacional na loja">
+  <a class="product-photo" href="/produtos/frigideira-panquequeira-antiaderente-22cm-nacional-13111211968/" aria-label="Ver análise e detalhes de Frigideira Panquequeira Antiaderente 22Cm Nacional">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mqp6rxqq8ohv77" alt="Frigideira Panquequeira Antiaderente 22Cm Nacional" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Frigideira Panquequeira Antiaderente 22Cm Nacional</h2>
+    <h2><a href="/produtos/frigideira-panquequeira-antiaderente-22cm-nacional-13111211968/">Frigideira Panquequeira Antiaderente 22Cm Nacional</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3294 vendas registradas. Avaliação 4.9/5 na loja Alumínio Nacional.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.294 vendas</span></div>
     <p class="product-price">R$ 23,18</p>
@@ -2440,13 +2453,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58270614501" data-vc-product-category="casa" data-vc-product-name="Organizador de sacolas de compras Bolsa Plástico Para Armazenamento De Sacolas De Cozinha Com Gancho" data-vc-product-sales="4249" data-vc-product-rating="4.5">
-  <a class="product-photo" href="https://s.shopee.com.br/30qBQ12OBw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Organizador de sacolas de compras Bolsa Plástico Para Armazenamento De Sacolas De Cozinha Com Gancho na loja">
+  <a class="product-photo" href="/produtos/organizador-de-sacolas-de-compras-bolsa-plastico-para-armazenamento-de-s-58270614501/" aria-label="Ver análise e detalhes de Organizador de sacolas de compras Bolsa Plástico Para Armazenamento De Sacolas De Cozinha Com Gancho">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-muczzbyz84jka2" alt="Organizador de sacolas de compras Bolsa Plástico Para Armazenamento De Sacolas De Cozinha Com Gancho" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Organizador de sacolas de compras Bolsa Plástico Para Armazenamento De Sacolas De Cozinha Com Gancho</h2>
+    <h2><a href="/produtos/organizador-de-sacolas-de-compras-bolsa-plastico-para-armazenamento-de-s-58270614501/">Organizador de sacolas de compras Bolsa Plástico Para Armazenamento De Sacolas De Cozinha Com Gancho</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4249 vendas registradas. Avaliação 4.5/5 na loja Excelente! Variedades.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.5/5</span><span>4.249 vendas</span></div>
     <p class="product-price">R$ 12,00 a R$ 21,49</p>
@@ -2620,13 +2633,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="43314832668" data-vc-product-category="casa" data-vc-product-name="Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY" data-vc-product-sales="2977" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/9V3ilS7moN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY na loja">
+  <a class="product-photo" href="/produtos/luminaria-spot-led-eletrificado-10w-trilho-linear-1-metro-branco-frio-ne-43314832668/" aria-label="Ver análise e detalhes de Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdrftv9dkxixd7" alt="Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY</h2>
+    <h2><a href="/produtos/luminaria-spot-led-eletrificado-10w-trilho-linear-1-metro-branco-frio-ne-43314832668/">Luminária Spot LED Eletrificado 10W+Trilho Linear 1 Metro - Branco Frio Neutro Quente UNIFY</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2977 vendas registradas. Avaliação 4.9/5 na loja UNIFY STORE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.977 vendas</span></div>
     <p class="product-price">R$ 42,49 a R$ 114,11</p>
@@ -2635,13 +2648,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23598387814" data-vc-product-category="casa" data-vc-product-name="Adaptador de Tomada Ultra Resistente de Porcelana para Secador Air Fryer Benjamin Bivolt 10A e 20A" data-vc-product-sales="2724" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/AKcSgS51f2" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Adaptador de Tomada Ultra Resistente de Porcelana para Secador Air Fryer Benjamin Bivolt 10A e 20A na loja">
+  <a class="product-photo" href="/produtos/adaptador-de-tomada-ultra-resistente-de-porcelana-para-secador-air-fryer-23598387814/" aria-label="Ver análise e detalhes de Adaptador de Tomada Ultra Resistente de Porcelana para Secador Air Fryer Benjamin Bivolt 10A e 20A">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rep2-m8i16u5pyp4wcf" alt="Adaptador de Tomada Ultra Resistente de Porcelana para Secador Air Fryer Benjamin Bivolt 10A e 20A" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Adaptador de Tomada Ultra Resistente de Porcelana para Secador Air Fryer Benjamin Bivolt 10A e 20A</h2>
+    <h2><a href="/produtos/adaptador-de-tomada-ultra-resistente-de-porcelana-para-secador-air-fryer-23598387814/">Adaptador de Tomada Ultra Resistente de Porcelana para Secador Air Fryer Benjamin Bivolt 10A e 20A</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2724 vendas registradas. Avaliação 4.8/5 na loja RYT WEB.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.724 vendas</span></div>
     <p class="product-price">R$ 12,73 a R$ 34,55</p>
@@ -2650,13 +2663,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="51608731933" data-vc-product-category="casa" data-vc-product-name="Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES" data-vc-product-sales="2578" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/W8u2su3VS" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES na loja">
+  <a class="product-photo" href="/produtos/panela-de-pressao-4-5l-com-visor-fechamento-interno-antiaderente-mta-cor-51608731933/" aria-label="Ver análise e detalhes de Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l5-mts1nbh1mk1sde" alt="Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES</h2>
+    <h2><a href="/produtos/panela-de-pressao-4-5l-com-visor-fechamento-interno-antiaderente-mta-cor-51608731933/">Panela de Pressão 4,5L Com Visor Fechamento Interno Antiaderente MTA CORES</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2578 vendas registradas. Avaliação 4.9/5 na loja BUMPER MAGAZINE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.578 vendas</span></div>
     <p class="product-price">R$ 124,65</p>
@@ -2710,13 +2723,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58219256191" data-vc-product-category="casa" data-vc-product-name="KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT" data-vc-product-sales="2854" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9KkIZ98Q9K" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT na loja">
+  <a class="product-photo" href="/produtos/kit-4-luminarias-emergencia-30-leds-basic-1-2w-6500k-bivolt-58219256191/" aria-label="Ver análise e detalhes de KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lu-mtz9tkrjsgzk4c" alt="KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT</h2>
+    <h2><a href="/produtos/kit-4-luminarias-emergencia-30-leds-basic-1-2w-6500k-bivolt-58219256191/">KIT 4 LUMINÁRIAS EMERGÊNCIA 30 LEDS BASIC 1,2W 6500K BIVOLT</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2854 vendas registradas. Avaliação 4.8/5 na loja BLU LED LIGHT SHOP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.854 vendas</span></div>
     <p class="product-price">R$ 59,29</p>
@@ -2785,13 +2798,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23594149969" data-vc-product-category="casa" data-vc-product-name="Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros" data-vc-product-sales="2831" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3VmVbvCLu3" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros na loja">
+  <a class="product-photo" href="/produtos/kit-5-caixas-organizadoras-com-tampa-cesto-grande-de-plastico-2-litros-4-23594149969/" aria-label="Ver análise e detalhes de Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mqvxcnrv84joe4" alt="Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros</h2>
+    <h2><a href="/produtos/kit-5-caixas-organizadoras-com-tampa-cesto-grande-de-plastico-2-litros-4-23594149969/">Kit 5 Caixas Organizadoras com Tampa Cesto Grande de Plástico 2 Litros 4,5 Litros 17 Litros</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2831 vendas registradas. Avaliação 4.9/5 na loja RV-ECOMMERCE.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.831 vendas</span></div>
     <p class="product-price">R$ 76,43 a R$ 79,90</p>
@@ -2875,13 +2888,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20456488740" data-vc-product-category="casa" data-vc-product-name="Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D&#x27; Água Externa 3 Modos Iluminação Casa Decoração" data-vc-product-sales="2170" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/LpTqbggPg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D&#x27; Água Externa 3 Modos Iluminação Casa Decoração na loja">
+  <a class="product-photo" href="/produtos/kit-5-6-10-luminaria-solar-100-leds-sem-fio-a-prova-d-agua-externa-3-mod-20456488740/" aria-label="Ver análise e detalhes de Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D&#x27; Água Externa 3 Modos Iluminação Casa Decoração">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259h-mtosnu62eh3a6d" alt="Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D&#x27; Água Externa 3 Modos Iluminação Casa Decoração" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D&#x27; Água Externa 3 Modos Iluminação Casa Decoração</h2>
+    <h2><a href="/produtos/kit-5-6-10-luminaria-solar-100-leds-sem-fio-a-prova-d-agua-externa-3-mod-20456488740/">Kit 5/6/10 Luminária Solar 100 Leds Sem Fio à Prova D&#x27; Água Externa 3 Modos Iluminação Casa Decoração</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2170 vendas registradas. Avaliação 4.8/5 na loja MAX MO (Atacado &amp; Varejo).</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.170 vendas</span></div>
     <p class="product-price">R$ 89,90 a R$ 167,99</p>
@@ -2935,13 +2948,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23094819028" data-vc-product-category="casa" data-vc-product-name="Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES" data-vc-product-sales="2171" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6VPhFsmU1N" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES na loja">
+  <a class="product-photo" href="/produtos/kit-acessorios-banheiro-cabide-toalheiros-papeleira-4-pecas-dourado-es-23094819028/" aria-label="Ver análise e detalhes de Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES">
     <img src="https://cf.shopee.com.br/file/br-11134211-81zu8-mko49067g6iqb6" alt="Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES</h2>
+    <h2><a href="/produtos/kit-acessorios-banheiro-cabide-toalheiros-papeleira-4-pecas-dourado-es-23094819028/">Kit Acessórios Banheiro Cabide Toalheiros Papeleira 4 Peças Dourado ES</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2171 vendas registradas. Avaliação 4.9/5 na loja ES Official Shop.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.171 vendas</span></div>
     <p class="product-price">R$ 57,70 a R$ 64,70</p>
@@ -2965,13 +2978,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="47550807236" data-vc-product-category="casa" data-vc-product-name="Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium" data-vc-product-sales="1998" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/40imDJgjPF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium na loja">
+  <a class="product-photo" href="/produtos/jogo-de-panelas-inducao-antiaderente-ceramica-10-pecas-ppg-pfoa-free-van-47550807236/" aria-label="Ver análise e detalhes de Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium">
     <img src="https://cf.shopee.com.br/file/sg-11134201-821f4-mgn7gut3553e33" alt="Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium</h2>
+    <h2><a href="/produtos/jogo-de-panelas-inducao-antiaderente-ceramica-10-pecas-ppg-pfoa-free-van-47550807236/">Jogo De Panelas Induçao Antiaderente Cerâmica 10 Peças Ppg  Pfoa Free Vanila Premium</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1998 vendas registradas. Avaliação 4.9/5 na loja ATOZ DISTRIBUIDORA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.998 vendas</span></div>
     <p class="product-price">R$ 303,49 a R$ 305,29</p>
@@ -3025,13 +3038,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58269551385" data-vc-product-category="casa" data-vc-product-name="Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca" data-vc-product-sales="2102" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/1CdRzhx5e" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca na loja">
+  <a class="product-photo" href="/produtos/luminaria-emergencia-lampada-30-leds-recarregavel-bivolt-luz-branca-58269551385/" aria-label="Ver análise e detalhes de Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l8-mtskkrp0obggfd" alt="Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca</h2>
+    <h2><a href="/produtos/luminaria-emergencia-lampada-30-leds-recarregavel-bivolt-luz-branca-58269551385/">Luminária Emergência Lâmpada 30 Leds Recarregável Bivolt Luz Branca</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2102 vendas registradas. Avaliação 4.9/5 na loja Luz Atual Iluminação.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.102 vendas</span></div>
     <p class="product-price">R$ 17,54</p>
@@ -5830,13 +5843,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22999418698" data-vc-product-category="casa" data-vc-product-name="Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção" data-vc-product-sales="959" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/9AR5ruVEM5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção na loja">
+  <a class="product-photo" href="/produtos/kit-forma-de-airfryer-descartavel-antiaderente-nao-suja-de-papel-cozinha-22999418698/" aria-label="Ver análise e detalhes de Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção">
     <img src="https://cf.shopee.com.br/file/br-11134207-820me-mm9nccq5sqvb4e" alt="Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção</h2>
+    <h2><a href="/produtos/kit-forma-de-airfryer-descartavel-antiaderente-nao-suja-de-papel-cozinha-22999418698/">Kit Forma De Airfryer Descartável Antiaderente Não Suja De Papel Cozinha 50 a 300 Uni. Promoção</a></h2>
     <p class="product-description">Mais vendido na Shopee: 959 vendas registradas. Avaliação 4.7/5 na loja FRANCO IMPORTAÇÕES.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>959 vendas</span></div>
     <p class="product-price">R$ 11,99 a R$ 49,98</p>
@@ -6100,13 +6113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="29993124923" data-vc-product-category="casa" data-vc-product-name="Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs" data-vc-product-sales="1518" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/3VmuLsHatZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs na loja">
+  <a class="product-photo" href="/produtos/luminaria-spot-solar-p-parede-kit-2-10-unid-impermeavel-ip65-luz-branca-29993124923/" aria-label="Ver análise e detalhes de Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs">
     <img src="https://cf.shopee.com.br/file/cn-11134207-820l4-miched095p8gad" alt="Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs</h2>
+    <h2><a href="/produtos/luminaria-spot-solar-p-parede-kit-2-10-unid-impermeavel-ip65-luz-branca-29993124923/">Luminária Spot Solar p/ Parede Kit 2-10 Unid Impermeável (IP65) Luz Branca Quente 6 8 ou 10 LEDs</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1518 vendas registradas. Avaliação 4.7/5 na loja Loja_da_Economia.br.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>1.518 vendas</span></div>
     <p class="product-price">R$ 39,99 a R$ 263,99</p>
@@ -7060,13 +7073,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22298808376" data-vc-product-category="casa" data-vc-product-name="KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas" data-vc-product-sales="315" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/A00NBbakmZ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas na loja">
+  <a class="product-photo" href="/produtos/kitcadeado-mesa-do-guidao-titan-fan-start-cg-150-160-cromado-arrojado-es-22298808376/" aria-label="Ver análise e detalhes de KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-md11gulnzg1tdb" alt="KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas</h2>
+    <h2><a href="/produtos/kitcadeado-mesa-do-guidao-titan-fan-start-cg-150-160-cromado-arrojado-es-22298808376/">KitCadeado Mesa do Guidao Titan Fan Start Cg 150/160 Cromado arrojado esportivo 2025 + Barra e Rabetas</a></h2>
     <p class="product-description">Mais vendido na Shopee: 315 vendas registradas. Avaliação 4.9/5 na loja OnePlatinum.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>315 vendas</span></div>
     <p class="product-price">R$ 21,90 a R$ 62,90</p>
@@ -7360,13 +7373,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23098930853" data-vc-product-category="casa" data-vc-product-name="Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante" data-vc-product-sales="739" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5VXttxtmd8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante na loja">
+  <a class="product-photo" href="/produtos/diabo-verde-limpa-forno-fogao-tradicional-pasta-c-aplicador-250gr-remove-23098930853/" aria-label="Ver análise e detalhes de Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824ja-mf07habndjpn64" alt="Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante</h2>
+    <h2><a href="/produtos/diabo-verde-limpa-forno-fogao-tradicional-pasta-c-aplicador-250gr-remove-23098930853/">Diabo Verde Limpa Forno Fogão Tradicional Pasta C/ Aplicador 250gr Remove Gordura Cozinha Airfryer Desengordurante</a></h2>
     <p class="product-description">Mais vendido na Shopee: 739 vendas registradas. Avaliação 4.9/5 na loja VLF DISTRIBUIDORA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>739 vendas</span></div>
     <p class="product-price">R$ 21,78</p>
@@ -7525,13 +7538,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58263566182" data-vc-product-category="casa" data-vc-product-name="Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala" data-vc-product-sales="526" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/2BHLpjq1CL" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala na loja">
+  <a class="product-photo" href="/produtos/ventilador-repelente-espanta-mosquito-mosca-inseto-armadilha-mesa-cozinh-58263566182/" aria-label="Ver análise e detalhes de Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mt5s2w6grjlzeb" alt="Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala</h2>
+    <h2><a href="/produtos/ventilador-repelente-espanta-mosquito-mosca-inseto-armadilha-mesa-cozinh-58263566182/">Ventilador Repelente Espanta Mosquito Mosca Inseto Armadilha Mesa Cozinha Sala</a></h2>
     <p class="product-description">Mais vendido na Shopee: 526 vendas registradas. Avaliação 4.8/5 na loja Cicloshop.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>526 vendas</span></div>
     <p class="product-price">R$ 20,99 a R$ 78,99</p>
@@ -8170,13 +8183,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21199570244" data-vc-product-category="casa" data-vc-product-name="Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V" data-vc-product-sales="440" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7pvpRGYyWs" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V na loja">
+  <a class="product-photo" href="/produtos/ventilador-circulador-de-ar-de-mesa-43cm-bivolt-3-pas-com-3-velocidades-21199570244/" aria-label="Ver análise e detalhes de Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V">
     <img src="https://cf.shopee.com.br/file/br-11134207-820li-mumg2cgbhp1e2c" alt="Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V</h2>
+    <h2><a href="/produtos/ventilador-circulador-de-ar-de-mesa-43cm-bivolt-3-pas-com-3-velocidades-21199570244/">Ventilador Circulador de Ar de Mesa 43cm Bivolt 3 pás com 3 Velocidades 12V</a></h2>
     <p class="product-description">Mais vendido na Shopee: 440 vendas registradas. Avaliação 4.8/5 na loja favoritamagazine.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>440 vendas</span></div>
     <p class="product-price">R$ 101,15</p>

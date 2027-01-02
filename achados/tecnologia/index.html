@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <li>Verifique garantia, prazo, frete e política de devolução na loja.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/tecnologia.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>419 itens com imagem e link de oferta</p></div><div class="products">
 <article class="product-card" data-vc-product-id="40331456554" data-vc-product-category="tech" data-vc-product-name="Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova" data-vc-product-sales="18434" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/BVdiC7Xkb" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova na loja">
+  <a class="product-photo" href="/produtos/senbenbao-x55-fones-de-ouvido-tws-sono-sem-fio-bluetooth-display-led-alt-40331456554/" aria-label="Ver análise e detalhes de Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823ob-mp7wv1fcnx8rc4" alt="Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova</h2>
+    <h2><a href="/produtos/senbenbao-x55-fones-de-ouvido-tws-sono-sem-fio-bluetooth-display-led-alt-40331456554/">Senbenbao X55 Fones De Ouvido TWS Sono Sem Fio Bluetooth Display Led Alta Fidelidade Estéreo Cancelamento Ruído À Prova</a></h2>
     <p class="product-description">Mais vendido na Shopee: 18434 vendas registradas. Avaliação 4.8/5 na loja Brand Choice.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>18.434 vendas</span></div>
     <p class="product-price">R$ 19,29 a R$ 25,72</p>
@@ -145,13 +158,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23297318230" data-vc-product-category="tech" data-vc-product-name="Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute" data-vc-product-sales="4263" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5LEIoV8scF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute na loja">
+  <a class="product-photo" href="/produtos/suporte-coelhinho-para-celular-tablet-kawaii-fofo-cute-23297318230/" aria-label="Ver análise e detalhes de Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lr4r8hefyhic51" alt="Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute</h2>
+    <h2><a href="/produtos/suporte-coelhinho-para-celular-tablet-kawaii-fofo-cute-23297318230/">Suporte Coelhinho para Celular Tablet Kawaii Fofo Cute</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4263 vendas registradas. Avaliação 4.9/5 na loja Ye Zi Wu.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.263 vendas</span></div>
     <p class="product-price">R$ 14,39</p>
@@ -220,13 +233,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23694958937" data-vc-product-category="tech" data-vc-product-name="Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio" data-vc-product-sales="10322" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6VQMEKYdyo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio na loja">
+  <a class="product-photo" href="/produtos/fone-de-ouvido-bluetooth-orelha-gatinho-infantil-led-sem-fio-23694958937/" aria-label="Ver análise e detalhes de Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio">
     <img src="https://cf.shopee.com.br/file/sg-11134201-820nh-mnq01ce18zr689" alt="Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio</h2>
+    <h2><a href="/produtos/fone-de-ouvido-bluetooth-orelha-gatinho-infantil-led-sem-fio-23694958937/">Fone De Ouvido Bluetooth Orelha Gatinho Infantil Led Sem Fio</a></h2>
     <p class="product-description">Mais vendido na Shopee: 10322 vendas registradas. Avaliação 4.9/5 na loja TOP SHOP ELETRONICO.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>10.322 vendas</span></div>
     <p class="product-price">R$ 27,50 a R$ 34,99</p>
@@ -310,13 +323,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="40101081460" data-vc-product-category="tech" data-vc-product-name="Suporte Para Telefone Principal Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Primeira Pessoa Com Clipe" data-vc-product-sales="6349" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/qlgqas1vy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Para Telefone Principal Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Primeira Pessoa Com Clipe na loja">
+  <a class="product-photo" href="/produtos/suporte-para-telefone-principal-alca-de-montagem-ajustavel-multifunciona-40101081460/" aria-label="Ver análise e detalhes de Suporte Para Telefone Principal Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Primeira Pessoa Com Clipe">
     <img src="https://cf.shopee.com.br/file/sg-11134201-823p0-mp4mz19cdwy796" alt="Suporte Para Telefone Principal Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Primeira Pessoa Com Clipe" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Suporte Para Telefone Principal Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Primeira Pessoa Com Clipe</h2>
+    <h2><a href="/produtos/suporte-para-telefone-principal-alca-de-montagem-ajustavel-multifunciona-40101081460/">Suporte Para Telefone Principal Alça De Montagem Ajustável Multifuncional Tiro Ao Vivo Primeira Pessoa Com Clipe</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6349 vendas registradas. Avaliação 4.9/5 na loja Choice Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>6.349 vendas</span></div>
     <p class="product-price">R$ 24,76</p>
@@ -340,13 +353,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18598350302" data-vc-product-category="tech" data-vc-product-name="Alaxe5 Generation Original Speaker Immediate Shipping Best Price" data-vc-product-sales="7322" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/9KkEy9ngao" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Alaxe5 Generation Original Speaker Immediate Shipping Best Price na loja">
+  <a class="product-photo" href="/produtos/alaxe5-generation-original-speaker-immediate-shipping-best-price-18598350302/" aria-label="Ver análise e detalhes de Alaxe5 Generation Original Speaker Immediate Shipping Best Price">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mh4dohuahhc099" alt="Alaxe5 Generation Original Speaker Immediate Shipping Best Price" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Alaxe5 Generation Original Speaker Immediate Shipping Best Price</h2>
+    <h2><a href="/produtos/alaxe5-generation-original-speaker-immediate-shipping-best-price-18598350302/">Alaxe5 Generation Original Speaker Immediate Shipping Best Price</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7322 vendas registradas. Avaliação 4.7/5 na loja TW1 TECH LTDA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>7.322 vendas</span></div>
     <p class="product-price">R$ 46,98 a R$ 56,98</p>
@@ -355,13 +368,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22697451515" data-vc-product-category="tech" data-vc-product-name="Kit Pilhas Clacier Recarregável  4700mAh ou 2700mAh" data-vc-product-sales="8107" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3qOywSvRva" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Pilhas Clacier Recarregável  4700mAh ou 2700mAh na loja">
+  <a class="product-photo" href="/produtos/kit-pilhas-clacier-recarregavel-4700mah-ou-2700mah-22697451515/" aria-label="Ver análise e detalhes de Kit Pilhas Clacier Recarregável  4700mAh ou 2700mAh">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-ltvoxhgf5nq83e" alt="Kit Pilhas Clacier Recarregável  4700mAh ou 2700mAh" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Kit Pilhas Clacier Recarregável  4700mAh ou 2700mAh</h2>
+    <h2><a href="/produtos/kit-pilhas-clacier-recarregavel-4700mah-ou-2700mah-22697451515/">Kit Pilhas Clacier Recarregável  4700mAh ou 2700mAh</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8107 vendas registradas. Avaliação 4.9/5 na loja Hybe Store.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.107 vendas</span></div>
     <p class="product-price">R$ 18,88 a R$ 35,95</p>
@@ -385,13 +398,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22491618254" data-vc-product-category="tech" data-vc-product-name="Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato" data-vc-product-sales="7235" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/1BOpsWswoI" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato na loja">
+  <a class="product-photo" href="/produtos/fone-bluetooth-sem-fio-de-ouvido-p9-tws-macaron-headphone-fone-de-ouvido-22491618254/" aria-label="Ver análise e detalhes de Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lomqjeb9ouk2cc" alt="Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato</h2>
+    <h2><a href="/produtos/fone-bluetooth-sem-fio-de-ouvido-p9-tws-macaron-headphone-fone-de-ouvido-22491618254/">Fone Bluetooth Sem Fio De Ouvido  P9 TWS Macaron Headphone Fone de Ouvido  Envio Imediato</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7235 vendas registradas. Avaliação 4.7/5 na loja lojamegas.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>7.235 vendas</span></div>
     <p class="product-price">R$ 22,99 a R$ 62,99</p>
@@ -415,13 +428,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58255887007" data-vc-product-category="tech" data-vc-product-name="Câmera segurança wi-fi ip sem fio V360 encaixe lampada aplicativo ptz full HD visão noturna" data-vc-product-sales="5508" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8pnetfJvlv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Câmera segurança wi-fi ip sem fio V360 encaixe lampada aplicativo ptz full HD visão noturna na loja">
+  <a class="product-photo" href="/produtos/camera-seguranca-wi-fi-ip-sem-fio-v360-encaixe-lampada-aplicativo-ptz-fu-58255887007/" aria-label="Ver análise e detalhes de Câmera segurança wi-fi ip sem fio V360 encaixe lampada aplicativo ptz full HD visão noturna">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m5-mrj306fdb18mce" alt="Câmera segurança wi-fi ip sem fio V360 encaixe lampada aplicativo ptz full HD visão noturna" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Câmera segurança wi-fi ip sem fio V360 encaixe lampada aplicativo ptz full HD visão noturna</h2>
+    <h2><a href="/produtos/camera-seguranca-wi-fi-ip-sem-fio-v360-encaixe-lampada-aplicativo-ptz-fu-58255887007/">Câmera segurança wi-fi ip sem fio V360 encaixe lampada aplicativo ptz full HD visão noturna</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5508 vendas registradas. Avaliação 4.9/5 na loja SPLORO Papelaria.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>5.508 vendas</span></div>
     <p class="product-price">R$ 58,99 a R$ 159,99</p>
@@ -430,13 +443,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58266329333" data-vc-product-category="tech" data-vc-product-name="Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta" data-vc-product-sales="5351" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/4fytG6bJPP" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta na loja">
+  <a class="product-photo" href="/produtos/suporte-para-celular-e-tablet-de-mesa-com-regulagem-ergonomica-para-post-58266329333/" aria-label="Ver análise e detalhes de Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8259z-mrzm3htf0ah187" alt="Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta</h2>
+    <h2><a href="/produtos/suporte-para-celular-e-tablet-de-mesa-com-regulagem-ergonomica-para-post-58266329333/">Suporte Para Celular E Tablet De Mesa Com Regulagem Ergonômica Para Postura Correta</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5351 vendas registradas. Avaliação 4.8/5 na loja topdescontos1.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>5.351 vendas</span></div>
     <p class="product-price">R$ 10,99 a R$ 27,99</p>
@@ -445,13 +458,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22792809253" data-vc-product-category="tech" data-vc-product-name="Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android" data-vc-product-sales="6062" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/6fjmQdY0dt" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android na loja">
+  <a class="product-photo" href="/produtos/fone-de-ouvido-sem-fio-pro5-airpods-com-cancelamento-de-ruido-bluetooth-22792809253/" aria-label="Ver análise e detalhes de Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m712dqkqe0xc50" alt="Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android</h2>
+    <h2><a href="/produtos/fone-de-ouvido-sem-fio-pro5-airpods-com-cancelamento-de-ruido-bluetooth-22792809253/">Fone de Ouvido Sem Fio  PRO5 airpods Com Cancelamento De Ruído Bluetooth Pop-Up para iOS e Android</a></h2>
     <p class="product-description">Mais vendido na Shopee: 6062 vendas registradas. Avaliação 4.7/5 na loja HerberT Eletrônico.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>6.062 vendas</span></div>
     <p class="product-price">R$ 42,98 a R$ 48,98</p>
@@ -460,13 +473,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="47465815591" data-vc-product-category="tech" data-vc-product-name="Carregador Portátil 20000mAh ANJGG Powerbank com Fio e Indução" data-vc-product-sales="4051" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/4fy5vzsHEr" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador Portátil 20000mAh ANJGG Powerbank com Fio e Indução na loja">
+  <a class="product-photo" href="/produtos/carregador-portatil-20000mah-anjgg-powerbank-com-fio-e-inducao-47465815591/" aria-label="Ver análise e detalhes de Carregador Portátil 20000mAh ANJGG Powerbank com Fio e Indução">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258p-mrqj8l1jctms3c" alt="Carregador Portátil 20000mAh ANJGG Powerbank com Fio e Indução" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador Portátil 20000mAh ANJGG Powerbank com Fio e Indução</h2>
+    <h2><a href="/produtos/carregador-portatil-20000mah-anjgg-powerbank-com-fio-e-inducao-47465815591/">Carregador Portátil 20000mAh ANJGG Powerbank com Fio e Indução</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4051 vendas registradas. Avaliação 4.8/5 na loja JORTAN.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>4.051 vendas</span></div>
     <p class="product-price">R$ 94,99</p>
@@ -505,13 +518,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20607193834" data-vc-product-category="tech" data-vc-product-name="CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH" data-vc-product-sales="5255" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/4B1pL4uBFg" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH na loja">
+  <a class="product-photo" href="/produtos/carregador-portatil-power-bank-universal-10-000mah-e-5-000mah-20607193834/" aria-label="Ver análise e detalhes de CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mw070kyygao120" alt="CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH</h2>
+    <h2><a href="/produtos/carregador-portatil-power-bank-universal-10-000mah-e-5-000mah-20607193834/">CARREGADOR PORTÁTIL POWER BANK UNIVERSAL 10.000MAH E 5.000MAH</a></h2>
     <p class="product-description">Mais vendido na Shopee: 5255 vendas registradas. Avaliação 4.6/5 na loja LUFEE ACESSÓRIOS.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>5.255 vendas</span></div>
     <p class="product-price">R$ 37,49 a R$ 41,49</p>
@@ -535,13 +548,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58258491270" data-vc-product-category="tech" data-vc-product-name="Carregador Turbo 2 Saídas Fonte 50W 2 Entradas USB e USB-C com Cabo Lightning Ultra Rápido" data-vc-product-sales="3970" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7pv7hoFLHG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador Turbo 2 Saídas Fonte 50W 2 Entradas USB e USB-C com Cabo Lightning Ultra Rápido na loja">
+  <a class="product-photo" href="/produtos/carregador-turbo-2-saidas-fonte-50w-2-entradas-usb-e-usb-c-com-cabo-ligh-58258491270/" aria-label="Ver análise e detalhes de Carregador Turbo 2 Saídas Fonte 50W 2 Entradas USB e USB-C com Cabo Lightning Ultra Rápido">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lv-mnz3i6a2bwn4e3" alt="Carregador Turbo 2 Saídas Fonte 50W 2 Entradas USB e USB-C com Cabo Lightning Ultra Rápido" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador Turbo 2 Saídas Fonte 50W 2 Entradas USB e USB-C com Cabo Lightning Ultra Rápido</h2>
+    <h2><a href="/produtos/carregador-turbo-2-saidas-fonte-50w-2-entradas-usb-e-usb-c-com-cabo-ligh-58258491270/">Carregador Turbo 2 Saídas Fonte 50W 2 Entradas USB e USB-C com Cabo Lightning Ultra Rápido</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3970 vendas registradas. Avaliação 4.9/5 na loja ENDLESS.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.970 vendas</span></div>
     <p class="product-price">R$ 28,90 a R$ 49,69</p>
@@ -565,13 +578,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58203749906" data-vc-product-category="tech" data-vc-product-name="2026 Novo Q71 Fones de ouvido Bluetooth sem fio OWS fones de ouvido esportivos com clipe" data-vc-product-sales="3361" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7fbedyezXe" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 2026 Novo Q71 Fones de ouvido Bluetooth sem fio OWS fones de ouvido esportivos com clipe na loja">
+  <a class="product-photo" href="/produtos/2026-novo-q71-fones-de-ouvido-bluetooth-sem-fio-ows-fones-de-ouvido-espo-58203749906/" aria-label="Ver análise e detalhes de 2026 Novo Q71 Fones de ouvido Bluetooth sem fio OWS fones de ouvido esportivos com clipe">
     <img src="https://cf.shopee.com.br/file/br-11134207-81zub-mkkp8o2qrxfl50" alt="2026 Novo Q71 Fones de ouvido Bluetooth sem fio OWS fones de ouvido esportivos com clipe" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>2026 Novo Q71 Fones de ouvido Bluetooth sem fio OWS fones de ouvido esportivos com clipe</h2>
+    <h2><a href="/produtos/2026-novo-q71-fones-de-ouvido-bluetooth-sem-fio-ows-fones-de-ouvido-espo-58203749906/">2026 Novo Q71 Fones de ouvido Bluetooth sem fio OWS fones de ouvido esportivos com clipe</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3361 vendas registradas. Avaliação 4.8/5 na loja LUNANA Shop.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.361 vendas</span></div>
     <p class="product-price">R$ 42,80 a R$ 49,90</p>
@@ -580,13 +593,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58200879255" data-vc-product-category="tech" data-vc-product-name="Carregador de Carregamento Turbo 30w Fonte 3A Torre Carregar Celular Tipo-C com Cabo Lightning(ios)" data-vc-product-sales="4378" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5qA3K8MxKo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador de Carregamento Turbo 30w Fonte 3A Torre Carregar Celular Tipo-C com Cabo Lightning(ios) na loja">
+  <a class="product-photo" href="/produtos/carregador-de-carregamento-turbo-30w-fonte-3a-torre-carregar-celular-tip-58200879255/" aria-label="Ver análise e detalhes de Carregador de Carregamento Turbo 30w Fonte 3A Torre Carregar Celular Tipo-C com Cabo Lightning(ios)">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lc-mpfk4paqdm9v32" alt="Carregador de Carregamento Turbo 30w Fonte 3A Torre Carregar Celular Tipo-C com Cabo Lightning(ios)" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador de Carregamento Turbo 30w Fonte 3A Torre Carregar Celular Tipo-C com Cabo Lightning(ios)</h2>
+    <h2><a href="/produtos/carregador-de-carregamento-turbo-30w-fonte-3a-torre-carregar-celular-tip-58200879255/">Carregador de Carregamento Turbo 30w Fonte 3A Torre Carregar Celular Tipo-C com Cabo Lightning(ios)</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4378 vendas registradas. Avaliação 4.9/5 na loja ENDLESS.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>4.378 vendas</span></div>
     <p class="product-price">R$ 24,98 a R$ 71,58</p>
@@ -595,13 +608,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23899017576" data-vc-product-category="tech" data-vc-product-name="Carregador Portátil Indução para Sem fio Bateria Carga 3000/5000/10000mAh" data-vc-product-sales="4669" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/5LEOurETKU" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador Portátil Indução para Sem fio Bateria Carga 3000/5000/10000mAh na loja">
+  <a class="product-photo" href="/produtos/carregador-portatil-inducao-para-sem-fio-bateria-carga-3000-5000-10000ma-23899017576/" aria-label="Ver análise e detalhes de Carregador Portátil Indução para Sem fio Bateria Carga 3000/5000/10000mAh">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mhpueqwbzs3me6" alt="Carregador Portátil Indução para Sem fio Bateria Carga 3000/5000/10000mAh" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador Portátil Indução para Sem fio Bateria Carga 3000/5000/10000mAh</h2>
+    <h2><a href="/produtos/carregador-portatil-inducao-para-sem-fio-bateria-carga-3000-5000-10000ma-23899017576/">Carregador Portátil Indução para Sem fio Bateria Carga 3000/5000/10000mAh</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4669 vendas registradas. Avaliação 4.6/5 na loja TW1 TECH LTDA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>4.669 vendas</span></div>
     <p class="product-price">R$ 28,98 a R$ 38,98</p>
@@ -640,13 +653,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58220655673" data-vc-product-category="tech" data-vc-product-name="Carregador Turbo 125w 68w 50w Super Rápido USB Tipo C" data-vc-product-sales="4416" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/5LDmjDOrLh" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador Turbo 125w 68w 50w Super Rápido USB Tipo C na loja">
+  <a class="product-photo" href="/produtos/carregador-turbo-125w-68w-50w-super-rapido-usb-tipo-c-58220655673/" aria-label="Ver análise e detalhes de Carregador Turbo 125w 68w 50w Super Rápido USB Tipo C">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-muveeoyakzr6a7" alt="Carregador Turbo 125w 68w 50w Super Rápido USB Tipo C" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador Turbo 125w 68w 50w Super Rápido USB Tipo C</h2>
+    <h2><a href="/produtos/carregador-turbo-125w-68w-50w-super-rapido-usb-tipo-c-58220655673/">Carregador Turbo 125w 68w 50w Super Rápido USB Tipo C</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4416 vendas registradas. Avaliação 4.8/5 na loja ELUXISCN  SHOP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>4.416 vendas</span></div>
     <p class="product-price">R$ 29,99</p>
@@ -700,13 +713,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58260430067" data-vc-product-category="tech" data-vc-product-name="Carregador 120W Completo Turbo Cabo USB + TIPO C    Xiaomi" data-vc-product-sales="3708" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/7Kyr6tHFI9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador 120W Completo Turbo Cabo USB + TIPO C    Xiaomi na loja">
+  <a class="product-photo" href="/produtos/carregador-120w-completo-turbo-cabo-usb-tipo-c-xiaomi-58260430067/" aria-label="Ver análise e detalhes de Carregador 120W Completo Turbo Cabo USB + TIPO C    Xiaomi">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lm-mo2th5v357gk38" alt="Carregador 120W Completo Turbo Cabo USB + TIPO C    Xiaomi" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador 120W Completo Turbo Cabo USB + TIPO C    Xiaomi</h2>
+    <h2><a href="/produtos/carregador-120w-completo-turbo-cabo-usb-tipo-c-xiaomi-58260430067/">Carregador 120W Completo Turbo Cabo USB + TIPO C    Xiaomi</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3708 vendas registradas. Avaliação 4.6/5 na loja SHOT WEI.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>3.708 vendas</span></div>
     <p class="product-price">R$ 28,99</p>
@@ -715,13 +728,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23395158497" data-vc-product-category="tech" data-vc-product-name="Cabo Tipo C Carregador Usb Ultra Rápido Reforçado 2 Metros Anti quebra Usb-c" data-vc-product-sales="2877" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/6fjAJfJme5" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cabo Tipo C Carregador Usb Ultra Rápido Reforçado 2 Metros Anti quebra Usb-c na loja">
+  <a class="product-photo" href="/produtos/cabo-tipo-c-carregador-usb-ultra-rapido-reforcado-2-metros-anti-quebra-u-23395158497/" aria-label="Ver análise e detalhes de Cabo Tipo C Carregador Usb Ultra Rápido Reforçado 2 Metros Anti quebra Usb-c">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lj-mra4vfqyy49175" alt="Cabo Tipo C Carregador Usb Ultra Rápido Reforçado 2 Metros Anti quebra Usb-c" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Cabo Tipo C Carregador Usb Ultra Rápido Reforçado 2 Metros Anti quebra Usb-c</h2>
+    <h2><a href="/produtos/cabo-tipo-c-carregador-usb-ultra-rapido-reforcado-2-metros-anti-quebra-u-23395158497/">Cabo Tipo C Carregador Usb Ultra Rápido Reforçado 2 Metros Anti quebra Usb-c</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2877 vendas registradas. Avaliação 4.8/5 na loja ELETROSMAY2.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.877 vendas</span></div>
     <p class="product-price">R$ 16,76 a R$ 59,40</p>
@@ -745,13 +758,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="46667420780" data-vc-product-category="tech" data-vc-product-name="Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil" data-vc-product-sales="3193" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/60TTWRnCXF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil na loja">
+  <a class="product-photo" href="/produtos/powerbank-novo-12000mah-ou-26000mah-grande-capacidade-com-visor-led-4-ca-46667420780/" aria-label="Ver análise e detalhes de Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258q-msqe41x5yo78d8" alt="Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil</h2>
+    <h2><a href="/produtos/powerbank-novo-12000mah-ou-26000mah-grande-capacidade-com-visor-led-4-ca-46667420780/">Powerbank Novo 12000mAh ou 26000mAh Grande Capacidade com Visor LED, 4 Cabos Integrados e Corpo Brilhante Portátil</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3193 vendas registradas. Avaliação 4.9/5 na loja MAIS LEGAL SHOP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>3.193 vendas</span></div>
     <p class="product-price">R$ 47,99 a R$ 65,99</p>
@@ -850,13 +863,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23093480302" data-vc-product-category="tech" data-vc-product-name="Basike Carregador Portátil Power Bank 20000mAh Bateria Externa Para iPhone Samsung Pow079" data-vc-product-sales="2170" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8fUEhLd381" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Basike Carregador Portátil Power Bank 20000mAh Bateria Externa Para iPhone Samsung Pow079 na loja">
+  <a class="product-photo" href="/produtos/basike-carregador-portatil-power-bank-20000mah-bateria-externa-para-ipho-23093480302/" aria-label="Ver análise e detalhes de Basike Carregador Portátil Power Bank 20000mAh Bateria Externa Para iPhone Samsung Pow079">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l7-mvclbo1ynim94e" alt="Basike Carregador Portátil Power Bank 20000mAh Bateria Externa Para iPhone Samsung Pow079" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Basike Carregador Portátil Power Bank 20000mAh Bateria Externa Para iPhone Samsung Pow079</h2>
+    <h2><a href="/produtos/basike-carregador-portatil-power-bank-20000mah-bateria-externa-para-ipho-23093480302/">Basike Carregador Portátil Power Bank 20000mAh Bateria Externa Para iPhone Samsung Pow079</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2170 vendas registradas. Avaliação 4.9/5 na loja Basike Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.170 vendas</span></div>
     <p class="product-price">R$ 113,99 a R$ 138,99</p>
@@ -865,13 +878,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="18698799993" data-vc-product-category="tech" data-vc-product-name="Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports" data-vc-product-sales="2387" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/1CdRwILx9" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports na loja">
+  <a class="product-photo" href="/produtos/bolsa-suporte-para-celular-bike-bicicleta-quadro-sports-18698799993/" aria-label="Ver análise e detalhes de Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports">
     <img src="https://cf.shopee.com.br/file/br-11134207-7qukw-ljzrtbjj8co667" alt="Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports</h2>
+    <h2><a href="/produtos/bolsa-suporte-para-celular-bike-bicicleta-quadro-sports-18698799993/">Bolsa Suporte Para Celular Bike Bicicleta Quadro  Sports</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2387 vendas registradas. Avaliação 4.7/5 na loja F Sports Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.387 vendas</span></div>
     <p class="product-price">R$ 17,33</p>
@@ -925,13 +938,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="44213872297" data-vc-product-category="tech" data-vc-product-name="Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 modos esportivos, resistência à água de 3 ATM e tela AMOLED" data-vc-product-sales="2062" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6AmtijrN2O" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 modos esportivos, resistência à água de 3 ATM e tela AMOLED na loja">
+  <a class="product-photo" href="/produtos/smartwatch-gps-bettdow-com-aplicativo-de-ia-integrado-100-modos-esportiv-44213872297/" aria-label="Ver análise e detalhes de Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 modos esportivos, resistência à água de 3 ATM e tela AMOLED">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lp-msjcgt0pai9we6" alt="Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 modos esportivos, resistência à água de 3 ATM e tela AMOLED" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 modos esportivos, resistência à água de 3 ATM e tela AMOLED</h2>
+    <h2><a href="/produtos/smartwatch-gps-bettdow-com-aplicativo-de-ia-integrado-100-modos-esportiv-44213872297/">Smartwatch GPS BETTDOW com aplicativo de IA integrado, 100 modos esportivos, resistência à água de 3 ATM e tela AMOLED</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2062 vendas registradas. Avaliação 4.9/5 na loja Bettdow.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.062 vendas</span></div>
     <p class="product-price">R$ 319,00</p>
@@ -955,13 +968,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58260622031" data-vc-product-category="tech" data-vc-product-name="Carregador Portátil Power Bank Turbo 20000mAh 22.5W Premium iPhone Samsung Xiaomi Com Indução" data-vc-product-sales="2169" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8KrOIjeJnv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Carregador Portátil Power Bank Turbo 20000mAh 22.5W Premium iPhone Samsung Xiaomi Com Indução na loja">
+  <a class="product-photo" href="/produtos/carregador-portatil-power-bank-turbo-20000mah-22-5w-premium-iphone-samsu-58260622031/" aria-label="Ver análise e detalhes de Carregador Portátil Power Bank Turbo 20000mAh 22.5W Premium iPhone Samsung Xiaomi Com Indução">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ls-mvqgs1eh4lqbdd" alt="Carregador Portátil Power Bank Turbo 20000mAh 22.5W Premium iPhone Samsung Xiaomi Com Indução" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Carregador Portátil Power Bank Turbo 20000mAh 22.5W Premium iPhone Samsung Xiaomi Com Indução</h2>
+    <h2><a href="/produtos/carregador-portatil-power-bank-turbo-20000mah-22-5w-premium-iphone-samsu-58260622031/">Carregador Portátil Power Bank Turbo 20000mAh 22.5W Premium iPhone Samsung Xiaomi Com Indução</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2169 vendas registradas. Avaliação 4.9/5 na loja @LVSHOP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.169 vendas</span></div>
     <p class="product-price">R$ 79,99 a R$ 109,99</p>
@@ -970,13 +983,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20899761631" data-vc-product-category="tech" data-vc-product-name="Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria" data-vc-product-sales="2022" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8VBQgg2PuL" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria na loja">
+  <a class="product-photo" href="/produtos/inova-bateria-portatil-power-bank-20-000mah-10-000mah-universal-carregad-20899761631/" aria-label="Ver análise e detalhes de Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-manzmd5jc0l56b" alt="Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria</h2>
+    <h2><a href="/produtos/inova-bateria-portatil-power-bank-20-000mah-10-000mah-universal-carregad-20899761631/">Inova Bateria Portátil Power Bank 20.000mah/10.000mah Universal carregador 22,5W Com Displaya Visor do nível da bateria</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2022 vendas registradas. Avaliação 4.9/5 na loja INTER VARIEDADES.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.022 vendas</span></div>
     <p class="product-price">R$ 101,92 a R$ 127,42</p>
@@ -1000,13 +1013,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23693174149" data-vc-product-category="tech" data-vc-product-name="Adaptador USB C Fêmea 3.0 OTG Pen Drive Conversor Diversos Modelos - Escolha seu Kit" data-vc-product-sales="1466" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/2LaB9haHRj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Adaptador USB C Fêmea 3.0 OTG Pen Drive Conversor Diversos Modelos - Escolha seu Kit na loja">
+  <a class="product-photo" href="/produtos/adaptador-usb-c-femea-3-0-otg-pen-drive-conversor-diversos-modelos-escol-23693174149/" aria-label="Ver análise e detalhes de Adaptador USB C Fêmea 3.0 OTG Pen Drive Conversor Diversos Modelos - Escolha seu Kit">
     <img src="https://cf.shopee.com.br/file/br-11134207-81ztc-mkikntjxygaq32" alt="Adaptador USB C Fêmea 3.0 OTG Pen Drive Conversor Diversos Modelos - Escolha seu Kit" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Adaptador USB C Fêmea 3.0 OTG Pen Drive Conversor Diversos Modelos - Escolha seu Kit</h2>
+    <h2><a href="/produtos/adaptador-usb-c-femea-3-0-otg-pen-drive-conversor-diversos-modelos-escol-23693174149/">Adaptador USB C Fêmea 3.0 OTG Pen Drive Conversor Diversos Modelos - Escolha seu Kit</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1466 vendas registradas. Avaliação 4.7/5 na loja MUKI Store | BR.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>1.466 vendas</span></div>
     <p class="product-price">R$ 10,62 a R$ 25,43</p>
@@ -1120,13 +1133,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22093160276" data-vc-product-category="tech" data-vc-product-name="2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D&#x27;água T800 Ultra2 MAX" data-vc-product-sales="1932" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/6L6Jv2qjhT" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D&#x27;água T800 Ultra2 MAX na loja">
+  <a class="product-photo" href="/produtos/2026-nova-serie-8-relogio-t800-ultra-smart-watch-esportivo-sem-fio-a-pro-22093160276/" aria-label="Ver análise e detalhes de 2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D&#x27;água T800 Ultra2 MAX">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdym-lxrzfhio6fhl9d" alt="2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D&#x27;água T800 Ultra2 MAX" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D&#x27;água T800 Ultra2 MAX</h2>
+    <h2><a href="/produtos/2026-nova-serie-8-relogio-t800-ultra-smart-watch-esportivo-sem-fio-a-pro-22093160276/">2026 Nova Série 8 Relógio T800 Ultra Smart Watch Esportivo Sem Fio À Prova D&#x27;água T800 Ultra2 MAX</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1932 vendas registradas. Avaliação 4.7/5 na loja -BML-.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>1.932 vendas</span></div>
     <p class="product-price">R$ 43,99 a R$ 65,88</p>
@@ -1510,13 +1523,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58251845128" data-vc-product-category="tech" data-vc-product-name="Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C" data-vc-product-sales="1505" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2VuAgRAmGF" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C na loja">
+  <a class="product-photo" href="/produtos/cabo-de-carregador-usb-c-antiquebra-2-metros-tipo-c-58251845128/" aria-label="Ver análise e detalhes de Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-mpsnt9eud4w125" alt="Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C</h2>
+    <h2><a href="/produtos/cabo-de-carregador-usb-c-antiquebra-2-metros-tipo-c-58251845128/">Cabo de Carregador Usb-c Antiquebra 2 Metros Tipo C</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1505 vendas registradas. Avaliação 4.9/5 na loja ELETROSMAY2.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.505 vendas</span></div>
     <p class="product-price">R$ 17,63 a R$ 69,90</p>
@@ -3175,13 +3188,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="20699326253" data-vc-product-category="tech" data-vc-product-name="Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D&#x27;água Visão Noturna - Bivolt" data-vc-product-sales="1189" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8Ks4Qp5EM0" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D&#x27;água Visão Noturna - Bivolt na loja">
+  <a class="product-photo" href="/produtos/camera-de-seguranca-externa-wifi-ip-yoosee-icsee-prova-d-agua-visao-notu-20699326253/" aria-label="Ver análise e detalhes de Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D&#x27;água Visão Noturna - Bivolt">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-lxsevf0v9lrq0a" alt="Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D&#x27;água Visão Noturna - Bivolt" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D&#x27;água Visão Noturna - Bivolt</h2>
+    <h2><a href="/produtos/camera-de-seguranca-externa-wifi-ip-yoosee-icsee-prova-d-agua-visao-notu-20699326253/">Câmera De Segurança Externa Wifi Ip Yoosee Icsee Prova D&#x27;água Visão Noturna - Bivolt</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1189 vendas registradas. Avaliação 4.9/5 na loja TECH GEDI.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.189 vendas</span></div>
     <p class="product-price">R$ 79,98 a R$ 94,59</p>
@@ -3295,13 +3308,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58270203180" data-vc-product-category="tech" data-vc-product-name="Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM" data-vc-product-sales="1075" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8KrwCFOXed" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM na loja">
+  <a class="product-photo" href="/produtos/caixa-de-som-bluetooth-inova-portatil-mini-super-graves-luz-led-rgb-usb-58270203180/" aria-label="Ver análise e detalhes de Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lf-mu4mq1n4fqio8e" alt="Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM</h2>
+    <h2><a href="/produtos/caixa-de-som-bluetooth-inova-portatil-mini-super-graves-luz-led-rgb-usb-58270203180/">Caixa de Som Bluetooth inova Portátil Mini Super Graves Luz LED RGB USB/TF/FM</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1075 vendas registradas. Avaliação 4.9/5 na loja BASIKE &amp; INOVA Loja Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.075 vendas</span></div>
     <p class="product-price">R$ 79,00</p>
@@ -4885,13 +4898,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="48450936951" data-vc-product-category="tech" data-vc-product-name="Relógio inteligente BETTDOW, à prova d&#x27;água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn" data-vc-product-sales="411" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8VBL3T1Zo8" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Relógio inteligente BETTDOW, à prova d&#x27;água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn na loja">
+  <a class="product-photo" href="/produtos/relogio-inteligente-bettdow-a-prova-d-agua-ip67-tela-ips-curva-de-1-28-p-48450936951/" aria-label="Ver análise e detalhes de Relógio inteligente BETTDOW, à prova d&#x27;água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mrs4kxqepybq5c" alt="Relógio inteligente BETTDOW, à prova d&#x27;água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Tecnologia</p>
-    <h2>Relógio inteligente BETTDOW, à prova d&#x27;água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn</h2>
+    <h2><a href="/produtos/relogio-inteligente-bettdow-a-prova-d-agua-ip67-tela-ips-curva-de-1-28-p-48450936951/">Relógio inteligente BETTDOW, à prova d&#x27;água IP67, tela IPS curva de 1,28 polegadas, chamadas Bluetooth, carteira eletrôn</a></h2>
     <p class="product-description">Mais vendido na Shopee: 411 vendas registradas. Avaliação 4.9/5 na loja Bettdow.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>411 vendas</span></div>
     <p class="product-price">R$ 139,00</p>

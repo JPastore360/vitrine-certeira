@@ -38,10 +38,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -65,25 +67,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'category',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <li>Não substitua peças de segurança por acessórios sem especificação adequada.</li></ul><p>Consulte sempre a descrição completa, o vendedor, o preço final, o frete e as condições atualizadas na loja parceira.</p><a href="/automotivo.html" style="color:#ffb45c;text-decoration:underline">Leia também nosso guia de compra desta categoria →</a></section>
 <section><div class="countline"><h2>Produtos disponíveis</h2><p>268 itens com imagem e link de oferta</p></div><div class="products">
 <article class="product-card" data-vc-product-id="20797743913" data-vc-product-category="auto" data-vc-product-name="Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água" data-vc-product-sales="27727" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/6L6H3ZMmvw" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água na loja">
+  <a class="product-photo" href="/produtos/cera-carnauba-automotiva-renove-120g-brilho-profundo-toque-liso-e-repele-20797743913/" aria-label="Ver análise e detalhes de Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-mvc6ysyhpp1da0" alt="Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água</h2>
+    <h2><a href="/produtos/cera-carnauba-automotiva-renove-120g-brilho-profundo-toque-liso-e-repele-20797743913/">Cera Carnaúba Automotiva Renove 120g - Brilho Profundo, Toque Liso e Repelência à Água</a></h2>
     <p class="product-description">Mais vendido na Shopee: 27727 vendas registradas. Avaliação 4.7/5 na loja RENOVE AUTO.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>27.727 vendas</span></div>
     <p class="product-price">R$ 27,99 a R$ 52,99</p>
@@ -130,13 +143,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22199407844" data-vc-product-category="auto" data-vc-product-name="Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma" data-vc-product-sales="4004" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/AAIzcc8C9r" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma na loja">
+  <a class="product-photo" href="/produtos/cheirinho-para-carro-arabe-aromatizante-automotivo-10mlideal-para-uber-e-22199407844/" aria-label="Ver análise e detalhes de Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma">
     <img src="https://cf.shopee.com.br/file/br-11134207-820m4-mlin53jljy1166" alt="Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma</h2>
+    <h2><a href="/produtos/cheirinho-para-carro-arabe-aromatizante-automotivo-10mlideal-para-uber-e-22199407844/">Cheirinho para Carro Árabe  Aromatizante Automotivo 10mlIdeal para Uber | Escolha Aroma</a></h2>
     <p class="product-description">Mais vendido na Shopee: 4004 vendas registradas. Avaliação 4.8/5 na loja R ENCANTO DE AROMAS.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>4.004 vendas</span></div>
     <p class="product-price">R$ 19,80 a R$ 31,80</p>
@@ -235,13 +248,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22298001914" data-vc-product-category="auto" data-vc-product-name="Aromatizador de Carro com Clipe para Ar Condicionado - Perfume, Aromaterapia e Purificação de Ar" data-vc-product-sales="8282" data-vc-product-rating="4.5">
-  <a class="product-photo" href="https://s.shopee.com.br/AKcSgSZp91" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Aromatizador de Carro com Clipe para Ar Condicionado - Perfume, Aromaterapia e Purificação de Ar na loja">
+  <a class="product-photo" href="/produtos/aromatizador-de-carro-com-clipe-para-ar-condicionado-perfume-aromaterapi-22298001914/" aria-label="Ver análise e detalhes de Aromatizador de Carro com Clipe para Ar Condicionado - Perfume, Aromaterapia e Purificação de Ar">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8261f-mlopfkdy4mbl6c" alt="Aromatizador de Carro com Clipe para Ar Condicionado - Perfume, Aromaterapia e Purificação de Ar" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Aromatizador de Carro com Clipe para Ar Condicionado - Perfume, Aromaterapia e Purificação de Ar</h2>
+    <h2><a href="/produtos/aromatizador-de-carro-com-clipe-para-ar-condicionado-perfume-aromaterapi-22298001914/">Aromatizador de Carro com Clipe para Ar Condicionado - Perfume, Aromaterapia e Purificação de Ar</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8282 vendas registradas. Avaliação 4.5/5 na loja Explora Fit.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.5/5</span><span>8.282 vendas</span></div>
     <p class="product-price">R$ 18,99 a R$ 33,49</p>
@@ -325,13 +338,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22791523448" data-vc-product-category="auto" data-vc-product-name="Mini Aspirador De pó Portátil Automotivo e Casa Potente Recarregável" data-vc-product-sales="7300" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/6VPhFsM9az" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Mini Aspirador De pó Portátil Automotivo e Casa Potente Recarregável na loja">
+  <a class="product-photo" href="/produtos/mini-aspirador-de-po-portatil-automotivo-e-casa-potente-recarregavel-22791523448/" aria-label="Ver análise e detalhes de Mini Aspirador De pó Portátil Automotivo e Casa Potente Recarregável">
     <img src="https://cf.shopee.com.br/file/br-11134207-820mf-mlcl5xgwbp530f" alt="Mini Aspirador De pó Portátil Automotivo e Casa Potente Recarregável" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Mini Aspirador De pó Portátil Automotivo e Casa Potente Recarregável</h2>
+    <h2><a href="/produtos/mini-aspirador-de-po-portatil-automotivo-e-casa-potente-recarregavel-22791523448/">Mini Aspirador De pó Portátil Automotivo e Casa Potente Recarregável</a></h2>
     <p class="product-description">Mais vendido na Shopee: 7300 vendas registradas. Avaliação 4.6/5 na loja ANJ.GG store.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>7.300 vendas</span></div>
     <p class="product-price">R$ 20,99 a R$ 99,99</p>
@@ -385,13 +398,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58206223551" data-vc-product-category="auto" data-vc-product-name="Bomba De Sucção Manual Para Transferência Automotiva Gasolina Etanol Óleo Água Completa" data-vc-product-sales="3117" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/5fqaGb5Fdy" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Bomba De Sucção Manual Para Transferência Automotiva Gasolina Etanol Óleo Água Completa na loja">
+  <a class="product-photo" href="/produtos/bomba-de-succao-manual-para-transferencia-automotiva-gasolina-etanol-ole-58206223551/" aria-label="Ver análise e detalhes de Bomba De Sucção Manual Para Transferência Automotiva Gasolina Etanol Óleo Água Completa">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-mvnfgziagv7ke6" alt="Bomba De Sucção Manual Para Transferência Automotiva Gasolina Etanol Óleo Água Completa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Bomba De Sucção Manual Para Transferência Automotiva Gasolina Etanol Óleo Água Completa</h2>
+    <h2><a href="/produtos/bomba-de-succao-manual-para-transferencia-automotiva-gasolina-etanol-ole-58206223551/">Bomba De Sucção Manual Para Transferência Automotiva Gasolina Etanol Óleo Água Completa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3117 vendas registradas. Avaliação 4.8/5 na loja Compraki Shop.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.117 vendas</span></div>
     <p class="product-price">R$ 22,99</p>
@@ -400,13 +413,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58217136773" data-vc-product-category="auto" data-vc-product-name="Tira de Vedação Automotiva em Formato de T Borracha Flexível para Para-brisas Portas e Tetos Solares Acessório Universal" data-vc-product-sales="2947" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/9zzZQJ8pUo" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Tira de Vedação Automotiva em Formato de T Borracha Flexível para Para-brisas Portas e Tetos Solares Acessório Universal na loja">
+  <a class="product-photo" href="/produtos/tira-de-vedacao-automotiva-em-formato-de-t-borracha-flexivel-para-para-b-58217136773/" aria-label="Ver análise e detalhes de Tira de Vedação Automotiva em Formato de T Borracha Flexível para Para-brisas Portas e Tetos Solares Acessório Universal">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lo-msf7sb7yrc3oa2" alt="Tira de Vedação Automotiva em Formato de T Borracha Flexível para Para-brisas Portas e Tetos Solares Acessório Universal" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Tira de Vedação Automotiva em Formato de T Borracha Flexível para Para-brisas Portas e Tetos Solares Acessório Universal</h2>
+    <h2><a href="/produtos/tira-de-vedacao-automotiva-em-formato-de-t-borracha-flexivel-para-para-b-58217136773/">Tira de Vedação Automotiva em Formato de T Borracha Flexível para Para-brisas Portas e Tetos Solares Acessório Universal</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2947 vendas registradas. Avaliação 4.7/5 na loja 14xazew696.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.947 vendas</span></div>
     <p class="product-price">R$ 26,78 a R$ 31,06</p>
@@ -415,13 +428,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22297687819" data-vc-product-category="auto" data-vc-product-name="Vonixx Tok Final Cera Líquida Carnaúba Proteção Automotiva 500ml" data-vc-product-sales="2379" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/9073ZbXpD4" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Vonixx Tok Final Cera Líquida Carnaúba Proteção Automotiva 500ml na loja">
+  <a class="product-photo" href="/produtos/vonixx-tok-final-cera-liquida-carnauba-protecao-automotiva-500ml-22297687819/" aria-label="Ver análise e detalhes de Vonixx Tok Final Cera Líquida Carnaúba Proteção Automotiva 500ml">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lh-muumvdb4qj9c55" alt="Vonixx Tok Final Cera Líquida Carnaúba Proteção Automotiva 500ml" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Vonixx Tok Final Cera Líquida Carnaúba Proteção Automotiva 500ml</h2>
+    <h2><a href="/produtos/vonixx-tok-final-cera-liquida-carnauba-protecao-automotiva-500ml-22297687819/">Vonixx Tok Final Cera Líquida Carnaúba Proteção Automotiva 500ml</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2379 vendas registradas. Avaliação 4.9/5 na loja Patron - Distribuidora.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.379 vendas</span></div>
     <p class="product-price">R$ 27,99</p>
@@ -430,13 +443,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22498358699" data-vc-product-category="auto" data-vc-product-name="Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME" data-vc-product-sales="3012" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/907kbiLCMB" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME na loja">
+  <a class="product-photo" href="/produtos/silicone-em-spray-c-300ml-perfumado-automotivo-p-couro-borracha-plastico-22498358699/" aria-label="Ver análise e detalhes de Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME">
     <img src="https://cf.shopee.com.br/file/br-11134207-820l8-mrkknlxrp1qfbf" alt="Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME</h2>
+    <h2><a href="/produtos/silicone-em-spray-c-300ml-perfumado-automotivo-p-couro-borracha-plastico-22498358699/">Silicone em Spray c/ 300ml Perfumado Automotivo p/ Couro Borracha Plástico Unidade e Kit MUNDIAL PRIME</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3012 vendas registradas. Avaliação 4.8/5 na loja Ilha da Eletrônica LTDA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>3.012 vendas</span></div>
     <p class="product-price">R$ 15,90 a R$ 45,90</p>
@@ -445,13 +458,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="19199866082" data-vc-product-category="auto" data-vc-product-name="Suporte de peito ajustável para telefones celulares e câmeras GoPro para peito de motocicleta e bicicleta" data-vc-product-sales="2404" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/8VAoV9AOD7" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte de peito ajustável para telefones celulares e câmeras GoPro para peito de motocicleta e bicicleta na loja">
+  <a class="product-photo" href="/produtos/suporte-de-peito-ajustavel-para-telefones-celulares-e-cameras-gopro-para-19199866082/" aria-label="Ver análise e detalhes de Suporte de peito ajustável para telefones celulares e câmeras GoPro para peito de motocicleta e bicicleta">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-me8dbv27szy8f0" alt="Suporte de peito ajustável para telefones celulares e câmeras GoPro para peito de motocicleta e bicicleta" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Suporte de peito ajustável para telefones celulares e câmeras GoPro para peito de motocicleta e bicicleta</h2>
+    <h2><a href="/produtos/suporte-de-peito-ajustavel-para-telefones-celulares-e-cameras-gopro-para-19199866082/">Suporte de peito ajustável para telefones celulares e câmeras GoPro para peito de motocicleta e bicicleta</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2404 vendas registradas. Avaliação 4.9/5 na loja JUNGE TECH LTDA.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.404 vendas</span></div>
     <p class="product-price">R$ 23,90 a R$ 26,99</p>
@@ -475,13 +488,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22497982173" data-vc-product-category="auto" data-vc-product-name="Suporte Porta Celular Moto Bike Á Prova Dágua 360° Articulado 6.5 POLEGADAS" data-vc-product-sales="2965" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/Lp6m8fTmG" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Porta Celular Moto Bike Á Prova Dágua 360° Articulado 6.5 POLEGADAS na loja">
+  <a class="product-photo" href="/produtos/suporte-porta-celular-moto-bike-a-prova-dagua-360-articulado-6-5-polegad-22497982173/" aria-label="Ver análise e detalhes de Suporte Porta Celular Moto Bike Á Prova Dágua 360° Articulado 6.5 POLEGADAS">
     <img src="https://cf.shopee.com.br/file/br-11134201-7r98o-m1ioorbbsm3532" alt="Suporte Porta Celular Moto Bike Á Prova Dágua 360° Articulado 6.5 POLEGADAS" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Suporte Porta Celular Moto Bike Á Prova Dágua 360° Articulado 6.5 POLEGADAS</h2>
+    <h2><a href="/produtos/suporte-porta-celular-moto-bike-a-prova-dagua-360-articulado-6-5-polegad-22497982173/">Suporte Porta Celular Moto Bike Á Prova Dágua 360° Articulado 6.5 POLEGADAS</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2965 vendas registradas. Avaliação 4.6/5 na loja YYYNN.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>2.965 vendas</span></div>
     <p class="product-price">R$ 27,79 a R$ 59,79</p>
@@ -505,13 +518,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23499011933" data-vc-product-category="auto" data-vc-product-name="Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede" data-vc-product-sales="2914" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/W8u2rGRwC" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede na loja">
+  <a class="product-photo" href="/produtos/suporte-magnetico-360-dobravel-p-celular-com-succao-a-vacuo-forte-carro-23499011933/" aria-label="Ver análise e detalhes de Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede">
     <img src="https://cf.shopee.com.br/file/sg-11134201-824gc-mfprp3yzdrm497" alt="Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede</h2>
+    <h2><a href="/produtos/suporte-magnetico-360-dobravel-p-celular-com-succao-a-vacuo-forte-carro-23499011933/">Suporte Magnético 360° Dobrável p/ Celular com Sucção a Vácuo Forte – Carro Mesa Parede</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2914 vendas registradas. Avaliação 4.7/5 na loja COCONUT SHOP.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.914 vendas</span></div>
     <p class="product-price">R$ 19,88 a R$ 49,88</p>
@@ -520,13 +533,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23093851589" data-vc-product-category="auto" data-vc-product-name="kit Tampinha Tampas Da Válvula Do Pneu De Carro De Metal Aluminio Carro Biquinho Moto Bicicleta Bike" data-vc-product-sales="1982" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/6L6JvAIdbs" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver kit Tampinha Tampas Da Válvula Do Pneu De Carro De Metal Aluminio Carro Biquinho Moto Bicicleta Bike na loja">
+  <a class="product-photo" href="/produtos/kit-tampinha-tampas-da-valvula-do-pneu-de-carro-de-metal-aluminio-carro-23093851589/" aria-label="Ver análise e detalhes de kit Tampinha Tampas Da Válvula Do Pneu De Carro De Metal Aluminio Carro Biquinho Moto Bicicleta Bike">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-mdmks1ay5uq908" alt="kit Tampinha Tampas Da Válvula Do Pneu De Carro De Metal Aluminio Carro Biquinho Moto Bicicleta Bike" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>kit Tampinha Tampas Da Válvula Do Pneu De Carro De Metal Aluminio Carro Biquinho Moto Bicicleta Bike</h2>
+    <h2><a href="/produtos/kit-tampinha-tampas-da-valvula-do-pneu-de-carro-de-metal-aluminio-carro-23093851589/">kit Tampinha Tampas Da Válvula Do Pneu De Carro De Metal Aluminio Carro Biquinho Moto Bicicleta Bike</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1982 vendas registradas. Avaliação 4.9/5 na loja Sollofa Shop.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.982 vendas</span></div>
     <p class="product-price">R$ 10,40 a R$ 20,80</p>
@@ -535,13 +548,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23394420107" data-vc-product-category="auto" data-vc-product-name="Aromatizante de Carro Premium | Cheirinho Automotivo de Luxo com Alta Fixação e Qualidade" data-vc-product-sales="1921" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/70Lztld2Wl" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Aromatizante de Carro Premium | Cheirinho Automotivo de Luxo com Alta Fixação e Qualidade na loja">
+  <a class="product-photo" href="/produtos/aromatizante-de-carro-premium-cheirinho-automotivo-de-luxo-com-alta-fixa-23394420107/" aria-label="Ver análise e detalhes de Aromatizante de Carro Premium | Cheirinho Automotivo de Luxo com Alta Fixação e Qualidade">
     <img src="https://cf.shopee.com.br/file/br-11134207-820lr-msmpk46mpds553" alt="Aromatizante de Carro Premium | Cheirinho Automotivo de Luxo com Alta Fixação e Qualidade" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Aromatizante de Carro Premium | Cheirinho Automotivo de Luxo com Alta Fixação e Qualidade</h2>
+    <h2><a href="/produtos/aromatizante-de-carro-premium-cheirinho-automotivo-de-luxo-com-alta-fixa-23394420107/">Aromatizante de Carro Premium | Cheirinho Automotivo de Luxo com Alta Fixação e Qualidade</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1921 vendas registradas. Avaliação 4.8/5 na loja HD_DECORAÇÕES.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>1.921 vendas</span></div>
     <p class="product-price">R$ 19,99</p>
@@ -550,13 +563,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58254766131" data-vc-product-category="auto" data-vc-product-name="Receptor Bluetooth USB Para Rádio Veicular Som Automotivo Áudio Sem Fio" data-vc-product-sales="1794" data-vc-product-rating="4.5">
-  <a class="product-photo" href="https://s.shopee.com.br/1gKUMaEP96" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Receptor Bluetooth USB Para Rádio Veicular Som Automotivo Áudio Sem Fio na loja">
+  <a class="product-photo" href="/produtos/receptor-bluetooth-usb-para-radio-veicular-som-automotivo-audio-sem-fio-58254766131/" aria-label="Ver análise e detalhes de Receptor Bluetooth USB Para Rádio Veicular Som Automotivo Áudio Sem Fio">
     <img src="https://cf.shopee.com.br/file/br-11134207-820la-muj9civsiupu20" alt="Receptor Bluetooth USB Para Rádio Veicular Som Automotivo Áudio Sem Fio" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Receptor Bluetooth USB Para Rádio Veicular Som Automotivo Áudio Sem Fio</h2>
+    <h2><a href="/produtos/receptor-bluetooth-usb-para-radio-veicular-som-automotivo-audio-sem-fio-58254766131/">Receptor Bluetooth USB Para Rádio Veicular Som Automotivo Áudio Sem Fio</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1794 vendas registradas. Avaliação 4.5/5 na loja Aqua Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.5/5</span><span>1.794 vendas</span></div>
     <p class="product-price">R$ 12,90</p>
@@ -565,13 +578,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58206665831" data-vc-product-category="auto" data-vc-product-name="20 Adesivo Refletivo de Segurança para Rodas de Carro, Moto e Bicicleta - Faixa Noturna" data-vc-product-sales="2476" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9zzcHu4gAE" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 20 Adesivo Refletivo de Segurança para Rodas de Carro, Moto e Bicicleta - Faixa Noturna na loja">
+  <a class="product-photo" href="/produtos/20-adesivo-refletivo-de-seguranca-para-rodas-de-carro-moto-e-bicicleta-f-58206665831/" aria-label="Ver análise e detalhes de 20 Adesivo Refletivo de Segurança para Rodas de Carro, Moto e Bicicleta - Faixa Noturna">
     <img src="https://cf.shopee.com.br/file/sg-11134201-82625-mlnuhq1bn9qn75" alt="20 Adesivo Refletivo de Segurança para Rodas de Carro, Moto e Bicicleta - Faixa Noturna" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>20 Adesivo Refletivo de Segurança para Rodas de Carro, Moto e Bicicleta - Faixa Noturna</h2>
+    <h2><a href="/produtos/20-adesivo-refletivo-de-seguranca-para-rodas-de-carro-moto-e-bicicleta-f-58206665831/">20 Adesivo Refletivo de Segurança para Rodas de Carro, Moto e Bicicleta - Faixa Noturna</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2476 vendas registradas. Avaliação 4.8/5 na loja Lecmor store.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.476 vendas</span></div>
     <p class="product-price">R$ 11,88 a R$ 26,99</p>
@@ -580,13 +593,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22599386895" data-vc-product-category="auto" data-vc-product-name="Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo" data-vc-product-sales="3284" data-vc-product-rating="4.5">
-  <a class="product-photo" href="https://s.shopee.com.br/5VXA4I5syv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo na loja">
+  <a class="product-photo" href="/produtos/shampoo-com-cera-de-carnauba-ph-neutro-para-lavagem-de-carro-e-moto-xamp-22599386895/" aria-label="Ver análise e detalhes de Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m8ouxstala8273" alt="Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo</h2>
+    <h2><a href="/produtos/shampoo-com-cera-de-carnauba-ph-neutro-para-lavagem-de-carro-e-moto-xamp-22599386895/">Shampoo com Cera de carnaúba pH Neutro para Lavagem de Carro e Moto Xampu Automotivo</a></h2>
     <p class="product-description">Mais vendido na Shopee: 3284 vendas registradas. Avaliação 4.5/5 na loja Victor Rangel.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.5/5</span><span>3.284 vendas</span></div>
     <p class="product-price">R$ 9,98 a R$ 21,98</p>
@@ -610,13 +623,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="42455925060" data-vc-product-category="auto" data-vc-product-name="Rede Elástica para Moto 30x30cm Esticada 30x25cm em Repouso Dupla Camada com Ganchos para Capacete e Bagagem" data-vc-product-sales="2139" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/7AfQuhFSuz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Rede Elástica para Moto 30x30cm Esticada 30x25cm em Repouso Dupla Camada com Ganchos para Capacete e Bagagem na loja">
+  <a class="product-photo" href="/produtos/rede-elastica-para-moto-30x30cm-esticada-30x25cm-em-repouso-dupla-camada-42455925060/" aria-label="Ver análise e detalhes de Rede Elástica para Moto 30x30cm Esticada 30x25cm em Repouso Dupla Camada com Ganchos para Capacete e Bagagem">
     <img src="https://cf.shopee.com.br/file/br-11134207-820ln-mvlt5l7iosg15e" alt="Rede Elástica para Moto 30x30cm Esticada 30x25cm em Repouso Dupla Camada com Ganchos para Capacete e Bagagem" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Rede Elástica para Moto 30x30cm Esticada 30x25cm em Repouso Dupla Camada com Ganchos para Capacete e Bagagem</h2>
+    <h2><a href="/produtos/rede-elastica-para-moto-30x30cm-esticada-30x25cm-em-repouso-dupla-camada-42455925060/">Rede Elástica para Moto 30x30cm Esticada 30x25cm em Repouso Dupla Camada com Ganchos para Capacete e Bagagem</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2139 vendas registradas. Avaliação 4.9/5 na loja LOJA VIRTOK.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>2.139 vendas</span></div>
     <p class="product-price">R$ 23,85 a R$ 64,85</p>
@@ -670,13 +683,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="49466540071" data-vc-product-category="auto" data-vc-product-name="Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento" data-vc-product-sales="1946" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/2gDQlSdwVQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento na loja">
+  <a class="product-photo" href="/produtos/pano-microfibra-toalha-grande-limpar-casa-moveis-secar-carro-automotivo-49466540071/" aria-label="Ver análise e detalhes de Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento">
     <img src="https://cf.shopee.com.br/file/br-11134207-820md-murrvh9gbri925" alt="Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento</h2>
+    <h2><a href="/produtos/pano-microfibra-toalha-grande-limpar-casa-moveis-secar-carro-automotivo-49466540071/">Pano Microfibra Toalha Grande Limpar Casa moveis Secar Carro Automotivo Lavagem Secagem Polimento</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1946 vendas registradas. Avaliação 4.9/5 na loja TMZ UTILIDADES.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.946 vendas</span></div>
     <p class="product-price">R$ 10,00 a R$ 29,90</p>
@@ -685,13 +698,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="29838973263" data-vc-product-category="auto" data-vc-product-name="Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D&#x27;água De Carro" data-vc-product-sales="2453" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/50bLXkV3li" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D&#x27;água De Carro na loja">
+  <a class="product-photo" href="/produtos/caneta-de-reparo-profissional-de-pintura-automotiva-nao-toxica-resistent-29838973263/" aria-label="Ver análise e detalhes de Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D&#x27;água De Carro">
     <img src="https://cf.shopee.com.br/file/cn-11134211-820l4-mwl7dm8libk456" alt="Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D&#x27;água De Carro" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D&#x27;água De Carro</h2>
+    <h2><a href="/produtos/caneta-de-reparo-profissional-de-pintura-automotiva-nao-toxica-resistent-29838973263/">Caneta De Reparo Profissional De Pintura Automotiva Não Tóxica Resistente À Água Permanente Prova D&#x27;água De Carro</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2453 vendas registradas. Avaliação 4.7/5 na loja Só Vitória-3.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>2.453 vendas</span></div>
     <p class="product-price">R$ 14,99 a R$ 17,90</p>
@@ -760,13 +773,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22998858410" data-vc-product-category="auto" data-vc-product-name="Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°" data-vc-product-sales="2227" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/9fN8xhhYLN" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360° na loja">
+  <a class="product-photo" href="/produtos/suporte-carro-celular-gps-universal-painel-e-parabrisa-resistente-ventos-22998858410/" aria-label="Ver análise e detalhes de Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-mffzfmqrzh1c47" alt="Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°</h2>
+    <h2><a href="/produtos/suporte-carro-celular-gps-universal-painel-e-parabrisa-resistente-ventos-22998858410/">Suporte Carro Celular GPS Universal Painel e Parabrisa Resistente Ventosa Ajustável Rotação 360°</a></h2>
     <p class="product-description">Mais vendido na Shopee: 2227 vendas registradas. Avaliação 4.8/5 na loja LojaZini.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>2.227 vendas</span></div>
     <p class="product-price">R$ 17,90 a R$ 48,33</p>
@@ -805,13 +818,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="58251125558" data-vc-product-category="auto" data-vc-product-name="Kit Cartela Adesivos Moto Chave Grau Bike Capacete Viseira Tanque Osascorte Grau Dichava 59D" data-vc-product-sales="1729" data-vc-product-rating="4.7">
-  <a class="product-photo" href="https://s.shopee.com.br/5VXCvdLoIp" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Kit Cartela Adesivos Moto Chave Grau Bike Capacete Viseira Tanque Osascorte Grau Dichava 59D na loja">
+  <a class="product-photo" href="/produtos/kit-cartela-adesivos-moto-chave-grau-bike-capacete-viseira-tanque-osasco-58251125558/" aria-label="Ver análise e detalhes de Kit Cartela Adesivos Moto Chave Grau Bike Capacete Viseira Tanque Osascorte Grau Dichava 59D">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8224y-mhkgt3uys2yp20" alt="Kit Cartela Adesivos Moto Chave Grau Bike Capacete Viseira Tanque Osascorte Grau Dichava 59D" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Kit Cartela Adesivos Moto Chave Grau Bike Capacete Viseira Tanque Osascorte Grau Dichava 59D</h2>
+    <h2><a href="/produtos/kit-cartela-adesivos-moto-chave-grau-bike-capacete-viseira-tanque-osasco-58251125558/">Kit Cartela Adesivos Moto Chave Grau Bike Capacete Viseira Tanque Osascorte Grau Dichava 59D</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1729 vendas registradas. Avaliação 4.7/5 na loja auricorte.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.7/5</span><span>1.729 vendas</span></div>
     <p class="product-price">R$ 14,00 a R$ 16,00</p>
@@ -910,13 +923,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="22198091742" data-vc-product-category="auto" data-vc-product-name="Película Tipo Insulfilm para Vidros G5 G20 G35 Automotiva e Residencial, Janela, Porta, blindex" data-vc-product-sales="1408" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/3qOywZ69kj" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Película Tipo Insulfilm para Vidros G5 G20 G35 Automotiva e Residencial, Janela, Porta, blindex na loja">
+  <a class="product-photo" href="/produtos/pelicula-tipo-insulfilm-para-vidros-g5-g20-g35-automotiva-e-residencial-22198091742/" aria-label="Ver análise e detalhes de Película Tipo Insulfilm para Vidros G5 G20 G35 Automotiva e Residencial, Janela, Porta, blindex">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m3tsrd7rwb1742" alt="Película Tipo Insulfilm para Vidros G5 G20 G35 Automotiva e Residencial, Janela, Porta, blindex" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Película Tipo Insulfilm para Vidros G5 G20 G35 Automotiva e Residencial, Janela, Porta, blindex</h2>
+    <h2><a href="/produtos/pelicula-tipo-insulfilm-para-vidros-g5-g20-g35-automotiva-e-residencial-22198091742/">Película Tipo Insulfilm para Vidros G5 G20 G35 Automotiva e Residencial, Janela, Porta, blindex</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1408 vendas registradas. Avaliação 4.9/5 na loja Raj Rio Film e Acessórios.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>1.408 vendas</span></div>
     <p class="product-price">R$ 24,99 a R$ 98,98</p>
@@ -2920,13 +2933,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="8453957335" data-vc-product-category="auto" data-vc-product-name="Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs" data-vc-product-sales="1008" data-vc-product-rating="4.8">
-  <a class="product-photo" href="https://s.shopee.com.br/7KzmcWISvz" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs na loja">
+  <a class="product-photo" href="/produtos/capacete-moto-masculino-e-feminino-fechado-mx2-storm-fosco-mixs-8453957335/" aria-label="Ver análise e detalhes de Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs">
     <img src="https://cf.shopee.com.br/file/br-11134207-81z1k-meeomoddiz9fbb" alt="Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Automotivo</p>
-    <h2>Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs</h2>
+    <h2><a href="/produtos/capacete-moto-masculino-e-feminino-fechado-mx2-storm-fosco-mixs-8453957335/">Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs</a></h2>
     <p class="product-description">Mais vendido na Shopee: 1008 vendas registradas. Avaliação 4.8/5 na loja Sportbay.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.8/5</span><span>1.008 vendas</span></div>
     <p class="product-price">R$ 162,00</p>

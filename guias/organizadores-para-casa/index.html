@@ -37,10 +37,12 @@ gtag('config', 'G-ZRZ9ZCZJEH');
   window.__vcAffiliateTrackingBound = true;
   document.addEventListener('click', function(event){
     const target = event.target;
-    const link = target && target.closest ? target.closest('a[href][rel~="sponsored"]') : null;
-    if (!link || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    const card = link ? link.closest('[data-vc-product-id],.product-card,.ai-result') : null;
+    const isAffiliateLink = Boolean(link && link.matches('a[rel~="sponsored"]'));
+    const isProductLink = Boolean(link && card);
+    if (!link || (!isAffiliateLink && !isProductLink) || link.dataset.vcTracked === '1' || typeof window.gtag !== 'function') return;
     link.dataset.vcTracked = '1';
-    const card = link.closest('[data-vc-product-id],.product-card,.card,.panel,.ai-result');
     const title = card?.dataset?.vcProductName
       || card?.querySelector('h1,h2,h3,strong')?.textContent?.trim()
       || link.getAttribute('aria-label')
@@ -64,25 +66,36 @@ gtag('config', 'G-ZRZ9ZCZJEH');
       : link.classList.contains('product-photo') || link.classList.contains('product-image') ? 'product_image'
       : link.classList.contains('product-button') || link.classList.contains('cta') || link.classList.contains('offer') ? 'product_button'
       : 'other';
-    window.gtag('event', 'affiliate_click', {
-      affiliate_network: marketplace,
-      marketplace: marketplace,
+    const eventParams = {
       product_id: productId,
       product_name: title,
       product_category: category,
-      product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
-      product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
       link_placement: placement,
       product_position: position > 0 ? position : undefined,
       link_url: link.href,
-      link_domain: host,
       link_text: link.textContent.trim(),
       page_path: location.pathname,
       page_title: document.title,
       event_source: card?.classList.contains('ai-result') ? 'certinho' : 'guide',
-      outbound: true,
       transport_type: 'beacon'
-    });
+    };
+    if (isProductLink) {
+      window.gtag('event', 'product_click', {
+        ...eventParams,
+        interaction_type: 'product_selection'
+      });
+    }
+    if (isAffiliateLink) {
+      window.gtag('event', 'affiliate_click', {
+        ...eventParams,
+        affiliate_network: marketplace,
+        marketplace: marketplace,
+        product_sales: Number.isFinite(sales) && sales > 0 ? sales : undefined,
+        product_rating: Number.isFinite(rating) && rating > 0 ? rating : undefined,
+        link_domain: host,
+        outbound: true
+      });
+    }
   });
 })();
 </script>
@@ -100,13 +113,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 <section><div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:28px 0 14px"><h2 style="margin:0">Produtos selecionados para comparar</h2><span class="note">12 opções com dados comerciais e link de afiliado</span></div>
 <div class="products">
 <article class="product-card" data-vc-product-id="23096150316" data-vc-product-category="casa" data-vc-product-name="1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa" data-vc-product-sales="8639" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/4VefjiwR2M" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver 1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa na loja">
+  <a class="product-photo" href="/produtos/1-2-5-suporte-de-parede-multifuncional-caixa-de-armazenamento-casa-para-23096150316/" aria-label="Ver análise e detalhes de 1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa">
     <img src="https://cf.shopee.com.br/file/sg-11134201-8258x-msf4mu1o9q1124" alt="1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa</h2>
+    <h2><a href="/produtos/1-2-5-suporte-de-parede-multifuncional-caixa-de-armazenamento-casa-para-23096150316/">1/2/5 Suporte De Parede Multifuncional Caixa De Armazenamento Casa Para Carregar Remoto Um Slot Organizadores para Casa</a></h2>
     <p class="product-description">Mais vendido na Shopee: 8639 vendas registradas. Avaliação 4.9/5 na loja P&amp;H  Oficial.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>8.639 vendas</span></div>
     <p class="product-price">R$ 9,89 a R$ 19,87</p>
@@ -115,13 +128,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="53108597653" data-vc-product-category="casa" data-vc-product-name="Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino" data-vc-product-sales="9849" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/50bjengLDv" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino na loja">
+  <a class="product-photo" href="/produtos/suporte-para-lamina-de-barbear-parede-com-fita-3m-organizador-banheiro-b-53108597653/" aria-label="Ver análise e detalhes de Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino">
     <img src="https://cf.shopee.com.br/file/br-11134207-820le-mmwl722oawox34" alt="Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino</h2>
+    <h2><a href="/produtos/suporte-para-lamina-de-barbear-parede-com-fita-3m-organizador-banheiro-b-53108597653/">Suporte para Lâmina de Barbear Parede com Fita 3M Organizador Banheiro Barbeador Masculino Feminino</a></h2>
     <p class="product-description">Mais vendido na Shopee: 9849 vendas registradas. Avaliação 4.9/5 na loja Modas Bella.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>9.849 vendas</span></div>
     <p class="product-price">R$ 7,99 a R$ 12,99</p>
@@ -220,13 +233,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="21797631048" data-vc-product-category="casa" data-vc-product-name="Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos" data-vc-product-sales="20597" data-vc-product-rating="4.6">
-  <a class="product-photo" href="https://s.shopee.com.br/4qHW8KvAMK" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos na loja">
+  <a class="product-photo" href="/produtos/sapateira-4-ou-5-andares-multiuso-desmontavel-organizadora-multiuso-sapa-21797631048/" aria-label="Ver análise e detalhes de Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos">
     <img src="https://cf.shopee.com.br/file/br-11134207-7r98o-m275pnv5hbnq94" alt="Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos</h2>
+    <h2><a href="/produtos/sapateira-4-ou-5-andares-multiuso-desmontavel-organizadora-multiuso-sapa-21797631048/">Sapateira 4 ou 5 Andares Multiuso Desmontável Organizadora Multiuso Sapatos Livros Brinquedos</a></h2>
     <p class="product-description">Mais vendido na Shopee: 20597 vendas registradas. Avaliação 4.6/5 na loja DonaLarana_Casa.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.6/5</span><span>20.597 vendas</span></div>
     <p class="product-price">R$ 18,98 a R$ 25,98</p>
@@ -265,13 +278,13 @@ gtag('config', 'G-ZRZ9ZCZJEH');
 </article>
 
 <article class="product-card" data-vc-product-id="23694425028" data-vc-product-category="casa" data-vc-product-name="Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a" data-vc-product-sales="10603" data-vc-product-rating="4.9">
-  <a class="product-photo" href="https://s.shopee.com.br/5AuMWwttgQ" target="_blank" rel="nofollow sponsored noopener" aria-label="Ver Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a na loja">
+  <a class="product-photo" href="/produtos/prateleira-sapateira-9-andares-de-metal-e-plastico-organizador-multiuso-23694425028/" aria-label="Ver análise e detalhes de Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a">
     <img src="https://cf.shopee.com.br/file/sg-11134201-7rdvo-mcb1mf1khcohec" alt="Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a" loading="lazy" decoding="async">
     <span class="product-tag">SHOPEE • MAIS VENDIDO</span>
   </a>
   <div class="product-body">
     <p class="product-category">Casa &amp; Cozinha</p>
-    <h2>Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a</h2>
+    <h2><a href="/produtos/prateleira-sapateira-9-andares-de-metal-e-plastico-organizador-multiuso-23694425028/">Prateleira Sapateira 9 Andares De Metal E Plastico Organizador Multiuso Prata Para Sapatos Calçados a</a></h2>
     <p class="product-description">Mais vendido na Shopee: 10603 vendas registradas. Avaliação 4.9/5 na loja Bom DMS Brasil.</p>
     <div class="card-proof"><span class="proof-rating">★ 4.9/5</span><span>10.603 vendas</span></div>
     <p class="product-price">R$ 39,99 a R$ 65,98</p>
