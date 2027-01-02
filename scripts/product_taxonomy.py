@@ -105,6 +105,10 @@ def classify_product_category(name: object, current_category: str) -> str:
     if re.search(r"\bcelimax brightening pore dark spot cream\b", normalized):
         return "beauty"
 
+    # Daily feminine hygiene products are personal care, even when the listing mentions perfume.
+    if re.search(r"\b(?:protetor diario|absorvente diario)\b", normalized):
+        return "beauty"
+
     # Explicit product-level exceptions.
     # Product-first exceptions for gaming, vehicle-specific headsets and household items.
     if re.search(r"\b(?:suportes? praticos de controle remoto|suportes? de parede.{0,25}controle|suporte porta papel higienico|porta papel higienico)\b", normalized):

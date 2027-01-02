@@ -11,6 +11,7 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("NIVEA Creme Hidratante Lata 145g", "perfume"),
             ("Sérum facial com niacinamida", "perfume"),
             ("Kit Dupla Renovadores Faciais Kokeshi Pele Porcelana Olhos Gueixa", "perfume"),
+            ("Protetor Diário Carefree Proteção com Perfume 80 Unidades", "perfume"),
             ("Celimax Brightening Pore+ Dark Spot Cream 35ml, 7ml", "perfume"),
         ]
         for name, category in cases:
