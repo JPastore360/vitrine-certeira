@@ -1,10 +1,10 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "target": 100,
-  "alreadyAddedToday": 1,
-  "remainingTarget": 99,
+  "alreadyAddedToday": 0,
+  "remainingTarget": 100,
   "mode": "daily",
-  "added": 3,
+  "added": 5,
   "searches": [
     {
       "keyword": "fone bluetooth",
@@ -51,14 +51,16 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores casa",
@@ -161,8 +163,9 @@
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utilidades domesticas",
@@ -237,8 +240,9 @@
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios fitness",
@@ -299,14 +303,16 @@
     {
       "keyword": "potes hermeticos",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "organizadores banheiro",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "parafusadeira bateria",
@@ -409,41 +415,59 @@
   ],
   "selected": [
     {
-      "itemId": "8453957335",
-      "name": "Capacete Moto Masculino E Feminino Fechado MX2 Storm Fosco Mixs",
-      "sales": 1008,
-      "ratingStar": 4.8,
-      "commissionRate": 0.03,
-      "growthScore": 98.8,
-      "category": "Automotivo"
+      "itemId": "23094409098",
+      "name": "Bolsa Mala Academia Esportiva Viagem Grande Capacidade Tactel Fitness Multifuncional Kip",
+      "sales": 510,
+      "ratingStar": 4.9,
+      "commissionRate": 0.09,
+      "growthScore": 92.29,
+      "category": "Academia & Fitness"
     },
     {
-      "itemId": "23194354372",
-      "name": "Smartphone Xiaomi POCO C85 4G Versão Global | Octa-Core Android 15 | Tela 6.9” 120Hz | Bateria 6000mAh",
-      "sales": 206,
+      "itemId": "48555402544",
+      "name": "Cabo Tipo C para Tipo C USB-C – Carga Rápida – Compatível iPhone 15/16/17",
+      "sales": 1289,
       "ratingStar": 4.9,
       "commissionRate": 0.03,
-      "growthScore": 86.8,
+      "growthScore": 89.4,
       "category": "Tecnologia"
     },
     {
-      "itemId": "22094298604",
-      "name": "Mini Ventilador 20cm Turbo 2 em 1 Mesa/Parede Portátil 3 Pás 110/220V Branco Preto Escritório Maeto",
-      "sales": 187,
+      "itemId": "22898790370",
+      "name": "Armário Banheiro Espelheira Com Espelho E Porta Nichos Internos e Prateleiras Decoração Organizadora",
+      "sales": 721,
       "ratingStar": 4.6,
       "commissionRate": 0.03,
-      "growthScore": 84.24,
+      "growthScore": 83.14,
       "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58206975670",
+      "name": "Protetor Diário Carefree Proteção com Perfume 80 Unidades",
+      "sales": 337,
+      "ratingStar": 5.0,
+      "commissionRate": 0.03,
+      "growthScore": 79.72,
+      "category": "Perfumes"
+    },
+    {
+      "itemId": "23994401668",
+      "name": "Teclado Gamer TGT M90B, Rainbow, ABNT2, Branco, TGT-M90B-RBW01",
+      "sales": 103,
+      "ratingStar": 5.0,
+      "commissionRate": 0.04,
+      "growthScore": 72.33,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 2215,
-    "not_enough_sales": 339,
-    "rating_below_4_5_or_missing": 43
+    "duplicate": 2452,
+    "not_enough_sales": 397,
+    "rating_below_4_5_or_missing": 46
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 6,
-  "candidatePool": 3,
+  "searchErrors": 0,
+  "candidatePool": 5,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -452,5 +476,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2027-01-01T16:09:42.408505-03:00"
+  "updatedAt": "2027-01-02T00:47:58.088085-03:00"
 }
