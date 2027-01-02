@@ -422,6 +422,42 @@ def extract_existing_html_products():
     return names, links, ids, product_links, image_name_pairs
 
 
+def first_duplicate_reason(
+    item_id,
+    affiliate_link_key,
+    product_link_key,
+    name,
+    image,
+    existing_ids,
+    existing_links,
+    candidate_links,
+    existing_product_links,
+    candidate_product_links,
+    existing_names,
+    candidate_names,
+    existing_image_names,
+    candidate_image_names,
+):
+    """Return the first matching duplicate rule without changing rejection priority."""
+    if affiliate_link_key in existing_links:
+        return "affiliate_link_in_catalog"
+    if affiliate_link_key in candidate_links:
+        return "affiliate_link_repeated_in_run"
+    if item_id in existing_ids:
+        return "item_id_in_catalog"
+    if product_link_key and product_link_key in existing_product_links:
+        return "product_url_in_catalog"
+    if product_link_key and product_link_key in candidate_product_links:
+        return "product_url_repeated_in_run"
+    if is_duplicate_name(name, existing_names + candidate_names):
+        return "similar_title"
+    if is_duplicate_image_name(name, image, existing_image_names):
+        return "same_image_and_similar_title_in_catalog"
+    if is_duplicate_image_name(name, image, candidate_image_names):
+        return "same_image_and_similar_title_in_run"
+    return None
+
+
 def main():
     app_id = os.environ.get("SHOPEE_APP_ID", "").strip()
     secret = os.environ.get("SHOPEE_APP_SECRET", "").strip()
@@ -450,6 +486,8 @@ def main():
         "searches": [],
         "selected": [],
         "rejected": {},
+        "duplicateReasons": {},
+        "duplicateReasonAccounting": "first_matching_rule; these counts sum to rejected.duplicate",
     }
 
     if run_target <= 0 and not ALLOW_SUPPLEMENTAL:
@@ -503,6 +541,9 @@ def main():
     candidate_product_links = set()
     candidate_image_names = {}
     search_errors = 0
+    api_result_rows = 0
+    api_item_ids_seen = set()
+    repeated_api_item_ids = 0
     for category, category_name, keyword in SEARCHES:
         print(f"Buscando mais vendidos: {keyword} (ordenação por quantidade vendida)")
         try:
@@ -515,7 +556,13 @@ def main():
                 "status": "ok",
             })
             for item in nodes:
+                api_result_rows += 1
                 item_id = str(item.get("itemId") or "")
+                if item_id:
+                    if item_id in api_item_ids_seen:
+                        repeated_api_item_ids += 1
+                    else:
+                        api_item_ids_seen.add(item_id)
                 name = str(item.get("productName") or "").strip()
                 link = str(item.get("offerLink") or "").strip()
                 image = str(item.get("imageUrl") or "").strip()
@@ -547,20 +594,27 @@ def main():
                     report["rejected"]["duplicate_api_result"] = report["rejected"].get("duplicate_api_result", 0) + 1
                     continue
 
-                duplicate = (
-                    link_key in all_links
-                    or link_key in candidate_links
-                    or item_id in all_ids
-                    or (product_link_key and (
-                        product_link_key in all_product_links
-                        or product_link_key in candidate_product_links
-                    ))
-                    or is_duplicate_name(name, all_names + candidate_names)
-                    or is_duplicate_image_name(name, image, all_image_names)
-                    or is_duplicate_image_name(name, image, candidate_image_names)
+                duplicate_reason = first_duplicate_reason(
+                    item_id=item_id,
+                    affiliate_link_key=link_key,
+                    product_link_key=product_link_key,
+                    name=name,
+                    image=image,
+                    existing_ids=all_ids,
+                    existing_links=all_links,
+                    candidate_links=candidate_links,
+                    existing_product_links=all_product_links,
+                    candidate_product_links=candidate_product_links,
+                    existing_names=all_names,
+                    candidate_names=candidate_names,
+                    existing_image_names=all_image_names,
+                    candidate_image_names=candidate_image_names,
                 )
-                if duplicate:
+                if duplicate_reason:
                     report["rejected"]["duplicate"] = report["rejected"].get("duplicate", 0) + 1
+                    report["duplicateReasons"][duplicate_reason] = (
+                        report["duplicateReasons"].get(duplicate_reason, 0) + 1
+                    )
                     continue
 
                 resolved_category = classify_product_category(name, category)
@@ -678,6 +732,9 @@ def main():
 
     report["added"] = len(selected)
     report["searchErrors"] = search_errors
+    report["apiResultRows"] = api_result_rows
+    report["apiUniqueItemIds"] = len(api_item_ids_seen)
+    report["repeatedApiItemIds"] = repeated_api_item_ids
     report["candidatePool"] = len(ranked)
     report["rankingModel"] = "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote"
     report["minimums"] = {
