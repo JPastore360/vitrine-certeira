@@ -472,7 +472,7 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
     return output
 
 
-def product_detail_url(p: dict) -> str:
+def product_detail_url(p: dict, root: Path = ROOT) -> str:
     """Return a first-party detail URL only when its generated page exists."""
     name = unicodedata.normalize("NFKD", str(p.get("name") or "")).encode("ascii", "ignore").decode()
     name_slug = re.sub(r"[^a-zA-Z0-9]+", "-", name.lower()).strip("-")[:72].strip("-") or "produto"
@@ -480,11 +480,11 @@ def product_detail_url(p: dict) -> str:
     id_slug = unicodedata.normalize("NFKD", raw_id).encode("ascii", "ignore").decode()
     id_slug = re.sub(r"[^a-zA-Z0-9]+", "-", id_slug.lower()).strip("-")[-18:]
     slug = f"{name_slug}-{id_slug}" if id_slug else name_slug
-    page = ROOT / "produtos" / slug / "index.html"
+    page = root / "produtos" / slug / "index.html"
     return f"/produtos/{slug}/" if page.is_file() else ""
 
 
-def card_html(p: dict, compact: bool = False) -> str:
+def card_html(p: dict, compact: bool = False, root: Path = ROOT) -> str:
     rating = float(p.get("ratingStar") or 0)
     sales = int(float(p.get("sales") or 0))
     parts = []
@@ -497,7 +497,7 @@ def card_html(p: dict, compact: bool = False) -> str:
         if sales > 0 else '<span>Vendas não informadas</span>'
     )
     proof = '<div class="card-proof">' + "".join(parts) + "</div>"
-    detail_url = product_detail_url(p)
+    detail_url = product_detail_url(p, root=root)
     photo_url = detail_url or str(p["affiliateUrl"])
     photo_target = "" if detail_url else ' target="_blank" rel="nofollow sponsored noopener"'
     photo_label = "Ver análise e detalhes de" if detail_url else "Ver na loja"
