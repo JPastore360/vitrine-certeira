@@ -5,7 +5,10 @@ on:
       - ".github/workflows/seo-product-pages.yml"
       - "scripts/generate_top_product_pages.py"
       - "scripts/analytics_tracking.py"
+      - "scripts/build_catalog_pages.py"
+      - "scripts/product_taxonomy.py"
       - "tests/test_product_page_guidance.py"
+      - "tests/test_catalog_product_links.py"
   workflow_dispatch:
   schedule:
     - cron: "30 10 * * *"
@@ -26,9 +29,15 @@ jobs:
           python-version: "3.12"
       - name: Testar conteúdo editorial das páginas de produto
         run: python -m unittest discover -s tests -p "test_product_page_guidance.py"
-      - name: Gerar páginas dos 20 produtos mais fortes
+      - name: Testar proteção dos links afiliados nos cards
+        run: python -m unittest discover -s tests -p "test_catalog_product_links.py"
+      - name: Atualizar taxonomia e catálogo antes da geração
+        run: python scripts/build_catalog_pages.py
+      - name: Gerar páginas dos produtos elegíveis
         run: python scripts/generate_top_product_pages.py
-      - name: Validar HTML e sitemap
+      - name: Reconstruir homepage, categorias e guias com as páginas recém-geradas
+        run: python scripts/build_catalog_pages.py
+      - name: Validar páginas, links afiliados e sitemap
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -41,13 +50,28 @@ jobs:
               assert "G-ZRZ9ZCZJEH" in text and "affiliate_click" in text
               assert '<article class="panel"' in text
           ET.parse("sitemap.xml")
-          print(f"Validação concluída: {len(pages)} páginas.")
+          home = Path("index.html").read_text(encoding="utf-8")
+          start = home.find("<!-- VC:PRERENDERED_PRODUCTS_START -->")
+          end = home.find("<!-- VC:PRERENDERED_PRODUCTS_END -->", start)
+          assert start >= 0 and end > start, "Bloco de cards pré-renderizados não encontrado."
+          import re
+          cards = re.findall(r'<article class="product-card"[\\s\\S]*?</article>', home[start:end])
+          assert cards, "Nenhum card foi renderizado na homepage."
+          internal = 0
+          for index, card in enumerate(cards, start=1):
+              for slug in re.findall(r'href="/produtos/([^/]+)/"', card):
+                  target = Path("produtos") / slug / "index.html"
+                  assert target.is_file(), f"Card #{index} aponta para página ausente: {slug}"
+                  internal += 1
+              cta = re.search(r'<a class="product-button" href="([^"]+)"[^>]*rel="nofollow sponsored noopener"', card)
+              assert cta and cta.group(1).startswith("https://"), f"Card #{index} sem CTA afiliado HTTPS."
+          print(f"Validação concluída: {len(pages)} páginas individuais; {len(cards)} cards; {internal} links internos válidos; todos os CTAs afiliados.")
           PY
       - name: Publicar arquivos gerados no GitHub Pages
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add produtos sitemap.xml
+          git add produtos sitemap.xml index.html achados guias data/shopee-products.json
           if git diff --cached --quiet; then
             echo "Nenhuma alteração para publicar."
             exit 0
@@ -55,7 +79,7 @@ jobs:
           git commit -m "SEO: atualizar páginas individuais dos produtos"
           for attempt in 1 2 3 4; do
             if git push origin HEAD:main; then
-              echo "Páginas individuais e sitemap publicados."
+              echo "Páginas individuais, homepage, categorias, guias e sitemap publicados."
               exit 0
             fi
             echo "Sincronizando alterações concorrentes (tentativa ${attempt}/4)."
