@@ -5,6 +5,7 @@ on:
       - ".github/workflows/seo-product-pages.yml"
       - "scripts/generate_top_product_pages.py"
       - "scripts/analytics_tracking.py"
+      - "tests/test_product_page_guidance.py"
   workflow_dispatch:
   schedule:
     - cron: "30 10 * * *"
