@@ -121,6 +121,8 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "casa"
     if re.search(r"\b(?:colchonete de carrinho|colchonete carrinho|colchao para carrinho)\b", normalized):
         return "casa"
+    if re.search(r"\b(?:corda de pular|pula corda)\b", normalized) and re.search(r"\b(?:infantil|brinquedo|crianca|criancas)\b", normalized):
+        return "util"
     # Baby stroller/Moses-basket mattresses are nursery items, not workout mats.
     if re.search(r"\b(?:colchao|colchonete|almofada|fronha)\b", normalized) and re.search(r"\b(?:carrinho|moises|bebe|bebe conforto)\b", normalized):
         return "casa"
