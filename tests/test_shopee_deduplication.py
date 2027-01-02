@@ -10,6 +10,44 @@ import collect_shopee_bestsellers as collector
 
 
 class ShopeeDeduplicationTests(unittest.TestCase):
+    def test_duplicate_reason_preserves_existing_affiliate_link_priority(self):
+        reason = collector.first_duplicate_reason(
+            item_id="123",
+            affiliate_link_key="https://s.shopee.com.br/existing",
+            product_link_key="",
+            name="Produto novo",
+            image="https://images.example.com/new.jpg",
+            existing_ids={"123"},
+            existing_links={"https://s.shopee.com.br/existing"},
+            candidate_links=set(),
+            existing_product_links=set(),
+            candidate_product_links=set(),
+            existing_names=[],
+            candidate_names=[],
+            existing_image_names={},
+            candidate_image_names={},
+        )
+        self.assertEqual(reason, "affiliate_link_in_catalog")
+
+    def test_duplicate_reason_detects_catalog_item_id_when_link_is_new(self):
+        reason = collector.first_duplicate_reason(
+            item_id="123",
+            affiliate_link_key="https://s.shopee.com.br/new",
+            product_link_key="",
+            name="Produto novo",
+            image="https://images.example.com/new.jpg",
+            existing_ids={"123"},
+            existing_links=set(),
+            candidate_links=set(),
+            existing_product_links=set(),
+            candidate_product_links=set(),
+            existing_names=[],
+            candidate_names=[],
+            existing_image_names={},
+            candidate_image_names={},
+        )
+        self.assertEqual(reason, "item_id_in_catalog")
+
     def test_tracking_parameters_do_not_make_a_new_url(self):
         first = "https://www.example.com/item/123?utm_source=feed&ref_=abc&variant=blue"
         second = "https://example.com/item/123?variant=blue"
