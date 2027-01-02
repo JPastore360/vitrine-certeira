@@ -49,6 +49,18 @@
       .replace(/\s+/g, " ");
   }
 
+  // Corrige erros de digitação frequentes sem alterar o texto enviado ao Gemini.
+  function normalizeQuery(value) {
+    const aliases = {
+      academai: "academia", acdemia: "academia", fittness: "fitness",
+      bluetooh: "bluetooth", bluetoth: "bluetooth", carregdor: "carregador",
+      furadiera: "furadeira", parafusadera: "parafusadeira",
+      liquidifcador: "liquidificador", perfme: "perfume",
+      smartwhatch: "smartwatch", mangera: "mangueira"
+    };
+    return normalize(value).split(" ").map(word => aliases[word] || word).join(" ");
+  }
+
   // Categorias são identificadas por expressões específicas, evitando que
   // palavras genéricas ("suporte", "equipamento", "fitness") desviem a busca.
   const categoryMap = [
@@ -144,7 +156,7 @@
   function selectProducts(query) {
     const list = Array.isArray(products) ? products : [];
     const rawQuery = String(query || "");
-    const q = normalize(rawQuery);
+    const q = normalizeQuery(rawQuery);
     const category = detectCategory(q);
     // Parse from the original text so Brazilian thousands separators
     // (e.g. "R$ 1.000,00") survive query normalization.
