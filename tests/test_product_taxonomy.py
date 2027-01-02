@@ -78,6 +78,7 @@ class ProductTaxonomyTests(unittest.TestCase):
             ("Adaptador de Carro de Carregamento Rápido USB-C", "tech", "auto"),
             ("Casinha Plástica Cachorro N5 e N6 com Colchonete", "fitness", "casa"),
             ("Colchonete de Carrinho + Protetor de cinto DUPLA FACE", "fitness", "casa"),
+            ("Colchão Carrinho Moisés Colchonete Fronha 100% Algodão Menino Menina", "fitness", "casa"),
             ("Caneta Rejunte Reparadora Permanente para Banheiro", "tools", "casa"),
             ("Kit 100 Esponjas + Aplicador metálico De Unha", "tools", "beauty"),
 
