@@ -177,7 +177,7 @@ def product_page(p: dict, slug: str, updated: str) -> str:
 <div class="facts"><div class="fact"><b>{sales:,}</b><small>Vendas informadas pela loja</small></div><div class="fact"><b>★ {rating:.1f}/5</b><small>Avaliação informada pela loja</small></div><div class="fact"><b>{esc(store)}</b><small>Loja parceira</small></div><div class="fact"><b>{updated}</b><small>Dados atualizados</small></div></div>
 <div class="price">{esc(price)}</div>
 <a class="cta" href="{esc(link)}" target="_blank" rel="nofollow sponsored noopener">Conferir preço e disponibilidade na loja ↗</a>
-<p class="disclosure">Este conteúdo contém link de afiliado. Se você comprar por ele, a Vitrine Certeira poderá receber uma comissão, sem custo adicional para você. Preço, estoque, frete e condições podem mudar; confirme tudo na loja antes de comprar.</p>
+<p class="disclosure">Este conteúdo contém link de afiliado. A Vitrine Certeira poderá receber uma comissão se você comprar por este link, sem custo adicional para você. Preço, estoque, frete e condições podem mudar; confirme tudo na loja antes de comprar.</p>
 </article></div>
 <section class="section"><h2>O que conferir antes de comprar</h2><ul class="checklist">{checklist}</ul><p class="muted">Estes são critérios gerais para a categoria e não substituem a descrição técnica do anúncio. Confirme as especificações, variações disponíveis, prazo de entrega, garantia, reputação do vendedor e política de devolução na loja. As vendas, avaliações e preços exibidos são dados informados pela loja e podem mudar.</p></section>
 </main><footer><div class="wrap">© {datetime.now().year} Vitrine Certeira • Curadoria de ofertas e comparação de informações.</div></footer></body></html>'''
