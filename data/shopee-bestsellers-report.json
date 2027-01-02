@@ -1,16 +1,17 @@
 {
   "date": "2027-01-02",
   "target": 100,
-  "alreadyAddedToday": 5,
-  "remainingTarget": 95,
+  "alreadyAddedToday": 6,
+  "remainingTarget": 94,
   "mode": "daily",
-  "added": 1,
+  "added": 2,
   "searches": [
     {
       "keyword": "fone bluetooth",
       "category": "Tecnologia",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "celular smartphone",
@@ -36,9 +37,8 @@
     {
       "keyword": "power bank",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera wifi",
@@ -50,8 +50,9 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "liquidificador",
@@ -63,22 +64,21 @@
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "air fryer",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "limpeza",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "ferramentas eletricas",
@@ -111,9 +111,8 @@
     {
       "keyword": "perfume feminino",
       "category": "Perfumes",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "skincare",
@@ -153,21 +152,22 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "utilidades domesticas",
       "category": "Utilidades",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "organizacao",
@@ -186,9 +186,8 @@
     {
       "keyword": "kit academia em casa",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "elastico faixa treino",
@@ -214,8 +213,9 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "corda pular",
@@ -227,21 +227,22 @@
     {
       "keyword": "garrafa shaker",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "status": "error",
-      "error": "Shopee GraphQL: error [10000]: System Error"
+      "returned": 50,
+      "sort": "sales_desc",
+      "status": "ok"
     },
     {
       "keyword": "acessorios fitness",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "caixa de som bluetooth",
@@ -260,9 +261,8 @@
     {
       "keyword": "suporte celular mesa",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "camera seguranca wifi",
@@ -386,9 +386,8 @@
     {
       "keyword": "rocadeira",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "colchonete exercicios",
@@ -407,23 +406,42 @@
   ],
   "selected": [
     {
-      "itemId": "22098181726",
-      "name": "Perfume Masculino Empire Sport HINODE 100ml",
-      "sales": 3107,
-      "ratingStar": 4.9,
-      "commissionRate": 0.29,
-      "growthScore": 99.4,
-      "category": "Perfumes"
+      "itemId": "23696061326",
+      "name": "Cadeado Mesa do Guidao -  Cargo Titan Fan Start Cg150/160 - Todas Preto Brilhante Liso Nāo descasca",
+      "sales": 347,
+      "ratingStar": 4.8,
+      "commissionRate": 0.18,
+      "growthScore": 98.8,
+      "category": "Casa & Cozinha"
+    },
+    {
+      "itemId": "58217919926",
+      "name": "Basike Fone de ouvido com gancho Bluetooth esportivo de 45 horas Fone sem fio para gamers com classificação IPX6",
+      "sales": 168,
+      "ratingStar": 5.0,
+      "commissionRate": 0.1,
+      "growthScore": 86.54,
+      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 2158,
-    "not_enough_sales": 299,
-    "rating_below_4_5_or_missing": 42
+    "duplicate": 2094,
+    "not_enough_sales": 323,
+    "rating_below_4_5_or_missing": 31
   },
+  "duplicateReasons": {
+    "item_id_in_catalog": 1805,
+    "similar_title": 279,
+    "affiliate_link_in_catalog": 9,
+    "same_image_and_similar_title_in_catalog": 1
+  },
+  "duplicateReasonAccounting": "first_matching_rule; these counts sum to rejected.duplicate",
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 8,
-  "candidatePool": 1,
+  "searchErrors": 9,
+  "apiResultRows": 2450,
+  "apiUniqueItemIds": 2158,
+  "repeatedApiItemIds": 292,
+  "candidatePool": 2,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -432,5 +450,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2027-01-02T13:45:01.217776-03:00"
+  "updatedAt": "2027-01-02T14:40:44.740393-03:00"
 }

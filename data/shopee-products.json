@@ -2,7 +2,7 @@
   "source": "Shopee Affiliate API - productOfferV2",
   "country": "BR",
   "keyword": "fone bluetooth",
-  "lastValidatedAt": "2027-01-02T13:45:01.217776-03:00",
+  "lastValidatedAt": "2027-01-02T14:40:44.740393-03:00",
   "validation": "API HTTP 200; 5 produtos retornados; todos os 5 com imageUrl e offerLink",
   "products": [
     {
@@ -47878,6 +47878,48 @@
       "shopName": "Hinode ",
       "productLink": "https://shopee.com.br/product/876865394/22098181726",
       "addedAt": "2027-01-02"
+    },
+    {
+      "id": "shopee-23696061326",
+      "itemId": "23696061326",
+      "store": "Shopee",
+      "name": "Cadeado Mesa do Guidao -  Cargo Titan Fan Start Cg150/160 - Todas Preto Brilhante Liso Nāo descasca",
+      "category": "casa",
+      "categoryName": "Casa & Cozinha",
+      "description": "Mais vendido na Shopee: 347 vendas registradas. Avaliação 4.8/5 na loja OnePlatinum.",
+      "price": "R$ 21,90",
+      "image": "https://cf.shopee.com.br/file/br-11134207-7r98o-maa6ndkc9z094f",
+      "affiliateUrl": "https://s.shopee.com.br/9KksVBILQ9",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 347,
+      "ratingStar": 4.8,
+      "growthScore": 98.8,
+      "commissionRate": 0.18,
+      "shopName": "OnePlatinum",
+      "productLink": "https://shopee.com.br/product/973953872/23696061326",
+      "addedAt": "2027-01-02"
+    },
+    {
+      "id": "shopee-58217919926",
+      "itemId": "58217919926",
+      "store": "Shopee",
+      "name": "Basike Fone de ouvido com gancho Bluetooth esportivo de 45 horas Fone sem fio para gamers com classificação IPX6",
+      "category": "tech",
+      "categoryName": "Games",
+      "description": "Mais vendido na Shopee: 168 vendas registradas. Avaliação 5.0/5 na loja Basike oficial.",
+      "price": "R$ 155,99",
+      "image": "https://cf.shopee.com.br/file/br-11134207-820ls-muviaqg5u6829c",
+      "affiliateUrl": "https://s.shopee.com.br/2gDyWxrTdG",
+      "tag": "SHOPEE • MAIS VENDIDO",
+      "icon": "🏆",
+      "sales": 168,
+      "ratingStar": 5.0,
+      "growthScore": 86.54,
+      "commissionRate": 0.1,
+      "shopName": "Basike oficial",
+      "productLink": "https://shopee.com.br/product/1339888238/58217919926",
+      "addedAt": "2027-01-02"
     }
   ],
   "dailyBatches": [
@@ -47918,6 +47960,6 @@
     "2027-01-01",
     "2027-01-02"
   ],
-  "lastDailyAdded": 6,
+  "lastDailyAdded": 8,
   "selectionRule": "Top 100 by sales (sortType=2), rating >= 4.5, positive commission, valid affiliate link, valid image, valid price and no duplicates."
 }

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T13:45:09.425405-03:00",
+  "generated_at": "2027-01-02T14:40:51.365696-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "configured_in_repository",
@@ -36,10 +36,10 @@
     "Telegram"
   ],
   "catalog": {
-    "total_records": 2345,
-    "valid_cards_with_image_price_and_affiliate_link": 2345,
-    "products_meeting_sales_rating_and_commission_rules": 2335,
-    "products_eligible_for_public_listing": 2335,
+    "total_records": 2347,
+    "valid_cards_with_image_price_and_affiliate_link": 2347,
+    "products_meeting_sales_rating_and_commission_rules": 2337,
+    "products_eligible_for_public_listing": 2337,
     "products_excluded_from_public_listing": 10,
     "exclusion_note": "Inclui produtos fora dos critérios comerciais e duplicatas removidas pelo construtor público.",
     "public_listing_rules": {
@@ -50,16 +50,16 @@
       "image_and_affiliate_link": "valid_https"
     },
     "category_counts": {
-      "Academia & Fitness": 296,
+      "Academia & Fitness": 292,
       "Agro & Campo": 189,
       "Automotivo": 268,
       "Beleza & Skincare": 171,
-      "Casa & Cozinha": 568,
+      "Casa & Cozinha": 572,
       "Ferramentas": 132,
       "Games & Acessórios": 163,
       "Perfumes": 102,
-      "Tecnologia": 419,
-      "Utilidades": 27
+      "Tecnologia": 420,
+      "Utilidades": 28
     },
     "quality_issues": {
       "nota_abaixo_de_4_5_ou_nao_informada": 5,
@@ -623,7 +623,7 @@
   },
   "google_presence": {
     "sitemap_status": "valid",
-    "sitemap_url_count": 263,
+    "sitemap_url_count": 264,
     "sitemap_homepage_included": true,
     "robots_txt_present": true,
     "ga4_measurement_ids_detected": [
