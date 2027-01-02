@@ -48,7 +48,9 @@ def eligible(p: dict) -> bool:
         and float(p.get("ratingStar") or 0) >= 4.5
         and float(p.get("commissionRate") or 0) > 0
     )
-\n\nPRODUCT_CHECKLISTS = {
+
+
+PRODUCT_CHECKLISTS = {
     "tech": [
         "Confirme a compatibilidade com o modelo do aparelho e a versão do sistema que você utiliza.",
         "Compare conexão, potência, capacidade e recursos anunciados; confira quais acessórios acompanham o produto.",
