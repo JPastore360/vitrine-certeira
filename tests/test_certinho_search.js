@@ -89,6 +89,8 @@ assert.equal(detectCategory("suporte para celular no carro"), "auto");
 assert.equal(selectProducts("equipamento de musculação").length, 2);
 assert.equal(selectProducts("acessório para academia").length, 2);
 assert.equal(selectProducts("ofertas de academia").length, 2);
+assert.equal(selectProducts("fone bluetooh para academai").length, 1);
+assert.equal(selectProducts("halteres para treino").length, 1);
 assert.equal(selectProducts("mais vendidos de tecnologia").length, 3);
 
 // A Brazilian thousands separator must be parsed as one thousand reais.
