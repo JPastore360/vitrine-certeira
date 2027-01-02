@@ -472,10 +472,21 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
     return output
 
 
-def card_html(p: dict, compact: bool = False, root: Path = ROOT) -> str:
+def product_detail_url(p: dict) -> str:
+    """Return a first-party detail URL only when its generated page exists."""
+    name = unicodedata.normalize("NFKD", str(p.get("name") or "")).encode("ascii", "ignore").decode()
+    name_slug = re.sub(r"[^a-zA-Z0-9]+", "-", name.lower()).strip("-")[:72].strip("-") or "produto"
+    raw_id = str(p.get("itemId") or p.get("id") or "")
+    id_slug = unicodedata.normalize("NFKD", raw_id).encode("ascii", "ignore").decode()
+    id_slug = re.sub(r"[^a-zA-Z0-9]+", "-", id_slug.lower()).strip("-")[-18:]
+    slug = f"{name_slug}-{id_slug}" if id_slug else name_slug
+    page = ROOT / "produtos" / slug / "index.html"
+    return f"/produtos/{slug}/" if page.is_file() else ""
+
+
+def card_html(p: dict, compact: bool = False) -> str:
     rating = float(p.get("ratingStar") or 0)
     sales = int(float(p.get("sales") or 0))
-    detail_url = product_detail_url(p, root=root)
     parts = []
     parts.append(
         f'<span class="proof-rating">★ {rating:.1f}/5</span>'
@@ -486,35 +497,30 @@ def card_html(p: dict, compact: bool = False, root: Path = ROOT) -> str:
         if sales > 0 else '<span>Vendas não informadas</span>'
     )
     proof = '<div class="card-proof">' + "".join(parts) + "</div>"
-    if detail_url:
-        photo_link = (
-            f'<a class="product-photo" href="{esc(detail_url)}" '
-            f'aria-label="Ver análise e detalhes de {esc(p["name"])}">'
-        )
-        product_title = f'<h2><a href="{esc(detail_url)}">{esc(p["name"])}</a></h2>'
-    else:
-        photo_link = (
-            f'<a class="product-photo" href="{esc(p["affiliateUrl"])}" '
-            f'target="_blank" rel="nofollow sponsored noopener" '
-            f'aria-label="Ver {esc(p["name"])} na loja">'
-        )
-        product_title = f'<h2>{esc(p["name"])}</h2>'
+    detail_url = product_detail_url(p)
+    photo_url = detail_url or str(p["affiliateUrl"])
+    photo_target = "" if detail_url else ' target="_blank" rel="nofollow sponsored noopener"'
+    photo_label = "Ver análise e detalhes de" if detail_url else "Ver na loja"
+    detail_link = (
+        f'<a class="product-details-link" href="{esc(detail_url)}">Ver análise e detalhes do produto</a>'
+        if detail_url else ""
+    )
     return f"""
 <article class="product-card" data-vc-product-id="{esc(p.get('itemId') or p.get('id'))}" data-vc-product-category="{esc(p.get('category'))}" data-vc-product-name="{esc(p['name'])}" data-vc-product-sales="{sales}" data-vc-product-rating="{rating:.1f}">
-  {photo_link}
+  <a class="product-photo" href="{esc(photo_url)}"{photo_target} aria-label="{photo_label} {esc(p['name'])}">
     <img src="{esc(p['image'])}" alt="{esc(p['name'])}" loading="lazy" decoding="async">
     <span class="product-tag">{esc(p.get('tag') or 'ACHADO SELECIONADO')}</span>
   </a>
   <div class="product-body">
     <p class="product-category">{esc(p.get('categoryName'))}</p>
-    {product_title}
+    <h2>{esc(p['name'])}</h2>
     <p class="product-description">{esc(p.get('description'))}</p>
     {proof}
     <p class="product-price">{esc(p.get('price'))}</p>
+    {detail_link}
     <a class="product-button" href="{esc(p['affiliateUrl'])}" target="_blank" rel="nofollow sponsored noopener">Conferir oferta na loja ↗</a>
   </div>
 </article>"""
-
 
 
 def commercial_guide_page(meta: dict, products: list[dict], updated: str) -> str:
