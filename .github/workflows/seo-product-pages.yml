@@ -55,7 +55,7 @@ jobs:
           end = home.find("<!-- VC:PRERENDERED_PRODUCTS_END -->", start)
           assert start >= 0 and end > start, "Bloco de cards pré-renderizados não encontrado."
           import re
-          cards = re.findall(r'<article class="product-card"[\\s\\S]*?</article>', home[start:end])
+          cards = re.findall(r'<article class="product-card">[\\s\\S]*?</article>', home[start:end])
           assert cards, "Nenhum card foi renderizado na homepage."
           internal = 0
           for index, card in enumerate(cards, start=1):
