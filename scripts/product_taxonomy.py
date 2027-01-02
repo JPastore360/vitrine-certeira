@@ -121,6 +121,9 @@ def classify_product_category(name: object, current_category: str) -> str:
         return "casa"
     if re.search(r"\b(?:colchonete de carrinho|colchonete carrinho|colchao para carrinho)\b", normalized):
         return "casa"
+    # Baby stroller/Moses-basket mattresses are nursery items, not workout mats.
+    if re.search(r"\b(?:colchao|colchonete|almofada|fronha)\b", normalized) and re.search(r"\b(?:carrinho|moises|bebe|bebe conforto)\b", normalized):
+        return "casa"
     if re.search(r"\brejunte\b", normalized):
         return "casa"
     # Nail-care tools are beauty products, not general workshop tools.
