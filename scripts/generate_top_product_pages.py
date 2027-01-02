@@ -48,6 +48,75 @@ def eligible(p: dict) -> bool:
         and float(p.get("ratingStar") or 0) >= 4.5
         and float(p.get("commissionRate") or 0) > 0
     )
+\n\nPRODUCT_CHECKLISTS = {
+    "tech": [
+        "Confirme a compatibilidade com o modelo do aparelho e a versão do sistema que você utiliza.",
+        "Compare conexão, potência, capacidade e recursos anunciados; confira quais acessórios acompanham o produto.",
+        "Verifique dimensões, garantia, assistência e avaliações recentes de compradores.",
+        "Para itens elétricos, confira tensão, potência e tipo de conector antes da compra.",
+    ],
+    "fitness": [
+        "Confira dimensões, material, capacidade ou carga máxima informada pelo fabricante.",
+        "Verifique estabilidade, acabamento, ajustes e espaço necessário para usar ou guardar o equipamento.",
+        "Leia as instruções de montagem, conservação e uso seguro antes de iniciar o treino.",
+        "Compare avaliações de compradores que utilizam o produto para a mesma modalidade.",
+    ],
+    "casa": [
+        "Meça o espaço disponível e compare as dimensões externas e a capacidade do produto.",
+        "Confira material, facilidade de limpeza e resistência adequada ao uso pretendido.",
+        "Em aparelhos elétricos, confirme tensão, potência e requisitos de instalação.",
+        "Compare quantidade por embalagem, garantia, frete e condições de devolução.",
+    ],
+    "tools": [
+        "Confirme se o tipo de ferramenta e os acessórios atendem à tarefa e ao material do serviço.",
+        "Compare alimentação elétrica ou bateria, potência, encaixes e disponibilidade de peças.",
+        "Verifique dimensões, peso, garantia e instruções de manutenção do fabricante.",
+        "Confira as orientações de proteção e uso seguro indicadas no manual.",
+    ],
+    "auto": [
+        "Confirme compatibilidade com marca, modelo, ano e versão do veículo, quando aplicável.",
+        "Verifique medidas, conectores e requisitos de instalação antes de comprar.",
+        "Confira se a instalação exige profissional especializado e siga as especificações do fabricante.",
+        "Compare materiais, garantia, avaliações recentes e política de devolução.",
+    ],
+    "agro": [
+        "Considere ambiente, frequência de uso e exposição a poeira, umidade e sol.",
+        "Compare capacidade, autonomia, dimensões e resistência informadas pelo fabricante.",
+        "Verifique disponibilidade de peças, manutenção e assistência técnica.",
+        "Para produtos de aplicação, siga o rótulo e as orientações técnicas do fabricante.",
+    ],
+    "perfume": [
+        "Compare família olfativa, concentração, volume e notas descritas pelo fabricante.",
+        "Considere o preço por mililitro ao comparar frascos e apresentações diferentes.",
+        "Confira procedência, lacre, reputação do vendedor e avaliações recentes.",
+        "Verifique se o anúncio informa claramente o conteúdo e a quantidade da embalagem.",
+    ],
+    "beauty": [
+        "Leia a composição e os ativos informados pelo fabricante; não presuma resultados não comprovados no anúncio.",
+        "Confira o tipo de pele indicado, o modo de uso e os alertas do fabricante.",
+        "Compare volume, quantidade por embalagem e preço por unidade ou mililitro.",
+        "Verifique procedência, vendedor, avaliações recentes e política de devolução.",
+    ],
+    "games": [
+        "Confirme compatibilidade com PC, console ou dispositivo móvel e com a versão do sistema.",
+        "Compare conexão, compatibilidade de software e recursos realmente necessários.",
+        "Considere ergonomia, dimensões, autonomia e conforto para o tempo de uso previsto.",
+        "Verifique garantia, acessórios incluídos e avaliações de compradores da mesma plataforma.",
+    ],
+    "util": [
+        "Confira dimensões, material e capacidade para ter certeza de que o produto atende ao espaço e à tarefa.",
+        "Verifique instruções de limpeza, conservação e limites de uso.",
+        "Compare quantidade por embalagem e preço por unidade quando houver kits ou variações.",
+        "Confira avaliações recentes, vendedor, frete, prazo e política de devolução.",
+    ],
+}
+
+
+def product_checklist(category_key: str) -> list[str]:
+    """Return conservative category-level checks without inventing product specs."""
+    return list(PRODUCT_CHECKLISTS.get(str(category_key or ""), PRODUCT_CHECKLISTS["util"]))
+
+
 
 def product_page(p: dict, slug: str, updated: str) -> str:
     name = str(p["name"]).strip()
@@ -60,6 +129,7 @@ def product_page(p: dict, slug: str, updated: str) -> str:
     rating = float(p.get("ratingStar") or 0)
     store = str(p.get("shopName") or p.get("store") or "Loja parceira")
     canonical = f"{BASE}/produtos/{slug}/"
+    checklist = "".join(f"<li>{esc(item)}</li>" for item in product_checklist(str(p.get("category") or "")))
     # A page about a product is not the seller's checkout page. Avoid Offer/availability
     # and aggregateRating markup: the affiliate site does not control checkout or reviews.
     schema = {
@@ -93,7 +163,7 @@ def product_page(p: dict, slug: str, updated: str) -> str:
 {analytics_tracking_script("product_page")}
 <style>
 :root{{--bg:#0d0d0f;--panel:#19191d;--text:#f5f5f6;--muted:#b8b8c0;--accent:#ff921f;--border:#303037}}
-*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}}a{{color:inherit;text-decoration:none}}.wrap{{width:min(100% - 32px,1080px);margin:auto}}header{{border-bottom:1px solid var(--border);padding:18px 0}}.brand{{font-weight:900}}.brand span{{color:var(--accent)}}main{{padding:38px 0 60px}}.crumb{{font-size:13px;color:var(--muted);margin-bottom:25px}}.crumb a{{color:var(--accent)}}.layout{{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}}.photo{{background:#18181b;border:1px solid var(--border);border-radius:20px;padding:18px}}.photo img{{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;border-radius:12px}}.panel{{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:26px}}.eyebrow{{color:var(--accent);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(27px,4vw,40px);line-height:1.18;margin:10px 0 14px}}.muted{{color:var(--muted)}}.facts{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}}.fact{{background:#111113;border:1px solid var(--border);border-radius:12px;padding:13px}}.fact b{{display:block;font-size:18px;color:var(--accent)}}.fact small{{color:var(--muted)}}.price{{font-size:27px;font-weight:900;margin:18px 0}}.cta{{display:block;text-align:center;background:var(--accent);color:#171717;padding:15px;border-radius:12px;font-weight:900}}.disclosure{{font-size:12px;color:var(--muted);margin-top:14px}}.section{{margin-top:34px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:23px}}h2{{font-size:21px;margin:0 0 10px}}footer{{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:12px}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}}a{{color:inherit;text-decoration:none}}.wrap{{width:min(100% - 32px,1080px);margin:auto}}header{{border-bottom:1px solid var(--border);padding:18px 0}}.brand{{font-weight:900}}.brand span{{color:var(--accent)}}main{{padding:38px 0 60px}}.crumb{{font-size:13px;color:var(--muted);margin-bottom:25px}}.crumb a{{color:var(--accent)}}.layout{{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}}.photo{{background:#18181b;border:1px solid var(--border);border-radius:20px;padding:18px}}.photo img{{width:100%;height:auto;max-height:520px;object-fit:contain;display:block;border-radius:12px}}.panel{{background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:26px}}.eyebrow{{color:var(--accent);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1px}}h1{{font-size:clamp(27px,4vw,40px);line-height:1.18;margin:10px 0 14px}}.muted{{color:var(--muted)}}.facts{{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0}}.fact{{background:#111113;border:1px solid var(--border);border-radius:12px;padding:13px}}.fact b{{display:block;font-size:18px;color:var(--accent)}}.fact small{{color:var(--muted)}}.price{{font-size:27px;font-weight:900;margin:18px 0}}.cta{{display:block;text-align:center;background:var(--accent);color:#171717;padding:15px;border-radius:12px;font-weight:900}}.disclosure{{font-size:12px;color:var(--muted);margin-top:14px}}.section{{margin-top:34px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:23px}}.checklist{{margin:0;padding-left:21px;color:var(--muted)}}.checklist li{{margin:8px 0}}h2{{font-size:21px;margin:0 0 10px}}footer{{border-top:1px solid var(--border);padding:24px 0;color:var(--muted);font-size:12px}}
 @media(max-width:760px){{.layout{{grid-template-columns:1fr;gap:18px}}main{{padding-top:25px}}.panel{{padding:20px}}}}
 </style></head>
 <body><header><div class="wrap"><a class="brand" href="/">VITRINE <span>CERTEIRA</span></a></div></header>
@@ -107,7 +177,7 @@ def product_page(p: dict, slug: str, updated: str) -> str:
 <a class="cta" href="{esc(link)}" target="_blank" rel="nofollow sponsored noopener">Conferir preço e disponibilidade na loja ↗</a>
 <p class="disclosure">Este conteúdo contém link de afiliado. Se você comprar por ele, a Vitrine Certeira poderá receber uma comissão, sem custo adicional para você. Preço, estoque, frete e condições podem mudar; confirme tudo na loja antes de comprar.</p>
 </article></div>
-<section class="section"><h2>O que conferir antes de comprar</h2><p class="muted">Use as informações desta página como ponto de partida. Confira na página da loja as especificações completas, variações disponíveis, compatibilidade, prazo de entrega, garantia, reputação do vendedor e política de devolução. As vendas, avaliações e preços exibidos são dados informados pela loja e podem mudar.</p></section>
+<section class="section"><h2>O que conferir antes de comprar</h2><ul class="checklist">{checklist}</ul><p class="muted">Estes são critérios gerais para a categoria e não substituem a descrição técnica do anúncio. Confirme as especificações, variações disponíveis, prazo de entrega, garantia, reputação do vendedor e política de devolução na loja. As vendas, avaliações e preços exibidos são dados informados pela loja e podem mudar.</p></section>
 </main><footer><div class="wrap">© {datetime.now().year} Vitrine Certeira • Curadoria de ofertas e comparação de informações.</div></footer></body></html>'''
 
 def main() -> None:
