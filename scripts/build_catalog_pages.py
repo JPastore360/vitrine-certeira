@@ -472,10 +472,10 @@ def prepare_products(feed_products: list[dict], static_products: list[dict]) -> 
     return output
 
 
-def card_html(p: dict, compact: bool = False) -> str:
+def card_html(p: dict, compact: bool = False, root: Path = ROOT) -> str:
     rating = float(p.get("ratingStar") or 0)
     sales = int(float(p.get("sales") or 0))
-    detail_url = product_detail_url(p)
+    detail_url = product_detail_url(p, root=root)
     parts = []
     parts.append(
         f'<span class="proof-rating">★ {rating:.1f}/5</span>'
