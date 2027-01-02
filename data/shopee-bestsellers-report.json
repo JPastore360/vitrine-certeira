@@ -1,17 +1,16 @@
 {
   "date": "2027-01-02",
   "target": 100,
-  "alreadyAddedToday": 0,
-  "remainingTarget": 100,
+  "alreadyAddedToday": 5,
+  "remainingTarget": 95,
   "mode": "daily",
-  "added": 5,
+  "added": 1,
   "searches": [
     {
       "keyword": "fone bluetooth",
       "category": "Tecnologia",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "celular smartphone",
@@ -51,9 +50,8 @@
     {
       "keyword": "utensilios cozinha",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "liquidificador",
@@ -65,9 +63,8 @@
     {
       "keyword": "organizadores casa",
       "category": "Casa & Cozinha",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "air fryer",
@@ -156,16 +153,14 @@
     {
       "keyword": "jardinagem ferramentas",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "irrigacao jardim",
       "category": "Agro",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "utilidades domesticas",
@@ -219,9 +214,8 @@
     {
       "keyword": "luvas academia",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "corda pular",
@@ -233,16 +227,14 @@
     {
       "keyword": "garrafa shaker",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "banco supino",
       "category": "Academia & Fitness",
-      "returned": 50,
-      "sort": "sales_desc",
-      "status": "ok"
+      "status": "error",
+      "error": "Shopee GraphQL: error [10000]: System Error"
     },
     {
       "keyword": "acessorios fitness",
@@ -415,59 +407,23 @@
   ],
   "selected": [
     {
-      "itemId": "23094409098",
-      "name": "Bolsa Mala Academia Esportiva Viagem Grande Capacidade Tactel Fitness Multifuncional Kip",
-      "sales": 510,
+      "itemId": "22098181726",
+      "name": "Perfume Masculino Empire Sport HINODE 100ml",
+      "sales": 3107,
       "ratingStar": 4.9,
-      "commissionRate": 0.09,
-      "growthScore": 92.29,
-      "category": "Academia & Fitness"
-    },
-    {
-      "itemId": "48555402544",
-      "name": "Cabo Tipo C para Tipo C USB-C – Carga Rápida – Compatível iPhone 15/16/17",
-      "sales": 1289,
-      "ratingStar": 4.9,
-      "commissionRate": 0.03,
-      "growthScore": 89.4,
-      "category": "Tecnologia"
-    },
-    {
-      "itemId": "22898790370",
-      "name": "Armário Banheiro Espelheira Com Espelho E Porta Nichos Internos e Prateleiras Decoração Organizadora",
-      "sales": 721,
-      "ratingStar": 4.6,
-      "commissionRate": 0.03,
-      "growthScore": 83.14,
-      "category": "Casa & Cozinha"
-    },
-    {
-      "itemId": "58206975670",
-      "name": "Protetor Diário Carefree Proteção com Perfume 80 Unidades",
-      "sales": 337,
-      "ratingStar": 5.0,
-      "commissionRate": 0.03,
-      "growthScore": 79.72,
+      "commissionRate": 0.29,
+      "growthScore": 99.4,
       "category": "Perfumes"
-    },
-    {
-      "itemId": "23994401668",
-      "name": "Teclado Gamer TGT M90B, Rainbow, ABNT2, Branco, TGT-M90B-RBW01",
-      "sales": 103,
-      "ratingStar": 5.0,
-      "commissionRate": 0.04,
-      "growthScore": 72.33,
-      "category": "Games"
     }
   ],
   "rejected": {
-    "duplicate": 2452,
-    "not_enough_sales": 397,
-    "rating_below_4_5_or_missing": 46
+    "duplicate": 2158,
+    "not_enough_sales": 299,
+    "rating_below_4_5_or_missing": 42
   },
   "duplicateCandidatesRemoved": 0,
-  "searchErrors": 0,
-  "candidatePool": 5,
+  "searchErrors": 8,
+  "candidatePool": 1,
   "rankingModel": "55% vendas normalizadas por log + 30% avaliação + 15% comissão relativa ao lote",
   "minimums": {
     "sales": 100,
@@ -476,5 +432,5 @@
     "requiredImage": true,
     "requiredAffiliateLink": true
   },
-  "updatedAt": "2027-01-02T00:47:58.088085-03:00"
+  "updatedAt": "2027-01-02T13:45:01.217776-03:00"
 }

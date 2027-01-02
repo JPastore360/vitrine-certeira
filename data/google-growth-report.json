@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T00:48:04.447500-03:00",
+  "generated_at": "2027-01-02T13:45:09.425405-03:00",
   "site": "https://vitrinecerteira.com.br",
   "promotion_channel": "Google orgânico (SEO)",
   "social_networks": "configured_in_repository",
@@ -36,10 +36,10 @@
     "Telegram"
   ],
   "catalog": {
-    "total_records": 2344,
-    "valid_cards_with_image_price_and_affiliate_link": 2344,
-    "products_meeting_sales_rating_and_commission_rules": 2334,
-    "products_eligible_for_public_listing": 2334,
+    "total_records": 2345,
+    "valid_cards_with_image_price_and_affiliate_link": 2345,
+    "products_meeting_sales_rating_and_commission_rules": 2335,
+    "products_eligible_for_public_listing": 2335,
     "products_excluded_from_public_listing": 10,
     "exclusion_note": "Inclui produtos fora dos critérios comerciais e duplicatas removidas pelo construtor público.",
     "public_listing_rules": {
@@ -53,7 +53,7 @@
       "Academia & Fitness": 296,
       "Agro & Campo": 189,
       "Automotivo": 268,
-      "Beleza & Skincare": 170,
+      "Beleza & Skincare": 171,
       "Casa & Cozinha": 568,
       "Ferramentas": 132,
       "Games & Acessórios": 163,
@@ -565,6 +565,17 @@
         "image_valid": true
       },
       {
+        "id": "22098181726",
+        "name": "Perfume Masculino Empire Sport HINODE 100ml",
+        "category": "Perfumes",
+        "price": "R$ 174,90",
+        "sales": 3107,
+        "rating": 4.9,
+        "growth_score": 79.97,
+        "affiliate_link_valid": true,
+        "image_valid": true
+      },
+      {
         "id": "20199206047",
         "name": "Air Fryer Britânia 4,2L Dura Mais 1500W BFR38",
         "category": "Casa & Cozinha",
@@ -605,17 +616,6 @@
         "sales": 5312,
         "rating": 4.9,
         "growth_score": 79.88,
-        "affiliate_link_valid": true,
-        "image_valid": true
-      },
-      {
-        "id": "22697063003",
-        "name": "1/2/3 Unidades Luminárias Solares Impermeáveis Prova De Chuva 100 Led Sensor Courtyard Light Promoção",
-        "category": "Casa & Cozinha",
-        "price": "R$ 22,99 a R$ 54,99",
-        "sales": 5191,
-        "rating": 4.8,
-        "growth_score": 79.86,
         "affiliate_link_valid": true,
         "image_valid": true
       }
