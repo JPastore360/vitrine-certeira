@@ -44,7 +44,7 @@ class ProductPageGuidanceTests(unittest.TestCase):
             'href="https://s.shopee.com.br/example123" target="_blank" rel="nofollow sponsored noopener"',
             page,
         )
-        self.assertIn("A Vitrine Certeira poderá receber uma comissão", page)
+        self.assertIn("a Vitrine Certeira poderá receber uma comissão", page)
         self.assertIn("Estes são critérios gerais para a categoria", page)
 
 
