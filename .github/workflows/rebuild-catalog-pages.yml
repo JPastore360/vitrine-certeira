@@ -38,6 +38,7 @@ jobs:
           python -m unittest discover -s tests -p "test_product_taxonomy.py"
           python -m unittest discover -s tests -p "test_catalog_product_links.py"
           node --check certinho-motion.js
+          node tests/test_certinho_search.js
 
       - name: Reconstruir homepage, categorias, guias e sitemap
         run: python scripts/build_catalog_pages.py
